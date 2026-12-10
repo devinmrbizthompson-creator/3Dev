@@ -107,15 +107,15 @@
 </head>
 <body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-  <!-- Top Visitor Source Status Banner -->
+  <!-- Top Visitor Source & 3Fold Live Sync Status Banner -->
   <div id="sourceBanner" class="bg-obsidian-900/95 border-b border-gold-500/20 text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-slate-300">
         <span class="inline-block w-2 h-2 rounded-full bg-topaz-400 animate-pulse"></span>
-        <span>3DEV Ecosystem: <strong class="text-gold-400">GitHub Portal</strong> • <strong class="text-topaz-400">Gemini 3Fold AI</strong> • <strong class="text-emerald-400">Google Sheets Live Sync</strong></span>
+        <span>3Fold Pipeline: <strong class="text-topaz-400">Gemini AI</strong> ➔ <strong class="text-emerald-400">Google Sheet (GitHub_Feed)</strong> ➔ <strong class="text-gold-400">GitHub Pages Live</strong></span>
       </div>
       <div class="flex items-center gap-2 bg-obsidian-800 px-3 py-1 rounded-full border border-topaz-500/30">
-        <span class="text-slate-400">Active Visitor Source:</span>
+        <span class="text-slate-400">Active Source:</span>
         <span id="detectedSourceBadge" class="font-semibold text-topaz-400 uppercase tracking-wider">Direct / Organic</span>
       </div>
     </div>
@@ -225,7 +225,7 @@
         </h1>
 
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-          Built on 20+ years of NCAA Division I, international pro, and Harlem exhibition mastery, the <strong class="text-white">3DEV 3Fold Practice System</strong> connects <strong class="text-topaz-400">GitHub</strong>, <strong class="text-gold-400">Gemini</strong>, and <strong class="text-emerald-400">Google Sheets</strong> into one interactive athlete development hub.
+          Built on 20+ years of NCAA Division I, international pro, and Harlem exhibition mastery, the <strong class="text-white">3DEV 3Fold Practice System</strong> connects <strong class="text-topaz-400">Gemini AI</strong>, <strong class="text-emerald-400">Google Sheets (GitHub_Feed)</strong>, and <strong class="text-gold-400">GitHub Pages</strong> into one live athlete development hub.
         </p>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
@@ -250,7 +250,7 @@
           </a>
           <button type="button" id="openCurriculumModalBtn" class="inline-flex items-center gap-2 bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/45 font-semibold px-5 py-3.5 rounded-xl transition-all text-sm sm:text-base">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span>3DEV Google Sheet Bridge</span>
+            <span>3DEV GitHub_Feed Bridge</span>
           </button>
         </div>
 
@@ -260,7 +260,7 @@
             Red Cross CPR/AED & Praesidium Certified
           </span>
           <span>•</span>
-          <span>3Fold Ecosystem: GitHub + Gemini + Google Sheets</span>
+          <span>Strict YouTube-Only 3Fold Gate • Auto-Syncs with GitHub_Feed</span>
         </div>
       </div>
 
@@ -318,7 +318,7 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- NEW: 3FOLD DIGITAL ATHLETE PORTAL & GROUP VIDEO PROGRESSION CHECKLIST     -->
+  <!-- 3FOLD DIGITAL ATHLETE PORTAL & 2-WAY GITHUB_FEED SYNC ENGINE              -->
   <!-- ========================================================================= -->
   <section id="athlete-portal" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold-500/30">
     <div class="bg-obsidian-900/95 topaz-gold-border rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl space-y-8">
@@ -328,34 +328,72 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>3Fold Interactive Portal • GitHub + Gemini + Google Sheets</span>
+            <span>3Fold 2-Way Live Feed • Gemini AI ➔ Google Sheet (GitHub_Feed) ➔ GitHub Pages</span>
           </div>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase">
             Digital Video <span class="gold-gradient-text">Progression Checklist</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
-            Select your <strong class="text-white">Progression Group</strong> and choose your <strong class="text-gold-400">Athlete Profile</strong> from the dropdown to launch 1-click YouTube training videos and toggle your <span class="text-emerald-400 font-semibold">Green Completed Check</span> for every drill.
+            Only online YouTube tutorials with a <strong class="text-topaz-400">Play Video</strong> button count toward 3Fold Gold & Promotion. Select your <strong class="text-white">Group</strong> and <strong class="text-gold-400">Athlete Profile</strong> to toggle your <span class="text-emerald-400 font-semibold">Green Completed Check</span> or refresh live from <code class="text-topaz-300">GitHub_Feed</code>.
           </p>
         </div>
 
-        <!-- Live Google Sheets / Embedded Workbook Sync Box -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-          <button type="button" id="toggleSheetEmbedBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/40 text-xs font-bold transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            <span id="toggleSheetEmbedLabel">Embed Live Google Sheet</span>
+        <!-- Live Google Sheets 2-Way Sync, Pull Feed, Gemini AI Sync & Embedded Sheet Box -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
+          <button type="button" id="pullLiveFeedBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-topaz-500 hover:bg-topaz-400 text-white text-xs font-bold transition-all shadow-lg shadow-topaz-500/20" title="Pull latest completions from Google Sheet GitHub_Feed tab">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span id="pullLiveFeedLabel">Refresh Live Sheet Feed</span>
           </button>
-          <button type="button" id="copyAthleteSyncRowBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition-all shadow-lg shadow-gold-500/15">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            <span>Copy Sheet Sync Row</span>
+          <button type="button" id="togglePortalSyncConfigBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/45 text-xs font-bold transition-all">
+            <span id="portalLiveSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="portalLiveSyncBtnLabel">Connect GitHub_Feed URL</span>
+          </button>
+          <button type="button" id="copyGeminiSyncPromptBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-topaz-300 border border-topaz-500/40 text-xs font-bold transition-all">
+            <span>✦ Sync w/ Gemini AI</span>
+          </button>
+          <button type="button" id="toggleSheetEmbedBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition-all shadow-lg shadow-gold-500/15">
+            <span id="toggleSheetEmbedLabel">View Live Sheet</span>
           </button>
         </div>
+      </div>
+
+      <!-- Collapsible Live Google Sheets 2-Way Setup Panel -->
+      <div id="portalSyncConfigPanel" class="hidden bg-obsidian-950 border border-emerald-500/40 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <div class="font-display font-bold text-base text-emerald-300 uppercase">2-Way GitHub_Feed Bridge (Gemini ➔ Google Sheet ➔ GitHub Pages)</div>
+            <p class="text-slate-400 mt-0.5">Connects this GitHub website directly to your <strong class="text-gold-400">GitHub_Feed</strong> tab so Gemini updates auto-load here (`doGet`) and website Green Checks auto-publish back (`doPost`).</p>
+          </div>
+          <span id="portalSyncConnectionStatus" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 font-bold shrink-0">
+            Local Baseline Active • Paste Apps Script /exec URL for Live 2-Way Sync
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none font-mono" />
+          <button type="button" id="savePortalScriptUrlBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold transition-colors">
+            Save & Sync Now
+          </button>
+          <button type="button" id="copyAppsScriptCodeBtn" class="px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/40 font-bold transition-colors">
+            Copy 2-Way Apps Script (Code.gs)
+          </button>
+        </div>
+
+        <details class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3.5">
+          <summary class="cursor-pointer font-bold text-gold-400 select-none">📋 How the 3Fold Loop Works (Gemini ➔ Google Sheet GitHub_Feed ➔ GitHub Pages)</summary>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-300 mt-2.5 leading-relaxed">
+            <li>Open your <a href="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/edit" target="_blank" rel="noopener noreferrer" class="text-topaz-400 underline font-semibold">Coach Dev Thompson Google Sheet</a> (notice the new <code class="text-gold-300">GitHub_Feed</code> tab) and click <strong class="text-white">Extensions → Apps Script</strong>.</li>
+            <li>Click <strong class="text-gold-400">Copy 2-Way Apps Script (Code.gs)</strong> above, paste it in, and click <strong class="text-white">Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em> • Who has access: <em>Anyone</em>).</li>
+            <li>Paste the <code class="text-emerald-300">/exec</code> URL above (or pass <code class="text-topaz-300">?feed=YOUR_EXEC_URL</code> in your GitHub URL). Every time you grade in Gemini or check a box on GitHub, all 3 portals update automatically!</li>
+          </ol>
+        </details>
       </div>
 
       <!-- Optional Collapsible Embedded Google Sheet View -->
       <div id="embeddedSheetContainer" class="hidden bg-obsidian-950 border border-topaz-500/40 rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 text-topaz-300 font-semibold">
-            <span>📊 Live 3DEV Master Workbook Embed (Progression / DrDev / Rankings)</span>
+            <span>📊 Live 3DEV Master Workbook Embed (GitHub_Feed / Progression / DrDev / Rankings)</span>
           </div>
           <a href="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/edit" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline font-bold">
             Open Full Google Sheet in New Tab ↗
@@ -366,7 +404,7 @@
         </div>
       </div>
 
-      <!-- Step 1 & Step 2: Easy Portal Login Bar (Group Selector + Athlete Dropdown + Quick PIN/Passcode Option) -->
+      <!-- Step 1 & Step 2: Easy Portal Login Bar (Group Selector + Athlete Dropdown + Filter) -->
       <div class="grid lg:grid-cols-12 gap-5 items-end bg-obsidian-850/90 border border-slate-800 rounded-2xl p-5">
         
         <!-- Group Tier Selector -->
@@ -393,11 +431,11 @@
         <!-- Athlete Dropdown Selector -->
         <div class="lg:col-span-4 space-y-2">
           <label for="athleteSelectDropdown" class="block text-xs font-bold uppercase tracking-wider text-gold-400">
-            2. Athlete Login Dropdown (Roster & Benchmarks)
+            2. Athlete Login Dropdown (Live Roster Feed)
           </label>
           <div class="relative">
             <select id="athleteSelectDropdown" class="w-full bg-obsidian-950 border border-gold-500/45 focus:border-gold-400 rounded-xl px-4 py-3 text-sm font-semibold text-white outline-none appearance-none cursor-pointer">
-              <!-- Populated dynamically based on selected Group -->
+              <!-- Populated dynamically based on selected Group & GitHub_Feed -->
             </select>
             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-gold-400">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -418,14 +456,14 @@
       <div class="bg-gradient-to-r from-obsidian-850 via-obsidian-900 to-obsidian-850 border border-emerald-500/30 rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-base flex items-center justify-center">D2</span>
+            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-base flex items-center justify-center">RY</span>
             <div>
               <div class="flex items-center gap-2">
-                <h3 id="activeAthleteName" class="font-display font-bold text-xl sm:text-2xl text-white uppercase">Devany ("Dev2")</h3>
-                <span id="activeAthleteBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-gold-500/20 text-gold-300 border border-gold-500/40">Group B • Auto-Gold Benchmark</span>
+                <h3 id="activeAthleteName" class="font-display font-bold text-xl sm:text-2xl text-white uppercase">Ryan</h3>
+                <span id="activeAthleteBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-gold-500/20 text-gold-300 border border-gold-500/40">Group A • 4/13 D1 (30.8% • 9 Pending)</span>
               </div>
               <p id="activeAthleteRuleNote" class="text-xs text-slate-400 mt-0.5">
-                Group B (D2): Mastering Mind + Body synchronization. Complete all 16 D2 drills at 3-Star Gold to unlock Group C.
+                D1 Tier: Strict YouTube-only 3Fold gate. Only online YouTube Shorts with a Play Video button count toward Gold & Promotion.
               </p>
             </div>
           </div>
@@ -434,15 +472,15 @@
         <!-- Live Completion Counter & Progress Bar -->
         <div class="lg:w-96 space-y-2 shrink-0">
           <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-slate-300 uppercase tracking-wider">Completed Checklist Progress</span>
-            <span id="portalProgressText" class="text-emerald-400 font-mono text-sm">16 / 16 (100%) • 48 Pts</span>
+            <span class="text-slate-300 uppercase tracking-wider">True YouTube Completion</span>
+            <span id="portalProgressText" class="text-emerald-400 font-mono text-sm">4 / 13 (30.8%) • Ratio: 2.25</span>
           </div>
           <div class="w-full h-3 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
-            <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+            <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold-400 rounded-full transition-all duration-300" style="width: 30.8%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span id="portalGoldStatusLabel" class="text-gold-400 font-semibold">★★★ 3-Star Gold Ready</span>
-            <button type="button" id="resetAthleteProgressBtn" class="text-slate-500 hover:text-rose-400 underline transition-colors">Reset Athlete Checks</button>
+            <span id="portalGoldStatusLabel" class="text-gold-400 font-semibold">★☆☆ In Progress (9 YouTube Videos Remaining)</span>
+            <button type="button" id="resetAthleteProgressBtn" class="text-slate-500 hover:text-rose-400 underline transition-colors">Reset Checks</button>
           </div>
         </div>
       </div>
@@ -522,7 +560,7 @@
         3DEV <span class="gold-gradient-text">3-Star Gold Rankings</span> System
       </h2>
       <p class="text-sm text-slate-400 mt-2">
-        Every athlete in the 3DEV 3Fold Practice System earns progressive Star Rankings based on verified session consistency, mechanical mastery, and live game execution.
+        Daily practice activities earn Bronze, Silver, or Gold session grades, while 3Fold Gold Ranking & Group Promotion require 100% completion of your group's YouTube video library.
       </p>
     </div>
 
@@ -556,10 +594,10 @@
           </div>
           <h3 class="font-display font-bold text-2xl text-white uppercase">2-Star: Topaz Competitor</h3>
           <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-            Demonstrates Mind + Body mastery, off-hand finishing, and Devany Auto-Gold benchmark execution (Group B ➜ Group C).
+            Demonstrates Mind + Body mastery, off-hand finishing, and D2 YouTube benchmark execution (Group B ➜ Group C).
           </p>
           <ul class="mt-4 space-y-2 text-xs text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Complete all 16 D2 Auto-Gold Video Drills</li>
+            <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Complete all 16 D2 YouTube Video Drills</li>
             <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Kyrie Weak-Hand & Brunson 4-Phase Counters</li>
             <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Pass Levels 3–4 & 1v1 Contest Shooter Drill</li>
           </ul>
@@ -580,7 +618,7 @@
             Complete 3Fold autonomy (Body + Mind + Soul): multi-plane pivots, paint poise, and pro-level counters (Group C ➜ Pro).
           </p>
           <ul class="mt-4 space-y-2 text-xs text-slate-200">
-            <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Complete all 14 D3V Mastery Video Drills</li>
+            <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Complete all 14 D3V YouTube Video Drills</li>
             <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Full Kobe, Kyrie & Shai Gil Tactical Arsenal</li>
             <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Pass Levels 5–6 ("Learn 6 & Protect")</li>
           </ul>
@@ -890,8 +928,8 @@
     <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Privacy-First Athlete Architecture</span>
-          <h3 class="font-display font-bold text-2xl text-white uppercase mt-0.5">Public 3DEV Curriculum & Workbook Access</h3>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">3Fold Ecosystem Architecture</span>
+          <h3 class="font-display font-bold text-2xl text-white uppercase mt-0.5">GitHub_Feed • Google Sheet • Gemini AI</h3>
         </div>
         <button type="button" id="closeCurriculumModalBtn" class="p-2 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -899,25 +937,25 @@
       </div>
 
       <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-4 text-xs text-emerald-200 leading-relaxed">
-        <strong class="text-emerald-300">Youth Athlete Privacy Notice:</strong> Individual athlete session notes remain private to Coach Devin "Mr. Biz" Thompson. Athletes can log into the Digital Video Portal above to track their YouTube Shorts progression across Group A (D1), Group B (D2), Group C (D3V), and Dr. Dev's Master Checklist.
+        <strong class="text-emerald-300">Automated 3Fold Loop:</strong> Gemini grades videos & updates your Google Sheet ➔ the dynamic <code class="text-gold-300">GitHub_Feed</code> tab compiles live JSON ➔ this GitHub Pages portal auto-fetches updates on load and writes Green Checks back in real time.
       </div>
 
       <div class="grid sm:grid-cols-2 gap-3 text-xs">
         <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-gold-400 uppercase text-sm">Tab 1: Progression & DrDev</div>
-          <p class="text-slate-400 mt-1">43 YouTube Shorts tutorials organized into D1 (13), D2 (16), and D3V (14) progression gates with 1-click video links.</p>
+          <div class="font-display font-bold text-gold-400 uppercase text-sm">Tab 1: GitHub_Feed (Live JSON)</div>
+          <p class="text-slate-400 mt-1">Dynamic REST/JSON bridge linking all 32 athletes and 43 YouTube tutorials directly to GitHub Pages.</p>
         </div>
         <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-topaz-400 uppercase text-sm">Tab 2: Master Drill Library</div>
-          <p class="text-slate-400 mt-1">82 standardized workouts covering Shooting Volume, Pro Archetypes (Brunson, Kobe, Kyrie, Shai), Agility, and 1v1 Live Reads.</p>
+          <div class="font-display font-bold text-topaz-400 uppercase text-sm">Tab 2: Unified Athlete Tabs</div>
+          <p class="text-slate-400 mt-1">One chronological tab per athlete combining all daily practice logs with their True Group Video Completion Rate.</p>
         </div>
         <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
           <div class="font-display font-bold text-gold-400 uppercase text-sm">Tab 3: 3-Star Gold Rankings</div>
-          <p class="text-slate-400 mt-1">Tracks Bronze (1-Star), Topaz (2-Star), and Gold Championship (3-Star) milestones across Body, Mind & Soul benchmarks.</p>
+          <p class="text-slate-400 mt-1">0 Ranked Gold & 0 Promotion Ready until 100% of required group YouTube videos are completed.</p>
         </div>
         <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-topaz-400 uppercase text-sm">Tab 4: BDev Progression Hub</div>
-          <p class="text-slate-400 mt-1">Live athlete group advancement tracker connecting GitHub, Gemini AI, and Google Sheets.</p>
+          <div class="font-display font-bold text-topaz-400 uppercase text-sm">Tab 4: DrDev YouTube Hub</div>
+          <p class="text-slate-400 mt-1">43 YouTube Shorts tutorials organized into D1 (13), D2 (16), and D3V (14) progression gates.</p>
         </div>
       </div>
 
@@ -938,7 +976,7 @@
           3DEV <span class="text-gold-400">3FOLD PRACTICE SYSTEM</span>
         </div>
         <p class="text-xs text-slate-400 mt-1">
-          Coach Devin "Mr. Biz" Thompson • GitHub + Gemini + Google Sheets • Team KJ Project Swish • KJP4kids
+          Coach Devin "Mr. Biz" Thompson • Gemini AI + Google Sheets (GitHub_Feed) + GitHub Pages • Team KJ Project Swish
         </p>
       </div>
 
@@ -966,8 +1004,9 @@
     document.addEventListener('DOMContentLoaded', () => {
       // =====================================================================
       // 1. 3DEV DRDEV YOUTUBE-ONLY VIDEO CURRICULUM (43 SHORTS: D1, D2, D3V)
+      //    Can be dynamically extended automatically when `GitHub_Feed` is connected
       // =====================================================================
-      const drDevVideos = [
+      let drDevVideos = [
         // D1 — Group A -> Group B (13 YouTube Shorts)
         { id: 'MED-191B', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', duration: '13s', title: 'Three-Step Beginner Layup (Big Step → Quick Step → Takeoff)', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.' },
         { id: 'MED-192', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', duration: '16s', title: 'Jab Right, Use 1 (Crossover) to Go Left', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.' },
@@ -983,7 +1022,7 @@
         { id: 'MED-208', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Mind', duration: '16s', title: 'Two-Motion Contested Pull-Up / Step-Back Jumper', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', cue: 'Set feet under contest, plant & step back to open airspace, clean two-motion shot.' },
         { id: 'MED-209', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Mind', duration: '13s', title: 'Low Ball-Graze Drive Fake, Pause & Pull-Up Jumper', url: 'https://www.youtube.com/shorts/Se46onrDDaE', cue: 'Low drive fake with shoulder shake, hesitation pause, sudden vertical pull-up.' },
 
-        // D2 — Group B / Devany Auto-Gold -> Group C (16 YouTube Shorts)
+        // D2 — Group B / Devany -> Group C (16 YouTube Shorts)
         { id: 'MED-185', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', duration: '13s', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.' },
         { id: 'MED-186', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Mind', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.' },
         { id: 'MED-187', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater Gather', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.' },
@@ -1019,70 +1058,81 @@
       ];
 
       // =====================================================================
-      // 2. ATHLETE ROSTERS BY GROUP (GROUP A [D1], GROUP B [D2], GROUP C [D3V], DR DEV)
+      // 2. ATHLETE ROSTERS BY GROUP (0% FOR ALL EXCEPT RYAN: 4/13 = 30.8%)
+      //    Automatically overridden/merged with live `GitHub_Feed` JSON when connected!
       // =====================================================================
       const groupRosters = {
         D1: {
-          title: 'Group A — D1 Foundational Progression (13 Videos)',
-          ruleNote: 'D1 Tier: Building clean footwork, passing, and handle habits (eliminating traveling & double-dribbling). Complete all 13 D1 drills at 3-Star Gold to advance to Group B.',
+          title: 'Group A — D1 Foundational Progression (13 YouTube Videos)',
+          ruleNote: 'D1 Tier: Only Ryan has started the YouTube video library (4/13 = 30.8% • 9 Pending). Nolan and all other Group A athletes are at 0.0% until YouTube drills are completed.',
           athletes: [
-            { id: 'zoe', name: 'Zoe', badge: 'Group A • 3-Star Gold Ready', defaultCompleted: 'ALL_TIER' },
-            { id: 'ryan', name: 'Ryan', badge: 'Group A • D1 Contender', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196', 'MED-197', 'MED-198', 'MED-204', 'MED-205'] },
-            { id: 'nolan', name: 'Nolan', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-192', 'MED-196', 'MED-197', 'MED-198', 'MED-204'] },
-            { id: 'isaac', name: 'Isaac', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-192', 'MED-196', 'MED-198', 'MED-204'] },
-            { id: 'adrian', name: 'Adrian', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196', 'MED-197', 'MED-204'] },
-            { id: 'eli', name: 'Eli', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196', 'MED-198'] },
-            { id: 'eli_o', name: 'Eli O', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196', 'MED-204'] },
-            { id: 'leo', name: 'Leo', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-192', 'MED-196'] },
-            { id: 'teddy', name: 'Teddy', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196'] },
-            { id: 'beatrice', name: 'Beatrice', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196', 'MED-197'] },
-            { id: 'gabby', name: 'Gabby', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-192', 'MED-196', 'MED-198'] },
-            { id: 'zibby', name: 'Zibby', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-192', 'MED-196'] },
-            { id: 'phord', name: 'Phord', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196', 'MED-197'] },
-            { id: 'james', name: 'James', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196'] },
-            { id: 'salim', name: 'Salim', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196'] },
-            { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196', 'MED-198'] },
-            { id: 'schmuel', name: 'Schmuel', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-196'] },
-            { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • D1 Active', defaultCompleted: ['MED-191B', 'MED-192', 'MED-196'] }
+            { id: 'ryan', name: 'Ryan', badge: 'Group A • 4/13 D1 YouTube Videos (30.8% • 9 Pending)', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
+            { id: 'nolan', name: 'Nolan', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'zoe', name: 'Zoe', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'isaac', name: 'Isaac', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'adrian', name: 'Adrian', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'eli', name: 'Eli', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'eli_o', name: 'Eli O', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'leo', name: 'Leo', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'teddy', name: 'Teddy', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'beatrice', name: 'Beatrice', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'gabby', name: 'Gabby', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'zibby', name: 'Zibby', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'phord', name: 'Phord', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'james', name: 'James', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'salim', name: 'Salim', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'schmuel', name: 'Schmuel', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] },
+            { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • 0.0% YouTube Progress (13 Pending)', defaultCompleted: [] }
           ]
         },
         D2: {
-          title: 'Group B — D2 Intermediate Mind + Body Progression (16 Videos)',
-          ruleNote: 'D2 Tier: Mastering Mind + Body synchronization, pace control, and spatial reads. Anchored by Devany ("Dev2") Auto-Gold Benchmark (16/16).',
+          title: 'Group B — D2 Intermediate Mind + Body Progression (16 YouTube Videos)',
+          ruleNote: 'D2 Tier: Devany ("Dev2") and all Group B athletes are at 0.0% (16 D2 YouTube videos pending review) until completed and graded.',
           athletes: [
-            { id: 'devany', name: 'Devany ("Dev2" Auto-Gold)', badge: 'Group B • 100% Auto-Gold Benchmark', defaultCompleted: 'ALL_TIER' },
-            { id: 'talia', name: 'Talia', badge: 'Group B • D2 Contender', defaultCompleted: ['MED-185', 'MED-186', 'MED-187', 'MED-188', 'MED-193', 'MED-199', 'MED-200', 'MED-210', 'MED-211', 'MED-214'] },
-            { id: 'eliana', name: 'Eliana', badge: 'Group B • D2 Active', defaultCompleted: ['MED-185', 'MED-186', 'MED-187', 'MED-188', 'MED-193', 'MED-210', 'MED-211'] },
-            { id: 'liana', name: 'Liana', badge: 'Group B • D2 Active', defaultCompleted: ['MED-185', 'MED-186', 'MED-187', 'MED-188', 'MED-193', 'MED-210'] },
-            { id: 'anastella', name: 'Anastella', badge: 'Group B • D2 Active', defaultCompleted: ['MED-185', 'MED-187', 'MED-188', 'MED-193', 'MED-211'] },
-            { id: 'anthony', name: 'Anthony', badge: 'Group B • Varsity / D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187', 'MED-188', 'MED-193', 'MED-199', 'MED-200', 'MED-201', 'MED-213', 'MED-214'] },
-            { id: 'ben', name: 'Ben', badge: 'Group B • D2 Active', defaultCompleted: ['MED-185', 'MED-187', 'MED-188', 'MED-210', 'MED-212'] },
-            { id: 'levi', name: 'Levi', badge: 'Group B • D2 Active', defaultCompleted: ['MED-185', 'MED-186', 'MED-187', 'MED-188', 'MED-211', 'MED-215'] },
-            { id: 'veer', name: 'Veer', badge: 'Group B • D2 Active', defaultCompleted: ['MED-185', 'MED-187', 'MED-188', 'MED-193', 'MED-210'] }
+            { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B • 0.0% (16 D2 YouTube Videos Pending)', defaultCompleted: [] },
+            { id: 'max', name: 'Max', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'clyde', name: 'Clyde', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'talia', name: 'Talia', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'eliana', name: 'Eliana', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'liana', name: 'Liana', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'anastella', name: 'Anastella', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'anthony', name: 'Anthony', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'ben', name: 'Ben', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'levi', name: 'Levi', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] },
+            { id: 'veer', name: 'Veer', badge: 'Group B • 0.0% YouTube Progress (16 Pending)', defaultCompleted: [] }
           ]
         },
         D3V: {
-          title: 'Group C — D3V 3Fold Mastery Progression (14 Videos)',
-          ruleNote: 'D3V Tier: Mastery of all 3 pillars (Body + Mind + Soul) — multi-plane pivot footwork, paint poise, and instinctual pro counters.',
+          title: 'Group C — D3V 3Fold Mastery Progression (14 YouTube Videos)',
+          ruleNote: 'D3V Tier: All 14 D3V mastery YouTube videos are at 0.0% until completed and graded across Website, Google Sheet, or Gemini AI.',
           athletes: [
-            { id: 'will', name: 'Will (Group C Leader)', badge: 'Group C • D3V Promotion Candidate', defaultCompleted: ['MED-189', 'MED-190', 'MED-191', 'MED-202', 'MED-203', 'MED-219', 'MED-220', 'MED-223', 'MED-224', 'MED-225'] },
-            { id: 'max', name: 'Max', badge: 'Group C • D3V Contender', defaultCompleted: ['MED-189', 'MED-190', 'MED-191', 'MED-202', 'MED-203', 'MED-218', 'MED-221', 'MED-222', 'MED-226'] },
-            { id: 'clyde', name: 'Clyde', badge: 'Group C • D3V Contender', defaultCompleted: ['MED-189', 'MED-190', 'MED-191', 'MED-202', 'MED-219', 'MED-220', 'MED-223'] }
+            { id: 'will', name: 'Will', badge: 'Group C • 0.0% YouTube Progress (14 Pending)', defaultCompleted: [] },
+            { id: 'jack', name: 'Jack', badge: 'Group C • 0.0% YouTube Progress (14 Pending)', defaultCompleted: [] }
           ]
         },
         DRDEV: {
           title: 'Dr. Dev — Master YouTube Curriculum Checklist (All 43 Videos)',
-          ruleNote: 'Dr. Dev Master Checklist: 100% YouTube Shorts instructional library (13 D1 + 16 D2 + 14 D3V = 43 Videos) synchronized with Google Sheets.',
+          ruleNote: 'Dr. Dev Master Checklist: Starts at 0.0% (0/43) — every Green Check immediately syncs & publishes across Website, Google Sheets, and Gemini AI.',
           athletes: [
-            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • All 43 YouTube Videos', defaultCompleted: 'ALL_TIER' }
+            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • 0.0% (0/43 YouTube Videos)', defaultCompleted: [] }
           ]
         }
       };
 
       // =====================================================================
-      // 3. PORTAL STATE & LOCALSTORAGE PERSISTENCE
+      // 3. PORTAL STATE, LIVE 2-WAY GITHUB_FEED SYNC (doGet + doPost) & GEMINI BRIDGE
       // =====================================================================
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v1';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v4';
+      const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
+
+      // Allow passing ?feed=https://script.google.com/macros/s/.../exec in URL to auto-save & connect!
+      const bootParams = new URLSearchParams(window.location.search);
+      const feedParamUrl = bootParams.get('feed') || bootParams.get('script');
+      if (feedParamUrl && feedParamUrl.startsWith('http')) {
+        localStorage.setItem(PORTAL_SCRIPT_KEY, feedParamUrl.trim());
+      }
+
       let savedProgressState = {};
       try {
         savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -1091,7 +1141,7 @@
       }
 
       let currentGroup = 'D1';
-      let currentAthleteId = 'zoe';
+      let currentAthleteId = 'ryan';
       let searchQuery = '';
 
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
@@ -1108,10 +1158,6 @@
         if (Array.isArray(savedProgressState[stateKey])) {
           return new Set(savedProgressState[stateKey]);
         }
-        const tierVideos = getTierVideos(groupKey);
-        if (athleteObj.defaultCompleted === 'ALL_TIER') {
-          return new Set(tierVideos.map(v => v.id));
-        }
         return new Set(athleteObj.defaultCompleted || []);
       }
 
@@ -1123,6 +1169,7 @@
 
       function populateAthleteDropdown(groupKey) {
         const roster = groupRosters[groupKey].athletes;
+        const prevSelected = currentAthleteId;
         athleteDropdown.innerHTML = '';
         roster.forEach(ath => {
           const opt = document.createElement('option');
@@ -1130,7 +1177,11 @@
           opt.textContent = `${ath.name} — ${ath.badge}`;
           athleteDropdown.appendChild(opt);
         });
-        currentAthleteId = roster[0].id;
+        if (roster.some(a => a.id === prevSelected)) {
+          currentAthleteId = prevSelected;
+        } else {
+          currentAthleteId = roster[0].id;
+        }
         athleteDropdown.value = currentAthleteId;
       }
 
@@ -1141,7 +1192,80 @@
         clearTimeout(window._portalToastTimer);
         window._portalToastTimer = setTimeout(() => {
           toast.classList.add('hidden');
-        }, 4200);
+        }, 4800);
+      }
+
+      // =====================================================================
+      // LIVE PULL FROM GOOGLE SHEET `GitHub_Feed` TAB (`doGet`)
+      // =====================================================================
+      async function pullFromGitHubFeed(silent = false) {
+        const feedUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
+        if (!feedUrl) {
+          if (!silent) {
+            showPortalToast('Paste your Google Apps Script /exec URL under "Connect GitHub_Feed URL" to pull live sheet updates.');
+            document.getElementById('portalSyncConfigPanel').classList.remove('hidden');
+          }
+          return;
+        }
+        const pullLabel = document.getElementById('pullLiveFeedLabel');
+        if (pullLabel) pullLabel.textContent = 'Syncing Feed...';
+        try {
+          const res = await fetch(feedUrl, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+
+          // If `GitHub_Feed` returns updated video catalog items, merge any newly added videos
+          if (Array.isArray(payload.videos) && payload.videos.length > 0) {
+            payload.videos.forEach(v => {
+              if (v.id && v.url && !drDevVideos.some(existing => existing.id === v.id)) {
+                drDevVideos.push({
+                  id: v.id,
+                  tier: v.tier || 'D1',
+                  groupLabel: v.groupLabel || `Group (${v.tier || 'D1'})`,
+                  pillar: v.pillar || 'Body',
+                  duration: v.duration || '15s',
+                  title: v.title || v.id,
+                  url: v.url,
+                  cue: v.cue || '3DEV YouTube Tutorial'
+                });
+              }
+            });
+          }
+
+          // Merge live athlete completion arrays from `GitHub_Feed`
+          if (Array.isArray(payload.athletes) && payload.athletes.length > 0) {
+            payload.athletes.forEach(item => {
+              const grp = (item.group || 'D1').toUpperCase();
+              const aid = (item.id || '').toLowerCase();
+              const completedArr = Array.isArray(item.completedIds)
+                ? item.completedIds
+                : typeof item.completedIds === 'string' && item.completedIds !== 'None'
+                ? item.completedIds.split(',').map(s => s.trim()).filter(Boolean)
+                : [];
+
+              if (groupRosters[grp]) {
+                const targetAth = groupRosters[grp].athletes.find(a => a.id === aid || a.name.toLowerCase().startsWith((item.name || '').toLowerCase()));
+                if (targetAth) {
+                  targetAth.defaultCompleted = completedArr;
+                  if (item.badge) targetAth.badge = item.badge;
+                  saveCompletedSet(grp, targetAth.id, new Set(completedArr));
+                }
+              }
+            });
+          }
+
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+          if (!silent) {
+            showPortalToast(`✓ Synced Live from Google Sheet (GitHub_Feed)! Updated ${payload.athletes ? payload.athletes.length : 32} athlete records.`);
+          }
+        } catch (err) {
+          if (!silent) {
+            showPortalToast('Could not fetch live JSON from GitHub_Feed URL. Ensure Apps Script has doGet(e) deployed as "Anyone".');
+          }
+        } finally {
+          if (pullLabel) pullLabel.textContent = 'Refresh Live Sheet Feed';
+        }
       }
 
       function renderPortal() {
@@ -1157,25 +1281,27 @@
         document.getElementById('activeAthleteBadge').textContent = athleteObj.badge;
         document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
 
-        // Calculate Progress
+        // Calculate True YouTube Completion & Pending / Completed Ratio
         const totalCount = tierVideos.length;
         const doneCount = tierVideos.filter(v => completedSet.has(v.id)).length;
-        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-        const pts = doneCount * 3;
-        const maxPts = totalCount * 3;
+        const pendingCount = totalCount - doneCount;
+        const pct = totalCount > 0 ? ((doneCount / totalCount) * 100).toFixed(1) : '0.0';
+        const ratioDisplay = doneCount === 0
+          ? `${pendingCount} Pending / 0 Completed`
+          : `${(pendingCount / doneCount).toFixed(2)} (${pendingCount}/${doneCount})`;
 
-        document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%) • ${pts}/${maxPts} Pts`;
+        document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%) • Ratio: ${ratioDisplay}`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
         const statusLabel = document.getElementById('portalGoldStatusLabel');
-        if (pct === 100) {
-          statusLabel.textContent = '★★★ 100% 3-STAR GOLD COMPLETE — READY FOR NEXT GATE!';
+        if (doneCount === totalCount && totalCount > 0) {
+          statusLabel.textContent = '★★★ 100% 3-STAR GOLD COMPLETE — READY FOR PROMOTION!';
           statusLabel.className = 'text-emerald-400 font-bold';
-        } else if (pct >= 60) {
-          statusLabel.textContent = `★★☆ Topaz Pace (${totalCount - doneCount} drills left for Gold)`;
+        } else if (doneCount > 0) {
+          statusLabel.textContent = `★★☆ 2-Star Silver In Progress (${pendingCount} YouTube Videos Remaining)`;
           statusLabel.className = 'text-topaz-400 font-semibold';
         } else {
-          statusLabel.textContent = `★☆☆ Bronze Foundation (${totalCount - doneCount} drills remaining)`;
+          statusLabel.textContent = `★☆☆ 0.0% Video Progress (${pendingCount} YouTube Videos Pending)`;
           statusLabel.className = 'text-gold-400 font-semibold';
         }
 
@@ -1240,7 +1366,7 @@
             <div class="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
               <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 text-topaz-400 border border-topaz-500/35 text-xs font-bold transition-colors">
                 <svg class="w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                <span>Watch Short</span>
+                <span>Play Video</span>
               </a>
 
               <button type="button" data-video-id="${video.id}" class="toggle-check-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
@@ -1259,20 +1385,73 @@
           checklistGrid.appendChild(card);
         });
 
-        // Attach Check Toggle Handlers
+        // Attach Check Toggle Handlers (Immediate Sync & Publish to Google Sheets `GitHub_Feed`)
         document.querySelectorAll('.toggle-check-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const vid = btn.dataset.videoId;
+            const videoObj = tierVideos.find(v => v.id === vid) || { id: vid, title: vid, tier: currentGroup, pillar: 'Body' };
             const updatedSet = getCompletedSet(currentGroup, athleteObj);
+            let actionType = 'COMPLETED';
+
             if (updatedSet.has(vid)) {
               updatedSet.delete(vid);
-              showPortalToast(`Unchecked ${vid} for ${athleteObj.name}.`);
+              actionType = 'UNCHECKED';
             } else {
               updatedSet.add(vid);
-              showPortalToast(`✓ Green Check Saved: ${vid} marked Completed for ${athleteObj.name}!`);
+              actionType = 'COMPLETED';
             }
+
             saveCompletedSet(currentGroup, athleteObj.id, updatedSet);
             renderPortal();
+
+            const doneCountNow = tierVideos.filter(v => updatedSet.has(v.id)).length;
+            const totalNow = tierVideos.length;
+            const pendingNow = totalNow - doneCountNow;
+            const pctNow = ((doneCountNow / totalNow) * 100).toFixed(1);
+            const ptsNow = doneCountNow * 3;
+            const completedIdsStr = tierVideos.filter(v => updatedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+            const pendingIdsStr = tierVideos.filter(v => !updatedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+
+            const scriptUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || localStorage.getItem('3dev_webhook_url') || '';
+            if (scriptUrl) {
+              showPortalToast(`⏳ Syncing & Publishing ${vid} (${actionType}) for ${athleteObj.name} to GitHub_Feed...`);
+              try {
+                await fetch(scriptUrl, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({
+                    source: '3DEV_ATHLETE_PORTAL',
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('en-US'),
+                    group: currentGroup,
+                    athleteId: athleteObj.id,
+                    athleteName: athleteObj.name,
+                    videoId: vid,
+                    videoTitle: videoObj.title,
+                    videoTier: videoObj.tier,
+                    pillar: videoObj.pillar,
+                    action: actionType,
+                    completedCount: doneCountNow,
+                    pendingCount: pendingNow,
+                    totalCount: totalNow,
+                    percentage: `${pctNow}%`,
+                    points: ptsNow,
+                    completedIds: completedIdsStr,
+                    pendingIds: pendingIdsStr
+                  })
+                });
+                showPortalToast(`✓ Synced & Published to Google Sheets: ${athleteObj.name} • ${vid} (${actionType}) — ${doneCountNow}/${totalNow} (${pctNow}%)`);
+              } catch (err) {
+                showPortalToast(`✓ Saved locally (${vid} ${actionType}). Check Google Sheet Web App URL if offline.`);
+              }
+            } else {
+              if (actionType === 'COMPLETED') {
+                showPortalToast(`✓ Green Check Saved: ${vid} marked Completed for ${athleteObj.name} (${doneCountNow}/${totalNow} • ${pctNow}%). Connect GitHub_Feed URL to publish live!`);
+              } else {
+                showPortalToast(`Unchecked ${vid} for ${athleteObj.name} (${doneCountNow}/${totalNow} • ${pctNow}%).`);
+              }
+            }
           });
         });
       }
@@ -1302,13 +1481,163 @@
         renderPortal();
       });
 
+      // Pull Live Feed Button
+      document.getElementById('pullLiveFeedBtn').addEventListener('click', () => {
+        pullFromGitHubFeed(false);
+      });
+
       // Reset Checks Button
       document.getElementById('resetAthleteProgressBtn').addEventListener('click', () => {
         const groupData = groupRosters[currentGroup];
         const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
         saveCompletedSet(currentGroup, athleteObj.id, new Set());
         renderPortal();
-        showPortalToast(`Reset all video checks for ${athleteObj.name} to 0/${getTierVideos(currentGroup).length}.`);
+        showPortalToast(`Reset all YouTube video checks for ${athleteObj.name} to 0/${getTierVideos(currentGroup).length} (0.0%).`);
+      });
+
+      // Live Google Sheets Auto-Write Setup & 2-Way Apps Script Generator (`doGet` + `doPost`)
+      const portalSyncConfigPanel = document.getElementById('portalSyncConfigPanel');
+      const portalSheetScriptUrlInput = document.getElementById('portalSheetScriptUrlInput');
+      const portalSyncConnectionStatus = document.getElementById('portalSyncConnectionStatus');
+      const portalLiveSyncDot = document.getElementById('portalLiveSyncDot');
+      const portalLiveSyncBtnLabel = document.getElementById('portalLiveSyncBtnLabel');
+
+      function updatePortalSyncBadge() {
+        const activeUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
+        if (activeUrl) {
+          portalSheetScriptUrlInput.value = activeUrl;
+          portalLiveSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          portalLiveSyncBtnLabel.textContent = 'GitHub_Feed: LIVE';
+          portalSyncConnectionStatus.textContent = '✓ Connected: 2-Way Sync Live (Gemini ➔ GitHub_Feed ➔ GitHub Pages)';
+          portalSyncConnectionStatus.className = 'px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0';
+        } else {
+          portalLiveSyncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          portalLiveSyncBtnLabel.textContent = 'Connect GitHub_Feed URL';
+          portalSyncConnectionStatus.textContent = 'Local Baseline Active • Paste Apps Script /exec URL for Live 2-Way Sync';
+          portalSyncConnectionStatus.className = 'px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 font-bold shrink-0';
+        }
+      }
+      updatePortalSyncBadge();
+
+      document.getElementById('togglePortalSyncConfigBtn').addEventListener('click', () => {
+        portalSyncConfigPanel.classList.toggle('hidden');
+      });
+
+      document.getElementById('savePortalScriptUrlBtn').addEventListener('click', async () => {
+        const val = portalSheetScriptUrlInput.value.trim();
+        if (!val) {
+          localStorage.removeItem(PORTAL_SCRIPT_KEY);
+          updatePortalSyncBadge();
+          showPortalToast('Disconnected live GitHub_Feed URL. Progress remains saved locally in your browser.');
+          return;
+        }
+        localStorage.setItem(PORTAL_SCRIPT_KEY, val);
+        updatePortalSyncBadge();
+        await pullFromGitHubFeed(false);
+      });
+
+      const appsScriptTemplate = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var feedSheet = ss.getSheetByName('GitHub_Feed');
+  var athletes = [];
+  if (feedSheet) {
+    var rows = feedSheet.getRange('A23:L54').getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r[0]) continue;
+      athletes.push({
+        id: String(r[0]).trim(),
+        name: String(r[1]).trim(),
+        group: String(r[2]).trim(),
+        badge: String(r[3]).trim(),
+        required: Number(r[4]) || 0,
+        completed: Number(r[5]) || 0,
+        pending: Number(r[6]) || 0,
+        completionRate: r[7],
+        ratio: String(r[8]),
+        completedIds: String(r[9] || 'None'),
+        pendingIds: String(r[10] || 'None'),
+        rankStatus: String(r[11] || '')
+      });
+    }
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: 'ok',
+      syncedAt: new Date().toISOString(),
+      athletes: athletes
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var logSheet = ss.getSheetByName('Portal_Video_Logs');
+  if (!logSheet) {
+    logSheet = ss.insertSheet('Portal_Video_Logs');
+    logSheet.appendRow([
+      'Timestamp', 'Date', 'Group', 'Athlete ID', 'Athlete Name',
+      'Video ID', 'Video Title', 'Tier', '3Fold Pillar', 'Action',
+      'Completed', 'Pending', 'Total', 'Completion %', 'Completed Video IDs', 'Pending Video IDs'
+    ]);
+    logSheet.getRange('1:1').setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#FFFFFF');
+  }
+
+  var data = JSON.parse(e.postData.contents);
+  logSheet.appendRow([
+    data.timestamp, data.date, data.group, data.athleteId, data.athleteName,
+    data.videoId, data.videoTitle, data.videoTier, data.pillar, data.action,
+    data.completedCount, data.pendingCount, data.totalCount, data.percentage, data.completedIds, data.pendingIds
+  ]);
+
+  if (data.athleteName && data.athleteName !== 'CONNECTION_TEST') {
+    var firstName = String(data.athleteName).split(' ')[0];
+    var athSheet = ss.getSheetByName(firstName);
+    if (athSheet) {
+      if (typeof data.completedCount === 'number') {
+        athSheet.getRange('B4').setValue(data.completedCount);
+      }
+      if (data.completedIds) {
+        athSheet.getRange('A6').setValue(
+          data.group + ' VIDEO CHECKLIST: Completed (' + data.completedCount + ' / ' + data.totalCount + '): ' + data.completedIds + ' | Pending (' + data.pendingCount + '): ' + data.pendingIds
+        );
+      }
+    }
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', athlete: data.athleteName, video: data.videoId }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      document.getElementById('copyAppsScriptCodeBtn').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = appsScriptTemplate;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showPortalToast('✓ Copied 2-Way Google Apps Script (doGet + doPost)! Paste into Extensions -> Apps Script in your Coach Dev Thompson Sheet.');
+      });
+
+      // Copy Gemini AI Sync Command Button (3-Portal Bridge: Website -> Gemini -> Google Sheet)
+      document.getElementById('copyGeminiSyncPromptBtn').addEventListener('click', () => {
+        const groupData = groupRosters[currentGroup];
+        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
+        const tierVideos = getTierVideos(currentGroup);
+        const completedSet = getCompletedSet(currentGroup, athleteObj);
+        const doneIds = tierVideos.filter(v => completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+        const pendingIds = tierVideos.filter(v => !completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+        const pct = ((completedSet.size / tierVideos.length) * 100).toFixed(1);
+
+        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in Coach Dev Thompson Google Sheet & GitHub_Feed: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}] | Pending [${pendingIds}]. Sync BDev, Progression, Group Rosters & Ratings, and 3-Star Gold Rankings.`;
+        const temp = document.createElement('textarea');
+        temp.value = geminiPrompt;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showPortalToast(`✦ Copied Gemini AI Sync Command for ${athleteObj.name}! Paste directly into Gemini to update all tabs.`);
       });
 
       // Embed Live Google Sheet Toggle
@@ -1318,35 +1647,18 @@
       toggleSheetBtn.addEventListener('click', () => {
         const isHidden = embeddedSheetContainer.classList.contains('hidden');
         embeddedSheetContainer.classList.toggle('hidden');
-        toggleSheetLabel.textContent = isHidden ? 'Hide Embedded Sheet' : 'Embed Live Google Sheet';
+        toggleSheetLabel.textContent = isHidden ? 'Hide Sheet' : 'View Live Sheet';
       });
 
-      // Copy Google Sheets Sync Row Button
-      document.getElementById('copyAthleteSyncRowBtn').addEventListener('click', () => {
-        const groupData = groupRosters[currentGroup];
-        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
-        const tierVideos = getTierVideos(currentGroup);
-        const completedSet = getCompletedSet(currentGroup, athleteObj);
-        const doneIds = tierVideos.filter(v => completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
-        const pct = Math.round((completedSet.size / tierVideos.length) * 100);
-        const today = new Date().toLocaleDateString('en-US');
-
-        const syncRow = `${today} | ${currentGroup} | ${athleteObj.name} | ${completedSet.size}/${tierVideos.length} (${pct}%) | ${completedSet.size * 3} Pts | Completed: ${doneIds}`;
-        const temp = document.createElement('textarea');
-        temp.value = syncRow;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showPortalToast(`Copied 3DEV Google Sheet Sync Row for ${athleteObj.name}: ${completedSet.size}/${tierVideos.length} (${pct}%)`);
-      });
-
-      // Initialize Portal
+      // Initialize Portal & Auto-Pull from GitHub_Feed if configured
       populateAthleteDropdown(currentGroup);
       renderPortal();
+      if (localStorage.getItem(PORTAL_SCRIPT_KEY)) {
+        pullFromGitHubFeed(true);
+      }
 
       // =====================================================================
-      // 4. EXISTING MODALS, DRILL EXPLORER, TESTIMONIALS, QR & CONTACT LOGIC
+      // 4. MODALS, DRILL EXPLORER, TESTIMONIALS, QR & CONTACT LOGIC
       // =====================================================================
       const calendarModal = document.getElementById('calendarModal');
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
