@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3DEV Development | 3Fold Practice System — Coach Devin "Mr. Biz" Thompson</title>
+  <title>3DEV Development — Coach Devin "Mr. Biz" Thompson</title>
   
   <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- QRCode.js Library for Instant Client-Side Scannable QR Generation -->
+  <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
@@ -57,10 +57,10 @@
 
     .court-grid-bg {
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, rgba(2, 132, 199, 0.08) 40%, transparent 75%),
-        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.10) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 75%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
     }
 
     .gold-gradient-text {
@@ -78,15 +78,31 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.65), rgba(56, 189, 248, 0.45), rgba(212, 175, 55, 0.2));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(56, 189, 248, 0.25), rgba(212, 175, 55, 0.15));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
 
+    /* Clean Click-to-Expand Accordion Styling */
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details .chevron-icon {
+      transition: transform 0.2s ease;
+    }
+    details[open] > summary .chevron-icon {
+      transform: rotate(180deg);
+    }
+
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #06070A;
@@ -107,895 +123,532 @@
 </head>
 <body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-  <!-- Top Visitor Source & 3Fold Live Sync Status Banner -->
-  <div id="sourceBanner" class="bg-obsidian-900/95 border-b border-gold-500/20 text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-slate-300">
-        <span class="inline-block w-2 h-2 rounded-full bg-topaz-400 animate-pulse"></span>
-        <span>3Fold Pipeline: <strong class="text-topaz-400">Gemini AI</strong> ➔ <strong class="text-emerald-400">Google Sheet (GitHub_Feed)</strong> ➔ <strong class="text-gold-400">GitHub Pages Live</strong></span>
-      </div>
-      <div class="flex items-center gap-2 bg-obsidian-800 px-3 py-1 rounded-full border border-topaz-500/30">
-        <span class="text-slate-400">Active Source:</span>
-        <span id="detectedSourceBadge" class="font-semibold text-topaz-400 uppercase tracking-wider">Direct / Organic</span>
-      </div>
-    </div>
+  <!-- Hidden Source Tracker Badge (Silent Attribution, Zero Clutter) -->
+  <div id="sourceBanner" class="hidden" aria-hidden="true">
+    <span id="detectedSourceBadge">Direct / Organic</span>
   </div>
 
-  <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-md border-b border-gold-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 group shrink-0">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-topaz-500 p-[2px] shadow-lg shadow-gold-500/15">
+  <!-- Minimalist Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-topaz-500 p-[1.5px]">
           <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
-            <span class="font-display font-bold text-xl tracking-tight gold-gradient-text">3DEV</span>
+            <span class="font-display font-bold text-base tracking-tight gold-gradient-text">3DEV</span>
           </div>
         </div>
-        <div>
-          <div class="font-display font-bold text-lg sm:text-xl tracking-wide text-white leading-none">
-            3DEV <span class="text-gold-400">DEVELOPMENT</span>
-          </div>
-          <div class="text-[11px] uppercase tracking-[0.2em] text-topaz-400 font-semibold mt-1">
-            3Fold Practice System
-          </div>
+        <div class="font-display font-bold text-lg tracking-wide text-white leading-none">
+          3DEV <span class="text-gold-400">BASKETBALL</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 font-bold transition-colors flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Athlete Portal</span>
-        </a>
-        <a href="#methodology" class="hover:text-gold-400 transition-colors">3Fold System</a>
-        <a href="#drills" class="hover:text-gold-400 transition-colors">Drill Library</a>
-        <a href="#rankings" class="hover:text-gold-400 transition-colors">3-Star Rankings</a>
-        <a href="#highlights" class="hover:text-gold-400 transition-colors">Highlights</a>
-        <a href="#qr-tracker" class="hover:text-topaz-400 transition-colors">QR & Source</a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Videos (107)</a>
+        <a href="#drills" class="hover:text-white transition-colors">Drills</a>
+        <a href="#rankings" class="hover:text-white transition-colors">Rankings</a>
+        <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
+        <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
       </nav>
 
-      <!-- Right Corner Top: Athlete Portal Quick Login, KJ Pro Calendar & Message CTA -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="#athlete-portal" class="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/45 font-bold text-xs sm:text-sm px-3 sm:px-3.5 py-2.5 rounded-xl transition-all shadow-md shadow-emerald-500/10">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span class="hidden md:inline">Athlete Checklist</span>
-          <span class="md:hidden">Portal</span>
-        </a>
+      <div class="flex items-center gap-2">
+        <button type="button" id="openCalendarWidgetBtn" class="inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all" title="Open Schedule View">
+          <svg class="w-3.5 h-3.5 text-topaz-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Schedule</span>
+        </button>
 
-        <!-- KJ Pro Calendar Trigger Button -->
-        <div class="relative">
-          <button type="button" id="openCalendarWidgetBtn" class="inline-flex items-center gap-2 bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 border border-gold-500/40 font-semibold text-xs sm:text-sm px-3 sm:px-3.5 py-2.5 rounded-xl transition-all shadow-md shadow-gold-500/10" title="Check KJ Pro Training Schedule">
-            <svg class="w-4 h-4 text-topaz-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span class="hidden sm:inline">KJ Pro Calendar</span>
-            <span class="sm:hidden">Calendar</span>
-          </button>
-        </div>
-
-        <a href="#contact-coach" id="headerContactCta" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-obsidian-950 font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg shadow-gold-500/20 transition-all">
-          <span class="hidden sm:inline">Message Coach Dev</span>
-          <span class="sm:hidden">Message</span>
+        <a href="#contact-section" id="headerContactCta" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
+          <span>Message</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- KJ Pro Calendar Expanded Modal Overlay -->
-  <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
-    <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-4 max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
-            📅
-          </div>
+  <!-- KJ Pro Calendar Expanded Schedule-Only Modal Overlay -->
+  <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">📅</span>
           <div>
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase">KJ Pro Training Schedule</h3>
-            <p class="text-xs text-slate-400">Live synchronized calendar for parents, athletes, and session time slots.</p>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-none">KJ Pro Training Schedule</h3>
+            <p class="text-[11px] text-slate-400 mt-1">Schedule View • Auto-adjusts to your local time zone</p>
           </div>
         </div>
-        <button type="button" id="closeCalendarModalBtn" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors">
+        <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close Schedule">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="relative w-full flex-1 min-h-[480px] sm:min-h-[550px] bg-white rounded-xl overflow-hidden border border-slate-800">
-        <iframe src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador" style="border: 0" class="w-full h-full" frameborder="0" scrolling="no"></iframe>
+      <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
+        <iframe
+          src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0"
+          style="border: 0"
+          class="w-full h-full"
+          frameborder="0"
+          scrolling="yes">
+        </iframe>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-400 border-t border-slate-800">
-        <span>Times automatically adjust to your local time zone.</span>
-        <button type="button" id="closeCalendarModalBottomBtn" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold transition-colors">
-          Close Calendar View
+      <div class="flex items-center justify-end pt-3 shrink-0">
+        <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors">
+          Close Schedule
         </button>
       </div>
     </div>
   </div>
 
-  <main id="coachingView">
-  <!-- Hero Section -->
-  <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-850 border border-gold-500/35 text-xs font-semibold text-gold-300">
-          <span>★</span>
-          <span>COACH DEVIN "MR. BIZ" THOMPSON</span>
-          <span class="text-topaz-400">•</span>
-          <span class="text-topaz-300">BRONX, NY → GLOBAL PRO</span>
-        </div>
+  <main id="coachingView" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
 
-        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.08] text-white">
-          Develop The Complete Player: <span class="gold-gradient-text">Physical. Mental. Tactical.</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-          Built on 20+ years of NCAA Division I, international pro, and Harlem exhibition mastery, the <strong class="text-white">3DEV 3Fold Practice System</strong> connects <strong class="text-topaz-400">Gemini AI</strong>, <strong class="text-emerald-400">Google Sheets (GitHub_Feed)</strong>, and <strong class="text-gold-400">GitHub Pages</strong> into one live athlete development hub.
-        </p>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-          <div class="bg-obsidian-850/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-gold-400 font-display font-bold text-sm uppercase">NCAA Division I</div>
-            <div class="text-xs text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
-          </div>
-          <div class="bg-obsidian-850/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-topaz-400 font-display font-bold text-sm uppercase">Harlem Showmanship</div>
-            <div class="text-xs text-slate-400 mt-0.5">Globetrotters, Rockets & MagicMasters</div>
-          </div>
-          <div class="bg-obsidian-850/90 border border-slate-800 rounded-xl p-3 col-span-2 sm:col-span-1">
-            <div class="text-gold-400 font-display font-bold text-sm uppercase">Pro Champ & MVP</div>
-            <div class="text-xs text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#athlete-portal" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-obsidian-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/20 transition-all text-sm sm:text-base inline-flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-            <span>Open Athlete Video Portal</span>
-          </a>
-          <button type="button" id="openCurriculumModalBtn" class="inline-flex items-center gap-2 bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/45 font-semibold px-5 py-3.5 rounded-xl transition-all text-sm sm:text-base">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span>3DEV GitHub_Feed Bridge</span>
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-1">
-          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            Red Cross CPR/AED & Praesidium Certified
-          </span>
-          <span>•</span>
-          <span>Strict YouTube-Only 3Fold Gate • Auto-Syncs with GitHub_Feed</span>
-        </div>
+    <!-- Streamlined Hero Section -->
+    <section class="py-8 sm:py-12 text-center max-w-3xl mx-auto space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
+        <span>★ Coach Devin "Mr. Biz" Thompson</span>
       </div>
 
-      <div class="lg:col-span-5">
-        <div class="bg-obsidian-900/95 topaz-gold-border rounded-2xl p-6 sm:p-7 shadow-2xl">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Live System Blueprint</span>
-              <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">The 3Fold Trifecta</h2>
-            </div>
-            <div class="flex items-center gap-1 text-gold-400 text-lg" title="3-Star Gold Standard">
-              <span>★</span><span>★</span><span>★</span>
-            </div>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
+        Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+        NCAA Division I & international pro player development. Select your group below to watch tutorials, track progress, or check the training schedule.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+          Open Video Checklist
+        </a>
+        <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+          View Schedule
+        </button>
+      </div>
+
+      <!-- Compressed Coach Credentials (Click to Expand) -->
+      <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
+        <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
+          <span>Coach Credentials & Certifications</span>
+          <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 grid sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-obsidian-950/80 rounded-xl p-3">
+            <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
+            <div class="text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
           </div>
-
-          <div class="space-y-4">
-            <div class="bg-obsidian-850 border border-gold-500/25 rounded-xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-gold-400 uppercase tracking-wide">01. Physical Execution (Body)</span>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-gold-500/15 text-gold-300 font-semibold">Biomechanics</span>
-              </div>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Kinetic chain activation (ankle-to-neck), ladder agility, weak-hand ball control, and balanced shooting mechanics across all rim heights.
-              </p>
-            </div>
-
-            <div class="bg-obsidian-850 border border-topaz-500/30 rounded-xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-topaz-400 uppercase tracking-wide">02. Mental Discipline (Mind)</span>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-topaz-500/15 text-topaz-300 font-semibold">Focus & Pace</span>
-              </div>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Poise under fatigue during <em>Make 50</em> challenges, self-correction after misses, and rhythmic transitions from walk to jog to full game speed.
-              </p>
-            </div>
-
-            <div class="bg-obsidian-850 border border-amber-500/25 rounded-xl p-4">
-              <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-amber-400 uppercase tracking-wide">03. Tactical Application (Soul)</span>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">Game IQ</span>
-              </div>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Pro read-and-react counters (Brunson, Kobe, Kyrie, Shai), live 1v1 contest reads, and Team KJ Project Swish Level 0–6 progression.
-              </p>
-            </div>
+          <div class="bg-obsidian-950/80 rounded-xl p-3">
+            <div class="text-topaz-400 font-display font-bold uppercase">Pro Champ & MVP</div>
+            <div class="text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
           </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <span>Career High (Sweden Pro): <strong class="text-white">32 PTS / 24 REB</strong></span>
-            <span class="text-gold-400 font-bold">3Fold Certified System</span>
+          <div class="bg-obsidian-950/80 rounded-xl p-3">
+            <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
+            <div class="text-slate-400 mt-0.5">Red Cross CPR/AED & Praesidium</div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </details>
+    </section>
 
-  <!-- ========================================================================= -->
-  <!-- 3FOLD DIGITAL ATHLETE PORTAL & 2-WAY GITHUB_FEED SYNC ENGINE              -->
-  <!-- ========================================================================= -->
-  <section id="athlete-portal" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gold-500/30">
-    <div class="bg-obsidian-900/95 topaz-gold-border rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl space-y-8">
-      
-      <!-- Portal Header & 3Fold Ecosystem Status -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-800 pb-6">
+    <!-- ===================================================================== -->
+    <!-- 1. ATHLETE VIDEO CHECKLIST (OPEN BY DEFAULT, STREAMLINED)              -->
+    <!-- ===================================================================== -->
+    <details id="athlete-portal" open class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>3Fold 2-Way Live Feed • Gemini AI ➔ Google Sheet (GitHub_Feed) ➔ GitHub Pages</span>
-          </div>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase">
-            Digital Video <span class="gold-gradient-text">Progression Checklist</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">107 Tutorials • D1 / D2 / D3V</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Athlete <span class="gold-gradient-text">Video Checklist</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
-            Only online YouTube tutorials with a <strong class="text-topaz-400">Play Video</strong> button count toward 3Fold Gold & Promotion. Select your <strong class="text-white">Group</strong> and <strong class="text-gold-400">Athlete Profile</strong> to toggle your <span class="text-emerald-400 font-semibold">Green Completed Check</span> or refresh live from <code class="text-topaz-300">GitHub_Feed</code>.
-          </p>
         </div>
-
-        <!-- Live Google Sheets 2-Way Sync, Pull Feed, Gemini AI Sync & Embedded Sheet Box -->
-        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
-          <button type="button" id="pullLiveFeedBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-topaz-500 hover:bg-topaz-400 text-white text-xs font-bold transition-all shadow-lg shadow-topaz-500/20" title="Pull latest completions from Google Sheet GitHub_Feed tab">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            <span id="pullLiveFeedLabel">Refresh Live Sheet Feed</span>
-          </button>
-          <button type="button" id="togglePortalSyncConfigBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/45 text-xs font-bold transition-all">
-            <span id="portalLiveSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="portalLiveSyncBtnLabel">Connect GitHub_Feed URL</span>
-          </button>
-          <button type="button" id="copyGeminiSyncPromptBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-topaz-300 border border-topaz-500/40 text-xs font-bold transition-all">
-            <span>✦ Sync w/ Gemini AI</span>
-          </button>
-          <button type="button" id="toggleSheetEmbedBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition-all shadow-lg shadow-gold-500/15">
-            <span id="toggleSheetEmbedLabel">View Live Sheet</span>
-          </button>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Click to expand / collapse</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
-      </div>
+      </summary>
 
-      <!-- Collapsible Live Google Sheets 2-Way Setup Panel -->
-      <div id="portalSyncConfigPanel" class="hidden bg-obsidian-950 border border-emerald-500/40 rounded-2xl p-5 space-y-4 text-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <div>
-            <div class="font-display font-bold text-base text-emerald-300 uppercase">2-Way GitHub_Feed Bridge (Gemini ➔ Google Sheet ➔ GitHub Pages)</div>
-            <p class="text-slate-400 mt-0.5">Connects this GitHub website directly to your <strong class="text-gold-400">GitHub_Feed</strong> tab so Gemini updates auto-load here (`doGet`) and website Green Checks auto-publish back (`doPost`).</p>
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-5">
+        <!-- Selector & Filter Bar -->
+        <div class="grid lg:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
+          <div class="lg:col-span-5 space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
+            <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
+              <button type="button" data-group="D1" class="portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
+                D1 <span class="block text-[10px] font-normal opacity-90">26</span>
+              </button>
+              <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
+                D2 <span class="block text-[10px] font-normal text-topaz-400">44</span>
+              </button>
+              <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
+                D3V <span class="block text-[10px] font-normal text-amber-400">37</span>
+              </button>
+              <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
+                All <span class="block text-[10px] font-normal text-emerald-400">107</span>
+              </button>
+            </div>
           </div>
-          <span id="portalSyncConnectionStatus" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 font-bold shrink-0">
-            Local Baseline Active • Paste Apps Script /exec URL for Live 2-Way Sync
-          </span>
+
+          <div class="lg:col-span-4 space-y-1.5">
+            <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete</label>
+            <div class="relative">
+              <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none appearance-none cursor-pointer"></select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gold-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 space-y-1.5">
+            <label for="portalSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Search</label>
+            <input type="text" id="portalSearchInput" placeholder="Search title or MED ID..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-topaz-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none font-mono" />
-          <button type="button" id="savePortalScriptUrlBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold transition-colors">
-            Save & Sync Now
-          </button>
-          <button type="button" id="copyAppsScriptCodeBtn" class="px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/40 font-bold transition-colors">
-            Copy 2-Way Apps Script (Code.gs)
-          </button>
+        <!-- Compact Athlete Progress Strip -->
+        <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">RY</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Ryan</h3>
+                <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A • 4/26 D1 (15.4%)</span>
+              </div>
+              <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Complete required videos to advance.</p>
+            </div>
+          </div>
+
+          <div class="sm:w-72 space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span id="portalGoldStatusLabel" class="text-gold-400">22 Remaining</span>
+              <span id="portalProgressText" class="text-emerald-400 font-mono">4 / 26 (15.4%)</span>
+            </div>
+            <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
+              <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 15.4%"></div>
+            </div>
+          </div>
         </div>
 
-        <details class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3.5">
-          <summary class="cursor-pointer font-bold text-gold-400 select-none">📋 How the 3Fold Loop Works (Gemini ➔ Google Sheet GitHub_Feed ➔ GitHub Pages)</summary>
-          <ol class="list-decimal list-inside space-y-1.5 text-slate-300 mt-2.5 leading-relaxed">
-            <li>Open your <a href="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/edit" target="_blank" rel="noopener noreferrer" class="text-topaz-400 underline font-semibold">Coach Dev Thompson Google Sheet</a> (notice the new <code class="text-gold-300">GitHub_Feed</code> tab) and click <strong class="text-white">Extensions → Apps Script</strong>.</li>
-            <li>Click <strong class="text-gold-400">Copy 2-Way Apps Script (Code.gs)</strong> above, paste it in, and click <strong class="text-white">Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em> • Who has access: <em>Anyone</em>).</li>
-            <li>Paste the <code class="text-emerald-300">/exec</code> URL above (or pass <code class="text-topaz-300">?feed=YOUR_EXEC_URL</code> in your GitHub URL). Every time you grade in Gemini or check a box on GitHub, all 3 portals update automatically!</li>
-          </ol>
+        <!-- Video Cards Grid (Each card compressed with click-to-expand coaching cue) -->
+        <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- Toast Notification -->
+        <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
+
+        <!-- Compressed Coach Sync Tools (Hidden by default, click to expand) -->
+        <details class="bg-obsidian-950/70 border border-slate-800/80 rounded-xl">
+          <summary class="px-4 py-2.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200">
+            <span>Coach Sync & Sheet Controls</span>
+            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="p-4 border-t border-slate-800/80 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="pullLiveFeedBtn" class="px-3.5 py-2 rounded-lg bg-topaz-500 hover:bg-topaz-400 text-white font-bold transition-all">
+                <span id="pullLiveFeedLabel">Refresh Live Sheet Feed</span>
+              </button>
+              <button type="button" id="togglePortalSyncConfigBtn" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-bold transition-all">
+                <span id="portalLiveSyncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
+                <span id="portalLiveSyncBtnLabel">Connect Sheet URL</span>
+              </button>
+              <button type="button" id="copyGeminiSyncPromptBtn" class="px-3.5 py-2 rounded-lg bg-obsidian-850 text-topaz-300 border border-slate-700 font-bold transition-all">
+                Copy Sync Prompt
+              </button>
+              <button type="button" id="toggleSheetEmbedBtn" class="px-3.5 py-2 rounded-lg bg-gold-500 text-obsidian-950 font-bold transition-all">
+                <span id="toggleSheetEmbedLabel">View Live Sheet</span>
+              </button>
+              <button type="button" id="resetAthleteProgressBtn" class="ml-auto text-slate-500 hover:text-rose-400 underline">
+                Reset Athlete Checks
+              </button>
+            </div>
+
+            <div id="portalSyncConfigPanel" class="hidden pt-2 space-y-2.5">
+              <div id="portalSyncConnectionStatus" class="text-[11px] text-amber-300 font-semibold">Local Baseline Active • Paste Apps Script /exec URL</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono outline-none" />
+                <button type="button" id="savePortalScriptUrlBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-obsidian-950 font-bold">Save & Sync</button>
+                <button type="button" id="copyAppsScriptCodeBtn" class="px-3 py-2 rounded-lg bg-obsidian-850 text-topaz-400 border border-slate-700 font-bold">Copy Code.gs</button>
+              </div>
+            </div>
+
+            <div id="embeddedSheetContainer" class="hidden pt-2">
+              <div class="w-full h-[420px] rounded-xl overflow-hidden bg-white border border-slate-800">
+                <iframe src="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
         </details>
       </div>
+    </details>
 
-      <!-- Optional Collapsible Embedded Google Sheet View -->
-      <div id="embeddedSheetContainer" class="hidden bg-obsidian-950 border border-topaz-500/40 rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 text-topaz-300 font-semibold">
-            <span>📊 Live 3DEV Master Workbook Embed (GitHub_Feed / Progression / DrDev / Rankings)</span>
+    <!-- ===================================================================== -->
+    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (COMPRESSED, CLICK TO EXPAND)        -->
+    <!-- ===================================================================== -->
+    <details id="drills" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">On-Court Workouts & Levels 0–6</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Signature Drills & <span class="gold-gradient-text">Skill Levels</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
+        <div class="flex flex-wrap gap-2" id="drillFilters">
+          <button data-filter="all" class="drill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950">All (9)</button>
+          <button data-filter="Physical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Footwork & Shooting</button>
+          <button data-filter="Mental" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Volume & Pace</button>
+          <button data-filter="Tactical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Game Reads</button>
+          <button data-filter="Pro Series" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Pro Series</button>
+        </div>
+
+        <!-- Compressed Drill Cards (Click each title to expand details) -->
+        <div id="drillGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- Compressed Levels 0–6 Sub-Drawer -->
+        <details id="methodology" class="bg-obsidian-950/70 border border-slate-800 rounded-2xl">
+          <summary class="px-4 py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-400">
+            <span>Team KJ Project Swish — Levels 0–6 Pathway</span>
+            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="p-4 border-t border-slate-800/80 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="levelSelector"></div>
+            <div id="levelDetailBox" class="bg-obsidian-900 border border-topaz-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase text-topaz-400" id="levelTitle">Level 0: Athletic Foundation & Ball Familiarity</div>
+                <p class="text-xs text-slate-300 mt-1" id="levelDesc">Two-hand stationary control, head/waist/legs ball wraps, basic ladder footwork, and balanced set-shot form on mini/adjustable rims.</p>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 border border-gold-500/30 shrink-0" id="levelBadge">Foundation Tier</span>
+            </div>
           </div>
-          <a href="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/edit" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline font-bold">
-            Open Full Google Sheet in New Tab ↗
+        </details>
+      </div>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 3-STAR GOLD RANKINGS (COMPRESSED, CLICK TO EXPAND)                 -->
+    <!-- ===================================================================== -->
+    <details id="rankings" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Tier Progression Gates</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            3-Star <span class="gold-gradient-text">Gold Rankings</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid md:grid-cols-3 gap-4">
+        <details class="bg-obsidian-950/80 border border-amber-700/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-amber-400 text-sm tracking-widest">★<span class="text-slate-700">★★</span></div>
+              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">1-Star: Bronze (D1)</h3>
+            </div>
+            <svg class="w-4 h-4 text-amber-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete all 26 D1 YouTube Shorts</li>
+            <li>• Eliminate traveling & double-dribble habits</li>
+            <li>• Pass Levels 0–2</li>
+          </ul>
+        </details>
+
+        <details class="bg-obsidian-950/80 border border-topaz-500/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-topaz-400 text-sm tracking-widest">★★<span class="text-slate-700">★</span></div>
+              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">2-Star: Topaz (D2)</h3>
+            </div>
+            <svg class="w-4 h-4 text-topaz-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete all 44 D2 YouTube Shorts</li>
+            <li>• Kyrie Weak-Hand & Brunson 4-Phase Counters</li>
+            <li>• Pass Levels 3–4</li>
+          </ul>
+        </details>
+
+        <details class="bg-obsidian-950/80 border border-gold-500/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-gold-400 text-sm tracking-widest">★★★</div>
+              <h3 class="font-display font-bold text-lg gold-gradient-text uppercase mt-0.5">3-Star: Gold (D3V)</h3>
+            </div>
+            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete all 37 D3V YouTube Shorts</li>
+            <li>• Full Kobe, Kyrie & Shai Tactical Arsenal</li>
+            <li>• Pass Levels 5–6</li>
+          </ul>
+        </details>
+      </div>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 4. HIGHLIGHTS & TESTIMONIALS (COMPRESSED, CLICK TO EXPAND)            -->
+    <!-- ===================================================================== -->
+    <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage & Parent Reviews</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Highlights & <span class="gold-gradient-text">Testimonials</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
+        <!-- Highlights Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://www.youtube.com/watch?v=H4HyGm3WLtc" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/H4HyGm3WLtc/hqdefault.jpg" alt="2017 LMB Slam Dunk Contest" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">2017 LMB Slam Dunk Contest ↗</h3>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=DDHtrD4AiLo" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/DDHtrD4AiLo/hqdefault.jpg" alt="Nike Commercial w/ Jason Kidd" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">Nike Commercial w/ Jason Kidd ↗</h3>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=btZNs0g_AQU" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/btZNs0g_AQU/hqdefault.jpg" alt="NCAA Division I & NYC Mixtape" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">NCAA D-I & NYC Mixtape ↗</h3>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=XAVD8YX10SE" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/XAVD8YX10SE/hqdefault.jpg" alt="International Exhibition Tour" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">International Exhibition Tour ↗</h3>
+            </div>
           </a>
         </div>
-        <div class="w-full h-[460px] rounded-xl overflow-hidden bg-white border border-slate-800">
-          <iframe src="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
-        </div>
+
+        <!-- Compressed Testimonials List (Click each titled row to read quote) -->
+        <div id="testimonialCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
+    </details>
 
-      <!-- Step 1 & Step 2: Easy Portal Login Bar (Group Selector + Athlete Dropdown + Filter) -->
-      <div class="grid lg:grid-cols-12 gap-5 items-end bg-obsidian-850/90 border border-slate-800 rounded-2xl p-5">
-        
-        <!-- Group Tier Selector -->
-        <div class="lg:col-span-5 space-y-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-            1. Select Progression Tier / Group
-          </label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="portalGroupTabs">
-            <button type="button" data-group="D1" class="portal-group-btn active py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
-              Group A <span class="block text-[10px] font-normal opacity-90">D1 (26)</span>
-            </button>
-            <button type="button" data-group="D2" class="portal-group-btn py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
-              Group B <span class="block text-[10px] font-normal text-topaz-400">D2 (44)</span>
-            </button>
-            <button type="button" data-group="D3V" class="portal-group-btn py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
-              Group C <span class="block text-[10px] font-normal text-amber-400">D3V (37)</span>
-            </button>
-            <button type="button" data-group="DRDEV" class="portal-group-btn py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
-              Dr. Dev <span class="block text-[10px] font-normal text-emerald-400">All (107)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Athlete Dropdown Selector -->
-        <div class="lg:col-span-4 space-y-2">
-          <label for="athleteSelectDropdown" class="block text-xs font-bold uppercase tracking-wider text-gold-400">
-            2. Athlete Login Dropdown (Live Roster Feed)
-          </label>
-          <div class="relative">
-            <select id="athleteSelectDropdown" class="w-full bg-obsidian-950 border border-gold-500/45 focus:border-gold-400 rounded-xl px-4 py-3 text-sm font-semibold text-white outline-none appearance-none cursor-pointer">
-              <!-- Populated dynamically based on selected Group & GitHub_Feed -->
-            </select>
-            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-gold-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pillar Filter & Search -->
-        <div class="lg:col-span-3 space-y-2">
-          <label for="portalSearchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-            3. Filter Drill or MED ID
-          </label>
-          <input type="text" id="portalSearchInput" placeholder="e.g., MED-192, Jab, Crossover..." class="w-full bg-obsidian-950 border border-slate-700 focus:border-topaz-400 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none" />
-        </div>
-      </div>
-
-      <!-- Athlete Active Profile & Live Progress Bar -->
-      <div class="bg-gradient-to-r from-obsidian-850 via-obsidian-900 to-obsidian-850 border border-emerald-500/30 rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-base flex items-center justify-center">RY</span>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 id="activeAthleteName" class="font-display font-bold text-xl sm:text-2xl text-white uppercase">Ryan</h3>
-                <span id="activeAthleteBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-gold-500/20 text-gold-300 border border-gold-500/40">Group A • 4/26 D1 (15.4% • 22 Pending)</span>
-              </div>
-              <p id="activeAthleteRuleNote" class="text-xs text-slate-400 mt-0.5">
-                D1 Tier: Strict YouTube-only 3Fold gate. Only online YouTube Shorts with a Play Video button count toward Gold & Promotion.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Completion Counter & Progress Bar -->
-        <div class="lg:w-96 space-y-2 shrink-0">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-slate-300 uppercase tracking-wider">True YouTube Completion</span>
-            <span id="portalProgressText" class="text-emerald-400 font-mono text-sm">4 / 26 (15.4%) • Ratio: 5.50</span>
-          </div>
-          <div class="w-full h-3 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
-            <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold-400 rounded-full transition-all duration-300" style="width: 15.4%"></div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span id="portalGoldStatusLabel" class="text-gold-400 font-semibold">★☆☆ In Progress (22 YouTube Videos Remaining)</span>
-            <button type="button" id="resetAthleteProgressBtn" class="text-slate-500 hover:text-rose-400 underline transition-colors">Reset Checks</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Digital Video Checklist Grid -->
-      <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Video Checklist Cards injected dynamically via JavaScript -->
-      </div>
-
-      <!-- Toast Notification inside Portal -->
-      <div id="portalToast" class="hidden p-3.5 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
-    </div>
-  </section>
-
-  <!-- Interactive 3DEV Master Drill Explorer & Levels 0-6 -->
-  <section id="drills" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-topaz-400">Curriculum & Skill Progression</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-1">
-          Interactive <span class="gold-gradient-text">Master Drill Explorer</span>
-        </h2>
-        <p class="text-sm text-slate-400 mt-2 max-w-2xl">
-          Filter Coach Dev's signature workouts from the live 3DEV spreadsheet by focus pillar, or toggle Team KJ Project Swish Levels 0–6 below.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-2" id="drillFilters">
-        <button data-filter="all" class="drill-filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-obsidian-950 transition-all">
-          All Signature Drills (9)
-        </button>
-        <button data-filter="Physical" class="drill-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 hover:text-gold-400 border border-slate-800 transition-all">
-          Physical
-        </button>
-        <button data-filter="Mental" class="drill-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 hover:text-topaz-400 border border-slate-800 transition-all">
-          Mental
-        </button>
-        <button data-filter="Tactical" class="drill-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 hover:text-amber-400 border border-slate-800 transition-all">
-          Tactical
-        </button>
-        <button data-filter="Pro Series" class="drill-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 hover:text-emerald-400 border border-slate-800 transition-all">
-          Pro Series
-        </button>
-      </div>
-    </div>
-
-    <div id="drillGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-
-    <div id="methodology" class="mt-12 bg-obsidian-900/90 topaz-gold-border rounded-2xl p-6 sm:p-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <!-- ===================================================================== -->
+    <!-- 5. CONTACT & QR CODE (COMPRESSED, CLICK TO EXPAND)                    -->
+    <!-- ===================================================================== -->
+    <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Team KJ Project Swish</span>
-          <h3 class="font-display font-bold text-2xl text-white uppercase mt-0.5">Levels 0–6 Evaluation Pathway</h3>
-        </div>
-        <span class="text-xs text-slate-400 bg-obsidian-850 px-3 py-1.5 rounded-lg border border-slate-800">Click any level to inspect mastery criteria</span>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5" id="levelSelector"></div>
-
-      <div id="levelDetailBox" class="mt-5 bg-obsidian-850/90 border border-topaz-500/30 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-topaz-400" id="levelTitle">Level 0: Athletic Foundation & Ball Familiarity</div>
-          <p class="text-sm text-slate-200 mt-1" id="levelDesc">Two-hand stationary control, head/waist/legs ball wraps, basic ladder footwork, and balanced set-shot form on mini/adjustable rims.</p>
-        </div>
-        <div class="shrink-0">
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 border border-gold-500/30" id="levelBadge">LTU Benchmark Ready</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3-Star Gold Rankings Preview -->
-  <section id="rankings" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Athlete Accountability & Recognition</span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-1">
-        3DEV <span class="gold-gradient-text">3-Star Gold Rankings</span> System
-      </h2>
-      <p class="text-sm text-slate-400 mt-2">
-        Daily practice activities earn Bronze, Silver, or Gold session grades, while 3Fold Gold Ranking & Group Promotion require 100% completion of your group's YouTube video library.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-obsidian-900 border border-amber-700/40 rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-900/40 text-amber-300 border border-amber-600/30">Tier 01 • D1 Gate</span>
-            <div class="text-amber-400 text-xl tracking-widest">★<span class="text-slate-700">★★</span></div>
-          </div>
-          <h3 class="font-display font-bold text-2xl text-white uppercase">1-Star: Bronze Foundation</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-            Establishes core footwork balance, ball security, and daily practice habits across the 3Fold pillars (Group A ➜ Group B).
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Complete all 26 D1 YouTube Shorts Drills</li>
-            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Eliminate traveling & double-dribble habits</li>
-            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> Pass Levels 0–2 in Team KJ Project Swish</li>
-          </ul>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-slate-400">
-          Focus: Posture, Eyes Up & Rep Consistency
-        </div>
-      </div>
-
-      <div class="bg-obsidian-900 border border-topaz-500/50 rounded-2xl p-6 flex flex-col justify-between shadow-lg shadow-topaz-500/5">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-topaz-500/20 text-topaz-300 border border-topaz-500/40">Tier 02 • D2 Gate</span>
-            <div class="text-topaz-400 text-xl tracking-widest">★★<span class="text-slate-700">★</span></div>
-          </div>
-          <h3 class="font-display font-bold text-2xl text-white uppercase">2-Star: Topaz Competitor</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-            Demonstrates Mind + Body mastery, off-hand finishing, and D2 YouTube benchmark execution (Group B ➜ Group C).
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Complete all 44 D2 YouTube Video Drills</li>
-            <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Kyrie Weak-Hand & Brunson 4-Phase Counters</li>
-            <li class="flex items-center gap-2"><span class="text-topaz-400">✓</span> Pass Levels 3–4 & 1v1 Contest Shooter Drill</li>
-          </ul>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-topaz-300">
-          Focus: Pace Control, Weak Hand & Defensive Pride
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-b from-obsidian-850 to-obsidian-950 topaz-gold-border rounded-2xl p-6 flex flex-col justify-between shadow-xl shadow-gold-500/10">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-gold-500 text-obsidian-950">Tier 03 • D3V Elite</span>
-            <div class="text-gold-400 text-xl tracking-widest drop-shadow">★★★</div>
-          </div>
-          <h3 class="font-display font-bold text-2xl gold-gradient-text uppercase">3-Star: Gold Championship</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-            Complete 3Fold autonomy (Body + Mind + Soul): multi-plane pivots, paint poise, and pro-level counters (Group C ➜ Pro).
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-slate-200">
-            <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Complete all 37 D3V YouTube Video Drills</li>
-            <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Full Kobe, Kyrie & Shai Gil Tactical Arsenal</li>
-            <li class="flex items-center gap-2"><span class="text-gold-400">★</span> Pass Levels 5–6 ("Learn 6 & Protect")</li>
-          </ul>
-        </div>
-        <div class="mt-6 pt-4 border-t border-gold-500/20 flex items-center justify-between text-[11px]">
-          <span class="text-gold-300 font-semibold">Synced w/ 3-Star Gold Rankings Tab</span>
-          <a href="#athlete-portal" class="text-topaz-400 hover:underline font-bold">Open Checklist →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Watch Coach Dev in Action -->
-  <section id="highlights" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Family-Friendly Verified Footage & Social Channels</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-1">
-          Watch <span class="gold-gradient-text">Coach Dev In Action</span>
-        </h2>
-        <p class="text-sm text-slate-400 mt-2 max-w-2xl">
-          From NCAA Division I battles at Saint Peter's and national Nike commercials with Jason Kidd to international Slam Dunk Championships and youth clinics.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5">
-        <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-pink-500/20 hover:from-amber-500/30 hover:to-pink-500/30 border border-gold-500/40 text-xs font-bold text-gold-300 transition-all">
-          <span>📸 Instagram (@coach.dev.thompson)</span>
-        </a>
-        <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-topaz-500/15 hover:bg-topaz-500/25 border border-topaz-500/40 text-xs font-bold text-topaz-300 transition-all">
-          <span>📘 Facebook (Coach Dev)</span>
-        </a>
-        <a href="http://devinmrbizthompson.blogspot.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700 text-xs font-bold text-slate-200 transition-all">
-          <span>🏆 Career CV & Blog</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <a href="https://www.youtube.com/watch?v=H4HyGm3WLtc" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-900 hover:bg-obsidian-850 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden transition-all flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-video bg-obsidian-950 overflow-hidden">
-            <img src="https://img.youtube.com/vi/H4HyGm3WLtc/hqdefault.jpg" alt="2017 LMB Slam Dunk Contest Devin Mr Biz Thompson" onerror="this.src='https://placehold.co/640x360/0B0D12/D4AF37?text=2017+LMB+Dunk+Contest'" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-gold-500 text-obsidian-950 font-display font-bold text-[11px] uppercase">2017 Pro Showcase</span>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-gold-500/90 text-obsidian-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-display font-bold text-base text-white uppercase group-hover:text-gold-400 transition-colors">2017 LMB All-Star Slam Dunk Contest</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Representing Santa Tecla (#31) and scoring 49 points on his opening championship slam.</p>
-          </div>
-        </div>
-        <div class="px-4 pb-4 text-[11px] font-bold text-topaz-400 flex items-center justify-between">
-          <span>Watch on YouTube</span>
-          <span>↗</span>
-        </div>
-      </a>
-
-      <a href="https://www.youtube.com/watch?v=DDHtrD4AiLo" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-900 hover:bg-obsidian-850 border border-slate-800 hover:border-topaz-500/50 rounded-2xl overflow-hidden transition-all flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-video bg-obsidian-950 overflow-hidden">
-            <img src="https://img.youtube.com/vi/DDHtrD4AiLo/hqdefault.jpg" alt="Nike Basketball Commercial with Jason Kidd and Devin Mr Biz Thompson" onerror="this.src='https://placehold.co/640x360/0B0D12/38BDF8?text=Nike+x+Jason+Kidd'" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-topaz-500 text-white font-display font-bold text-[11px] uppercase">Nike Commercial</span>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-topaz-500/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-display font-bold text-base text-white uppercase group-hover:text-topaz-400 transition-colors">Nike Commercial w/ NBA Legend Jason Kidd</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">National "My Game Is Made Outside" commercial appearance alongside Hall of Famer Jason Kidd.</p>
-          </div>
-        </div>
-        <div class="px-4 pb-4 text-[11px] font-bold text-topaz-400 flex items-center justify-between">
-          <span>Watch on YouTube</span>
-          <span>↗</span>
-        </div>
-      </a>
-
-      <a href="https://www.youtube.com/watch?v=btZNs0g_AQU" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-900 hover:bg-obsidian-850 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden transition-all flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-video bg-obsidian-950 overflow-hidden">
-            <img src="https://img.youtube.com/vi/btZNs0g_AQU/hqdefault.jpg" alt="Devin Thompson Mr Biz NCAA Division I Saint Peters Mixtape" onerror="this.src='https://placehold.co/640x360/0B0D12/D4AF37?text=NCAA+D-I+Mixtape'" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-gold-500 text-obsidian-950 font-display font-bold text-[11px] uppercase">NCAA D-I & NYC</span>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-gold-500/90 text-obsidian-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-display font-bold text-base text-white uppercase group-hover:text-gold-400 transition-colors">NCAA Division I & NYC Streetball Mixtape</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">In-game finishing, shot-blocking, and athleticism from Saint Peter's University (#21) & NYC runs.</p>
-          </div>
-        </div>
-        <div class="px-4 pb-4 text-[11px] font-bold text-topaz-400 flex items-center justify-between">
-          <span>Watch on YouTube</span>
-          <span>↗</span>
-        </div>
-      </a>
-
-      <a href="https://www.youtube.com/watch?v=XAVD8YX10SE" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-900 hover:bg-obsidian-850 border border-slate-800 hover:border-topaz-500/50 rounded-2xl overflow-hidden transition-all flex flex-col justify-between">
-        <div>
-          <div class="relative aspect-video bg-obsidian-950 overflow-hidden">
-            <img src="https://img.youtube.com/vi/XAVD8YX10SE/hqdefault.jpg" alt="Devin Mr Biz Thompson International Exhibition Tour Guatemala" onerror="this.src='https://placehold.co/640x360/0B0D12/38BDF8?text=International+Tour'" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-topaz-500 text-white font-display font-bold text-[11px] uppercase">Exhibition Tour</span>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-topaz-500/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-display font-bold text-base text-white uppercase group-hover:text-topaz-400 transition-colors">International Youth & Showmanship Tour</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Crowd-thrilling exhibition tour featuring youth engagement, rim-rattling dunks, and showmanship.</p>
-          </div>
-        </div>
-        <div class="px-4 pb-4 text-[11px] font-bold text-topaz-400 flex items-center justify-between">
-          <span>Watch on YouTube</span>
-          <span>↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Verified Testimonials -->
-  <section id="testimonials" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-topaz-400">Trusted By Families & NYC Youth Institutions</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-1">
-          Verified Parent & <span class="gold-gradient-text">Partner Testimonials</span>
-        </h2>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="prevTestimonial" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700 text-white transition-colors" aria-label="Previous Testimonial">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <button id="nextTestimonial" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-slate-700 text-white transition-colors" aria-label="Next Testimonial">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="testimonialCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- QR Code Generator & Direct Contact Section -->
-  <section id="qr-tracker" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 bg-obsidian-900 topaz-gold-border rounded-2xl p-6 sm:p-7 space-y-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-topaz-400">Print • Scan • Track Source</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-1">
-            3DEV <span class="gold-gradient-text">QR Code Generator</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Inquiries & Campaign QR</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Message Coach Dev & <span class="gold-gradient-text">QR Share</span>
           </h2>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-            Generate a custom campaign QR code for gym banners, flyers, business cards, or Instagram. When parents scan it, their exact source tag is automatically attached to their message and logged for your 3DEV spreadsheet.
-          </p>
         </div>
-
-        <div class="space-y-2">
-          <label for="qrCampaignSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-            Select Campaign / Placement Source
-          </label>
-          <select id="qrCampaignSelect" class="w-full bg-obsidian-850 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
-            <option value="flyer">Gym Flyer / Handout (?source=flyer)</option>
-            <option value="gym_banner">Court / Gym Banner (?source=gym_banner)</option>
-            <option value="business_card">Coach Dev Business Card (?source=business_card)</option>
-            <option value="instagram">Instagram Bio / Story (?source=instagram)</option>
-            <option value="facebook">Facebook Page (?source=facebook)</option>
-            <option value="sar_academy">SAR Academy / School Program (?source=sar_academy)</option>
-          </select>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
+      </summary>
 
-        <div class="bg-white p-5 rounded-2xl text-center shadow-inner">
-          <div id="qrcode" class="flex justify-center items-center min-h-[180px]"></div>
-          <div class="mt-3 pt-2 border-t border-slate-200">
-            <div class="font-display font-bold text-obsidian-950 text-sm uppercase tracking-wide">3DEV 3FOLD PRACTICE SYSTEM</div>
-            <div id="qrUrlLabel" class="text-[11px] font-mono text-slate-600 break-all mt-0.5"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button id="downloadQrBtn" type="button" class="flex items-center justify-center gap-2 bg-topaz-500 hover:bg-topaz-400 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all shadow-lg shadow-topaz-500/20">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Download QR PNG</span>
-          </button>
-          <button id="copyCampaignLinkBtn" type="button" class="flex items-center justify-center gap-2 bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 border border-gold-500/40 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            <span>Copy Tracked URL</span>
-          </button>
-        </div>
-
-        <div class="bg-obsidian-850/90 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5">
-          <div class="font-bold text-gold-400 flex items-center gap-1.5">
-            <span>📊</span>
-            <span>3DEV Excel / Google Sheets Visitor Bridge</span>
-          </div>
-          <p class="text-slate-400 leading-relaxed">
-            Every submission automatically formats a <strong class="text-white">Spreadsheet Log Row</strong> (Date, Source Tag, Athlete Grade, Topic, Star Rating) so you can paste or auto-log visitor leads straight into your 3DEV workbook.
-          </p>
-        </div>
-      </div>
-
-      <div id="contact-coach" class="lg:col-span-7 bg-obsidian-900 topaz-gold-border rounded-2xl p-6 sm:p-8 shadow-2xl">
-        <div class="border-b border-slate-800 pb-5 mb-6">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Direct Line To Coach Devin "Mr. Biz" Thompson</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-1">
-            Questions, Comments & <span class="gold-gradient-text">Session Inquiries</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
-            Have a question about 1-on-1 training, Team KJ Project Swish, or want to share feedback or a concern? Send it directly to <strong class="text-topaz-400">DevinMrBizThompson@gmail.com</strong>.
-          </p>
-        </div>
-
-        <form id="coachInquiryForm" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="parentName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Your Name (Parent / Athlete) *</label>
-              <input type="text" id="parentName" required placeholder="e.g., Michelle / Jordan" class="w-full bg-obsidian-850 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none" />
+      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Contact Form -->
+        <div id="contact-coach" class="lg:col-span-7 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <form id="coachInquiryForm" class="space-y-3.5">
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <input type="text" id="parentName" required placeholder="Your Name (Parent / Athlete) *" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+              <input type="text" id="athleteGrade" placeholder="Athlete Age / Grade" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
             </div>
-            <div>
-              <label for="athleteGrade" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Athlete's Age / Grade</label>
-              <input type="text" id="athleteGrade" placeholder="e.g., 12 yrs / 7th Grade / Varsity" class="w-full bg-obsidian-850 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none" />
-            </div>
-          </div>
 
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="inquiryTopic" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Topic *</label>
-              <select id="inquiryTopic" class="w-full bg-obsidian-850 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <select id="inquiryTopic" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
                 <option value="Training Inquiry">1-on-1 / Group Training Inquiry</option>
                 <option value="Question">Question for Coach Dev</option>
                 <option value="Feedback / Testimonial">Positive Feedback / Testimonial</option>
                 <option value="Concern / Focal Point">Parental Focal Point or Concern</option>
               </select>
-            </div>
 
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Optional 3-Star Gold Rating</label>
-              <div class="flex items-center gap-2 bg-obsidian-850 border border-slate-700 rounded-xl px-3 py-2" id="starRatingGroup">
-                <button type="button" data-stars="1" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400 transition-colors">★ 1</button>
-                <button type="button" data-stars="2" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400 transition-colors">★★ 2</button>
-                <button type="button" data-stars="3" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40 transition-colors">★★★ 3</button>
+              <div class="flex items-center gap-1.5 bg-obsidian-900 border border-slate-700 rounded-xl px-2.5 py-1.5" id="starRatingGroup">
+                <button type="button" data-stars="1" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400">★ 1</button>
+                <button type="button" data-stars="2" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400">★★ 2</button>
+                <button type="button" data-stars="3" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">★★★ 3</button>
               </div>
               <input type="hidden" id="selectedStars" value="3 Stars (Gold Standard)" />
             </div>
-          </div>
 
-          <div>
-            <label for="visitorMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Your Message, Comments or Concerns *</label>
-            <textarea id="visitorMessage" rows="4" required placeholder="Write your question, athlete goals, feedback, or concern here..." class="w-full bg-obsidian-850 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
-          </div>
+            <textarea id="visitorMessage" rows="3" required placeholder="Write your message, athlete goals, or question here..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
 
-          <div class="flex items-center justify-between text-xs bg-obsidian-850/70 px-3.5 py-2.5 rounded-xl border border-slate-800">
-            <span class="text-slate-400">Auto-Attached Visitor Source Tag:</span>
-            <span id="formSourceTag" class="font-mono font-bold text-topaz-400">Direct / Organic</span>
-          </div>
+            <span id="formSourceTag" class="hidden">Direct / Organic</span>
 
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <button type="submit" id="submitInquiryBtn" class="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-obsidian-950 font-bold text-sm py-3.5 px-6 rounded-xl shadow-lg shadow-gold-500/20 transition-all">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <span>Send Directly to Coach Dev</span>
-            </button>
-            <button type="button" id="copyMessageFallbackBtn" class="inline-flex items-center justify-center gap-2 bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-700 font-semibold text-sm py-3.5 px-5 rounded-xl transition-all">
-              <svg class="w-4 h-4 text-topaz-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-              <span>Copy Lead Row</span>
-            </button>
-          </div>
-        </form>
-
-        <div class="mt-5 pt-4 border-t border-slate-800/80">
-          <button type="button" id="toggleWebhookSettingsBtn" class="text-xs text-slate-400 hover:text-topaz-400 flex items-center gap-1.5 font-medium transition-colors">
-            <span>⚙️ Coach Settings: Enable 1-Click In-Browser Auto-Logging (Google Sheets / Formspree)</span>
-          </button>
-          <div id="webhookSettingsPanel" class="hidden mt-3 bg-obsidian-850 border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
-            <p class="text-slate-300 leading-relaxed">
-              Want parents to submit right inside the browser (without opening Apple Mail/Gmail) and auto-log directly into your <strong class="text-gold-400">3DEV Google Sheet</strong>? Paste a free <strong class="text-topaz-400">Formspree</strong> or <strong class="text-topaz-400">Google Apps Script Web App URL</strong> below:
-            </p>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="url" id="webhookEndpointInput" placeholder="https://formspree.io/f/your-id  OR  https://script.google.com/macros/s/..." class="flex-1 bg-obsidian-950 border border-slate-700 focus:border-topaz-500 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
-              <button type="button" id="saveWebhookBtn" class="bg-topaz-500 hover:bg-topaz-400 text-white font-bold px-4 py-2 rounded-lg transition-colors">
-                Save Endpoint
+            <div class="flex flex-wrap gap-2.5">
+              <button type="submit" id="submitInquiryBtn" class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs sm:text-sm py-3 px-5 rounded-xl transition-all">
+                Send to Coach Dev
+              </button>
+              <button type="button" id="copyMessageFallbackBtn" class="bg-obsidian-900 hover:bg-obsidian-800 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all">
+                Copy Message
               </button>
             </div>
-            <div id="webhookStatusText" class="text-[11px] text-slate-400">Mode: Direct Email App Launch + Copy-Ready Spreadsheet Row</div>
-          </div>
+          </form>
+
+          <div id="feedbackToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200"></div>
         </div>
 
-        <div id="feedbackToast" class="hidden mt-4 p-4 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs sm:text-sm text-emerald-200"></div>
+        <!-- QR Code Generator (Compressed inside panel) -->
+        <details id="qr-tracker" class="lg:col-span-5 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5">
+          <summary class="flex items-center justify-between text-sm font-display font-bold uppercase text-white">
+            <span>Campaign QR Code Generator</span>
+            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
+            <select id="qrCampaignSelect" class="w-full bg-obsidian-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              <option value="flyer">Gym Flyer (?source=flyer)</option>
+              <option value="gym_banner">Court Banner (?source=gym_banner)</option>
+              <option value="business_card">Business Card (?source=business_card)</option>
+              <option value="instagram">Instagram (?source=instagram)</option>
+              <option value="facebook">Facebook (?source=facebook)</option>
+              <option value="sar_academy">SAR Academy (?source=sar_academy)</option>
+            </select>
+            <div class="bg-white p-4 rounded-xl text-center">
+              <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
+              <div id="qrUrlLabel" class="text-[10px] font-mono text-slate-600 break-all mt-2"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="downloadQrBtn" type="button" class="bg-topaz-500 hover:bg-topaz-400 text-white font-bold text-xs py-2.5 px-3 rounded-xl">Download PNG</button>
+              <button id="copyCampaignLinkBtn" type="button" class="bg-obsidian-900 text-gold-400 border border-gold-500/40 font-bold text-xs py-2.5 px-3 rounded-xl">Copy Link</button>
+            </div>
+          </div>
+        </details>
       </div>
-    </div>
-  </section>
+    </details>
+
   </main>
 
-  <!-- Public Curriculum Modal -->
-  <div id="curriculumModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">3Fold Ecosystem Architecture</span>
-          <h3 class="font-display font-bold text-2xl text-white uppercase mt-0.5">GitHub_Feed • Google Sheet • Gemini AI</h3>
-        </div>
-        <button type="button" id="closeCurriculumModalBtn" class="p-2 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-300">3DEV Development</strong> • Coach Devin "Mr. Biz" Thompson
       </div>
-
-      <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-4 text-xs text-emerald-200 leading-relaxed">
-        <strong class="text-emerald-300">Automated 3Fold Loop:</strong> Gemini grades videos & updates your Google Sheet ➔ the dynamic <code class="text-gold-300">GitHub_Feed</code> tab compiles live JSON ➔ this GitHub Pages portal auto-fetches updates on load and writes Green Checks back in real time.
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-3 text-xs">
-        <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-gold-400 uppercase text-sm">Tab 1: GitHub_Feed (Live JSON)</div>
-          <p class="text-slate-400 mt-1">Dynamic REST/JSON bridge linking all 32 athletes and 107 YouTube tutorials directly to GitHub Pages.</p>
-        </div>
-        <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-topaz-400 uppercase text-sm">Tab 2: Unified Athlete Tabs</div>
-          <p class="text-slate-400 mt-1">One chronological tab per athlete combining all daily practice logs with their True Group Video Completion Rate.</p>
-        </div>
-        <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-gold-400 uppercase text-sm">Tab 3: 3-Star Gold Rankings</div>
-          <p class="text-slate-400 mt-1">0 Ranked Gold & 0 Promotion Ready until 100% of required group YouTube videos are completed.</p>
-        </div>
-        <div class="bg-obsidian-850 border border-slate-800 rounded-xl p-4">
-          <div class="font-display font-bold text-topaz-400 uppercase text-sm">Tab 4: DrDev YouTube Hub</div>
-          <p class="text-slate-400 mt-1">107 YouTube Shorts tutorials organized into D1 (26), D2 (44), and D3V (37) progression gates.</p>
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span class="text-[11px] text-slate-400">Authorized Coach / Partner Login:</span>
-        <a href="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/edit" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors">
-          Open 3DEV Google Sheet ↗
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="bg-obsidian-950 border-t border-gold-500/20 py-12 px-4 sm:px-6 lg:px-8 mt-10">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="text-center md:text-left">
-        <div class="font-display font-bold text-xl text-white uppercase tracking-wide">
-          3DEV <span class="text-gold-400">3FOLD PRACTICE SYSTEM</span>
-        </div>
-        <p class="text-xs text-slate-400 mt-1">
-          Coach Devin "Mr. Biz" Thompson • Gemini AI + Google Sheets (GitHub_Feed) + GitHub Pages • Team KJ Project Swish
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
-        <a href="#athlete-portal" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition-colors">
-          Athlete Video Portal
-        </a>
-        <button type="button" onclick="document.getElementById('openCurriculumModalBtn').click()" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/30 transition-colors">
-          3DEV Google Sheet
-        </button>
-        <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-amber-300 border border-amber-500/30 transition-colors">
-          Instagram (@coach.dev.thompson)
-        </a>
-        <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/30 transition-colors">
-          Facebook
-        </a>
-        <a href="mailto:DevinMrBizThompson@gmail.com" class="px-3.5 py-2 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 transition-colors">
-          DevinMrBizThompson@gmail.com
-        </a>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a>
+        <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="hover:text-topaz-400 transition-colors">Facebook</a>
+        <a href="mailto:DevinMrBizThompson@gmail.com" class="hover:text-white transition-colors">DevinMrBizThompson@gmail.com</a>
       </div>
     </div>
   </footer>
@@ -1003,8 +656,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =====================================================================
-      // 1. 3DEV DRDEV YOUTUBE-ONLY VIDEO CURRICULUM (107 SHORTS: D1, D2, D3V)
-      //    Can be dynamically extended automatically when `GitHub_Feed` is connected
+      // 1. ALL 107 YOUTUBE SHORTS (D1: 26, D2: 44, D3V: 37)
       // =====================================================================
       let drDevVideos = [
         // D1 — Group A -> Group B (26 YouTube Shorts)
@@ -1122,75 +774,73 @@
       ];
 
       // =====================================================================
-      // 2. ATHLETE ROSTERS BY GROUP (0% FOR ALL EXCEPT RYAN: 4/26 = 15.4%)
-      //    Automatically overridden/merged with live `GitHub_Feed` JSON when connected!
+      // 2. ATHLETE ROSTERS BY GROUP
       // =====================================================================
       const groupRosters = {
         D1: {
-          title: 'Group A — D1 Foundational Progression (26 YouTube Videos)',
-          ruleNote: 'D1 Tier: Only Ryan has started the YouTube video library (4/26 = 15.4% • 22 Pending). Nolan and all other Group A athletes are at 0.0% until YouTube drills are completed.',
+          title: 'Group A — D1 Progression (26 Videos)',
+          ruleNote: 'Group A (D1): Ryan at 4/26 (15.4% • 22 Pending). Complete all 26 D1 videos to advance.',
           athletes: [
-            { id: 'ryan', name: 'Ryan', badge: 'Group A • 4/26 D1 YouTube Videos (15.4% • 22 Pending)', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
-            { id: 'nolan', name: 'Nolan', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'zoe', name: 'Zoe', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'isaac', name: 'Isaac', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'adrian', name: 'Adrian', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'eli', name: 'Eli', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'eli_o', name: 'Eli O', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'leo', name: 'Leo', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'teddy', name: 'Teddy', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'gabby', name: 'Gabby', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'zibby', name: 'Zibby', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'phord', name: 'Phord', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'james', name: 'James', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'salim', name: 'Salim', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'schmuel', name: 'Schmuel', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] },
-            { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • 0.0% YouTube Progress (26 Pending)', defaultCompleted: [] }
+            { id: 'ryan', name: 'Ryan', badge: 'Group A • 4/26 D1 (15.4% • 22 Pending)', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
+            { id: 'nolan', name: 'Nolan', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'zoe', name: 'Zoe', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'isaac', name: 'Isaac', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'adrian', name: 'Adrian', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'eli', name: 'Eli', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'eli_o', name: 'Eli O', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'leo', name: 'Leo', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'teddy', name: 'Teddy', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'gabby', name: 'Gabby', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'zibby', name: 'Zibby', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'phord', name: 'Phord', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'james', name: 'James', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'salim', name: 'Salim', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'schmuel', name: 'Schmuel', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] },
+            { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • 0.0% (26 Pending)', defaultCompleted: [] }
           ]
         },
         D2: {
-          title: 'Group B — D2 Intermediate Mind + Body Progression (44 YouTube Videos)',
-          ruleNote: 'D2 Tier: Devany ("Dev2") and all Group B athletes are at 0.0% (44 D2 YouTube videos pending review) until completed and graded.',
+          title: 'Group B — D2 Progression (44 Videos)',
+          ruleNote: 'Group B (D2): Complete all 44 D2 videos to advance.',
           athletes: [
-            { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B • 0.0% (44 D2 YouTube Videos Pending)', defaultCompleted: [] },
-            { id: 'max', name: 'Max', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'clyde', name: 'Clyde', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'talia', name: 'Talia', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'eliana', name: 'Eliana', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'liana', name: 'Liana', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'anastella', name: 'Anastella', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'anthony', name: 'Anthony', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'ben', name: 'Ben', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'levi', name: 'Levi', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] },
-            { id: 'veer', name: 'Veer', badge: 'Group B • 0.0% YouTube Progress (44 Pending)', defaultCompleted: [] }
+            { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'max', name: 'Max', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'clyde', name: 'Clyde', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'talia', name: 'Talia', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'eliana', name: 'Eliana', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'liana', name: 'Liana', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'anastella', name: 'Anastella', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'anthony', name: 'Anthony', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'ben', name: 'Ben', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'levi', name: 'Levi', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] },
+            { id: 'veer', name: 'Veer', badge: 'Group B • 0.0% (44 Pending)', defaultCompleted: [] }
           ]
         },
         D3V: {
-          title: 'Group C — D3V 3Fold Mastery Progression (37 YouTube Videos)',
-          ruleNote: 'D3V Tier: Will, Beatrice, and Jack are at 0.0% across all 37 D3V mastery YouTube videos until completed and graded across Website, Google Sheet, or Gemini AI.',
+          title: 'Group C — D3V Progression (37 Videos)',
+          ruleNote: 'Group C (D3V): Complete all 37 D3V videos for Gold mastery.',
           athletes: [
-            { id: 'will', name: 'Will', badge: 'Group C • 0.0% YouTube Progress (37 Pending)', defaultCompleted: [] },
-            { id: 'beatrice', name: 'Beatrice', badge: 'Group C • 0.0% YouTube Progress (37 Pending)', defaultCompleted: [] },
-            { id: 'jack', name: 'Jack', badge: 'Group C • 0.0% YouTube Progress (37 Pending)', defaultCompleted: [] }
+            { id: 'will', name: 'Will', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] },
+            { id: 'beatrice', name: 'Beatrice', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] },
+            { id: 'jack', name: 'Jack', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] }
           ]
         },
         DRDEV: {
-          title: 'Dr. Dev — Master YouTube Curriculum Checklist (All 107 Videos)',
-          ruleNote: 'Dr. Dev Master Checklist: Starts at 0.0% (0/107) — every Green Check immediately syncs & publishes across Website, Google Sheets, and Gemini AI.',
+          title: 'Master Video Vault (All 107 Videos)',
+          ruleNote: 'Master Video Vault: All 107 tutorials across D1, D2, and D3V.',
           athletes: [
-            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • 0.0% (0/107 YouTube Videos)', defaultCompleted: [] }
+            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • 0.0% (0/107 Videos)', defaultCompleted: [] }
           ]
         }
       };
 
       // =====================================================================
-      // 3. PORTAL STATE, LIVE 2-WAY GITHUB_FEED SYNC (doGet + doPost) & GEMINI BRIDGE
+      // 3. PORTAL STATE & 2-WAY GOOGLE SHEET SYNC
       // =====================================================================
       const STORAGE_KEY = '3dev_athlete_video_checklist_v5';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
 
-      // Allow passing ?feed=https://script.google.com/macros/s/.../exec in URL to auto-save & connect!
       const bootParams = new URLSearchParams(window.location.search);
       const feedParamUrl = bootParams.get('feed') || bootParams.get('script');
       if (feedParamUrl && feedParamUrl.startsWith('http')) {
@@ -1256,29 +906,25 @@
         clearTimeout(window._portalToastTimer);
         window._portalToastTimer = setTimeout(() => {
           toast.classList.add('hidden');
-        }, 4800);
+        }, 4200);
       }
 
-      // =====================================================================
-      // LIVE PULL FROM GOOGLE SHEET `GitHub_Feed` TAB (`doGet`)
-      // =====================================================================
       async function pullFromGitHubFeed(silent = false) {
         const feedUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
         if (!feedUrl) {
           if (!silent) {
-            showPortalToast('Paste your Google Apps Script /exec URL under "Connect GitHub_Feed URL" to pull live sheet updates.');
+            showPortalToast('Paste your Apps Script /exec URL under "Connect Sheet URL" to pull live updates.');
             document.getElementById('portalSyncConfigPanel').classList.remove('hidden');
           }
           return;
         }
         const pullLabel = document.getElementById('pullLiveFeedLabel');
-        if (pullLabel) pullLabel.textContent = 'Syncing Feed...';
+        if (pullLabel) pullLabel.textContent = 'Syncing...';
         try {
           const res = await fetch(feedUrl, { method: 'GET' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const payload = await res.json();
 
-          // If `GitHub_Feed` returns updated video catalog items, merge any newly added videos
           if (Array.isArray(payload.videos) && payload.videos.length > 0) {
             payload.videos.forEach(v => {
               if (v.id && v.url && !drDevVideos.some(existing => existing.id === v.id)) {
@@ -1290,13 +936,12 @@
                   duration: v.duration || '15s',
                   title: v.title || v.id,
                   url: v.url,
-                  cue: v.cue || '3DEV YouTube Tutorial'
+                  cue: v.cue || 'YouTube Tutorial'
                 });
               }
             });
           }
 
-          // Merge live athlete completion arrays from `GitHub_Feed`
           if (Array.isArray(payload.athletes) && payload.athletes.length > 0) {
             payload.athletes.forEach(item => {
               const grp = (item.group || 'D1').toUpperCase();
@@ -1321,11 +966,11 @@
           populateAthleteDropdown(currentGroup);
           renderPortal();
           if (!silent) {
-            showPortalToast(`✓ Synced Live from Google Sheet (GitHub_Feed)! Updated ${payload.athletes ? payload.athletes.length : 32} athlete records.`);
+            showPortalToast('✓ Live Sheet Feed Synced!');
           }
         } catch (err) {
           if (!silent) {
-            showPortalToast('Could not fetch live JSON from GitHub_Feed URL. Ensure Apps Script has doGet(e) deployed as "Anyone".');
+            showPortalToast('Could not fetch live JSON. Verify Apps Script is deployed as "Anyone".');
           }
         } finally {
           if (pullLabel) pullLabel.textContent = 'Refresh Live Sheet Feed';
@@ -1338,44 +983,34 @@
         const tierVideos = getTierVideos(currentGroup);
         const completedSet = getCompletedSet(currentGroup, athleteObj);
 
-        // Update Active Profile Header
         const initials = athleteObj.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
         document.getElementById('activeAthleteAvatar').textContent = initials;
         document.getElementById('activeAthleteName').textContent = athleteObj.name;
         document.getElementById('activeAthleteBadge').textContent = athleteObj.badge;
         document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
 
-        // Calculate True YouTube Completion & Pending / Completed Ratio
         const totalCount = tierVideos.length;
         const doneCount = tierVideos.filter(v => completedSet.has(v.id)).length;
         const pendingCount = totalCount - doneCount;
         const pct = totalCount > 0 ? ((doneCount / totalCount) * 100).toFixed(1) : '0.0';
-        const ratioDisplay = doneCount === 0
-          ? `${pendingCount} Pending / 0 Completed`
-          : `${(pendingCount / doneCount).toFixed(2)} (${pendingCount}/${doneCount})`;
 
-        document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%) • Ratio: ${ratioDisplay}`;
+        document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
         const statusLabel = document.getElementById('portalGoldStatusLabel');
         if (doneCount === totalCount && totalCount > 0) {
-          statusLabel.textContent = '★★★ 100% 3-STAR GOLD COMPLETE — READY FOR PROMOTION!';
+          statusLabel.textContent = '★★★ 100% Complete';
           statusLabel.className = 'text-emerald-400 font-bold';
-        } else if (doneCount > 0) {
-          statusLabel.textContent = `★★☆ 2-Star Silver In Progress (${pendingCount} YouTube Videos Remaining)`;
-          statusLabel.className = 'text-topaz-400 font-semibold';
         } else {
-          statusLabel.textContent = `★☆☆ 0.0% Video Progress (${pendingCount} YouTube Videos Pending)`;
+          statusLabel.textContent = `${pendingCount} Remaining`;
           statusLabel.className = 'text-gold-400 font-semibold';
         }
 
-        // Filter by Search Query
         const q = searchQuery.trim().toLowerCase();
         const visibleVideos = q
           ? tierVideos.filter(v =>
               v.id.toLowerCase().includes(q) ||
               v.title.toLowerCase().includes(q) ||
-              v.pillar.toLowerCase().includes(q) ||
               v.tier.toLowerCase().includes(q) ||
               v.cue.toLowerCase().includes(q)
             )
@@ -1384,7 +1019,7 @@
         checklistGrid.innerHTML = '';
 
         if (visibleVideos.length === 0) {
-          checklistGrid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400 bg-obsidian-850/60 rounded-2xl border border-slate-800">No videos matched "${searchQuery}". Clear the search box to see all drills in this group.</div>`;
+          checklistGrid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-obsidian-950/60 rounded-2xl border border-slate-800">No videos matched "${searchQuery}".</div>`;
           return;
         }
 
@@ -1397,51 +1032,44 @@
             ? 'bg-topaz-500/15 text-topaz-300 border-topaz-500/35'
             : 'bg-gold-500/20 text-gold-300 border-gold-500/40';
 
-          const pillarBadgeClass = video.pillar === 'Body'
-            ? 'text-gold-400'
-            : video.pillar === 'Mind'
-            ? 'text-topaz-400'
-            : 'text-amber-400';
-
           const card = document.createElement('div');
           card.className = isCompleted
-            ? 'bg-emerald-950/25 border border-emerald-500/50 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all shadow-lg shadow-emerald-500/5'
-            : 'bg-obsidian-850/90 hover:bg-obsidian-850 border border-slate-800 hover:border-gold-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all';
+            ? 'bg-emerald-950/20 border border-emerald-500/45 rounded-xl p-4 flex flex-col justify-between transition-all'
+            : 'bg-obsidian-950/85 hover:bg-obsidian-850 border border-slate-800 hover:border-gold-500/35 rounded-xl p-4 flex flex-col justify-between transition-all';
 
           card.innerHTML = `
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-obsidian-950 text-white border border-slate-700">${video.id}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${tierBadgeClass}">${video.tier}</span>
-                  <span class="text-[11px] font-bold uppercase ${pillarBadgeClass}">• ${video.pillar}</span>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-obsidian-900 text-slate-300 border border-slate-700">${video.id}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${tierBadgeClass}">${video.tier}</span>
                 </div>
-                <span class="text-[11px] font-mono text-slate-400">${video.duration}</span>
+                <span class="text-[10px] font-mono text-slate-500">${video.duration}</span>
               </div>
 
-              <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="group block">
-                <h4 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-gold-400 uppercase leading-snug transition-colors">
-                  ${video.title} <span class="inline-block text-topaz-400 text-xs ml-1">↗</span>
-                </h4>
-              </a>
-              <p class="text-xs text-slate-400 mt-2 leading-relaxed">${video.cue}</p>
+              <details class="group">
+                <summary class="flex items-start justify-between gap-2">
+                  <h4 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-gold-400 uppercase leading-snug transition-colors">
+                    ${video.title}
+                  </h4>
+                  <svg class="w-4 h-4 text-slate-500 shrink-0 mt-0.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <p class="text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/70 leading-relaxed">${video.cue}</p>
+              </details>
             </div>
 
-            <div class="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
-              <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 text-topaz-400 border border-topaz-500/35 text-xs font-bold transition-colors">
-                <svg class="w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                <span>Play Video</span>
+            <div class="mt-3.5 pt-3 border-t border-slate-800/70 flex items-center justify-between gap-2">
+              <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/30 text-xs font-bold transition-colors">
+                <svg class="w-3 h-3 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch</span>
               </a>
 
-              <button type="button" data-video-id="${video.id}" class="toggle-check-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              <button type="button" data-video-id="${video.id}" class="toggle-check-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 isCompleted
-                  ? 'bg-emerald-500 text-obsidian-950 shadow-md shadow-emerald-500/25 hover:bg-emerald-400'
-                  : 'bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 hover:border-emerald-500/50'
+                  ? 'bg-emerald-500 text-obsidian-950 hover:bg-emerald-400'
+                  : 'bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 hover:border-emerald-500/40'
               }">
-                <span class="w-4 h-4 rounded-md flex items-center justify-center ${
-                  isCompleted ? 'bg-obsidian-950 text-emerald-400' : 'border border-slate-500 text-transparent'
-                }">✓</span>
-                <span>${isCompleted ? 'Completed' : 'Mark Complete'}</span>
+                <span>${isCompleted ? '✓ Done' : 'Mark Done'}</span>
               </button>
             </div>
           `;
@@ -1449,7 +1077,6 @@
           checklistGrid.appendChild(card);
         });
 
-        // Attach Check Toggle Handlers (Immediate Sync & Publish to Google Sheets `GitHub_Feed`)
         document.querySelectorAll('.toggle-check-btn').forEach(btn => {
           btn.addEventListener('click', async () => {
             const vid = btn.dataset.videoId;
@@ -1478,7 +1105,6 @@
 
             const scriptUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || localStorage.getItem('3dev_webhook_url') || '';
             if (scriptUrl) {
-              showPortalToast(`⏳ Syncing & Publishing ${vid} (${actionType}) for ${athleteObj.name} to GitHub_Feed...`);
               try {
                 await fetch(scriptUrl, {
                   method: 'POST',
@@ -1505,61 +1131,51 @@
                     pendingIds: pendingIdsStr
                   })
                 });
-                showPortalToast(`✓ Synced & Published to Google Sheets: ${athleteObj.name} • ${vid} (${actionType}) — ${doneCountNow}/${totalNow} (${pctNow}%)`);
+                showPortalToast(`✓ Synced: ${athleteObj.name} • ${vid} (${doneCountNow}/${totalNow} • ${pctNow}%)`);
               } catch (err) {
-                showPortalToast(`✓ Saved locally (${vid} ${actionType}). Check Google Sheet Web App URL if offline.`);
+                showPortalToast(`✓ Saved locally (${vid}).`);
               }
             } else {
-              if (actionType === 'COMPLETED') {
-                showPortalToast(`✓ Green Check Saved: ${vid} marked Completed for ${athleteObj.name} (${doneCountNow}/${totalNow} • ${pctNow}%). Connect GitHub_Feed URL to publish live!`);
-              } else {
-                showPortalToast(`Unchecked ${vid} for ${athleteObj.name} (${doneCountNow}/${totalNow} • ${pctNow}%).`);
-              }
+              showPortalToast(`✓ Saved: ${vid} (${doneCountNow}/${totalNow} • ${pctNow}%)`);
             }
           });
         });
       }
 
-      // Group Tab Listeners
       document.querySelectorAll('.portal-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.className = 'portal-group-btn py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
+            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
           });
-          btn.className = 'portal-group-btn active py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
+          btn.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
           currentGroup = btn.dataset.group;
           populateAthleteDropdown(currentGroup);
           renderPortal();
         });
       });
 
-      // Athlete Dropdown Listener
       athleteDropdown.addEventListener('change', (e) => {
         currentAthleteId = e.target.value;
         renderPortal();
       });
 
-      // Search Filter Listener
       portalSearchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderPortal();
       });
 
-      // Pull Live Feed Button
       document.getElementById('pullLiveFeedBtn').addEventListener('click', () => {
         pullFromGitHubFeed(false);
       });
 
-      // Reset Checks Button
       document.getElementById('resetAthleteProgressBtn').addEventListener('click', () => {
         const groupData = groupRosters[currentGroup];
         const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
         saveCompletedSet(currentGroup, athleteObj.id, new Set());
         renderPortal();
-        showPortalToast(`Reset all YouTube video checks for ${athleteObj.name} to 0/${getTierVideos(currentGroup).length} (0.0%).`);
+        showPortalToast(`Reset checks for ${athleteObj.name} to 0/${getTierVideos(currentGroup).length}.`);
       });
 
-      // Live Google Sheets Auto-Write Setup & 2-Way Apps Script Generator (`doGet` + `doPost`)
       const portalSyncConfigPanel = document.getElementById('portalSyncConfigPanel');
       const portalSheetScriptUrlInput = document.getElementById('portalSheetScriptUrlInput');
       const portalSyncConnectionStatus = document.getElementById('portalSyncConnectionStatus');
@@ -1570,15 +1186,13 @@
         const activeUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
         if (activeUrl) {
           portalSheetScriptUrlInput.value = activeUrl;
-          portalLiveSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-          portalLiveSyncBtnLabel.textContent = 'GitHub_Feed: LIVE';
-          portalSyncConnectionStatus.textContent = '✓ Connected: 2-Way Sync Live (Gemini ➔ GitHub_Feed ➔ GitHub Pages)';
-          portalSyncConnectionStatus.className = 'px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0';
+          portalLiveSyncDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5';
+          portalLiveSyncBtnLabel.textContent = 'Sheet: LIVE';
+          portalSyncConnectionStatus.textContent = '✓ Connected to Live Google Sheet';
         } else {
-          portalLiveSyncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          portalLiveSyncBtnLabel.textContent = 'Connect GitHub_Feed URL';
-          portalSyncConnectionStatus.textContent = 'Local Baseline Active • Paste Apps Script /exec URL for Live 2-Way Sync';
-          portalSyncConnectionStatus.className = 'px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 font-bold shrink-0';
+          portalLiveSyncDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5';
+          portalLiveSyncBtnLabel.textContent = 'Connect Sheet URL';
+          portalSyncConnectionStatus.textContent = 'Local Baseline Active • Paste Apps Script /exec URL';
         }
       }
       updatePortalSyncBadge();
@@ -1592,7 +1206,7 @@
         if (!val) {
           localStorage.removeItem(PORTAL_SCRIPT_KEY);
           updatePortalSyncBadge();
-          showPortalToast('Disconnected live GitHub_Feed URL. Progress remains saved locally in your browser.');
+          showPortalToast('Disconnected live Sheet URL.');
           return;
         }
         localStorage.setItem(PORTAL_SCRIPT_KEY, val);
@@ -1626,11 +1240,7 @@
     }
   }
   return ContentService
-    .createTextOutput(JSON.stringify({
-      status: 'ok',
-      syncedAt: new Date().toISOString(),
-      athletes: athletes
-    }))
+    .createTextOutput(JSON.stringify({ status: 'ok', syncedAt: new Date().toISOString(), athletes: athletes }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -1639,39 +1249,12 @@ function doPost(e) {
   var logSheet = ss.getSheetByName('Portal_Video_Logs');
   if (!logSheet) {
     logSheet = ss.insertSheet('Portal_Video_Logs');
-    logSheet.appendRow([
-      'Timestamp', 'Date', 'Group', 'Athlete ID', 'Athlete Name',
-      'Video ID', 'Video Title', 'Tier', '3Fold Pillar', 'Action',
-      'Completed', 'Pending', 'Total', 'Completion %', 'Completed Video IDs', 'Pending Video IDs'
-    ]);
+    logSheet.appendRow(['Timestamp', 'Date', 'Group', 'Athlete ID', 'Athlete Name', 'Video ID', 'Video Title', 'Tier', 'Pillar', 'Action', 'Completed', 'Pending', 'Total', 'Completion %', 'Completed Video IDs', 'Pending Video IDs']);
     logSheet.getRange('1:1').setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#FFFFFF');
   }
-
   var data = JSON.parse(e.postData.contents);
-  logSheet.appendRow([
-    data.timestamp, data.date, data.group, data.athleteId, data.athleteName,
-    data.videoId, data.videoTitle, data.videoTier, data.pillar, data.action,
-    data.completedCount, data.pendingCount, data.totalCount, data.percentage, data.completedIds, data.pendingIds
-  ]);
-
-  if (data.athleteName && data.athleteName !== 'CONNECTION_TEST') {
-    var firstName = String(data.athleteName).split(' ')[0];
-    var athSheet = ss.getSheetByName(firstName);
-    if (athSheet) {
-      if (typeof data.completedCount === 'number') {
-        athSheet.getRange('B4').setValue(data.completedCount);
-      }
-      if (data.completedIds) {
-        athSheet.getRange('A6').setValue(
-          data.group + ' VIDEO CHECKLIST: Completed (' + data.completedCount + ' / ' + data.totalCount + '): ' + data.completedIds + ' | Pending (' + data.pendingCount + '): ' + data.pendingIds
-        );
-      }
-    }
-  }
-
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', athlete: data.athleteName, video: data.videoId }))
-    .setMimeType(ContentService.MimeType.JSON);
+  logSheet.appendRow([data.timestamp, data.date, data.group, data.athleteId, data.athleteName, data.videoId, data.videoTitle, data.videoTier, data.pillar, data.action, data.completedCount, data.pendingCount, data.totalCount, data.percentage, data.completedIds, data.pendingIds]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', athlete: data.athleteName, video: data.videoId })).setMimeType(ContentService.MimeType.JSON);
 }`;
 
       document.getElementById('copyAppsScriptCodeBtn').addEventListener('click', () => {
@@ -1681,10 +1264,9 @@ function doPost(e) {
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        showPortalToast('✓ Copied 2-Way Google Apps Script (doGet + doPost)! Paste into Extensions -> Apps Script in your Coach Dev Thompson Sheet.');
+        showPortalToast('✓ Copied Apps Script (Code.gs) to clipboard.');
       });
 
-      // Copy Gemini AI Sync Command Button (3-Portal Bridge: Website -> Gemini -> Google Sheet)
       document.getElementById('copyGeminiSyncPromptBtn').addEventListener('click', () => {
         const groupData = groupRosters[currentGroup];
         const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
@@ -1694,17 +1276,16 @@ function doPost(e) {
         const pendingIds = tierVideos.filter(v => !completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
         const pct = ((completedSet.size / tierVideos.length) * 100).toFixed(1);
 
-        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in Coach Dev Thompson Google Sheet & GitHub_Feed: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}] | Pending [${pendingIds}]. Sync BDev, Progression, Group Rosters & Ratings, and 3-Star Gold Rankings.`;
+        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in Coach Dev Thompson Google Sheet & GitHub_Feed: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}] | Pending [${pendingIds}].`;
         const temp = document.createElement('textarea');
         temp.value = geminiPrompt;
         document.body.appendChild(temp);
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        showPortalToast(`✦ Copied Gemini AI Sync Command for ${athleteObj.name}! Paste directly into Gemini to update all tabs.`);
+        showPortalToast(`✓ Copied sync summary for ${athleteObj.name}.`);
       });
 
-      // Embed Live Google Sheet Toggle
       const toggleSheetBtn = document.getElementById('toggleSheetEmbedBtn');
       const embeddedSheetContainer = document.getElementById('embeddedSheetContainer');
       const toggleSheetLabel = document.getElementById('toggleSheetEmbedLabel');
@@ -1714,7 +1295,6 @@ function doPost(e) {
         toggleSheetLabel.textContent = isHidden ? 'Hide Sheet' : 'View Live Sheet';
       });
 
-      // Initialize Portal & Auto-Pull from GitHub_Feed if configured
       populateAthleteDropdown(currentGroup);
       renderPortal();
       if (localStorage.getItem(PORTAL_SCRIPT_KEY)) {
@@ -1722,7 +1302,7 @@ function doPost(e) {
       }
 
       // =====================================================================
-      // 4. MODALS, DRILL EXPLORER, TESTIMONIALS, QR & CONTACT LOGIC
+      // 4. SCHEDULE CALENDAR MODAL, COMPRESSED DRILLS, TESTIMONIALS, QR & CONTACT
       // =====================================================================
       const calendarModal = document.getElementById('calendarModal');
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
@@ -1736,17 +1316,9 @@ function doPost(e) {
         if (e.target === calendarModal) calendarModal.classList.add('hidden');
       });
 
-      const curriculumModal = document.getElementById('curriculumModal');
-      document.getElementById('openCurriculumModalBtn').addEventListener('click', () => curriculumModal.classList.remove('hidden'));
-      document.getElementById('closeCurriculumModalBtn').addEventListener('click', () => curriculumModal.classList.add('hidden'));
-      curriculumModal.addEventListener('click', (e) => {
-        if (e.target === curriculumModal) curriculumModal.classList.add('hidden');
-      });
-
       const urlParams = new URLSearchParams(window.location.search);
       const rawSource = urlParams.get('source') || urlParams.get('utm_source') || urlParams.get('ref');
       const activeSource = rawSource ? rawSource.replace(/[_-]+/g, ' ').toUpperCase() : 'Direct / Organic';
-
       document.getElementById('detectedSourceBadge').textContent = activeSource;
       document.getElementById('formSourceTag').textContent = activeSource;
 
@@ -1762,7 +1334,7 @@ function doPost(e) {
       }
 
       const signatureDrills = [
-        { name: 'Make 50 Volume Challenge', pillar: 'Mental', reps: '50 Made Shots', desc: 'High-accountability shooting endurance test building mental poise, repeatable release, and focus under fatigue.' },
+        { name: 'Make 50 Volume Challenge', pillar: 'Mental', reps: '50 Made Shots', desc: 'High-accountability shooting endurance test building poise, repeatable release, and focus under fatigue.' },
         { name: 'Brunson 4-Phase Series', pillar: 'Tactical', reps: '4 Counter Phases', desc: 'Pro-level pace manipulation, paint-touch pivot footwork, bump-create space, and mid-range/floater reads.' },
         { name: 'Kobe Basics & Footwork', pillar: 'Pro Series', reps: 'Triple-Threat & Pivots', desc: 'Drop-step balance, jab-series discipline, fadeaway body control, and laser-sharp pivot angles.' },
         { name: 'Kyrie Weak-Hand & Back-to-Basket', pillar: 'Pro Series', reps: 'Off-Hand Finishing', desc: 'Ambidextrous ball control, tight handle counters, and high-glass weak-hand finishes against contact.' },
@@ -1778,15 +1350,18 @@ function doPost(e) {
         drillGrid.innerHTML = '';
         const filtered = filter === 'all' ? signatureDrills : signatureDrills.filter(d => d.pillar === filter);
         filtered.forEach(drill => {
-          const badgeClasses = drill.pillar === 'Physical'
-            ? 'bg-gold-500/15 text-gold-400 border-gold-500/30'
-            : drill.pillar === 'Mental'
-            ? 'bg-topaz-500/15 text-topaz-400 border-topaz-500/30'
-            : 'bg-amber-500/15 text-amber-400 border-amber-500/30';
-
-          const card = document.createElement('div');
-          card.className = 'bg-obsidian-900 hover:bg-obsidian-850 border border-slate-800 hover:border-gold-500/40 rounded-2xl p-5 transition-all flex flex-col justify-between';
-          card.innerHTML = `<div><div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase border ${badgeClasses}">${drill.pillar}</span><span class="text-[11px] font-mono text-slate-400">${drill.reps}</span></div><h3 class="font-display font-bold text-lg text-white uppercase tracking-wide">${drill.name}</h3><p class="text-xs text-slate-400 mt-2 leading-relaxed">${drill.desc}</p></div><div class="mt-4 pt-3 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-500"><span>3DEV Master Library</span><span class="text-gold-400 font-semibold">3Fold Verified</span></div>`;
+          const card = document.createElement('details');
+          card.className = 'bg-obsidian-950/85 border border-slate-800 hover:border-gold-500/40 rounded-xl p-4 transition-all';
+          card.innerHTML = `
+            <summary class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-white uppercase tracking-wide">${drill.name}</h3>
+                <span class="text-[11px] font-mono text-gold-400">${drill.reps}</span>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-slate-800/80 leading-relaxed">${drill.desc}</p>
+          `;
           drillGrid.appendChild(card);
         });
       }
@@ -1795,11 +1370,9 @@ function doPost(e) {
       document.querySelectorAll('.drill-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.drill-filter-btn').forEach(b => {
-            b.classList.remove('bg-gold-500', 'text-obsidian-950');
-            b.classList.add('bg-obsidian-850', 'text-slate-300');
+            b.className = 'drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800';
           });
-          btn.classList.remove('bg-obsidian-850', 'text-slate-300');
-          btn.classList.add('bg-gold-500', 'text-obsidian-950');
+          btn.className = 'drill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950';
           renderDrills(btn.dataset.filter);
         });
       });
@@ -1811,20 +1384,20 @@ function doPost(e) {
         { lvl: 3, title: 'Level 3: Multi-Height Shooting & Pace Transitions', desc: 'Take 10 / Take 20 across rim heights 1–5, 0-into-1-2 shooting at Walk, Jog, and Run paces, and defensive slide fundamentals.', badge: '2-Star Competitor' },
         { lvl: 4, title: 'Level 4: Pro Archetype Counters & Weak-Hand Finish', desc: 'Executing Brunson 4-Phase, Kobe triple-threat pivots, and Kyrie weak-hand finishes against live closeout pressure.', badge: '2-Star Complete' },
         { lvl: 5, title: 'Level 5: Live 1v1 Reads & Volume Endurance', desc: 'Make 50 volume shooting, 1v1 Challenge Shooter contests, and Shai Gil deceleration reads in live competitive play.', badge: '3-Star Contender' },
-        { lvl: 6, title: 'Level 6: "Learn 6 & Protect" — Varsity Mastery', desc: 'Complete 3Fold autonomy: protecting the ball under trap pressure, clutch free-throw execution, and vocal on-court leadership.', badge: '3-Star Gold Champion' }
+        { lvl: 6, title: 'Level 6: "Learn 6 & Protect" — Varsity Mastery', desc: 'Complete autonomy: protecting the ball under trap pressure, clutch free-throw execution, and vocal on-court leadership.', badge: '3-Star Gold Champion' }
       ];
 
       const levelSelector = document.getElementById('levelSelector');
       levelsData.forEach((item, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `level-btn py-2.5 px-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider border transition-all ${idx === 0 ? 'bg-gold-500 text-obsidian-950 border-gold-400' : 'bg-obsidian-850 text-slate-300 border-slate-800 hover:border-topaz-500/50'}`;
+        btn.className = `level-btn py-2 px-2.5 rounded-xl font-display font-bold text-xs uppercase border transition-all ${idx === 0 ? 'bg-gold-500 text-obsidian-950 border-gold-400' : 'bg-obsidian-900 text-slate-300 border-slate-800 hover:border-topaz-500/50'}`;
         btn.textContent = `Level ${item.lvl}`;
         btn.addEventListener('click', () => {
           document.querySelectorAll('.level-btn').forEach(b => {
-            b.className = 'level-btn py-2.5 px-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider border transition-all bg-obsidian-850 text-slate-300 border-slate-800 hover:border-topaz-500/50';
+            b.className = 'level-btn py-2 px-2.5 rounded-xl font-display font-bold text-xs uppercase border transition-all bg-obsidian-900 text-slate-300 border-slate-800 hover:border-topaz-500/50';
           });
-          btn.className = 'level-btn py-2.5 px-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider border transition-all bg-gold-500 text-obsidian-950 border-gold-400';
+          btn.className = 'level-btn py-2 px-2.5 rounded-xl font-display font-bold text-xs uppercase border transition-all bg-gold-500 text-obsidian-950 border-gold-400';
           document.getElementById('levelTitle').textContent = item.title;
           document.getElementById('levelDesc').textContent = item.desc;
           document.getElementById('levelBadge').textContent = item.badge;
@@ -1833,35 +1406,29 @@ function doPost(e) {
       });
 
       const testimonials = [
-        { author: 'Youth Athlete Parent', role: 'Verified Parent SMS', pillar: 'Mental & Character Mentorship', quote: 'I can see by the relationships you have with the other kids that you guys are more than just coaches to these kids. We appreciate everything and trust you with our daughter.' },
-        { author: "Anthony's Parent", role: 'Verified Parent SMS', pillar: 'Physical, Mental & Tactical Trifecta', quote: 'Btw: Anthony made his school team. I think he’s on varsity this year 🎉🎊' },
-        { author: "Nolan's Parent", role: 'Verified Parent SMS', pillar: 'Physical Mechanics & Confidence', quote: 'Nolan shot for ages on this crazy ~7 basket hoop. And started pulling out passing the ball through his legs' },
-        { author: 'Youth Athlete Parent', role: 'Verified Parent SMS', pillar: 'Physical & Tactical Execution', quote: 'She’s gotten so good thanks to you' },
-        { author: 'Jack Bryant, President/Owner', role: 'The Harlem MagicMasters Int’l (NYCDOE Vendor #HAR008326)', pillar: 'Institutional & Youth Leadership', quote: 'Official endorsement recognizing Coach Devin Thompson’s elite basketball skill, crowd-engaging showmanship, and positive youth assembly mentorship.' }
+        { author: 'Youth Athlete Parent', role: 'Verified Parent SMS', quote: 'I can see by the relationships you have with the other kids that you guys are more than just coaches to these kids. We appreciate everything and trust you with our daughter.' },
+        { author: "Anthony's Parent", role: 'Verified Parent SMS', quote: 'Btw: Anthony made his school team. I think he’s on varsity this year 🎉🎊' },
+        { author: "Nolan's Parent", role: 'Verified Parent SMS', quote: 'Nolan shot for ages on this crazy ~7 basket hoop. And started pulling out passing the ball through his legs' },
+        { author: 'Youth Athlete Parent', role: 'Verified Parent SMS', quote: 'She’s gotten so good thanks to you' },
+        { author: 'Jack Bryant, President/Owner', role: 'The Harlem MagicMasters Int’l (NYCDOE Vendor #HAR008326)', quote: 'Official endorsement recognizing Coach Devin Thompson’s elite basketball skill, crowd-engaging showmanship, and positive youth assembly mentorship.' }
       ];
 
-      let startIndex = 0;
       const testimonialContainer = document.getElementById('testimonialCards');
-
-      function renderTestimonials() {
-        testimonialContainer.innerHTML = '';
-        for (let i = 0; i < 3; i++) {
-          const item = testimonials[(startIndex + i) % testimonials.length];
-          const card = document.createElement('div');
-          card.className = 'bg-obsidian-900 border border-slate-800 hover:border-topaz-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all';
-          card.innerHTML = `<div><div class="flex items-center justify-between mb-4"><div class="text-gold-400 text-sm tracking-widest">★★★</div><span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-topaz-500/15 text-topaz-300 border border-topaz-500/30">${item.pillar}</span></div><p class="text-sm text-slate-200 italic leading-relaxed">"${item.quote}"</p></div><div class="mt-6 pt-4 border-t border-slate-800/80"><div class="font-display font-bold text-white uppercase text-sm tracking-wide">${item.author}</div><div class="text-xs text-slate-400 mt-0.5">${item.role}</div></div>`;
-          testimonialContainer.appendChild(card);
-        }
-      }
-      renderTestimonials();
-
-      document.getElementById('nextTestimonial').addEventListener('click', () => {
-        startIndex = (startIndex + 1) % testimonials.length;
-        renderTestimonials();
-      });
-      document.getElementById('prevTestimonial').addEventListener('click', () => {
-        startIndex = (startIndex - 1 + testimonials.length) % testimonials.length;
-        renderTestimonials();
+      testimonials.forEach(item => {
+        const card = document.createElement('details');
+        card.className = 'bg-obsidian-950/85 border border-slate-800 hover:border-topaz-500/40 rounded-xl p-4 transition-all';
+        card.innerHTML = `
+          <summary class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-gold-400 text-xs tracking-widest">★★★</div>
+              <div class="font-display font-bold text-white uppercase text-sm mt-0.5">${item.author}</div>
+              <div class="text-[11px] text-slate-400">${item.role}</div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-xs text-slate-200 italic mt-3 pt-3 border-t border-slate-800/80 leading-relaxed">"${item.quote}"</p>
+        `;
+        testimonialContainer.appendChild(card);
       });
 
       const qrContainer = document.getElementById('qrcode');
@@ -1880,8 +1447,8 @@ function doPost(e) {
         qrUrlLabel.textContent = targetUrl;
         new QRCode(qrContainer, {
           text: targetUrl,
-          width: 180,
-          height: 180,
+          width: 150,
+          height: 150,
           colorDark: '#06070A',
           colorLight: '#FFFFFF',
           correctLevel: QRCode.CorrectLevel.H
@@ -1893,12 +1460,7 @@ function doPost(e) {
       document.getElementById('downloadQrBtn').addEventListener('click', () => {
         const canvas = qrContainer.querySelector('canvas');
         const img = qrContainer.querySelector('img');
-        let dataUrl = '';
-        if (canvas) {
-          dataUrl = canvas.toDataURL('image/png');
-        } else if (img && img.src) {
-          dataUrl = img.src;
-        }
+        const dataUrl = canvas ? canvas.toDataURL('image/png') : (img && img.src ? img.src : '');
         if (dataUrl) {
           const link = document.createElement('a');
           link.download = `3DEV-QR-${qrSelect.value}.png`;
@@ -1906,7 +1468,7 @@ function doPost(e) {
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast(`QR Code (${qrSelect.value.toUpperCase()}) downloaded! Ready for flyers, banners, or business cards.`);
+          showToast(`QR Code (${qrSelect.value.toUpperCase()}) downloaded.`);
         }
       });
 
@@ -1922,19 +1484,18 @@ function doPost(e) {
       document.getElementById('copyCampaignLinkBtn').addEventListener('click', () => {
         const url = getTrackedUrl();
         copyTextToClipboard(url);
-        showToast(`Tracked campaign link copied: ${url}`);
+        showToast(`Copied: ${url}`);
       });
 
       const starBtns = document.querySelectorAll('.star-btn');
       const selectedStarsInput = document.getElementById('selectedStars');
-
       starBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           const count = btn.dataset.stars;
           starBtns.forEach(b => {
-            b.className = 'star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400 transition-colors';
+            b.className = 'star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400';
           });
-          btn.className = 'star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40 transition-colors';
+          btn.className = 'star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40';
           selectedStarsInput.value = count === '3' ? '3 Stars (Gold Standard)' : count === '2' ? '2 Stars (Topaz)' : '1 Star (Bronze)';
         });
       });
@@ -1947,32 +1508,14 @@ function doPost(e) {
         const msg = document.getElementById('visitorMessage').value.trim();
         const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
-        return `Coach Devin "Mr. Biz" Thompson — 3DEV 3Fold Practice System Inquiry
-` +
-               `==========================================================
-` +
-               `From: ${name}
-` +
-               `Athlete Age/Grade: ${grade}
-` +
-               `Topic: ${topic}
-` +
-               `3-Star Gold Rating: ${stars}
-` +
-               `Visitor Source Tag: ${activeSource}
-` +
-               `Date: ${today}
-
-` +
-               `Message / Comments / Concerns:
-${msg}
-
-` +
-               `----------------------------------------------------------
-` +
-               `3DEV Spreadsheet Log Row (Copy-Ready):
-` +
-               `${today} | ${activeSource} | ${name} | ${grade} | ${topic} | ${stars}`;
+        return `Coach Devin "Mr. Biz" Thompson — 3DEV Inquiry\n` +
+               `From: ${name}\n` +
+               `Athlete Age/Grade: ${grade}\n` +
+               `Topic: ${topic}\n` +
+               `Rating: ${stars}\n` +
+               `Source: ${activeSource}\n` +
+               `Date: ${today}\n\n` +
+               `Message:\n${msg}`;
       }
 
       function showToast(message) {
@@ -1981,84 +1524,19 @@ ${msg}
         toast.classList.remove('hidden');
       }
 
-      const webhookInput = document.getElementById('webhookEndpointInput');
-      const webhookStatusText = document.getElementById('webhookStatusText');
-      const savedWebhook = localStorage.getItem('3dev_webhook_url') || '';
-      if (savedWebhook) {
-        webhookInput.value = savedWebhook;
-        webhookStatusText.textContent = 'Mode: Active In-Browser Auto-Log Endpoint Connected ✓';
-        webhookStatusText.classList.add('text-emerald-400');
-      }
-
-      document.getElementById('toggleWebhookSettingsBtn').addEventListener('click', () => {
-        document.getElementById('webhookSettingsPanel').classList.toggle('hidden');
-      });
-
-      document.getElementById('saveWebhookBtn').addEventListener('click', () => {
-        const val = webhookInput.value.trim();
-        if (val) {
-          localStorage.setItem('3dev_webhook_url', val);
-          webhookStatusText.textContent = 'Mode: Active In-Browser Auto-Log Endpoint Connected ✓';
-          webhookStatusText.classList.add('text-emerald-400');
-          showToast('Webhook endpoint saved! Parent submissions will now send directly inside the browser.');
-        } else {
-          localStorage.removeItem('3dev_webhook_url');
-          webhookStatusText.textContent = 'Mode: Direct Email App Launch + Copy-Ready Spreadsheet Row';
-          webhookStatusText.classList.remove('text-emerald-400');
-          showToast('Webhook cleared. Reverted to direct email app + copyable spreadsheet row mode.');
-        }
-      });
-
       document.getElementById('coachInquiryForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const topic = document.getElementById('inquiryTopic').value;
         const name = document.getElementById('parentName').value.trim();
-        const grade = document.getElementById('athleteGrade').value.trim() || 'Not specified';
-        const stars = selectedStarsInput.value;
-        const msg = document.getElementById('visitorMessage').value.trim();
-        const endpoint = localStorage.getItem('3dev_webhook_url');
-
-        if (endpoint) {
-          const submitBtn = document.getElementById('submitInquiryBtn');
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending to Coach Dev...';
-          try {
-            const response = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ name, athleteGrade: grade, topic, starRating: stars, visitorSource: activeSource, message: msg, submittedAt: new Date().toISOString() })
-            });
-            if (response.ok) {
-              showToast(`Thank you, ${name}! Your message (Source: ${activeSource}) has been logged directly for Coach Dev.`);
-              document.getElementById('coachInquiryForm').reset();
-            } else {
-              throw new Error('Endpoint rejected request');
-            }
-          } catch (err) {
-            const subject = encodeURIComponent(`[3DEV ${topic}] From ${name} (Source: ${activeSource})`);
-            const body = encodeURIComponent(buildFormattedEmailBody());
-            showToast(`Opening email app addressed to DevinMrBizThompson@gmail.com with Source [${activeSource}] attached!`);
-            window.location.href = `mailto:DevinMrBizThompson@gmail.com?subject=${subject}&body=${body}`;
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>Send Directly to Coach Dev</span>';
-          }
-          return;
-        }
-
-        const subject = encodeURIComponent(`[3DEV ${topic}] From ${name} (Source: ${activeSource})`);
+        const subject = encodeURIComponent(`[3DEV ${topic}] From ${name}`);
         const body = encodeURIComponent(buildFormattedEmailBody());
-
-        showToast(`Opening your email app addressed to DevinMrBizThompson@gmail.com with Visitor Source [${activeSource}] attached!`);
+        showToast('Opening email app addressed to DevinMrBizThompson@gmail.com...');
         window.location.href = `mailto:DevinMrBizThompson@gmail.com?subject=${subject}&body=${body}`;
       });
 
       document.getElementById('copyMessageFallbackBtn').addEventListener('click', () => {
-        const fullText = `To: DevinMrBizThompson@gmail.com
-
-` + buildFormattedEmailBody();
-        copyTextToClipboard(fullText);
-        showToast('Complete message & 3DEV Spreadsheet Log Row copied to clipboard! Paste into any email or text to DevinMrBizThompson@gmail.com.');
+        copyTextToClipboard(`To: DevinMrBizThompson@gmail.com\n\n` + buildFormattedEmailBody());
+        showToast('Message copied to clipboard.');
       });
     });
   </script>
