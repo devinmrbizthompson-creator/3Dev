@@ -143,11 +143,11 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-        <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Videos (107)</a>
-        <a href="#drills" class="hover:text-white transition-colors">Drills</a>
-        <a href="#rankings" class="hover:text-white transition-colors">Rankings</a>
-        <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
-        <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
+        <a href="#athlete-portal" data-open-target="athlete-portal" class="nav-expand-link text-emerald-400 hover:text-emerald-300 transition-colors">Videos (107)</a>
+        <a href="#drills" data-open-target="drills" class="nav-expand-link hover:text-white transition-colors">Drills</a>
+        <a href="#rankings" data-open-target="rankings" class="nav-expand-link hover:text-white transition-colors">Rankings</a>
+        <a href="#highlights" data-open-target="highlights" class="nav-expand-link hover:text-white transition-colors">Highlights</a>
+        <a href="#contact-section" data-open-target="contact-section" class="nav-expand-link hover:text-white transition-colors">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -156,7 +156,7 @@
           <span>Schedule</span>
         </button>
 
-        <a href="#contact-section" id="headerContactCta" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
+        <a href="#contact-section" id="headerContactCta" data-open-target="contact-section" class="nav-expand-link inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
           <span>Message</span>
         </a>
       </div>
@@ -214,7 +214,7 @@
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+        <a href="#athlete-portal" data-open-target="athlete-portal" class="nav-expand-link bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
           Open Video Checklist
         </a>
         <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
@@ -222,7 +222,7 @@
         </button>
       </div>
 
-      <!-- Compressed Coach Credentials (Click to Expand) -->
+      <!-- Compressed Coach Credentials (Minimized on Load) -->
       <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
         <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
           <span>Coach Credentials & Certifications</span>
@@ -246,18 +246,18 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 1. ATHLETE VIDEO CHECKLIST (OPEN BY DEFAULT, STREAMLINED)              -->
+    <!-- 1. ATHLETE VIDEO CHECKLIST (MINIMIZED BY DEFAULT UNTIL INTERACTION)   -->
     <!-- ===================================================================== -->
-    <details id="athlete-portal" open class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+    <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">107 Tutorials • D1 / D2 / D3V</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Group A • Group B • Group C • Group D (Dr. Dev — All 107 Videos)</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
             Athlete <span class="gold-gradient-text">Video Checklist</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span class="hidden sm:inline">Click to expand / collapse</span>
+          <span class="hidden sm:inline">Click to expand</span>
           <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
       </summary>
@@ -268,17 +268,17 @@
           <div class="lg:col-span-5 space-y-1.5">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
             <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
-              <button type="button" data-group="D1" class="portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
-                D1 <span class="block text-[10px] font-normal opacity-90">26</span>
+              <button type="button" data-group="D1" class="portal-group-btn active py-2 px-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
+                Group A <span class="block text-[10px] font-normal opacity-90">D1 • 26</span>
               </button>
-              <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
-                D2 <span class="block text-[10px] font-normal text-topaz-400">44</span>
+              <button type="button" data-group="D2" class="portal-group-btn py-2 px-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
+                Group B <span class="block text-[10px] font-normal text-topaz-400">D2 • 44</span>
               </button>
-              <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
-                D3V <span class="block text-[10px] font-normal text-amber-400">37</span>
+              <button type="button" data-group="D3V" class="portal-group-btn py-2 px-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
+                Group C <span class="block text-[10px] font-normal text-amber-400">D3V • 37</span>
               </button>
-              <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
-                All <span class="block text-[10px] font-normal text-emerald-400">107</span>
+              <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
+                Group D <span class="block text-[10px] font-normal text-emerald-400">Dr. Dev • 107</span>
               </button>
             </div>
           </div>
@@ -375,7 +375,7 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (COMPRESSED, CLICK TO EXPAND)        -->
+    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (MINIMIZED BY DEFAULT)               -->
     <!-- ===================================================================== -->
     <details id="drills" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
@@ -424,7 +424,7 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 3. 3-STAR GOLD RANKINGS (COMPRESSED, CLICK TO EXPAND)                 -->
+    <!-- 3. 3-STAR GOLD RANKINGS (MINIMIZED BY DEFAULT)                        -->
     <!-- ===================================================================== -->
     <details id="rankings" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
@@ -440,12 +440,12 @@
         </div>
       </summary>
 
-      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid md:grid-cols-3 gap-4">
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <details class="bg-obsidian-950/80 border border-amber-700/40 rounded-2xl p-4">
           <summary class="flex items-center justify-between">
             <div>
               <div class="text-amber-400 text-sm tracking-widest">★<span class="text-slate-700">★★</span></div>
-              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">1-Star: Bronze (D1)</h3>
+              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">Group A • Bronze (D1)</h3>
             </div>
             <svg class="w-4 h-4 text-amber-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
@@ -460,7 +460,7 @@
           <summary class="flex items-center justify-between">
             <div>
               <div class="text-topaz-400 text-sm tracking-widest">★★<span class="text-slate-700">★</span></div>
-              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">2-Star: Topaz (D2)</h3>
+              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">Group B • Topaz (D2)</h3>
             </div>
             <svg class="w-4 h-4 text-topaz-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
@@ -475,7 +475,7 @@
           <summary class="flex items-center justify-between">
             <div>
               <div class="text-gold-400 text-sm tracking-widest">★★★</div>
-              <h3 class="font-display font-bold text-lg gold-gradient-text uppercase mt-0.5">3-Star: Gold (D3V)</h3>
+              <h3 class="font-display font-bold text-lg gold-gradient-text uppercase mt-0.5">Group C • Gold (D3V)</h3>
             </div>
             <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
@@ -485,11 +485,26 @@
             <li>• Pass Levels 5–6</li>
           </ul>
         </details>
+
+        <details class="bg-obsidian-950/80 border border-emerald-500/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-emerald-400 text-sm tracking-widest">★★★+</div>
+              <h3 class="font-display font-bold text-lg text-emerald-300 uppercase mt-0.5">Group D • Dr. Dev</h3>
+            </div>
+            <svg class="w-4 h-4 text-emerald-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete Checklist of all 107 YouTube Videos</li>
+            <li>• Covers D1 (26) + D2 (44) + D3V (37)</li>
+            <li>• Master Coach & Curriculum Library</li>
+          </ul>
+        </details>
       </div>
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 4. HIGHLIGHTS & TESTIMONIALS (COMPRESSED, CLICK TO EXPAND)            -->
+    <!-- 4. HIGHLIGHTS & TESTIMONIALS (MINIMIZED BY DEFAULT)                   -->
     <!-- ===================================================================== -->
     <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
@@ -551,7 +566,7 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 5. CONTACT & QR CODE (COMPRESSED, CLICK TO EXPAND)                    -->
+    <!-- 5. CONTACT & QR CODE (MINIMIZED BY DEFAULT)                           -->
     <!-- ===================================================================== -->
     <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
@@ -655,11 +670,28 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Ensure all <details> tabs start minimized on initial load, and expand on explicit user click/navigation
+      document.querySelectorAll('details').forEach(el => {
+        el.removeAttribute('open');
+      });
+
+      document.querySelectorAll('.nav-expand-link').forEach(link => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('data-open-target');
+          if (targetId) {
+            const targetDetails = document.getElementById(targetId);
+            if (targetDetails && targetDetails.tagName === 'DETAILS') {
+              targetDetails.setAttribute('open', '');
+            }
+          }
+        });
+      });
+
       // =====================================================================
-      // 1. ALL 107 YOUTUBE SHORTS (D1: 26, D2: 44, D3V: 37)
+      // 1. ALL 107 YOUTUBE SHORTS (D1: 26, D2: 44, D3V: 37 | Group D = All 107)
       // =====================================================================
       let drDevVideos = [
-        // D1 — Group A -> Group B (26 YouTube Shorts)
+        // D1 — Group A (26 YouTube Shorts)
         { id: 'MED-191B', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', duration: '13s', title: 'Three-Step Beginner Layup (Big Step → Quick Step → Takeoff)', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.' },
         { id: 'MED-192', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', duration: '16s', title: 'Jab Right, Use 1 (Crossover) to Go Left', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.' },
         { id: 'MED-194', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', duration: '13s', title: '12pm Hops 3 Times, Shoot (Ground-Force Rhythm)', url: 'https://youtube.com/shorts/BqfXbvxP8GA', cue: '3 rhythmic pogo hops facing 12pm; legs drop the ball while hands & feet fire together.' },
@@ -687,7 +719,7 @@
         { id: 'MED-272', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Mind', duration: '9s', title: 'Unimaginable Long-Range Shooting Practice', url: 'https://www.youtube.com/shorts/7ft__xnb3v8', cue: 'Hold follow-through with composure and patience on high-arc long-range set shots.' },
         { id: 'MED-273', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Mind', duration: '16s', title: 'Three-Point Shot Composure Under Pressure', url: 'https://www.youtube.com/shorts/XdVbsWDjKeQ', cue: 'Stay composed through release and follow-through under closeout pressure.' },
 
-        // D2 — Group B / Devany -> Group C (44 YouTube Shorts)
+        // D2 — Group B (44 YouTube Shorts)
         { id: 'MED-185', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', duration: '13s', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.' },
         { id: 'MED-186', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Mind', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.' },
         { id: 'MED-187', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater Gather', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.' },
@@ -733,7 +765,7 @@
         { id: 'MED-281', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', duration: '12s', title: 'Eurostep Floater for Smaller Players', url: 'https://www.youtube.com/shorts/GVe75aqER4s', cue: 'Quick two-step Euro-step sidestep into high-arc floater over tall rim protectors.' },
         { id: 'MED-282', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', duration: '20s', title: 'Create MASSIVE Space with a Wide Crossover', url: 'https://www.youtube.com/shorts/MKtPX0OUVzw', cue: 'Wide lunge fake into behind-the-back crossover and big leap-step downhill burst.' },
 
-        // D3V — Group C -> Pro Activities (37 YouTube Shorts)
+        // D3V — Group C (37 YouTube Shorts)
         { id: 'MED-189', tier: 'D3V', groupLabel: 'Group C (D3V)', pillar: 'Soul', duration: '17s', title: 'Hover Step Crossover to Step-Back Jumper', url: 'https://youtube.com/shorts/QhCKKbYbXbY', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.' },
         { id: 'MED-190', tier: 'D3V', groupLabel: 'Group C (D3V)', pillar: 'Body', duration: '38s', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.' },
         { id: 'MED-191', tier: 'D3V', groupLabel: 'Group C (D3V)', pillar: 'Mind', duration: '14s', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', url: 'https://youtube.com/shorts/GNfQVeyX9Os', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).' },
@@ -774,7 +806,7 @@
       ];
 
       // =====================================================================
-      // 2. ATHLETE ROSTERS BY GROUP
+      // 2. ATHLETE ROSTERS BY GROUP (A, B, C, and Group D = Dr. Dev All 107)
       // =====================================================================
       const groupRosters = {
         D1: {
@@ -823,14 +855,15 @@
           athletes: [
             { id: 'will', name: 'Will', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] },
             { id: 'beatrice', name: 'Beatrice', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] },
-            { id: 'jack', name: 'Jack', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] }
+            { id: 'jack', name: 'Jack', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] },
+            { id: 'mac', name: 'Mac', badge: 'Group C • 0.0% (37 Pending)', defaultCompleted: [] }
           ]
         },
         DRDEV: {
-          title: 'Master Video Vault (All 107 Videos)',
-          ruleNote: 'Master Video Vault: All 107 tutorials across D1, D2, and D3V.',
+          title: 'Group D — Dr. Dev Master YouTube Checklist (All 107 Videos)',
+          ruleNote: 'Group D (Dr. Dev): Complete checklist of all 107 YouTube uploaded videos across D1 (26), D2 (44), and D3V (37).',
           athletes: [
-            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • 0.0% (0/107 Videos)', defaultCompleted: [] }
+            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Group D • Master YouTube Checklist (0/107 Videos)', defaultCompleted: [] }
           ]
         }
       };
@@ -838,7 +871,7 @@
       // =====================================================================
       // 3. PORTAL STATE & 2-WAY GOOGLE SHEET SYNC
       // =====================================================================
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v5';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v6';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
 
       const bootParams = new URLSearchParams(window.location.search);
@@ -1145,9 +1178,9 @@
       document.querySelectorAll('.portal-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
+            b.className = 'portal-group-btn py-2 px-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
           });
-          btn.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
+          btn.className = 'portal-group-btn active py-2 px-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
           currentGroup = btn.dataset.group;
           populateAthleteDropdown(currentGroup);
           renderPortal();
