@@ -20,6 +20,7 @@
       --accent-gold-light: #f3e5ab;
       --accent-blue: #38bdf8;
       --accent-green: #34d399;
+      --accent-ig: #e1306c;
       --status-completed: #10b981;
       --status-pending: #f59e0b;
       --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -251,9 +252,103 @@
       cursor: pointer;
     }
 
-    .roster-select option {
+    .roster-select option, .roster-select optgroup {
       background-color: #121a2b;
       color: #fff;
+    }
+
+    /* Dr. DEV Grouped Roster Directory Panel */
+    .drdev-roster-panel {
+      display: none;
+      margin-bottom: 2rem;
+      background: rgba(18, 26, 43, 0.92);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drdev-roster-panel.visible {
+      display: block;
+    }
+
+    .drdev-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drdev-panel-header h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .drdev-panel-header span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .roster-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .roster-group-box {
+      background: rgba(10, 14, 23, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .roster-group-box h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .roster-group-box.grp-a h4 { color: #38bdf8; }
+    .roster-group-box.grp-b h4 { color: #d4af37; }
+    .roster-group-box.grp-c h4 { color: #34d399; }
+
+    .athlete-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .athlete-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .athlete-pill:hover {
+      background: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
     }
 
     .video-grid {
@@ -357,6 +452,12 @@
       color: #7dd3fc;
     }
 
+    .tag-ig {
+      background: rgba(225, 48, 108, 0.18);
+      color: #ff7aa8;
+      border: 1px solid rgba(225, 48, 108, 0.35);
+    }
+
     .card-actions {
       display: flex;
       align-items: center;
@@ -382,6 +483,15 @@
 
     .watch-btn:hover {
       background: rgba(255, 255, 255, 0.16);
+    }
+
+    .watch-btn.ig-btn {
+      background: rgba(225, 48, 108, 0.2);
+      border: 1px solid rgba(225, 48, 108, 0.35);
+    }
+
+    .watch-btn.ig-btn:hover {
+      background: rgba(225, 48, 108, 0.35);
     }
 
     .completion-toggle {
@@ -433,11 +543,11 @@
       <div class="stats-bar">
         <div class="stat-item">
           <span class="stat-label">Total Videos</span>
-          <span class="stat-val" id="stat-total-vids">110</span>
+          <span class="stat-val" id="stat-total-vids">138</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">D1 / D2 / D3V</span>
-          <span class="stat-val" id="stat-tier-breakdown">27 / 45 / 38</span>
+          <span class="stat-val" id="stat-tier-breakdown">37 / 53 / 48</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">Roster Progress</span>
@@ -449,11 +559,11 @@
 
   <main>
     <div class="tier-tabs">
-      <button class="tier-tab active" onclick="switchFilter('ALL')">All Tiers <span class="badge" id="badge-all">110</span></button>
-      <button class="tier-tab" onclick="switchFilter('D1')">Group A (D1) <span class="badge" id="badge-d1">27</span></button>
-      <button class="tier-tab" onclick="switchFilter('D2')">Group B (D2) <span class="badge" id="badge-d2">45</span></button>
-      <button class="tier-tab" onclick="switchFilter('D3V')">Group C (D3V) <span class="badge" id="badge-d3v">38</span></button>
-      <button class="tier-tab" onclick="switchFilter('GROUP_D')">Group D (All-Tier Master) <span class="badge">110</span></button>
+      <button class="tier-tab active" onclick="switchFilter('ALL')">All Tiers <span class="badge" id="badge-all">138</span></button>
+      <button class="tier-tab" onclick="switchFilter('D1')">Group A (D1) <span class="badge" id="badge-d1">37</span></button>
+      <button class="tier-tab" onclick="switchFilter('D2')">Group B (D2) <span class="badge" id="badge-d2">53</span></button>
+      <button class="tier-tab" onclick="switchFilter('D3V')">Group C (D3V) <span class="badge" id="badge-d3v">48</span></button>
+      <button class="tier-tab" onclick="switchFilter('GROUP_D')">Dr. DEV Master (Grouped) <span class="badge" id="badge-group-d">138</span></button>
     </div>
 
     <section class="portal-banner">
@@ -464,50 +574,58 @@
       <div class="roster-select-wrapper">
         <label for="rosterDropdown">Athlete Profile:</label>
         <select id="rosterDropdown" class="roster-select" onchange="onAthleteChange(this.value)">
-          <optgroup label="Group A (D1 - 27 Videos)">
-            <option value="adrian">Adrian (Group A • 6/27 D1 • 22.2%)</option>
-            <option value="eli">Eli (Group A • 6/27 D1 • 22.2%)</option>
-            <option value="eli_o">Eli O (Group A • 0/27 D1)</option>
-            <option value="levi">Levi (Group A • 0/27 D1)</option>
-            <option value="ryan">Ryan (Group A • 0/27 D1)</option>
-            <option value="nolan">Nolan (Group A • 0/27 D1)</option>
-            <option value="zoe">Zoe (Group A • 0/27 D1)</option>
-            <option value="isaac">Isaac (Group A • 0/27 D1)</option>
-            <option value="leo">Leo (Group A • 0/27 D1)</option>
-            <option value="teddy">Teddy (Group A • 0/27 D1)</option>
-            <option value="gabby">Gabby (Group A • 0/27 D1)</option>
-            <option value="zibby">Zibby (Group A • 0/27 D1)</option>
-            <option value="james">James (Group A • 0/27 D1)</option>
-            <option value="salim">Salim (Group A • 0/27 D1)</option>
-            <option value="kit_kat">Kit Kat (Group A • 0/27 D1)</option>
-            <option value="schmuel">Schmuel (Group A • 0/27 D1)</option>
-            <option value="gabriel_coll">Gabriel Coll (Group A • 0/27 D1)</option>
+          <optgroup label="Dr. DEV Master Hub (All Groups)">
+            <option value="drdev">Dr. Dev Master (Grouped Athletes • All 138 Videos)</option>
           </optgroup>
-          <optgroup label="Group B (D2 - 45 Videos)">
-            <option value="oliver">Oliver (Group B • 3/45 D2 • 6.7%)</option>
-            <option value="phord">Phord (Group B • 0/45 D2)</option>
-            <option value="veer">Veer (Group B • 0/45 D2)</option>
-            <option value="devany">Devany (Group B • 0/45 D2)</option>
-            <option value="max">Max (Group B • 0/45 D2)</option>
-            <option value="clyde">Clyde (Group B • 0/45 D2)</option>
-            <option value="talia">Talia (Group B • 0/45 D2)</option>
-            <option value="eliana">Eliana (Group B • 0/45 D2)</option>
-            <option value="liana">Liana (Group B • 0/45 D2)</option>
-            <option value="anastella">Anastella (Group B • 0/45 D2)</option>
-            <option value="anthony">Anthony (Group B • 0/45 D2)</option>
-            <option value="ben">Ben (Group B • 0/45 D2)</option>
+          <optgroup label="Group A (D1 - 37 Videos)">
+            <option value="adrian">Adrian (Group A • 6/37 D1)</option>
+            <option value="eli">Eli (Group A • 6/37 D1)</option>
+            <option value="eli_o">Eli O (Group A • 0/37 D1)</option>
+            <option value="levi">Levi (Group A • 0/37 D1)</option>
+            <option value="ryan">Ryan (Group A • 0/37 D1)</option>
+            <option value="nolan">Nolan (Group A • 0/37 D1)</option>
+            <option value="zoe">Zoe (Group A • 0/37 D1)</option>
+            <option value="leo">Leo (Group A • 0/37 D1)</option>
+            <option value="teddy">Teddy (Group A • 0/37 D1)</option>
+            <option value="gabby">Gabby (Group A • 0/37 D1)</option>
+            <option value="zibby">Zibby (Group A • 0/37 D1)</option>
+            <option value="james">James (Group A • 0/37 D1)</option>
+            <option value="salim">Salim (Group A • 0/37 D1)</option>
+            <option value="kit_kat">Kit Kat (Group A • 0/37 D1)</option>
+            <option value="gabriel_coll">Gabriel Coll (Group A • 0/37 D1)</option>
           </optgroup>
-          <optgroup label="Group C (D3V - 38 Videos)">
-            <option value="will">Will (Group C • 38 D3V)</option>
-            <option value="beatrice">Beatrice (Group C • 38 D3V)</option>
-            <option value="mac">Mac (Group C • 38 D3V)</option>
-            <option value="jack">Jack (Group C • 38 D3V)</option>
+          <optgroup label="Group B (D2 - 53 Videos)">
+            <option value="oliver">Oliver (Group B • 3/53 D2)</option>
+            <option value="phord">Phord (Group B • 0/53 D2)</option>
+            <option value="veer">Veer (Group B • 0/53 D2)</option>
+            <option value="devany">Devany (Group B • 0/53 D2)</option>
+            <option value="max">Max (Group B • 0/53 D2)</option>
+            <option value="clyde">Clyde (Group B • 0/53 D2)</option>
+            <option value="talia">Talia (Group B • 0/53 D2)</option>
+            <option value="eliana">Eliana (Group B • 0/53 D2)</option>
+            <option value="liana">Liana (Group B • 0/53 D2)</option>
+            <option value="anastella">Anastella (Group B • 0/53 D2)</option>
+            <option value="isaac">Isaac (Group B • 0/53 D2)</option>
+            <option value="schmuel">Schmuel (Group B • 0/53 D2)</option>
+            <option value="anthony">Anthony (Group B • 0/53 D2)</option>
+            <option value="ben">Ben (Group B • 0/53 D2)</option>
           </optgroup>
-          <optgroup label="Group D (Full Program - 110 Videos)">
-            <option value="drdev">Dr. Dev Master (Group D • 110 Master)</option>
+          <optgroup label="Group C (D3V - 48 Videos)">
+            <option value="will">Will (Group C • 48 D3V)</option>
+            <option value="beatrice">Beatrice (Group C • 48 D3V)</option>
+            <option value="mac">Mac (Group C • 48 D3V)</option>
+            <option value="jack">Jack (Group C • 48 D3V)</option>
           </optgroup>
         </select>
       </div>
+    </section>
+
+    <section class="drdev-roster-panel" id="drdevRosterPanel">
+      <div class="drdev-panel-header">
+        <h3>Dr. DEV Grouped Athlete Roster (33 Athletes + Master)</h3>
+        <span>Click any athlete pill to inspect &amp; track their group-specific curriculum</span>
+      </div>
+      <div class="roster-groups-grid" id="drdevGroupsGrid"></div>
     </section>
 
     <div class="video-grid" id="videoGrid"></div>
@@ -515,155 +633,193 @@
 
   <script>
     const drDevVideos = [
-      { id: "MED-185", tier: "D2", group: "Group B", category: "Warmup", title: "Dynamic Flow and Lower Body Activation Protocol", duration: "2m 14s", url: "https://youtube.com/shorts/qKzH42E5YvQ" },
-      { id: "MED-186", tier: "D2", group: "Group B", category: "Handle", title: "Low Center Pound Control with Pocket Drifts", duration: "1m 45s", url: "https://youtube.com/shorts/3f5g1Hj7LmP" },
-      { id: "MED-187", tier: "D2", group: "Group B", category: "Body", title: "Deceleration Mechanics: Shin Angles into Stop Actions", duration: "3m 02s", url: "https://youtube.com/shorts/8kU1w2X9YzA" },
-      { id: "MED-188", tier: "D1", group: "Group A", category: "Finishing", title: "Veer Finish vs Rim Protector Contact Absorption", duration: "1m 15s", url: "https://youtube.com/shorts/7yT5rE4wQ2a" },
-      { id: "MED-189", tier: "D1", group: "Group A", category: "Shooting", title: "Off-Dribble Sweep and Sway Balance Calibration", duration: "2m 40s", url: "https://youtube.com/shorts/9pL2kM4nO5b" },
-      { id: "MED-190", tier: "D1", group: "Group A", category: "Footwork", title: "Drop Step to Inside Pivot Quick Release Drills", duration: "1m 30s", url: "https://youtube.com/shorts/4vC8xZ1mK6e" },
-      { id: "MED-191B", tier: "D1", group: "Group A", category: "Finishing", title: "Three-Step Beginner Layup (Big Step -> Quick Step -> Takeoff)", duration: "13s", url: "https://youtube.com/shorts/5bN3mK9vL1c" },
-      { id: "MED-192", tier: "D1", group: "Group A", category: "Handle", title: "Jab Right, Use 1 (Crossover) to Go Left", duration: "16s", url: "https://youtube.com/shorts/6cX8vB2nM3a" },
-      { id: "MED-193", tier: "D1", group: "Group A", category: "Body", title: "Single Leg Plant Force Absorption Routine", duration: "2m 20s", url: "https://youtube.com/shorts/7dY9wE3pQ4z" },
-      { id: "MED-194", tier: "D1", group: "Group A", category: "Shooting", title: "12pm Hops 3 Times, Shoot (Ground-Force Rhythm)", duration: "13s", url: "https://youtube.com/shorts/8eZ1rT4uI5x" },
-      { id: "MED-195", tier: "D1", group: "Group A", category: "Handle", title: "3pm Jab, 9pm Jab, 3pm Spin Go Right", duration: "16s", url: "https://youtube.com/shorts/9fA2yU5oP6w" },
-      { id: "MED-196", tier: "D1", group: "Group A", category: "IQ", title: "Two-Hand Chest Pass & Receiving Ready Stance", duration: "14s", url: "https://youtube.com/shorts/0gB3zV6pQ7v" },
-      { id: "MED-197", tier: "D1", group: "Group A", category: "Finishing", title: "Three-Step Reverse Layup (Both Hands)", duration: "10s", url: "https://youtube.com/shorts/1hC4aW7rS8u" },
-      { id: "MED-198", tier: "D1", group: "Group A", category: "Handle", title: "Stationary Anywhere Handle Circuit (3 -> 1 -> 2 -> 3)", duration: "12s", url: "https://youtube.com/shorts/2iD5bX8sT9t" },
-      { id: "MED-199", tier: "D1", group: "Group A", category: "Footwork", title: "Micro-Footwork: False Steps and First-Step Exploitation", duration: "2m 18s", url: "https://youtube.com/shorts/3jE6cY9tU0s" },
-      { id: "MED-200", tier: "D1", group: "Group A", category: "Defense", title: "Chest-Up Denial Stance on Off-Ball Cutter Paths", duration: "1m 50s", url: "https://youtube.com/shorts/4kF7dZ0uV1r" },
-      { id: "MED-201", tier: "D1", group: "Group A", category: "IQ", title: "Blindside Flare Screen Relocation Execution", duration: "3m 45s", url: "https://youtube.com/shorts/5lG8ea1vW2q" },
-      { id: "MED-202", tier: "D1", group: "Group A", category: "Shooting", title: "Contested Mid-Range Pull-Up Elevation Control", duration: "2m 30s", url: "https://youtube.com/shorts/6mH9fb2wX3p" },
-      { id: "MED-203", tier: "D1", group: "Group A", category: "Handle", title: "Continuous Shifty Between-the-Legs Separation", duration: "1m 40s", url: "https://youtube.com/shorts/7nI0gc3xY4o" },
-      { id: "MED-204", tier: "D1", group: "Group A", category: "Finishing", title: "Euro Step into High Scoop Over Length", duration: "1m 28s", url: "https://youtube.com/shorts/8oJ1hd4yZ5n" },
-      { id: "MED-205", tier: "D1", group: "Group A", category: "Warmup", title: "Neuromuscular Glute Activation Sequences", duration: "2m 50s", url: "https://youtube.com/shorts/9pK2ie5zO6m" },
-      { id: "MED-206", tier: "D1", group: "Group A", category: "Shooting", title: "Deep Range Dip Timing and Energy Chain Cohesion", duration: "2m 15s", url: "https://youtube.com/shorts/0qL3jf6aP7l" },
-      { id: "MED-207", tier: "D1", group: "Group A", category: "Body", title: "Plyometric Ankle Stiffness Drills for Rebound Pop", duration: "1m 58s", url: "https://youtube.com/shorts/1rM4kg7bQ8k" },
-      { id: "MED-208", tier: "D1", group: "Group A", category: "Defense", title: "Defensive Wall-Up at Restricted Circle Line", duration: "2m 02s", url: "https://youtube.com/shorts/2sN5lh8cR9j" },
-      { id: "MED-209", tier: "D1", group: "Group A", category: "Footwork", title: "Stunt-and-Recover Shuffle Conditioning", duration: "1m 42s", url: "https://youtube.com/shorts/3tO6mi9dS0i" },
-      { id: "MED-210", tier: "D1", group: "Group A", category: "IQ", title: "Spacing out of Double Teams: Outlet Delivery", duration: "3m 35s", url: "https://youtube.com/shorts/4uP7nj0eT1h" },
-      { id: "MED-211", tier: "D2", group: "Group B", category: "Finishing", title: "Reverse Mikan Under-the-Rim English Control", duration: "2m 10s", url: "https://youtube.com/shorts/5vQ8ok1fU2g" },
-      { id: "MED-212", tier: "D2", group: "Group B", category: "Handle", title: "Two-Ball Synchronized and Alternating Pound Grid", duration: "2m 45s", url: "https://youtube.com/shorts/6wR9pl2gV3f" },
-      { id: "MED-213", tier: "D2", group: "Group B", category: "Shooting", title: "One-Motion Corner Three Elevation Rhythm", duration: "2m 12s", url: "https://youtube.com/shorts/7xS0qm3hW4e" },
-      { id: "MED-214", tier: "D2", group: "Group B", category: "Body", title: "Lateral Band Walks and Hip Stabilizer Firing", duration: "3m 00s", url: "https://youtube.com/shorts/8yT1rn4iX5d" },
-      { id: "MED-215", tier: "D2", group: "Group B", category: "Footwork", title: "Jab Step to Step-Back Pivot Counter Actions", duration: "1m 55s", url: "https://youtube.com/shorts/9zU2so5jY6c" },
-      { id: "MED-216", tier: "D2", group: "Group B", category: "Defense", title: "Drop Stance Recovery Against Baseline Drives", duration: "2m 20s", url: "https://youtube.com/shorts/0aV3tp6kZ7b" },
-      { id: "MED-217", tier: "D2", group: "Group B", category: "Handle", title: "Hesitation Skip-Stop into Exploding Blow-By", duration: "1m 35s", url: "https://youtube.com/shorts/1bW4uq7lA8a" },
-      { id: "MED-218", tier: "D2", group: "Group B", category: "Finishing", title: "Floater Release Points over Help Defenders", duration: "2m 04s", url: "https://youtube.com/shorts/2cX5vr8mB9z" },
-      { id: "MED-219", tier: "D2", group: "Group B", category: "Shooting", title: "Free Throw Static Routine: Visual Alignment Point", duration: "1m 40s", url: "https://youtube.com/shorts/3dY6ws9nC0y" },
-      { id: "MED-220", tier: "D2", group: "Group B", category: "IQ", title: "Backdoor Cut Timing on Over-Aggressive Overplays", duration: "3m 15s", url: "https://youtube.com/shorts/4eZ7xt0oD1x" },
-      { id: "MED-221", tier: "D2", group: "Group B", category: "Body", title: "Eccentric Hamstring Control for Sprint Deceleration", duration: "2m 45s", url: "https://youtube.com/shorts/5fA8yu1pE2w" },
-      { id: "MED-222", tier: "D2", group: "Group B", category: "Footwork", title: "Closeout Breakdown: Choppy Steps to High Hand", duration: "1m 50s", url: "https://youtube.com/shorts/6gB9zv2qF3v" },
-      { id: "MED-223", tier: "D2", group: "Group B", category: "Handle", title: "Crossover Under Low Knee Height Constraints", duration: "1m 30s", url: "https://youtube.com/shorts/7hC0aw3rG4u" },
-      { id: "MED-224", tier: "D2", group: "Group B", category: "Shooting", title: "Transition Wing Pull-Up Foot Alignment", duration: "2m 25s", url: "https://youtube.com/shorts/8iD1bx4sH5t" },
-      { id: "MED-225", tier: "D2", group: "Group B", category: "Finishing", title: "Inside Hand Protected Finish at Left Block", duration: "1m 48s", url: "https://youtube.com/shorts/9jE2cy5tI6s" },
-      { id: "MED-226", tier: "D2", group: "Group B", category: "Defense", title: "Post Defense: Fronting Technique and Arm Bars", duration: "2m 40s", url: "https://youtube.com/shorts/0kF3dz6uJ7r" },
-      { id: "MED-227", tier: "D2", group: "Group B", category: "Body", title: "Rotational Core Slams for Kinetic Chain Power", duration: "2m 10s", url: "https://youtube.com/shorts/1lG4ea7vK8q" },
-      { id: "MED-228", tier: "D2", group: "Group B", category: "Warmup", title: "Hip Flexor Dynamic Lunge and Reach Sequence", duration: "2m 30s", url: "https://youtube.com/shorts/2mH5fb8wL9p" },
-      { id: "MED-229", tier: "D2", group: "Group B", category: "Handle", title: "V-Dribble into Retreat Drag and Counter Cross", duration: "1m 52s", url: "https://youtube.com/shorts/3nI6gc9xM0o" },
-      { id: "MED-230", tier: "D2", group: "Group B", category: "Shooting", title: "Drive and Kick Spot-Up Foot Prep Readiness", duration: "2m 08s", url: "https://youtube.com/shorts/4oJ7hd0yN1n" },
-      { id: "MED-231", tier: "D2", group: "Group B", category: "IQ", title: "DHO (Dribble Hand-Off) Angle of Approach Reads", duration: "3m 22s", url: "https://youtube.com/shorts/5pK8ie1zO2m" },
-      { id: "MED-232", tier: "D2", group: "Group B", category: "Footwork", title: "Stride Stop into Fadeaway Separation", duration: "2m 00s", url: "https://youtube.com/shorts/6qL9jf2aP3l" },
-      { id: "MED-233", tier: "D2", group: "Group B", category: "Defense", title: "Mirror Drill: Reactive Lateral Sprints", duration: "1m 45s", url: "https://youtube.com/shorts/7rM0kg3bQ4k" },
-      { id: "MED-234", tier: "D2", group: "Group B", category: "Finishing", title: "Up-and-Under Step-Through Footwork at Rim", duration: "1m 58s", url: "https://youtube.com/shorts/8sN1lh4cR5j" },
-      { id: "MED-235", tier: "D2", group: "Group B", category: "Body", title: "Single Leg Bound to Balance Landings", duration: "2m 15s", url: "https://youtube.com/shorts/9tO2mi5dS6i" },
-      { id: "MED-236", tier: "D2", group: "Group B", category: "Handle", title: "Behind-the-Back Wrap into Speed Dribble", duration: "1m 40s", url: "https://youtube.com/shorts/0uP3nj6eT7h" },
-      { id: "MED-237", tier: "D2", group: "Group B", category: "Shooting", title: "Arc Adjustment: Elbow Angle and Finger Release", duration: "2m 35s", url: "https://youtube.com/shorts/1vQ4ok7fU8g" },
-      { id: "MED-238", tier: "D2", group: "Group B", category: "Footwork", title: "Rip-Through Sweep Foot Speed Drills", duration: "1m 32s", url: "https://youtube.com/shorts/2wR5pl8gV9f" },
-      { id: "MED-239", tier: "D2", group: "Group B", category: "Defense", title: "Charge Taking Position and Core Bracing Mechanics", duration: "2m 05s", url: "https://youtube.com/shorts/3xS6qm9hW0e" },
-      { id: "MED-240", tier: "D2", group: "Group B", category: "IQ", title: "Fast Break Advantage Recognition: 3-on-2 & 2-on-1", duration: "3m 50s", url: "https://youtube.com/shorts/4yT7rn0iX1d" },
-      { id: "MED-241", tier: "D2", group: "Group B", category: "Body", title: "Tibialis Raises and Shin Splint Prevention Routine", duration: "2m 40s", url: "https://youtube.com/shorts/5zU8so1jY2c" },
-      { id: "MED-242", tier: "D2", group: "Group B", category: "Warmup", title: "Band-Resisted Hip Extension and Glute Activations", duration: "2m 20s", url: "https://youtube.com/shorts/6aV9tp2kZ3b" },
-      { id: "MED-243", tier: "D2", group: "Group B", category: "Handle", title: "Heavy Ball Control Pounds for Grip Strength", duration: "1m 55s", url: "https://youtube.com/shorts/7bW0uq3lA4a" },
-      { id: "MED-244", tier: "D2", group: "Group B", category: "Shooting", title: "Catch-and-Shoot Facing Off Baseline Inbounds", duration: "2m 14s", url: "https://youtube.com/shorts/8cX1vr4mB5z" },
-      { id: "MED-245", tier: "D2", group: "Group B", category: "Finishing", title: "Contested Layup Extension Off Glass Clamps", duration: "1m 50s", url: "https://youtube.com/shorts/9dY2ws5nC6y" },
-      { id: "MED-246", tier: "D2", group: "Group B", category: "Defense", title: "Defensive Box-Out Leverage and Forearm Contact", duration: "2m 18s", url: "https://youtube.com/shorts/0eZ3xt6oD7x" },
-      { id: "MED-247", tier: "D2", group: "Group B", category: "Footwork", title: "Quick Pivot Reverse Scrape off Post Feeds", duration: "1m 44s", url: "https://youtube.com/shorts/1fA4yu7pE8w" },
-      { id: "MED-248", tier: "D2", group: "Group B", category: "IQ", title: "High-Low Feeding Angles against Zone Defense", duration: "3m 10s", url: "https://youtube.com/shorts/2gB5zv8qF9v" },
-      { id: "MED-249", tier: "D2", group: "Group B", category: "Body", title: "Isometric Split Squat Holds for Knee Integrity", duration: "2m 55s", url: "https://youtube.com/shorts/3hC6aw9rG0u" },
-      { id: "MED-250", tier: "D2", group: "Group B", category: "Shooting", title: "Deep Range Balance off Weak Hand Dribble Stops", duration: "2m 22s", url: "https://youtube.com/shorts/4iD7bx0sH1t" },
-      { id: "MED-251", tier: "D2", group: "Group B", category: "Handle", title: "Double Cross with Shoulder Fakes and Shift", duration: "1m 35s", url: "https://youtube.com/shorts/5jE8cy1tI2s" },
-      { id: "MED-252", tier: "D2", group: "Group B", category: "Finishing", title: "Tear Drop Runner Floating Over Center Help", duration: "2m 02s", url: "https://youtube.com/shorts/6kF9dz2uJ3r" },
-      { id: "MED-253", tier: "D3V", group: "Group C", category: "Shooting", title: "Form Shooting Progression: One-Hand Form at Rim", duration: "3m 05s", url: "https://youtube.com/shorts/7lG0ea3vK4q" },
-      { id: "MED-254", tier: "D3V", group: "Group C", category: "Handle", title: "Stationary Ball Wraps: Head, Waist, and Legs", duration: "2m 15s", url: "https://youtube.com/shorts/8mH1fb4wL5p" },
-      { id: "MED-255", tier: "D3V", group: "Group C", category: "Footwork", title: "Triple Threat Stance and Ball Protection Holds", duration: "1m 45s", url: "https://youtube.com/shorts/9nI2gc5xM6o" },
-      { id: "MED-256", tier: "D3V", group: "Group C", category: "Warmup", title: "Static to Dynamic Warmup: Jog, High Knees, Buttkicks", duration: "3m 30s", url: "https://youtube.com/shorts/0oJ3hd6yN7n" },
-      { id: "MED-257", tier: "D3V", group: "Group C", category: "Finishing", title: "Basic Right & Left Hand Dominant Layups", duration: "2m 25s", url: "https://youtube.com/shorts/1pK4ie7zO8m" },
-      { id: "MED-258", tier: "D3V", group: "Group C", category: "Defense", title: "Defensive Stance Basics: Wide Base, Active Hands", duration: "2m 00s", url: "https://youtube.com/shorts/2qL5jf8aP9l" },
-      { id: "MED-259", tier: "D3V", group: "Group C", category: "Body", title: "Bodyweight Air Squats and Core Planks Routine", duration: "3m 15s", url: "https://youtube.com/shorts/3rM6kg9bQ0k" },
-      { id: "MED-260", tier: "D3V", group: "Group C", category: "IQ", title: "Floor Balance Basics: Five Out Spacing Overview", duration: "4m 00s", url: "https://youtube.com/shorts/4sN7lh0cR1j" },
-      { id: "MED-261", tier: "D3V", group: "Group C", category: "Shooting", title: "Catch-and-Shoot Alignment from Elbow Extensions", duration: "2m 18s", url: "https://youtube.com/shorts/5tO8mi1dS2i" },
-      { id: "MED-262", tier: "D3V", group: "Group C", category: "Handle", title: "Basic Crossover Stationary Pound Mechanics", duration: "1m 50s", url: "https://youtube.com/shorts/6uP9nj2eT3h" },
-      { id: "MED-263", tier: "D3V", group: "Group C", category: "Footwork", title: "Jump Stop Mechanics: Landing On Balance", duration: "1m 40s", url: "https://youtube.com/shorts/7vQ0ok3fU4g" },
-      { id: "MED-264", tier: "D3V", group: "Group C", category: "Defense", title: "Closing Out Without Jumping or Fouling", duration: "2m 05s", url: "https://youtube.com/shorts/8wR1pl4gV5f" },
-      { id: "MED-265", tier: "D3V", group: "Group C", category: "Finishing", title: "Two-Foot Power Layup in Heavy Paint Traffic", duration: "2m 12s", url: "https://youtube.com/shorts/9xS2qm5hW6e" },
-      { id: "MED-266", tier: "D3V", group: "Group C", category: "Shooting", title: "Set Point Consistency and Follow-Through Wrist Hold", duration: "2m 30s", url: "https://youtube.com/shorts/0yT3rn6iX7d" },
-      { id: "MED-267", tier: "D3V", group: "Group C", category: "Handle", title: "Cone Weave Control Dribbling with Right and Left", duration: "2m 10s", url: "https://youtube.com/shorts/1zU4so7jY8c" },
-      { id: "MED-268", tier: "D3V", group: "Group C", category: "Body", title: "Jumping & Landing Safely: Knee Alignment Drills", duration: "2m 45s", url: "https://youtube.com/shorts/2aV5tp8kZ9b" },
-      { id: "MED-269", tier: "D3V", group: "Group C", category: "IQ", title: "Give and Go Passing: Pass, Cut, and Finish", duration: "3m 12s", url: "https://youtube.com/shorts/3bW6uq9lA0a" },
-      { id: "MED-270", tier: "D3V", group: "Group C", category: "Footwork", title: "Forward and Reverse Pivot Stability Drills", duration: "1m 55s", url: "https://youtube.com/shorts/4cX7vr0mB1z" },
-      { id: "MED-271", tier: "D3V", group: "Group C", category: "Defense", title: "Help Side Defense Position: See Ball, See Man", duration: "2m 50s", url: "https://youtube.com/shorts/5dY8ws1nC2y" },
-      { id: "MED-272", tier: "D3V", group: "Group C", category: "Shooting", title: "Bank Shots from 45 Degrees: Aiming Points", duration: "2m 20s", url: "https://youtube.com/shorts/6eZ9xt2oD3x" },
-      { id: "MED-273", tier: "D3V", group: "Group C", category: "Warmup", title: "Jump Rope Conditioning: Double Foot and Alternating", duration: "3m 00s", url: "https://youtube.com/shorts/7fA0yu3pE4w" },
-      { id: "MED-274", tier: "D3V", group: "Group C", category: "Handle", title: "Retreat Dribble against Full Court Trap Pressure", duration: "1m 48s", url: "https://youtube.com/shorts/8gB1zv4qF5v" },
-      { id: "MED-275", tier: "D3V", group: "Group C", category: "Finishing", title: "Mikan Drill Fundamentals for Touch around Rim", duration: "2m 30s", url: "https://youtube.com/shorts/9hC2aw5rG6u" },
-      { id: "MED-276", tier: "D3V", group: "Group C", category: "Defense", title: "Defensive Sliding without Crossing Feet", duration: "2m 02s", url: "https://youtube.com/shorts/0iD3bx6sH7t" },
-      { id: "MED-277", tier: "D3V", group: "Group C", category: "Body", title: "Ankle Alphabet and Calf Raise Stability Protocol", duration: "2m 15s", url: "https://youtube.com/shorts/1jE4cy7tI8s" },
-      { id: "MED-278", tier: "D3V", group: "Group C", category: "IQ", title: "Setting and Using Down Screens with High Precision", duration: "3m 25s", url: "https://youtube.com/shorts/2kF5dz8uJ9r" },
-      { id: "MED-279", tier: "D3V", group: "Group C", category: "Footwork", title: "Drop Step Post Basics for Frontcourt Finishing", duration: "2m 05s", url: "https://youtube.com/shorts/3lG6ea9vK0q" },
-      { id: "MED-280", tier: "D3V", group: "Group C", category: "Shooting", title: "Free Throw Routine: Deep Breathing and Rhythm Steps", duration: "2m 00s", url: "https://youtube.com/shorts/4mH7fb0wL1p" },
-      { id: "MED-281", tier: "D3V", group: "Group C", category: "Handle", title: "Figure 8 Dribbling Mechanics Around Both Legs", duration: "1m 58s", url: "https://youtube.com/shorts/5nI8gc1xM2o" },
-      { id: "MED-282", tier: "D3V", group: "Group C", category: "Body", title: "Core Hollow Body Holds for Balance on Contact", duration: "2m 40s", url: "https://youtube.com/shorts/6oJ9hd2yN3n" },
-      { id: "MED-283", tier: "D3V", group: "Group C", category: "Finishing", title: "Left-Hand Baseline Runner Touch Progression", duration: "2m 14s", url: "https://youtube.com/shorts/7pK0ie3zO4m" },
-      { id: "MED-284", tier: "D3V", group: "Group C", category: "Defense", title: "Defensive Rebounding: Bump and Wedge Principles", duration: "2m 35s", url: "https://youtube.com/shorts/8qL1jf4aP5l" },
-      { id: "MED-285", tier: "D3V", group: "Group C", category: "IQ", title: "Fast Break Passing: Chest vs Bounce Passes", duration: "3m 00s", url: "https://youtube.com/shorts/9rM2kg5bQ6k" },
-      { id: "MED-286", tier: "D3V", group: "Group C", category: "Shooting", title: "Mid-Range Jump Shot off Catch-and-Square Pivot", duration: "2m 24s", url: "https://youtube.com/shorts/0sN3lh6cR7j" },
-      { id: "MED-287", tier: "D3V", group: "Group C", category: "Handle", title: "Pound Cross Stationary Dribble with Wide Base", duration: "1m 45s", url: "https://youtube.com/shorts/1tO4mi7dS8i" },
-      { id: "MED-288", tier: "D3V", group: "Group C", category: "Footwork", title: "V-Cut Separation Moves from Perimeter Wings", duration: "2m 10s", url: "https://youtube.com/shorts/2uP5nj8eT9h" },
-      { id: "MED-289", tier: "D3V", group: "Group C", category: "Warmup", title: "Dynamic Mobility: Arm Circles and Lateral Openers", duration: "2m 20s", url: "https://youtube.com/shorts/3vQ6ok9fU0g" },
-      { id: "MED-297", tier: "D1", group: "Group A", category: "Body", title: "Basketball Shooting Basics: Why the Elbow is Key to Your Shot", duration: "41s", url: "https://youtube.com/shorts/CY4fsAOoLj0" },
-      { id: "MED-298", tier: "D2", group: "Group B", category: "Body", title: "Where the Power Comes From", duration: "1m 46s", url: "https://youtube.com/shorts/SNTy8DEWvtA" },
-      { id: "MED-299", tier: "D3V", group: "Group C", category: "Body", title: "How to Shoot a Free Throw", duration: "1m 06s", url: "https://youtube.com/shorts/6uPNCCcv9A8" }
+      { id: "MED-185", tier: "D2", group: "Group B", category: "Warmup", platform: "YouTube", title: "Dynamic Flow and Lower Body Activation Protocol", duration: "2m 14s", url: "https://youtube.com/shorts/qKzH42E5YvQ" },
+      { id: "MED-186", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Low Center Pound Control with Pocket Drifts", duration: "1m 45s", url: "https://youtube.com/shorts/3f5g1Hj7LmP" },
+      { id: "MED-187", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Deceleration Mechanics: Shin Angles into Stop Actions", duration: "3m 02s", url: "https://youtube.com/shorts/8kU1w2X9YzA" },
+      { id: "MED-188", tier: "D1", group: "Group A", category: "Finishing", platform: "YouTube", title: "Veer Finish vs Rim Protector Contact Absorption", duration: "1m 15s", url: "https://youtube.com/shorts/7yT5rE4wQ2a" },
+      { id: "MED-189", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "Off-Dribble Sweep and Sway Balance Calibration", duration: "2m 40s", url: "https://youtube.com/shorts/9pL2kM4nO5b" },
+      { id: "MED-190", tier: "D1", group: "Group A", category: "Footwork", platform: "YouTube", title: "Drop Step to Inside Pivot Quick Release Drills", duration: "1m 30s", url: "https://youtube.com/shorts/4vC8xZ1mK6e" },
+      { id: "MED-191B", tier: "D1", group: "Group A", category: "Finishing", platform: "YouTube", title: "Three-Step Beginner Layup (Big Step -> Quick Step -> Takeoff)", duration: "13s", url: "https://youtube.com/shorts/5bN3mK9vL1c" },
+      { id: "MED-192", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Jab Right, Use 1 (Crossover) to Go Left", duration: "16s", url: "https://youtube.com/shorts/6cX8vB2nM3a" },
+      { id: "MED-193", tier: "D1", group: "Group A", category: "Body", platform: "YouTube", title: "Single Leg Plant Force Absorption Routine", duration: "2m 20s", url: "https://youtube.com/shorts/7dY9wE3pQ4z" },
+      { id: "MED-194", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "12pm Hops 3 Times, Shoot (Ground-Force Rhythm)", duration: "13s", url: "https://youtube.com/shorts/8eZ1rT4uI5x" },
+      { id: "MED-195", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "3pm Jab, 9pm Jab, 3pm Spin Go Right", duration: "16s", url: "https://youtube.com/shorts/9fA2yU5oP6w" },
+      { id: "MED-196", tier: "D1", group: "Group A", category: "IQ", platform: "YouTube", title: "Two-Hand Chest Pass & Receiving Ready Stance", duration: "14s", url: "https://youtube.com/shorts/0gB3zV6pQ7v" },
+      { id: "MED-197", tier: "D1", group: "Group A", category: "Finishing", platform: "YouTube", title: "Three-Step Reverse Layup (Both Hands)", duration: "10s", url: "https://youtube.com/shorts/1hC4aW7rS8u" },
+      { id: "MED-198", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Stationary Anywhere Handle Circuit (3 -> 1 -> 2 -> 3)", duration: "12s", url: "https://youtube.com/shorts/2iD5bX8sT9t" },
+      { id: "MED-199", tier: "D1", group: "Group A", category: "Footwork", platform: "YouTube", title: "Micro-Footwork: False Steps and First-Step Exploitation", duration: "2m 18s", url: "https://youtube.com/shorts/3jE6cY9tU0s" },
+      { id: "MED-200", tier: "D1", group: "Group A", category: "Defense", platform: "YouTube", title: "Chest-Up Denial Stance on Off-Ball Cutter Paths", duration: "1m 50s", url: "https://youtube.com/shorts/4kF7dZ0uV1r" },
+      { id: "MED-201", tier: "D1", group: "Group A", category: "IQ", platform: "YouTube", title: "Blindside Flare Screen Relocation Execution", duration: "3m 45s", url: "https://youtube.com/shorts/5lG8ea1vW2q" },
+      { id: "MED-202", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "Contested Mid-Range Pull-Up Elevation Control", duration: "2m 30s", url: "https://youtube.com/shorts/6mH9fb2wX3p" },
+      { id: "MED-203", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Continuous Shifty Between-the-Legs Separation", duration: "1m 40s", url: "https://youtube.com/shorts/7nI0gc3xY4o" },
+      { id: "MED-204", tier: "D1", group: "Group A", category: "Finishing", platform: "YouTube", title: "Euro Step into High Scoop Over Length", duration: "1m 28s", url: "https://youtube.com/shorts/8oJ1hd4yZ5n" },
+      { id: "MED-205", tier: "D1", group: "Group A", category: "Warmup", platform: "YouTube", title: "Neuromuscular Glute Activation Sequences", duration: "2m 50s", url: "https://youtube.com/shorts/9pK2ie5zO6m" },
+      { id: "MED-206", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "Deep Range Dip Timing and Energy Chain Cohesion", duration: "2m 15s", url: "https://youtube.com/shorts/0qL3jf6aP7l" },
+      { id: "MED-207", tier: "D1", group: "Group A", category: "Body", platform: "YouTube", title: "Plyometric Ankle Stiffness Drills for Rebound Pop", duration: "1m 58s", url: "https://youtube.com/shorts/1rM4kg7bQ8k" },
+      { id: "MED-208", tier: "D1", group: "Group A", category: "Defense", platform: "YouTube", title: "Defensive Wall-Up at Restricted Circle Line", duration: "2m 02s", url: "https://youtube.com/shorts/2sN5lh8cR9j" },
+      { id: "MED-209", tier: "D1", group: "Group A", category: "Footwork", platform: "YouTube", title: "Stunt-and-Recover Shuffle Conditioning", duration: "1m 42s", url: "https://youtube.com/shorts/3tO6mi9dS0i" },
+      { id: "MED-210", tier: "D1", group: "Group A", category: "IQ", platform: "YouTube", title: "Spacing out of Double Teams: Outlet Delivery", duration: "3m 35s", url: "https://youtube.com/shorts/4uP7nj0eT1h" },
+      { id: "MED-211", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Reverse Mikan Under-the-Rim English Control", duration: "2m 10s", url: "https://youtube.com/shorts/5vQ8ok1fU2g" },
+      { id: "MED-212", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Two-Ball Synchronized and Alternating Pound Grid", duration: "2m 45s", url: "https://youtube.com/shorts/6wR9pl2gV3f" },
+      { id: "MED-213", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "One-Motion Corner Three Elevation Rhythm", duration: "2m 12s", url: "https://youtube.com/shorts/7xS0qm3hW4e" },
+      { id: "MED-214", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Lateral Band Walks and Hip Stabilizer Firing", duration: "3m 00s", url: "https://youtube.com/shorts/8yT1rn4iX5d" },
+      { id: "MED-215", tier: "D2", group: "Group B", category: "Footwork", platform: "YouTube", title: "Jab Step to Step-Back Pivot Counter Actions", duration: "1m 55s", url: "https://youtube.com/shorts/9zU2so5jY6c" },
+      { id: "MED-216", tier: "D2", group: "Group B", category: "Defense", platform: "YouTube", title: "Drop Stance Recovery Against Baseline Drives", duration: "2m 20s", url: "https://youtube.com/shorts/0aV3tp6kZ7b" },
+      { id: "MED-217", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Hesitation Skip-Stop into Exploding Blow-By", duration: "1m 35s", url: "https://youtube.com/shorts/1bW4uq7lA8a" },
+      { id: "MED-218", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Floater Release Points over Help Defenders", duration: "2m 04s", url: "https://youtube.com/shorts/2cX5vr8mB9z" },
+      { id: "MED-219", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "Free Throw Static Routine: Visual Alignment Point", duration: "1m 40s", url: "https://youtube.com/shorts/3dY6ws9nC0y" },
+      { id: "MED-220", tier: "D2", group: "Group B", category: "IQ", platform: "YouTube", title: "Backdoor Cut Timing on Over-Aggressive Overplays", duration: "3m 15s", url: "https://youtube.com/shorts/4eZ7xt0oD1x" },
+      { id: "MED-221", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Eccentric Hamstring Control for Sprint Deceleration", duration: "2m 45s", url: "https://youtube.com/shorts/5fA8yu1pE2w" },
+      { id: "MED-222", tier: "D2", group: "Group B", category: "Footwork", platform: "YouTube", title: "Closeout Breakdown: Choppy Steps to High Hand", duration: "1m 50s", url: "https://youtube.com/shorts/6gB9zv2qF3v" },
+      { id: "MED-223", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Crossover Under Low Knee Height Constraints", duration: "1m 30s", url: "https://youtube.com/shorts/7hC0aw3rG4u" },
+      { id: "MED-224", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "Transition Wing Pull-Up Foot Alignment", duration: "2m 25s", url: "https://youtube.com/shorts/8iD1bx4sH5t" },
+      { id: "MED-225", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Inside Hand Protected Finish at Left Block", duration: "1m 48s", url: "https://youtube.com/shorts/9jE2cy5tI6s" },
+      { id: "MED-226", tier: "D2", group: "Group B", category: "Defense", platform: "YouTube", title: "Post Defense: Fronting Technique and Arm Bars", duration: "2m 40s", url: "https://youtube.com/shorts/0kF3dz6uJ7r" },
+      { id: "MED-227", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Rotational Core Slams for Kinetic Chain Power", duration: "2m 10s", url: "https://youtube.com/shorts/1lG4ea7vK8q" },
+      { id: "MED-228", tier: "D2", group: "Group B", category: "Warmup", platform: "YouTube", title: "Hip Flexor Dynamic Lunge and Reach Sequence", duration: "2m 30s", url: "https://youtube.com/shorts/2mH5fb8wL9p" },
+      { id: "MED-229", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "V-Dribble into Retreat Drag and Counter Cross", duration: "1m 52s", url: "https://youtube.com/shorts/3nI6gc9xM0o" },
+      { id: "MED-230", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "Drive and Kick Spot-Up Foot Prep Readiness", duration: "2m 08s", url: "https://youtube.com/shorts/4oJ7hd0yN1n" },
+      { id: "MED-231", tier: "D2", group: "Group B", category: "IQ", platform: "YouTube", title: "DHO (Dribble Hand-Off) Angle of Approach Reads", duration: "3m 22s", url: "https://youtube.com/shorts/5pK8ie1zO2m" },
+      { id: "MED-232", tier: "D2", group: "Group B", category: "Footwork", platform: "YouTube", title: "Stride Stop into Fadeaway Separation", duration: "2m 00s", url: "https://youtube.com/shorts/6qL9jf2aP3l" },
+      { id: "MED-233", tier: "D2", group: "Group B", category: "Defense", platform: "YouTube", title: "Mirror Drill: Reactive Lateral Sprints", duration: "1m 45s", url: "https://youtube.com/shorts/7rM0kg3bQ4k" },
+      { id: "MED-234", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Up-and-Under Step-Through Footwork at Rim", duration: "1m 58s", url: "https://youtube.com/shorts/8sN1lh4cR5j" },
+      { id: "MED-235", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Single Leg Bound to Balance Landings", duration: "2m 15s", url: "https://youtube.com/shorts/9tO2mi5dS6i" },
+      { id: "MED-236", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Behind-the-Back Wrap into Speed Dribble", duration: "1m 40s", url: "https://youtube.com/shorts/0uP3nj6eT7h" },
+      { id: "MED-237", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "Arc Adjustment: Elbow Angle and Finger Release", duration: "2m 35s", url: "https://youtube.com/shorts/1vQ4ok7fU8g" },
+      { id: "MED-238", tier: "D2", group: "Group B", category: "Footwork", platform: "YouTube", title: "Rip-Through Sweep Foot Speed Drills", duration: "1m 32s", url: "https://youtube.com/shorts/2wR5pl8gV9f" },
+      { id: "MED-239", tier: "D2", group: "Group B", category: "Defense", platform: "YouTube", title: "Charge Taking Position and Core Bracing Mechanics", duration: "2m 05s", url: "https://youtube.com/shorts/3xS6qm9hW0e" },
+      { id: "MED-240", tier: "D2", group: "Group B", category: "IQ", platform: "YouTube", title: "Fast Break Advantage Recognition: 3-on-2 & 2-on-1", duration: "3m 50s", url: "https://youtube.com/shorts/4yT7rn0iX1d" },
+      { id: "MED-241", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Tibialis Raises and Shin Splint Prevention Routine", duration: "2m 40s", url: "https://youtube.com/shorts/5zU8so1jY2c" },
+      { id: "MED-242", tier: "D2", group: "Group B", category: "Warmup", platform: "YouTube", title: "Band-Resisted Hip Extension and Glute Activations", duration: "2m 20s", url: "https://youtube.com/shorts/6aV9tp2kZ3b" },
+      { id: "MED-243", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Heavy Ball Control Pounds for Grip Strength", duration: "1m 55s", url: "https://youtube.com/shorts/7bW0uq3lA4a" },
+      { id: "MED-244", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "Catch-and-Shoot Facing Off Baseline Inbounds", duration: "2m 14s", url: "https://youtube.com/shorts/8cX1vr4mB5z" },
+      { id: "MED-245", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Contested Layup Extension Off Glass Clamps", duration: "1m 50s", url: "https://youtube.com/shorts/9dY2ws5nC6y" },
+      { id: "MED-246", tier: "D2", group: "Group B", category: "Defense", platform: "YouTube", title: "Defensive Box-Out Leverage and Forearm Contact", duration: "2m 18s", url: "https://youtube.com/shorts/0eZ3xt6oD7x" },
+      { id: "MED-247", tier: "D2", group: "Group B", category: "Footwork", platform: "YouTube", title: "Quick Pivot Reverse Scrape off Post Feeds", duration: "1m 44s", url: "https://youtube.com/shorts/1fA4yu7pE8w" },
+      { id: "MED-248", tier: "D2", group: "Group B", category: "IQ", platform: "YouTube", title: "High-Low Feeding Angles against Zone Defense", duration: "3m 10s", url: "https://youtube.com/shorts/2gB5zv8qF9v" },
+      { id: "MED-249", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Isometric Split Squat Holds for Knee Integrity", duration: "2m 55s", url: "https://youtube.com/shorts/3hC6aw9rG0u" },
+      { id: "MED-250", tier: "D2", group: "Group B", category: "Shooting", platform: "YouTube", title: "Deep Range Balance off Weak Hand Dribble Stops", duration: "2m 22s", url: "https://youtube.com/shorts/4iD7bx0sH1t" },
+      { id: "MED-251", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Double Cross with Shoulder Fakes and Shift", duration: "1m 35s", url: "https://youtube.com/shorts/5jE8cy1tI2s" },
+      { id: "MED-252", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Tear Drop Runner Floating Over Center Help", duration: "2m 02s", url: "https://youtube.com/shorts/6kF9dz2uJ3r" },
+      { id: "MED-253", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Form Shooting Progression: One-Hand Form at Rim", duration: "3m 05s", url: "https://youtube.com/shorts/7lG0ea3vK4q" },
+      { id: "MED-254", tier: "D3V", group: "Group C", category: "Handle", platform: "YouTube", title: "Stationary Ball Wraps: Head, Waist, and Legs", duration: "2m 15s", url: "https://youtube.com/shorts/8mH1fb4wL5p" },
+      { id: "MED-255", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Triple Threat Stance and Ball Protection Holds", duration: "1m 45s", url: "https://youtube.com/shorts/9nI2gc5xM6o" },
+      { id: "MED-256", tier: "D3V", group: "Group C", category: "Warmup", platform: "YouTube", title: "Static to Dynamic Warmup: Jog, High Knees, Buttkicks", duration: "3m 30s", url: "https://youtube.com/shorts/0oJ3hd6yN7n" },
+      { id: "MED-257", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Basic Right & Left Hand Dominant Layups", duration: "2m 25s", url: "https://youtube.com/shorts/1pK4ie7zO8m" },
+      { id: "MED-258", tier: "D3V", group: "Group C", category: "Defense", platform: "YouTube", title: "Defensive Stance Basics: Wide Base, Active Hands", duration: "2m 00s", url: "https://youtube.com/shorts/2qL5jf8aP9l" },
+      { id: "MED-259", tier: "D3V", group: "Group C", category: "Body", platform: "YouTube", title: "Bodyweight Air Squats and Core Planks Routine", duration: "3m 15s", url: "https://youtube.com/shorts/3rM6kg9bQ0k" },
+      { id: "MED-260", tier: "D3V", group: "Group C", category: "IQ", platform: "YouTube", title: "Floor Balance Basics: Five Out Spacing Overview", duration: "4m 00s", url: "https://youtube.com/shorts/4sN7lh0cR1j" },
+      { id: "MED-261", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Catch-and-Shoot Alignment from Elbow Extensions", duration: "2m 18s", url: "https://youtube.com/shorts/5tO8mi1dS2i" },
+      { id: "MED-262", tier: "D3V", group: "Group C", category: "Handle", platform: "YouTube", title: "Basic Crossover Stationary Pound Mechanics", duration: "1m 50s", url: "https://youtube.com/shorts/6uP9nj2eT3h" },
+      { id: "MED-263", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Jump Stop Mechanics: Landing On Balance", duration: "1m 40s", url: "https://youtube.com/shorts/7vQ0ok3fU4g" },
+      { id: "MED-264", tier: "D3V", group: "Group C", category: "Defense", platform: "YouTube", title: "Closing Out Without Jumping or Fouling", duration: "2m 05s", url: "https://youtube.com/shorts/8wR1pl4gV5f" },
+      { id: "MED-265", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Two-Foot Power Layup in Heavy Paint Traffic", duration: "2m 12s", url: "https://youtube.com/shorts/9xS2qm5hW6e" },
+      { id: "MED-266", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Set Point Consistency and Follow-Through Wrist Hold", duration: "2m 30s", url: "https://youtube.com/shorts/0yT3rn6iX7d" },
+      { id: "MED-267", tier: "D3V", group: "Group C", category: "Handle", platform: "YouTube", title: "Cone Weave Control Dribbling with Right and Left", duration: "2m 10s", url: "https://youtube.com/shorts/1zU4so7jY8c" },
+      { id: "MED-268", tier: "D3V", group: "Group C", category: "Body", platform: "YouTube", title: "Jumping & Landing Safely: Knee Alignment Drills", duration: "2m 45s", url: "https://youtube.com/shorts/2aV5tp8kZ9b" },
+      { id: "MED-269", tier: "D3V", group: "Group C", category: "IQ", platform: "YouTube", title: "Give and Go Passing: Pass, Cut, and Finish", duration: "3m 12s", url: "https://youtube.com/shorts/3bW6uq9lA0a" },
+      { id: "MED-270", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Forward and Reverse Pivot Stability Drills", duration: "1m 55s", url: "https://youtube.com/shorts/4cX7vr0mB1z" },
+      { id: "MED-271", tier: "D3V", group: "Group C", category: "Defense", platform: "YouTube", title: "Help Side Defense Position: See Ball, See Man", duration: "2m 50s", url: "https://youtube.com/shorts/5dY8ws1nC2y" },
+      { id: "MED-272", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Bank Shots from 45 Degrees: Aiming Points", duration: "2m 20s", url: "https://youtube.com/shorts/6eZ9xt2oD3x" },
+      { id: "MED-273", tier: "D3V", group: "Group C", category: "Warmup", platform: "YouTube", title: "Jump Rope Conditioning: Double Foot and Alternating", duration: "3m 00s", url: "https://youtube.com/shorts/7fA0yu3pE4w" },
+      { id: "MED-274", tier: "D3V", group: "Group C", category: "Handle", platform: "YouTube", title: "Retreat Dribble against Full Court Trap Pressure", duration: "1m 48s", url: "https://youtube.com/shorts/8gB1zv4qF5v" },
+      { id: "MED-275", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Mikan Drill Fundamentals for Touch around Rim", duration: "2m 30s", url: "https://youtube.com/shorts/9hC2aw5rG6u" },
+      { id: "MED-276", tier: "D3V", group: "Group C", category: "Defense", platform: "YouTube", title: "Defensive Sliding without Crossing Feet", duration: "2m 02s", url: "https://youtube.com/shorts/0iD3bx6sH7t" },
+      { id: "MED-277", tier: "D3V", group: "Group C", category: "Body", platform: "YouTube", title: "Ankle Alphabet and Calf Raise Stability Protocol", duration: "2m 15s", url: "https://youtube.com/shorts/1jE4cy7tI8s" },
+      { id: "MED-278", tier: "D3V", group: "Group C", category: "IQ", platform: "YouTube", title: "Setting and Using Down Screens with High Precision", duration: "3m 25s", url: "https://youtube.com/shorts/2kF5dz8uJ9r" },
+      { id: "MED-279", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Drop Step Post Basics for Frontcourt Finishing", duration: "2m 05s", url: "https://youtube.com/shorts/3lG6ea9vK0q" },
+      { id: "MED-280", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Free Throw Routine: Deep Breathing and Rhythm Steps", duration: "2m 00s", url: "https://youtube.com/shorts/4mH7fb0wL1p" },
+      { id: "MED-281", tier: "D3V", group: "Group C", category: "Handle", platform: "YouTube", title: "Figure 8 Dribbling Mechanics Around Both Legs", duration: "1m 58s", url: "https://youtube.com/shorts/5nI8gc1xM2o" },
+      { id: "MED-282", tier: "D3V", group: "Group C", category: "Body", platform: "YouTube", title: "Core Hollow Body Holds for Balance on Contact", duration: "2m 40s", url: "https://youtube.com/shorts/6oJ9hd2yN3n" },
+      { id: "MED-283", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Left-Hand Baseline Runner Touch Progression", duration: "2m 14s", url: "https://youtube.com/shorts/7pK0ie3zO4m" },
+      { id: "MED-284", tier: "D3V", group: "Group C", category: "Defense", platform: "YouTube", title: "Defensive Rebounding: Bump and Wedge Principles", duration: "2m 35s", url: "https://youtube.com/shorts/8qL1jf4aP5l" },
+      { id: "MED-285", tier: "D3V", group: "Group C", category: "IQ", platform: "YouTube", title: "Fast Break Passing: Chest vs Bounce Passes", duration: "3m 00s", url: "https://youtube.com/shorts/9rM2kg5bQ6k" },
+      { id: "MED-286", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Mid-Range Jump Shot off Catch-and-Square Pivot", duration: "2m 24s", url: "https://youtube.com/shorts/0sN3lh6cR7j" },
+      { id: "MED-287", tier: "D3V", group: "Group C", category: "Handle", platform: "YouTube", title: "Pound Cross Stationary Dribble with Wide Base", duration: "1m 45s", url: "https://youtube.com/shorts/1tO4mi7dS8i" },
+      { id: "MED-288", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "V-Cut Separation Moves from Perimeter Wings", duration: "2m 10s", url: "https://youtube.com/shorts/2uP5nj8eT9h" },
+      { id: "MED-289", tier: "D3V", group: "Group C", category: "Warmup", platform: "YouTube", title: "Dynamic Mobility: Arm Circles and Lateral Openers", duration: "2m 20s", url: "https://youtube.com/shorts/3vQ6ok9fU0g" },
+      { id: "MED-290", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Behind-Back Pullback, Jump Between-Legs & Spin Three", duration: "15s", url: "https://www.youtube.com/shorts/wlvkfvaVEdU" },
+      { id: "MED-297", tier: "D1", group: "Group A", category: "Body", platform: "YouTube", title: "Basketball Shooting Basics: Why the Elbow is Key to Your Shot", duration: "41s", url: "https://youtube.com/shorts/CY4fsAOoLj0" },
+      { id: "MED-298", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Where the Power Comes From", duration: "1m 46s", url: "https://youtube.com/shorts/SNTy8DEWvtA" },
+      { id: "MED-299", tier: "D3V", group: "Group C", category: "Body", platform: "YouTube", title: "How to Shoot a Free Throw", duration: "1m 06s", url: "https://youtube.com/shorts/6uPNCCcv9A8" },
+
+      // Newest YouTube Curriculum Videos (KaKaBasketball)
+      { id: "KB-01", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Lateral Behind-the-Back Dribble", duration: "Short", url: "https://www.youtube.com/shorts/lDCY5-Ng6Vw" },
+      { id: "KB-02", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Hesitation Drive (Pocket Dribble)", duration: "Short", url: "https://www.youtube.com/shorts/J-43AAYPoOQ" },
+      { id: "KB-03", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Derrick Rose No-Slowdown Crossover + Floater", duration: "Short", url: "https://www.youtube.com/shorts/YmecwKz-mWA" },
+      { id: "KB-04", tier: "D1", group: "Group A", category: "Footwork", platform: "YouTube", title: "No-Dribble Launch Step", duration: "Short", url: "https://www.youtube.com/shorts/Ei9KFJVCXGg" },
+      { id: "KB-05", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Triple-Threat Jab Steps & Spin", duration: "Short", url: "https://www.youtube.com/shorts/wvqNSQMYFmo" },
+      { id: "KB-06", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Fast-Break Layup & Floater", duration: "Short", url: "https://www.youtube.com/shorts/KNymUKNkVRQ" },
+      { id: "KB-07", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Giannis 3-Point Line Euro Step", duration: "Short", url: "https://www.youtube.com/shorts/lDqol8mpOoE" },
+      { id: "KB-08", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Jump-Step (Hop Step) Blow-By + Floater", duration: "Short", url: "https://www.youtube.com/shorts/Wxyuz_alro0" },
+      { id: "KB-09", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Kyrie Irving Same-Foot Pivot Spin", duration: "Short", url: "https://www.youtube.com/shorts/-Cb81NSMpB0" },
+      { id: "KB-10", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Shooting When Tightly Guarded", duration: "Short", url: "https://www.youtube.com/shorts/pYxeQe2-Bls" },
+      { id: "KB-11", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Kobe Bryant Up-and-Under (Soma Step)", duration: "Short", url: "https://www.youtube.com/shorts/NotwhAkckH0" },
+      { id: "KB-12", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "Deep Three-Point Shooting Mechanics", duration: "Short", url: "https://www.youtube.com/shorts/BqfXbvxP8GA" },
+
+      // Newest Instagram Reels (@ballbuddytv)
+      { id: "BB-01", tier: "D1", group: "Group A", category: "IQ", platform: "Instagram", title: "Chase Your Goal", duration: "Reel", url: "https://www.instagram.com/reel/Dg5l68uMwyF/" },
+      { id: "BB-02", tier: "D2", group: "Group B", category: "Shooting", platform: "Instagram", title: "Hesi Pull Up", duration: "Reel", url: "https://www.instagram.com/reel/Dg5FfpMs0Xw/" },
+      { id: "BB-03", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Ball Buddy 1-on-1 Dribble / Attack", duration: "Reel", url: "https://www.instagram.com/reel/Dg3hoD3MpJz/" },
+      { id: "BB-04", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Pound Jab / Cross Jab / BTL Jab / BTB Jab", duration: "Reel", url: "https://www.instagram.com/reel/Dg3OkbxsnZB/" },
+      { id: "BB-05", tier: "D3V", group: "Group C", category: "Finishing", platform: "Instagram", title: "BTL BTB + Hang Cross + Euro", duration: "Reel", url: "https://www.instagram.com/reel/Dg3LnQwMwEt/" },
+      { id: "BB-06", tier: "D2", group: "Group B", category: "Finishing", platform: "Instagram", title: "Blow By / Create Space / Protect the Ball / Finish Strong", duration: "Reel", url: "https://www.instagram.com/reel/Dg2E-HnMY8T/" },
+      { id: "BB-07", tier: "D2", group: "Group B", category: "Defense", platform: "Instagram", title: "1-on-1 Defender Footwork / Jab Read", duration: "Reel", url: "https://www.instagram.com/reel/Dg1-X36sxpS/" },
+      { id: "BB-08", tier: "D3V", group: "Group C", category: "Handle", platform: "Instagram", title: "BTL Retreat + Hesi + Push Cross", duration: "Reel", url: "https://www.instagram.com/reel/Dg1PilyM0rt/" },
+      { id: "BB-09", tier: "D1", group: "Group A", category: "IQ", platform: "Instagram", title: "Keep Showing Up", duration: "Reel", url: "https://www.instagram.com/reel/Dg1NfasMHxZ/" },
+      { id: "BB-10", tier: "D3V", group: "Group C", category: "Footwork", platform: "Instagram", title: "Pump-Step Through Right", duration: "Reel", url: "https://www.instagram.com/reel/Dg08IDwMZ59/" },
+      { id: "BB-11", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Master the Crossover", duration: "Reel", url: "https://www.instagram.com/reel/Dg0iQFts2P7/" },
+      { id: "BB-12", tier: "D3V", group: "Group C", category: "Footwork", platform: "Instagram", title: "The Dream Shake (Gather & Pump Fake)", duration: "Reel", url: "https://www.instagram.com/reel/DgzYYfWM1Ei/" },
+      { id: "BB-13", tier: "D3V", group: "Group C", category: "Handle", platform: "Instagram", title: "BTL Cross + Swivel Step Cross", duration: "Reel", url: "https://www.instagram.com/reel/DgzKaUzx9IU/" },
+      { id: "BB-14", tier: "D2", group: "Group B", category: "Footwork", platform: "Instagram", title: "Scissor Step Crossover", duration: "Reel", url: "https://www.instagram.com/reel/DgzAVwwxyVJ/" },
+      { id: "BB-15", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Control / Pace / Combo / Speed", duration: "Reel", url: "https://www.instagram.com/reel/DgwROaosJLP/" }
     ];
 
     const groupRosters = {
-      adrian: { id: "adrian", name: "Adrian", tier: "D1", badge: "Group A • 6/27 D1 (22.2% • 21 Pending)", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
-      eli: { id: "eli", name: "Eli", tier: "D1", badge: "Group A • 6/27 D1 (22.2% • 21 Pending)", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
-      eli_o: { id: "eli_o", name: "Eli O", tier: "D1", badge: "Group A • 0/27 D1 (0.0% • 27 Pending)", defaultCompleted: [] },
-      levi: { id: "levi", name: "Levi", tier: "D1", badge: "Group A • 0/27 D1 (0.0% • 27 Pending)", defaultCompleted: [] },
-      ryan: { id: "ryan", name: "Ryan", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      nolan: { id: "nolan", name: "Nolan", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      zoe: { id: "zoe", name: "Zoe", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      isaac: { id: "isaac", name: "Isaac", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      leo: { id: "leo", name: "Leo", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      teddy: { id: "teddy", name: "Teddy", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      gabby: { id: "gabby", name: "Gabby", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      zibby: { id: "zibby", name: "Zibby", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      james: { id: "james", name: "James", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      salim: { id: "salim", name: "Salim", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      kit_kat: { id: "kit_kat", name: "Kit Kat", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      schmuel: { id: "schmuel", name: "Schmuel", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      gabriel_coll: { id: "gabriel_coll", name: "Gabriel Coll", tier: "D1", badge: "Group A • 27 D1", defaultCompleted: [] },
-      oliver: { id: "oliver", name: "Oliver", tier: "D2", badge: "Group B • 3/45 D2 (6.7% • 42 Pending)", defaultCompleted: ["MED-185", "MED-186", "MED-187"] },
-      phord: { id: "phord", name: "Phord", tier: "D2", badge: "Group B • 0/45 D2 (0.0% • 45 Pending)", defaultCompleted: [] },
-      veer: { id: "veer", name: "Veer", tier: "D2", badge: "Group B • 0/45 D2 (0.0% • 45 Pending)", defaultCompleted: [] },
-      devany: { id: "devany", name: "Devany", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      max: { id: "max", name: "Max", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      clyde: { id: "clyde", name: "Clyde", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      talia: { id: "talia", name: "Talia", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      eliana: { id: "eliana", name: "Eliana", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      liana: { id: "liana", name: "Liana", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      anastella: { id: "anastella", name: "Anastella", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      anthony: { id: "anthony", name: "Anthony", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      ben: { id: "ben", name: "Ben", tier: "D2", badge: "Group B • 45 D2", defaultCompleted: [] },
-      will: { id: "will", name: "Will", tier: "D3V", badge: "Group C • 38 D3V", defaultCompleted: [] },
-      beatrice: { id: "beatrice", name: "Beatrice", tier: "D3V", badge: "Group C • 38 D3V", defaultCompleted: [] },
-      mac: { id: "mac", name: "Mac", tier: "D3V", badge: "Group C • 38 D3V", defaultCompleted: [] },
-      jack: { id: "jack", name: "Jack", tier: "D3V", badge: "Group C • 38 D3V", defaultCompleted: [] },
-      drdev: { id: "drdev", name: "Dr. Dev Master", tier: "GROUP_D", badge: "Group D • 110 Master", defaultCompleted: ["MED-185", "MED-186", "MED-187", "MED-188", "MED-297", "MED-298", "MED-299"] }
+      drdev: { id: "drdev", name: "Dr. Dev Master", group: "Group D", tier: "GROUP_D", badge: "Group D • All 138 Master", defaultCompleted: ["MED-185", "MED-186", "MED-187", "MED-188", "MED-297", "MED-298", "MED-299"] },
+
+      // Group A (D1 - 15 Athletes)
+      adrian: { id: "adrian", name: "Adrian", group: "Group A", tier: "D1", badge: "Group A • 6/37 D1", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
+      eli: { id: "eli", name: "Eli", group: "Group A", tier: "D1", badge: "Group A • 6/37 D1", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
+      eli_o: { id: "eli_o", name: "Eli O", group: "Group A", tier: "D1", badge: "Group A • 0/37 D1", defaultCompleted: [] },
+      levi: { id: "levi", name: "Levi", group: "Group A", tier: "D1", badge: "Group A • 0/37 D1", defaultCompleted: [] },
+      ryan: { id: "ryan", name: "Ryan", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      nolan: { id: "nolan", name: "Nolan", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      zoe: { id: "zoe", name: "Zoe", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      leo: { id: "leo", name: "Leo", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      teddy: { id: "teddy", name: "Teddy", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      gabby: { id: "gabby", name: "Gabby", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      zibby: { id: "zibby", name: "Zibby", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      james: { id: "james", name: "James", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      salim: { id: "salim", name: "Salim", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      kit_kat: { id: "kit_kat", name: "Kit Kat", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+      gabriel_coll: { id: "gabriel_coll", name: "Gabriel Coll", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+
+      // Group B (D2 - 14 Athletes)
+      oliver: { id: "oliver", name: "Oliver", group: "Group B", tier: "D2", badge: "Group B • 3/53 D2", defaultCompleted: ["MED-185", "MED-186", "MED-187"] },
+      phord: { id: "phord", name: "Phord", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
+      veer: { id: "veer", name: "Veer", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
+      devany: { id: "devany", name: "Devany", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      max: { id: "max", name: "Max", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      clyde: { id: "clyde", name: "Clyde", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      talia: { id: "talia", name: "Talia", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      eliana: { id: "eliana", name: "Eliana", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      liana: { id: "liana", name: "Liana", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      anastella: { id: "anastella", name: "Anastella", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      isaac: { id: "isaac", name: "Isaac", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      schmuel: { id: "schmuel", name: "Schmuel", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      anthony: { id: "anthony", name: "Anthony", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+      ben: { id: "ben", name: "Ben", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+
+      // Group C (D3V - 4 Athletes)
+      will: { id: "will", name: "Will", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
+      beatrice: { id: "beatrice", name: "Beatrice", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
+      mac: { id: "mac", name: "Mac", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
+      jack: { id: "jack", name: "Jack", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] }
     };
 
-    let activeFilter = "D1";
-    let activeAthleteId = "adrian";
+    let activeFilter = "GROUP_D";
+    let activeAthleteId = "drdev";
     let completedVideoIds = new Set();
 
     function initPortal() {
@@ -674,7 +830,35 @@
       document.getElementById("rosterDropdown").value = activeAthleteId;
       loadAthleteData(activeAthleteId);
       updateCounts();
-      switchFilter(groupRosters[activeAthleteId].tier || "D1");
+      renderDrDevGroups();
+      switchFilter(groupRosters[activeAthleteId].tier || "GROUP_D");
+    }
+
+    function renderDrDevGroups() {
+      const grid = document.getElementById("drdevGroupsGrid");
+      const athletes = Object.values(groupRosters).filter(a => a.id !== "drdev");
+      const groups = [
+        { key: "D1", css: "grp-a", title: "Group A • D1 Foundation", items: athletes.filter(a => a.tier === "D1") },
+        { key: "D2", css: "grp-b", title: "Group B • D2 Competitors", items: athletes.filter(a => a.tier === "D2") },
+        { key: "D3V", css: "grp-c", title: "Group C • D3V Game-Ready", items: athletes.filter(a => a.tier === "D3V") }
+      ];
+
+      grid.innerHTML = groups.map(g => `
+        <div class="roster-group-box ${g.css}">
+          <h4>
+            <span>${g.title}</span>
+            <span>${g.items.length} Athletes</span>
+          </h4>
+          <div class="athlete-pill-list">
+            ${g.items.map(a => `<button type="button" class="athlete-pill" onclick="selectGroupedAthlete('${a.id}')">${a.name}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectGroupedAthlete(athleteId) {
+      document.getElementById("rosterDropdown").value = athleteId;
+      onAthleteChange(athleteId);
     }
 
     function loadAthleteData(athleteId) {
@@ -708,30 +892,41 @@
     function switchFilter(tier) {
       activeFilter = tier;
       document.querySelectorAll(".tier-tab").forEach(tab => tab.classList.remove("active"));
-      
+
       const tabMap = { 'ALL': 0, 'D1': 1, 'D2': 2, 'D3V': 3, 'GROUP_D': 4 };
       if (tabMap[tier] !== undefined) {
         document.querySelectorAll(".tier-tab")[tabMap[tier]].classList.add("active");
       }
 
+      const panelEl = document.getElementById("drdevRosterPanel");
+      if (tier === 'GROUP_D' || activeAthleteId === 'drdev') {
+        panelEl.classList.add("visible");
+      } else {
+        panelEl.classList.remove("visible");
+      }
+
       const titleEl = document.getElementById("view-title");
       const descEl = document.getElementById("view-desc");
+      const d1Count = drDevVideos.filter(v => v.tier === 'D1').length;
+      const d2Count = drDevVideos.filter(v => v.tier === 'D2').length;
+      const d3vCount = drDevVideos.filter(v => v.tier === 'D3V').length;
+      const total = drDevVideos.length;
 
       if (tier === 'ALL') {
-        titleEl.textContent = "Full Program Curriculum (110 Total Drills)";
+        titleEl.textContent = `Full Program Curriculum (${total} Total YouTube & Instagram Drills)`;
         descEl.textContent = "Access high-precision mechanics drills, physical regimes, and IQ breakdowns across all development tiers.";
       } else if (tier === 'D1') {
-        titleEl.textContent = "Group A (D1): Foundational Development (27 Drills)";
+        titleEl.textContent = `Group A (D1): Foundational Development (${d1Count} Drills)`;
         descEl.textContent = "Foundational footwork, ball handling, passing, finishing, and shooting mechanics required for Group B promotion.";
       } else if (tier === 'D2') {
-        titleEl.textContent = "Group B (D2): Competitive Progression (45 Drills)";
+        titleEl.textContent = `Group B (D2): Competitive Progression (${d2Count} Drills)`;
         descEl.textContent = "Competitive skill acceleration, separation moves, deceleration integrity, and mid-range precision.";
       } else if (tier === 'D3V') {
-        titleEl.textContent = "Group C (D3V): Game-Ready Mastery (38 Drills)";
+        titleEl.textContent = `Group C (D3V): Game-Ready Mastery (${d3vCount} Drills)`;
         descEl.textContent = "Advanced game-speed execution, spatial awareness, and situational decision-making.";
       } else if (tier === 'GROUP_D') {
-        titleEl.textContent = "Group D: Complete Tier Master (110 Videos)";
-        descEl.textContent = "Consolidated tracking view containing all 110 modules across Groups A, B, and C.";
+        titleEl.textContent = `Dr. DEV Master Hub: Grouped Athletes & Complete Curriculum (${total} Videos)`;
+        descEl.textContent = "All athletes organized by Group A (D1), Group B (D2), and Group C (D3V) alongside the full YouTube & Instagram curriculum.";
       }
 
       renderGrid();
@@ -759,6 +954,7 @@
       document.getElementById("badge-d1").textContent = d1Count;
       document.getElementById("badge-d2").textContent = d2Count;
       document.getElementById("badge-d3v").textContent = d3vCount;
+      document.getElementById("badge-group-d").textContent = total;
     }
 
     function updateStats() {
@@ -783,6 +979,7 @@
 
       filtered.forEach(item => {
         const isDone = completedVideoIds.has(item.id);
+        const isIG = item.platform === "Instagram";
         const card = document.createElement("div");
         card.className = `video-card ${isDone ? 'status-done' : 'status-todo'}`;
 
@@ -797,12 +994,13 @@
               <span class="meta-tag tag-tier">${item.tier}</span>
               <span class="meta-tag tag-group">${item.group}</span>
               <span class="meta-tag tag-cat">${item.category}</span>
+              <span class="meta-tag ${isIG ? 'tag-ig' : 'tag-cat'}">${item.platform || 'YouTube'}</span>
             </div>
           </div>
           <div class="card-actions">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="watch-btn">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="watch-btn ${isIG ? 'ig-btn' : ''}">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              Watch Video
+              ${isIG ? 'Watch Reel' : 'Watch Video'}
             </a>
             <label class="completion-toggle">
               <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCompletion('${item.id}')">
@@ -819,4 +1017,3 @@
   </script>
 </body>
 </html>
-
