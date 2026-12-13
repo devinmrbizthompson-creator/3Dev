@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,523 +30,523 @@
       --transition-fast: 0.2s ease;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
-      padding-bottom: 60px;
-      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
-      background-attachment: fixed;
-    }
-
-    header {
-      background: linear-gradient(180deg, rgba(10, 14, 23, 0.98) 0%, rgba(10, 14, 23, 0.85) 100%);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 1.25rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-    }
-
-    .header-inner {
-      max-width: 1300px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, #d4af37 0%, #aa8010 100%);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.25rem;
-      color: #000;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-    }
-
-    .brand-title h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .brand-title span {
-      color: var(--accent-gold);
-    }
-
-    .brand-subtitle {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .stat-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .stat-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent-gold-light);
-    }
-
-    main {
-      max-width: 1300px;
-      margin: 1.75rem auto;
-      padding: 0 1.5rem;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.85rem;
-    }
-
-    .tier-tabs, .platform-tabs {
-      display: flex;
-      gap: 0.65rem;
-      overflow-x: auto;
-    }
-
-    .tier-tab, .platform-tab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 0.6rem 1.1rem;
-      border-radius: var(--radius-md);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all var(--transition-fast);
-      white-space: nowrap;
-    }
-
-    .tier-tab:hover, .platform-tab:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-    }
-
-    .tier-tab.active {
-      background: var(--accent-gold);
-      color: #000;
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-    }
-
-    .platform-tab.active {
-      background: var(--accent-blue);
-      color: #000;
-      border-color: var(--accent-blue);
-    }
-
-    .platform-tab.ig-tab.active {
-      background: var(--accent-ig);
-      color: #fff;
-      border-color: var(--accent-ig);
-    }
-
-    .tier-tab .badge {
-      background: rgba(0, 0, 0, 0.2);
-      padding: 0.15rem 0.45rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-    }
-
-    .tier-tab.active .badge {
-      background: rgba(0, 0, 0, 0.3);
-      color: #fff;
-    }
-
-    .portal-banner {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(18, 26, 43, 0.6) 100%);
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .banner-text h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
-      color: #fff;
-    }
-
-    .banner-text p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 650px;
-    }
-
-    .roster-select-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 0.5rem 0.85rem;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .roster-select-wrapper label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-gold);
-      white-space: nowrap;
-    }
-
-    .roster-select {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      font-family: inherit;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .roster-select option, .roster-select optgroup {
-      background-color: #121a2b;
-      color: #fff;
-    }
-
-    .drdev-roster-panel {
-      display: none;
-      margin-bottom: 2rem;
-      background: rgba(18, 26, 43, 0.92);
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .drdev-roster-panel.visible {
-      display: block;
-    }
-
-    .drdev-panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .drdev-panel-header h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent-gold-light);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .drdev-panel-header span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .roster-groups-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.15rem;
-    }
-
-    .roster-group-box {
-      background: rgba(10, 14, 23, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1rem;
-    }
-
-    .roster-group-box h4 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .roster-group-box.grp-a h4 { color: #38bdf8; }
-    .roster-group-box.grp-b h4 { color: #d4af37; }
-    .roster-group-box.grp-c h4 { color: #34d399; }
-
-    .athlete-pill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .athlete-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
-      padding: 0.35rem 0.65rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .athlete-pill:hover {
-      background: var(--accent-gold);
-      color: #000;
-      border-color: var(--accent-gold);
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .video-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-      position: relative;
-    }
-
-    .video-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.3);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .video-card.status-done {
-      border-left: 4px solid var(--status-completed);
-    }
-
-    .video-card.status-todo {
-      border-left: 4px solid var(--status-pending);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.75rem;
-    }
-
-    .video-id-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 0.2rem 0.5rem;
-      border-radius: var(--radius-sm);
-      color: var(--accent-blue);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
-
-    .duration-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.2);
-      padding: 0.2rem 0.45rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .video-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.35;
-      margin-bottom: 0.75rem;
-      min-height: 2.7rem;
-    }
-
-    .card-metadata {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .meta-tag {
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 0.15rem 0.45rem;
-      border-radius: var(--radius-sm);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .tag-tier {
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--accent-gold-light);
-    }
-
-    .tag-group {
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-    }
-
-    .tag-cat {
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-    }
-
-    .tag-ig {
-      background: rgba(225, 48, 108, 0.18);
-      color: #ff7aa8;
-      border: 1px solid rgba(225, 48, 108, 0.35);
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      gap: 0.75rem;
-    }
-
-    .watch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.45rem 0.85rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: background var(--transition-fast);
-    }
-
-    .watch-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .watch-btn.ig-btn {
-      background: rgba(225, 48, 108, 0.2);
-      border: 1px solid rgba(225, 48, 108, 0.35);
-    }
-
-    .watch-btn.ig-btn:hover {
-      background: rgba(225, 48, 108, 0.35);
-    }
-
-    .completion-toggle {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      user-select: none;
-    }
-
-    .completion-toggle input {
-      accent-color: var(--status-completed);
-      cursor: pointer;
-      width: 16px;
-      height: 16px;
-    }
-
-    @media (max-width: 768px) {
-      .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .portal-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .roster-select-wrapper {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .video-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  padding-bottom: 60px;
+  background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+header {
+  background: linear-gradient(180deg, rgba(10, 14, 23, 0.98) 0%, rgba(10, 14, 23, 0.85) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.25rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #d4af37 0%, #aa8010 100%);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: #000;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.brand-title h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.brand-title span {
+  color: var(--accent-gold);
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-gold-light);
+}
+
+main {
+  max-width: 1300px;
+  margin: 1.75rem auto;
+  padding: 0 1.5rem;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.85rem;
+}
+
+.tier-tabs, .platform-tabs {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+}
+
+.tier-tab, .platform-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.tier-tab:hover, .platform-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+}
+
+.tier-tab.active {
+  background: var(--accent-gold);
+  color: #000;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
+
+.platform-tab.active {
+  background: var(--accent-blue);
+  color: #000;
+  border-color: var(--accent-blue);
+}
+
+.platform-tab.ig-tab.active {
+  background: var(--accent-ig);
+  color: #fff;
+  border-color: var(--accent-ig);
+}
+
+.tier-tab .badge {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.tier-tab.active .badge {
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.portal-banner {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(18, 26, 43, 0.6) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.banner-text h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+  color: #fff;
+}
+
+.banner-text p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 650px;
+}
+
+.roster-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.roster-select-wrapper label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+  white-space: nowrap;
+}
+
+.roster-select {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.roster-select option, .roster-select optgroup {
+  background-color: #121a2b;
+  color: #fff;
+}
+
+.drdev-roster-panel {
+  display: none;
+  margin-bottom: 2rem;
+  background: rgba(18, 26, 43, 0.92);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.drdev-roster-panel.visible {
+  display: block;
+}
+
+.drdev-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drdev-panel-header h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent-gold-light);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.drdev-panel-header span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.roster-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.15rem;
+}
+
+.roster-group-box {
+  background: rgba(10, 14, 23, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.roster-group-box h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.roster-group-box.grp-a h4 { color: #38bdf8; }
+.roster-group-box.grp-b h4 { color: #d4af37; }
+.roster-group-box.grp-c h4 { color: #34d399; }
+
+.athlete-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.athlete-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.athlete-pill:hover {
+  background: var(--accent-gold);
+  color: #000;
+  border-color: var(--accent-gold);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.35rem;
+}
+
+.video-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.video-card.status-done {
+  border-left: 4px solid var(--status-completed);
+}
+
+.video-card.status-todo {
+  border-left: 4px solid var(--status-pending);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.video-id-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--accent-blue);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.duration-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.video-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  min-height: 2.7rem;
+}
+
+.card-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.meta-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tag-tier {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--accent-gold-light);
+}
+
+.tag-group {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.tag-cat {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+
+.tag-ig {
+  background: rgba(225, 48, 108, 0.18);
+  color: #ff7aa8;
+  border: 1px solid rgba(225, 48, 108, 0.35);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 0.75rem;
+}
+
+.watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background var(--transition-fast);
+}
+
+.watch-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.watch-btn.ig-btn {
+  background: rgba(225, 48, 108, 0.2);
+  border: 1px solid rgba(225, 48, 108, 0.35);
+}
+
+.watch-btn.ig-btn:hover {
+  background: rgba(225, 48, 108, 0.35);
+}
+
+.completion-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.completion-toggle input {
+  accent-color: var(--status-completed);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .portal-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .roster-select-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .video-grid {
+    grid-template-columns: 1fr
+;
+}
+}
 </head>
 <body>
   <header>
@@ -574,9 +573,7 @@
         </div>
       </div>
     </div>
-  </header>
-
-  <main>
+  </header>  <main>
     <div class="controls-row">
       <div class="tier-tabs">
         <button class="tier-tab active" onclick="switchFilter('ALL')">All Tiers <span class="badge" id="badge-all">138</span></button>
@@ -592,73 +589,72 @@
       </div>
     </div>
 
-    <section class="portal-banner">
-      <div class="banner-text">
-        <h2 id="view-title">Training Curriculum Master List</h2>
-        <p id="view-desc">Access high-precision mechanics drills, physical development regimes, and IQ breakdowns across YouTube and Instagram. Tracking active development for coaches, athletes, and evaluators.</p>
-      </div>
-      <div class="roster-select-wrapper">
-        <label for="rosterDropdown">Athlete Profile:</label>
-        <select id="rosterDropdown" class="roster-select" onchange="onAthleteChange(this.value)">
-          <optgroup label="Dr. DEV Master Hub (All Groups)">
-            <option value="drdev">Dr. Dev Master (Grouped Athletes • All 138 Videos)</option>
-          </optgroup>
-          <optgroup label="Group A (D1 - 37 Videos)">
-            <option value="adrian">Adrian (Group A • 6/37 D1)</option>
-            <option value="eli">Eli (Group A • 6/37 D1)</option>
-            <option value="eli_o">Eli O (Group A • 0/37 D1)</option>
-            <option value="levi">Levi (Group A • 0/37 D1)</option>
-            <option value="ryan">Ryan (Group A • 0/37 D1)</option>
-            <option value="nolan">Nolan (Group A • 0/37 D1)</option>
-            <option value="zoe">Zoe (Group A • 0/37 D1)</option>
-            <option value="leo">Leo (Group A • 0/37 D1)</option>
-            <option value="teddy">Teddy (Group A • 0/37 D1)</option>
-            <option value="gabby">Gabby (Group A • 0/37 D1)</option>
-            <option value="zibby">Zibby (Group A • 0/37 D1)</option>
-            <option value="james">James (Group A • 0/37 D1)</option>
-            <option value="salim">Salim (Group A • 0/37 D1)</option>
-            <option value="kit_kat">Kit Kat (Group A • 0/37 D1)</option>
-            <option value="gabriel_coll">Gabriel Coll (Group A • 0/37 D1)</option>
-          </optgroup>
-          <optgroup label="Group B (D2 - 53 Videos)">
-            <option value="oliver">Oliver (Group B • 3/53 D2)</option>
-            <option value="phord">Phord (Group B • 0/53 D2)</option>
-            <option value="veer">Veer (Group B • 0/53 D2)</option>
-            <option value="ben">Ben (Group B • 0/53 D2)</option>
-            <option value="marc">Marc (Group B • 0/53 D2)</option>
-            <option value="devany">Devany (Group B • 0/53 D2)</option>
-            <option value="max">Max (Group B • 0/53 D2)</option>
-            <option value="clyde">Clyde (Group B • 0/53 D2)</option>
-            <option value="talia">Talia (Group B • 0/53 D2)</option>
-            <option value="eliana">Eliana (Group B • 0/53 D2)</option>
-            <option value="liana">Liana (Group B • 0/53 D2)</option>
-            <option value="anastella">Anastella (Group B • 0/53 D2)</option>
-            <option value="isaac">Isaac (Group B • 0/53 D2)</option>
-            <option value="schmuel">Schmuel (Group B • 0/53 D2)</option>
-            <option value="anthony">Anthony (Group B • 0/53 D2)</option>
-          </optgroup>
-          <optgroup label="Group C (D3V - 48 Videos)">
-            <option value="will">Will (Group C • 48 D3V)</option>
-            <option value="beatrice">Beatrice (Group C • 48 D3V)</option>
-            <option value="mac">Mac (Group C • 48 D3V)</option>
-            <option value="jack">Jack (Group C • 48 D3V)</option>
-          </optgroup>
-        </select>
-      </div>
-    </section>
+<section class="portal-banner">
+  <div class="banner-text">
+    <h2 id="view-title">Training Curriculum Master List</h2>
+    <p id="view-desc">Access high-precision mechanics drills, physical development regimes, and IQ breakdowns across YouTube and Instagram. Tracking active development for coaches, athletes, and evaluators.</p>
+  </div>
+  <div class="roster-select-wrapper">
+    <label for="rosterDropdown">Athlete Profile:</label>
+    <select id="rosterDropdown" class="roster-select" onchange="onAthleteChange(this.value)">
+      <optgroup label="Dr. DEV Master Hub (All Groups)">
+        <option value="drdev">Dr. Dev Master (Grouped Athletes • All 138 Videos)</option>
+      </optgroup>
+      <optgroup label="Group A (D1 - 37 Videos)">
+        <option value="adrian">Adrian (Group A • 6/37 D1)</option>
+        <option value="eli">Eli (Group A • 6/37 D1)</option>
+        <option value="eli_o">Eli O (Group A • 0/37 D1)</option>
+        <option value="levi">Levi (Group A • 0/37 D1)</option>
+        <option value="ryan">Ryan (Group A • 0/37 D1)</option>
+        <option value="nolan">Nolan (Group A • 0/37 D1)</option>
+        <option value="zoe">Zoe (Group A • 0/37 D1)</option>
+        <option value="leo">Leo (Group A • 0/37 D1)</option>
+        <option value="teddy">Teddy (Group A • 0/37 D1)</option>
+        <option value="gabby">Gabby (Group A • 0/37 D1)</option>
+        <option value="zibby">Zibby (Group A • 0/37 D1)</option>
+        <option value="james">James (Group A • 0/37 D1)</option>
+        <option value="salim">Salim (Group A • 0/37 D1)</option>
+        <option value="kit_kat">Kit Kat (Group A • 0/37 D1)</option>
+        <option value="gabriel_coll">Gabriel Coll (Group A • 0/37 D1)</option>
+      </optgroup>
+      <optgroup label="Group B (D2 - 53 Videos)">
+        <option value="oliver">Oliver (Group B • 3/53 D2)</option>
+        <option value="phord">Phord (Group B • 0/53 D2)</option>
+        <option value="veer">Veer (Group B • 0/53 D2)</option>
+        <option value="ben">Ben (Group B • 0/53 D2)</option>
+        <option value="marc">Marc (Group B • 0/53 D2)</option>
+        <option value="devany">Devany (Group B • 0/53 D2)</option>
+        <option value="max">Max (Group B • 0/53 D2)</option>
+        <option value="clyde">Clyde (Group B • 0/53 D2)</option>
+        <option value="talia">Talia (Group B • 0/53 D2)</option>
+        <option value="eliana">Eliana (Group B • 0/53 D2)</option>
+        <option value="liana">Liana (Group B • 0/53 D2)</option>
+        <option value="anastella">Anastella (Group B • 0/53 D2)</option>
+        <option value="isaac">Isaac (Group B • 0/53 D2)</option>
+        <option value="schmuel">Schmuel (Group B • 0/53 D2)</option>
+        <option value="anthony">Anthony (Group B • 0/53 D2)</option>
+      </optgroup>
+      <optgroup label="Group C (D3V - 48 Videos)">
+        <option value="will">Will (Group C • 48 D3V)</option>
+        <option value="beatrice">Beatrice (Group C • 48 D3V)</option>
+        <option value="mac">Mac (Group C • 48 D3V)</option>
+        <option value="jack">Jack (Group C • 48 D3V)</option>
+      </optgroup>
+    </select>
+  </div>
+</section>
 
-    <section class="drdev-roster-panel" id="drdevRosterPanel">
-      <div class="drdev-panel-header">
-        <h3>Dr. DEV Grouped Athlete Roster (34 Athletes + Master)</h3>
-        <span>Click any athlete pill to inspect &amp; track their group-specific curriculum</span>
-      </div>
-      <div class="roster-groups-grid" id="drdevGroupsGrid"></div>
-    </section>
+<section class="drdev-roster-panel" id="drdevRosterPanel">
+  <div class="drdev-panel-header">
+    <h3>Dr. DEV Grouped Athlete Roster (34 Athletes + Master)</h3>
+    <span>Click any athlete pill to inspect &amp; track their group-specific curriculum</span>
+  </div>
+  <div class="roster-groups-grid" id="drdevGroupsGrid"></div>
+</section>
 
-    <div class="video-grid" id="videoGrid"></div>
-  </main>
+<div class="video-grid" id="videoGrid"></div>
 
-  <script>
+  </main>  <script>
     const drDevVideos = [
       { id: "MED-185", tier: "D2", group: "Group B", category: "Warmup", platform: "YouTube", title: "Dynamic Flow and Lower Body Activation Protocol", duration: "2m 14s", url: "https://youtube.com/shorts/qKzH42E5YvQ" },
       { id: "MED-186", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Low Center Pound Control with Pocket Drifts", duration: "1m 45s", url: "https://youtube.com/shorts/3f5g1Hj7LmP" },
@@ -770,294 +766,291 @@
       { id: "MED-298", tier: "D2", group: "Group B", category: "Body", platform: "YouTube", title: "Where the Power Comes From", duration: "1m 46s", url: "https://youtube.com/shorts/SNTy8DEWvtA" },
       { id: "MED-299", tier: "D3V", group: "Group C", category: "Body", platform: "YouTube", title: "How to Shoot a Free Throw", duration: "1m 06s", url: "https://youtube.com/shorts/6uPNCCcv9A8" },
 
-      // KaKaBasketball YouTube Shorts
       { id: "KB-01", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Lateral Behind-the-Back Dribble", duration: "Short", url: "https://www.youtube.com/shorts/lDCY5-Ng6Vw" },
-      { id: "KB-02", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Hesitation Drive (Pocket Dribble)", duration: "Short", url: "https://www.youtube.com/shorts/J-43AAYPoOQ" },
-      { id: "KB-03", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Derrick Rose No-Slowdown Crossover + Floater", duration: "Short", url: "https://www.youtube.com/shorts/YmecwKz-mWA" },
-      { id: "KB-04", tier: "D1", group: "Group A", category: "Footwork", platform: "YouTube", title: "No-Dribble Launch Step", duration: "Short", url: "https://www.youtube.com/shorts/Ei9KFJVCXGg" },
-      { id: "KB-05", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Triple-Threat Jab Steps & Spin", duration: "Short", url: "https://www.youtube.com/shorts/wvqNSQMYFmo" },
-      { id: "KB-06", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Fast-Break Layup & Floater", duration: "Short", url: "https://www.youtube.com/shorts/KNymUKNkVRQ" },
-      { id: "KB-07", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Giannis 3-Point Line Euro Step", duration: "Short", url: "https://www.youtube.com/shorts/lDqol8mpOoE" },
-      { id: "KB-08", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Jump-Step (Hop Step) Blow-By + Floater", duration: "Short", url: "https://www.youtube.com/shorts/Wxyuz_alro0" },
-      { id: "KB-09", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Kyrie Irving Same-Foot Pivot Spin", duration: "Short", url: "https://www.youtube.com/shorts/-Cb81NSMpB0" },
-      { id: "KB-10", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Shooting When Tightly Guarded", duration: "Short", url: "https://www.youtube.com/shorts/pYxeQe2-Bls" },
-      { id: "KB-11", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Kobe Bryant Up-and-Under (Soma Step)", duration: "Short", url: "https://www.youtube.com/shorts/NotwhAkckH0" },
-      { id: "KB-12", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "Deep Three-Point Shooting Mechanics", duration: "Short", url: "https://www.youtube.com/shorts/BqfXbvxP8GA" },
+{ id: "KB-02", tier: "D1", group: "Group A", category: "Handle", platform: "YouTube", title: "Hesitation Drive (Pocket Dribble)", duration: "Short", url: "https://www.youtube.com/shorts/J-43AAYPoOQ" },
+{ id: "KB-03", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Derrick Rose No-Slowdown Crossover + Floater", duration: "Short", url: "https://www.youtube.com/shorts/YmecwKz-mWA" },
+{ id: "KB-04", tier: "D1", group: "Group A", category: "Footwork", platform: "YouTube", title: "No-Dribble Launch Step", duration: "Short", url: "https://www.youtube.com/shorts/Ei9KFJVCXGg" },
+{ id: "KB-05", tier: "D2", group: "Group B", category: "Handle", platform: "YouTube", title: "Triple-Threat Jab Steps & Spin", duration: "Short", url: "https://www.youtube.com/shorts/wvqNSQMYFmo" },
+{ id: "KB-06", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Fast-Break Layup & Floater", duration: "Short", url: "https://www.youtube.com/shorts/KNymUKNkVRQ" },
+{ id: "KB-07", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Giannis 3-Point Line Euro Step", duration: "Short", url: "https://www.youtube.com/shorts/lDqol8mpOoE" },
+{ id: "KB-08", tier: "D2", group: "Group B", category: "Finishing", platform: "YouTube", title: "Jump-Step (Hop Step) Blow-By + Floater", duration: "Short", url: "https://www.youtube.com/shorts/Wxyuz_alro0" },
+{ id: "KB-09", tier: "D3V", group: "Group C", category: "Finishing", platform: "YouTube", title: "Kyrie Irving Same-Foot Pivot Spin", duration: "Short", url: "https://www.youtube.com/shorts/-Cb81NSMpB0" },
+{ id: "KB-10", tier: "D3V", group: "Group C", category: "Shooting", platform: "YouTube", title: "Shooting When Tightly Guarded", duration: "Short", url: "https://www.youtube.com/shorts/pYxeQe2-Bls" },
+{ id: "KB-11", tier: "D3V", group: "Group C", category: "Footwork", platform: "YouTube", title: "Kobe Bryant Up-and-Under (Soma Step)", duration: "Short", url: "https://www.youtube.com/shorts/NotwhAkckH0" },
+{ id: "KB-12", tier: "D1", group: "Group A", category: "Shooting", platform: "YouTube", title: "Deep Three-Point Shooting Mechanics", duration: "Short", url: "https://www.youtube.com/shorts/BqfXbvxP8GA" },
 
-      // @ballbuddytv Instagram Reels
-      { id: "BB-01", tier: "D1", group: "Group A", category: "IQ", platform: "Instagram", title: "Chase Your Goal", duration: "Reel", url: "https://www.instagram.com/reel/Dg5l68uMwyF/" },
-      { id: "BB-02", tier: "D2", group: "Group B", category: "Shooting", platform: "Instagram", title: "Hesi Pull Up", duration: "Reel", url: "https://www.instagram.com/reel/Dg5FfpMs0Xw/" },
-      { id: "BB-03", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Ball Buddy 1-on-1 Dribble / Attack", duration: "Reel", url: "https://www.instagram.com/reel/Dg3hoD3MpJz/" },
-      { id: "BB-04", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Pound Jab / Cross Jab / BTL Jab / BTB Jab", duration: "Reel", url: "https://www.instagram.com/reel/Dg3OkbxsnZB/" },
-      { id: "BB-05", tier: "D3V", group: "Group C", category: "Finishing", platform: "Instagram", title: "BTL BTB + Hang Cross + Euro", duration: "Reel", url: "https://www.instagram.com/reel/Dg3LnQwMwEt/" },
-      { id: "BB-06", tier: "D2", group: "Group B", category: "Finishing", platform: "Instagram", title: "Blow By / Create Space / Protect the Ball / Finish Strong", duration: "Reel", url: "https://www.instagram.com/reel/Dg2E-HnMY8T/" },
-      { id: "BB-07", tier: "D2", group: "Group B", category: "Defense", platform: "Instagram", title: "1-on-1 Defender Footwork / Jab Read", duration: "Reel", url: "https://www.instagram.com/reel/Dg1-X36sxpS/" },
-      { id: "BB-08", tier: "D3V", group: "Group C", category: "Handle", platform: "Instagram", title: "BTL Retreat + Hesi + Push Cross", duration: "Reel", url: "https://www.instagram.com/reel/Dg1PilyM0rt/" },
-      { id: "BB-09", tier: "D1", group: "Group A", category: "IQ", platform: "Instagram", title: "Keep Showing Up", duration: "Reel", url: "https://www.instagram.com/reel/Dg1NfasMHxZ/" },
-      { id: "BB-10", tier: "D3V", group: "Group C", category: "Footwork", platform: "Instagram", title: "Pump-Step Through Right", duration: "Reel", url: "https://www.instagram.com/reel/Dg08IDwMZ59/" },
-      { id: "BB-11", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Master the Crossover", duration: "Reel", url: "https://www.instagram.com/reel/Dg0iQFts2P7/" },
-      { id: "BB-12", tier: "D3V", group: "Group C", category: "Footwork", platform: "Instagram", title: "The Dream Shake (Gather & Pump Fake)", duration: "Reel", url: "https://www.instagram.com/reel/DgzYYfWM1Ei/" },
-      { id: "BB-13", tier: "D3V", group: "Group C", category: "Handle", platform: "Instagram", title: "BTL Cross + Swivel Step Cross", duration: "Reel", url: "https://www.instagram.com/reel/DgzKaUzx9IU/" },
-      { id: "BB-14", tier: "D2", group: "Group B", category: "Footwork", platform: "Instagram", title: "Scissor Step Crossover", duration: "Reel", url: "https://www.instagram.com/reel/DgzAVwwxyVJ/" },
-      { id: "BB-15", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Control / Pace / Combo / Speed", duration: "Reel", url: "https://www.instagram.com/reel/DgwROaosJLP/" }
-    ];
+  { id: "BB-01", tier: "D1", group: "Group A", category: "IQ", platform: "Instagram", title: "Chase Your Goal", duration: "Reel", url: "https://www.instagram.com/reel/Dg5l68uMwyF/" },
+  { id: "BB-02", tier: "D2", group: "Group B", category: "Shooting", platform: "Instagram", title: "Hesi Pull Up", duration: "Reel", url: "https://www.instagram.com/reel/Dg5FfpMs0Xw/" },
+  { id: "BB-03", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Ball Buddy 1-on-1 Dribble / Attack", duration: "Reel", url: "https://www.instagram.com/reel/Dg3hoD3MpJz/" },
+  { id: "BB-04", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Pound Jab / Cross Jab / BTL Jab / BTB Jab", duration: "Reel", url: "https://www.instagram.com/reel/Dg3OkbxsnZB/" },
+  { id: "BB-05", tier: "D3V", group: "Group C", category: "Finishing", platform: "Instagram", title: "BTL BTB + Hang Cross + Euro", duration: "Reel", url: "https://www.instagram.com/reel/Dg3LnQwMwEt/" },
+  { id: "BB-06", tier: "D2", group: "Group B", category: "Finishing", platform: "Instagram", title: "Blow By / Create Space / Protect the Ball / Finish Strong", duration: "Reel", url: "https://www.instagram.com/reel/Dg2E-HnMY8T/" },
+  { id: "BB-07", tier: "D2", group: "Group B", category: "Defense", platform: "Instagram", title: "1-on-1 Defender Footwork / Jab Read", duration: "Reel", url: "https://www.instagram.com/reel/Dg1-X36sxpS/" },
+  { id: "BB-08", tier: "D3V", group: "Group C", category: "Handle", platform: "Instagram", title: "BTL Retreat + Hesi + Push Cross", duration: "Reel", url: "https://www.instagram.com/reel/Dg1PilyM0rt/" },
+  { id: "BB-09", tier: "D1", group: "Group A", category: "IQ", platform: "Instagram", title: "Keep Showing Up", duration: "Reel", url: "https://www.instagram.com/reel/Dg1NfasMHxZ/" },
+  { id: "BB-10", tier: "D3V", group: "Group C", category: "Footwork", platform: "Instagram", title: "Pump-Step Through Right", duration: "Reel", url: "https://www.instagram.com/reel/Dg08IDwMZ59/" },
+  { id: "BB-11", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Master the Crossover", duration: "Reel", url: "https://www.instagram.com/reel/Dg0iQFts2P7/" },
+  { id: "BB-12", tier: "D3V", group: "Group C", category: "Footwork", platform: "Instagram", title: "The Dream Shake (Gather & Pump Fake)", duration: "Reel", url: "https://www.instagram.com/reel/DgzYYfWM1Ei/" },
+  { id: "BB-13", tier: "D3V", group: "Group C", category: "Handle", platform: "Instagram", title: "BTL Cross + Swivel Step Cross", duration: "Reel", url: "https://www.instagram.com/reel/DgzKaUzx9IU/" },
+  { id: "BB-14", tier: "D2", group: "Group B", category: "Footwork", platform: "Instagram", title: "Scissor Step Crossover", duration: "Reel", url: "https://www.instagram.com/reel/DgzAVwwxyVJ/" },
+  { id: "BB-15", tier: "D1", group: "Group A", category: "Handle", platform: "Instagram", title: "Control / Pace / Combo / Speed", duration: "Reel", url: "https://www.instagram.com/reel/DgwROaosJLP/" }
+];
 
-    const groupRosters = {
-      drdev: { id: "drdev", name: "Dr. Dev Master", group: "Group D", tier: "GROUP_D", badge: "Group D • All 138 Master", defaultCompleted: ["MED-185", "MED-186", "MED-187", "MED-188", "MED-297", "MED-298", "MED-299"] },
+const groupRosters = {
+  drdev: { id: "drdev", name: "Dr. Dev Master", group: "Group D", tier: "GROUP_D", badge: "Group D • All 138 Master", defaultCompleted: ["MED-185", "MED-186", "MED-187", "MED-188", "MED-297", "MED-298", "MED-299"] },
 
-      // Group A (D1 - 15 Athletes)
-      adrian: { id: "adrian", name: "Adrian", group: "Group A", tier: "D1", badge: "Group A • 6/37 D1", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
-      eli: { id: "eli", name: "Eli", group: "Group A", tier: "D1", badge: "Group A • 6/37 D1", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
-      eli_o: { id: "eli_o", name: "Eli O", group: "Group A", tier: "D1", badge: "Group A • 0/37 D1", defaultCompleted: [] },
-      levi: { id: "levi", name: "Levi", group: "Group A", tier: "D1", badge: "Group A • 0/37 D1", defaultCompleted: [] },
-      ryan: { id: "ryan", name: "Ryan", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      nolan: { id: "nolan", name: "Nolan", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      zoe: { id: "zoe", name: "Zoe", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      leo: { id: "leo", name: "Leo", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      teddy: { id: "teddy", name: "Teddy", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      gabby: { id: "gabby", name: "Gabby", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      zibby: { id: "zibby", name: "Zibby", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      james: { id: "james", name: "James", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      salim: { id: "salim", name: "Salim", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      kit_kat: { id: "kit_kat", name: "Kit Kat", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
-      gabriel_coll: { id: "gabriel_coll", name: "Gabriel Coll", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  adrian: { id: "adrian", name: "Adrian", group: "Group A", tier: "D1", badge: "Group A • 6/37 D1", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
+  eli: { id: "eli", name: "Eli", group: "Group A", tier: "D1", badge: "Group A • 6/37 D1", defaultCompleted: ["MED-191B", "MED-192", "MED-194", "MED-195", "MED-196", "MED-197"] },
+  eli_o: { id: "eli_o", name: "Eli O", group: "Group A", tier: "D1", badge: "Group A • 0/37 D1", defaultCompleted: [] },
+  levi: { id: "levi", name: "Levi", group: "Group A", tier: "D1", badge: "Group A • 0/37 D1", defaultCompleted: [] },
+  ryan: { id: "ryan", name: "Ryan", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  nolan: { id: "nolan", name: "Nolan", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  zoe: { id: "zoe", name: "Zoe", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  leo: { id: "leo", name: "Leo", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  teddy: { id: "teddy", name: "Teddy", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  gabby: { id: "gabby", name: "Gabby", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  zibby: { id: "zibby", name: "Zibby", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  james: { id: "james", name: "James", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  salim: { id: "salim", name: "Salim", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  kit_kat: { id: "kit_kat", name: "Kit Kat", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
+  gabriel_coll: { id: "gabriel_coll", name: "Gabriel Coll", group: "Group A", tier: "D1", badge: "Group A • 37 D1", defaultCompleted: [] },
 
-      // Group B (D2 - 15 Athletes)
-      oliver: { id: "oliver", name: "Oliver", group: "Group B", tier: "D2", badge: "Group B • 3/53 D2", defaultCompleted: ["MED-185", "MED-186", "MED-187"] },
-      phord: { id: "phord", name: "Phord", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
-      veer: { id: "veer", name: "Veer", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
-      ben: { id: "ben", name: "Ben", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
-      marc: { id: "marc", name: "Marc", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
-      devany: { id: "devany", name: "Devany", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      max: { id: "max", name: "Max", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      clyde: { id: "clyde", name: "Clyde", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      talia: { id: "talia", name: "Talia", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      eliana: { id: "eliana", name: "Eliana", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      liana: { id: "liana", name: "Liana", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      anastella: { id: "anastella", name: "Anastella", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      isaac: { id: "isaac", name: "Isaac", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      schmuel: { id: "schmuel", name: "Schmuel", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
-      anthony: { id: "anthony", name: "Anthony", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  oliver: { id: "oliver", name: "Oliver", group: "Group B", tier: "D2", badge: "Group B • 3/53 D2", defaultCompleted: ["MED-185", "MED-186", "MED-187"] },
+  phord: { id: "phord", name: "Phord", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
+  veer: { id: "veer", name: "Veer", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
+  ben: { id: "ben", name: "Ben", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
+  marc: { id: "marc", name: "Marc", group: "Group B", tier: "D2", badge: "Group B • 0/53 D2", defaultCompleted: [] },
+  devany: { id: "devany", name: "Devany", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  max: { id: "max", name: "Max", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  clyde: { id: "clyde", name: "Clyde", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  talia: { id: "talia", name: "Talia", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  eliana: { id: "eliana", name: "Eliana", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  liana: { id: "liana", name: "Liana", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  anastella: { id: "anastella", name: "Anastella", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  isaac: { id: "isaac", name: "Isaac", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  schmuel: { id: "schmuel", name: "Schmuel", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
+  anthony: { id: "anthony", name: "Anthony", group: "Group B", tier: "D2", badge: "Group B • 53 D2", defaultCompleted: [] },
 
-      // Group C (D3V - 4 Athletes)
-      will: { id: "will", name: "Will", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
-      beatrice: { id: "beatrice", name: "Beatrice", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
-      mac: { id: "mac", name: "Mac", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
-      jack: { id: "jack", name: "Jack", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] }
-    };
+  will: { id: "will", name: "Will", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
+  beatrice: { id: "beatrice", name: "Beatrice", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
+  mac: { id: "mac", name: "Mac", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] },
+  jack: { id: "jack", name: "Jack", group: "Group C", tier: "D3V", badge: "Group C • 48 D3V", defaultCompleted: [] }
+};
 
-    let activeFilter = "GROUP_D";
-    let activePlatform = "ALL";
-    let activeAthleteId = "drdev";
-    let completedVideoIds = new Set();
+let activeFilter = "GROUP_D";
+let activePlatform = "ALL";
+let activeAthleteId = "drdev";
+let completedVideoIds = new Set();
 
-    function initPortal() {
-      const savedUser = localStorage.getItem("3dev_active_user");
-      if (savedUser && groupRosters[savedUser]) {
-        activeAthleteId = savedUser;
-      }
-      document.getElementById("rosterDropdown").value = activeAthleteId;
-      loadAthleteData(activeAthleteId);
-      updateCounts();
-      renderDrDevGroups();
-      switchFilter(groupRosters[activeAthleteId].tier || "GROUP_D");
+function initPortal() {
+  const savedUser = localStorage.getItem("3dev_active_user");
+  if (savedUser && groupRosters[savedUser]) {
+    activeAthleteId = savedUser;
+  }
+  document.getElementById("rosterDropdown").value = activeAthleteId;
+  loadAthleteData(activeAthleteId);
+  updateCounts();
+  renderDrDevGroups();
+
+  switchFilter(groupRosters[activeAthleteId].tier || "GROUP_D")
+;
+|---|}
+
+function renderDrDevGroups() {
+  const grid = document.getElementById("drdevGroupsGrid");
+  const athletes = Object.values(groupRosters).filter(a => a.id !== "drdev");
+  const groups = [
+    { key: "D1", css: "grp-a", title: "Group A • D1 Foundation", items: athletes.filter(a => a.tier === "D1") },
+    { key: "D2", css: "grp-b", title: "Group B • D2 Competitors", items: athletes.filter(a => a.tier === "D2") },
+    { key: "D3V", css: "grp-c", title: "Group C • D3V Game-Ready", items: athletes.filter(a => a.tier === "D3V") }
+  ];
+
+  grid.innerHTML = groups.map(g => `
+    <div class="roster-group-box ${g.css}">
+      <h4>
+        <span>${g.title}</span>
+        <span>${g.items.length} Athletes</span>
+      </h4>
+      <div class="athlete-pill-list">
+        ${g.items.map(a => `<button type="button" class="athlete-pill" onclick="selectGroupedAthlete('${a.id}')">${a.name}</button>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function selectGroupedAthlete(athleteId) {
+  document.getElementById("rosterDropdown").value = athleteId;
+  onAthleteChange(athleteId);
+}
+
+function loadAthleteData(athleteId) {
+  const storageKey = `3dev_progress_${athleteId}`;
+  const saved = localStorage.getItem(storageKey);
+  if (saved) {
+    try {
+      completedVideoIds = new Set(JSON.parse(saved));
+    } catch(e) {
+      completedVideoIds = new Set(groupRosters[athleteId].defaultCompleted || []);
     }
+  } else {
+    completedVideoIds = new Set(groupRosters[athleteId].defaultCompleted || []);
+  }
+  updateStats();
+}
 
-    function renderDrDevGroups() {
-      const grid = document.getElementById("drdevGroupsGrid");
-      const athletes = Object.values(groupRosters).filter(a => a.id !== "drdev");
-      const groups = [
-        { key: "D1", css: "grp-a", title: "Group A • D1 Foundation", items: athletes.filter(a => a.tier === "D1") },
-        { key: "D2", css: "grp-b", title: "Group B • D2 Competitors", items: athletes.filter(a => a.tier === "D2") },
-        { key: "D3V", css: "grp-c", title: "Group C • D3V Game-Ready", items: athletes.filter(a => a.tier === "D3V") }
-      ];
+function saveAthleteData() {
+  const storageKey = `3dev_progress_${activeAthleteId}`;
+  localStorage.setItem(storageKey, JSON.stringify(Array.from(completedVideoIds)));
+  localStorage.setItem("3dev_active_user", activeAthleteId);
+  updateStats();
+}
 
-      grid.innerHTML = groups.map(g => `
-        <div class="roster-group-box ${g.css}">
-          <h4>
-            <span>${g.title}</span>
-            <span>${g.items.length} Athletes</span>
-          </h4>
-          <div class="athlete-pill-list">
-            ${g.items.map(a => `<button type="button" class="athlete-pill" onclick="selectGroupedAthlete('${a.id}')">${a.name}</button>`).join("")}
-          </div>
+function onAthleteChange(newId) {
+  activeAthleteId = newId;
+  loadAthleteData(newId);
+  switchFilter(groupRosters[newId].tier || "ALL");
+}
+
+function switchPlatform(platform) {
+  activePlatform = platform;
+  document.querySelectorAll(".platform-tab").forEach(tab => tab.classList.remove("active"));
+  const platMap = { 'ALL': 0, 'YouTube': 1, 'Instagram': 2 };
+  if (platMap[platform] !== undefined) {
+    document.querySelectorAll(".platform-tab")[platMap[platform]].classList.add("active");
+  }
+  renderGrid();
+}
+
+function switchFilter(tier) {
+  activeFilter = tier;
+  document.querySelectorAll(".tier-tab").forEach(tab => tab.classList.remove("active"));
+
+  const tabMap = { 'ALL': 0, 'D1': 1, 'D2': 2, 'D3V': 3, 'GROUP_D': 4 };
+  if (tabMap[tier] !== undefined) {
+    document.querySelectorAll(".tier-tab")[tabMap[tier]].classList.add("active");
+  }
+
+  const panelEl = document.getElementById("drdevRosterPanel");
+  if (tier === 'GROUP_D' || activeAthleteId === 'drdev') {
+    panelEl.classList.add("visible");
+  } else {
+    panelEl.classList.remove("visible");
+  }
+
+  const titleEl = document.getElementById("view-title");
+  const descEl = document.getElementById("view-desc");
+  const d1Count = drDevVideos.filter(v => v.tier === 'D1').length;
+  const d2Count = drDevVideos.filter(v => v.tier === 'D2').length;
+  const d3vCount = drDevVideos.filter(v => v.tier === 'D3V').length;
+  const total = drDevVideos.length;
+
+  if (tier === 'ALL') {
+    titleEl.textContent = `Full Program Curriculum (${total} Total YouTube & Instagram Drills)`;
+    descEl.textContent = "Access high-precision mechanics drills, physical regimes, and IQ breakdowns across all development tiers.";
+  } else if (tier === 'D1') {
+    titleEl.textContent = `Group A (D1): Foundational Development (${d1Count} Drills)`;
+    descEl.textContent = "Foundational footwork, ball handling, passing, finishing, and shooting mechanics required for Group B promotion.";
+  } else if (tier === 'D2') {
+    titleEl.textContent = `Group B (D2): Competitive Progression (${d2Count} Drills)`;
+    descEl.textContent = "Competitive skill acceleration, separation moves, deceleration integrity, and mid-range precision.";
+  } else if (tier === 'D3V') {
+    titleEl.textContent = `Group C (D3V): Game-Ready Mastery (${d3vCount} Drills)`;
+    descEl.textContent = "Advanced game-speed execution, spatial awareness, and situational decision-making.";
+  } else if (tier === 'GROUP_D') {
+    titleEl.textContent = `Dr. DEV Master Hub: Grouped Athletes & Complete Curriculum (${total} Videos)`;
+    descEl.textContent = "All athletes organized by Group A (D1), Group B (D2), and Group C (D3V) alongside the full YouTube & Instagram curriculum.";
+  }
+
+  renderGrid();
+}
+
+function toggleCompletion(videoId) {
+  if (completedVideoIds.has(videoId)) {
+    completedVideoIds.delete(videoId);
+  } else {
+    completedVideoIds.add(videoId);
+  }
+  saveAthleteData();
+  renderGrid();
+}
+
+function updateCounts() {
+  const total = drDevVideos.length;
+  const d1Count = drDevVideos.filter(v => v.tier === 'D1').length;
+  const d2Count = drDevVideos.filter(v => v.tier === 'D2').length;
+  const d3vCount = drDevVideos.filter(v => v.tier === 'D3V').length;
+
+  document.getElementById("stat-total-vids").textContent = total;
+  document.getElementById("stat-tier-breakdown").textContent = `${d1Count} / ${d2Count} / ${d3vCount}`;
+  document.getElementById("badge-all").textContent = total;
+  document.getElementById("badge-d1").textContent = d1Count;
+  document.getElementById("badge-d2").textContent = d2Count;
+  document.getElementById("badge-d3v").textContent = d3vCount;
+  document.getElementById("badge-group-d").textContent = total;
+}
+
+function getFilteredVideos() {
+  let filtered = drDevVideos;
+  if (activeFilter === 'D1') filtered = filtered.filter(v => v.tier === 'D1');
+  else if (activeFilter === 'D2') filtered = filtered.filter(v => v.tier === 'D2');
+  else if (activeFilter === 'D3V') filtered = filtered.filter(v => v.tier === 'D3V');
+
+  if (activePlatform !== 'ALL') {
+    filtered = filtered.filter(v => (v.platform || 'YouTube') === activePlatform);
+  }
+  return filtered;
+}
+
+function updateStats() {
+  const filteredPool = getFilteredVideos();
+  const completedInFilter = filteredPool.filter(v => completedVideoIds.has(v.id)).length;
+  const pct = filteredPool.length > 0 ? Math.round((completedInFilter / filteredPool.length) * 100) : 0;
+  document.getElementById("stat-progress-pct").textContent = `${pct}% (${completedInFilter}/${filteredPool.length})`;
+}
+
+function renderGrid() {
+  const container = document.getElementById("videoGrid");
+  container.innerHTML = "";
+
+  const filtered = getFilteredVideos();
+
+  filtered.forEach(item => {
+    const isDone = completedVideoIds.has(item.id);
+    const isIG = item.platform === "Instagram";
+    const card = document.createElement("div");
+    card.className = `video-card ${isDone ? 'status-done' : 'status-todo'}`;
+
+    card.innerHTML = `
+      <div>
+        <div class="card-top">
+          <span class="video-id-badge">${item.id}</span>
+          <span class="duration-badge">${item.duration}</span>
         </div>
-      `).join("");
-    }
+        <h3 class="video-title">${item.title}</h3>
+        <div class="card-metadata">
+          <span class="meta-tag tag-tier">${item.tier}</span>
+          <span class="meta-tag tag-group">${item.group}</span>
+          <span class="meta-tag tag-cat">${item.category}</span>
+          <span class="meta-tag ${isIG ? 'tag-ig' : 'tag-cat'}">${item.platform || 'YouTube'}</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="watch-btn ${isIG ? 'ig-btn' : ''}">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          ${isIG ? 'Watch Reel' : 'Watch Video'}
+        </a>
+        <label class="completion-toggle">
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCompletion('${item.id}')">
+          <span>${isDone ? 'Completed' : 'Pending'}</span>
+        </label>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  updateStats();
+}
 
-    function selectGroupedAthlete(athleteId) {
-      document.getElementById("rosterDropdown").value = athleteId;
-      onAthleteChange(athleteId);
-    }
-
-    function loadAthleteData(athleteId) {
-      const storageKey = `3dev_progress_${athleteId}`;
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        try {
-          completedVideoIds = new Set(JSON.parse(saved));
-        } catch(e) {
-          completedVideoIds = new Set(groupRosters[athleteId].defaultCompleted || []);
-        }
-      } else {
-        completedVideoIds = new Set(groupRosters[athleteId].defaultCompleted || []);
-      }
-      updateStats();
-    }
-
-    function saveAthleteData() {
-      const storageKey = `3dev_progress_${activeAthleteId}`;
-      localStorage.setItem(storageKey, JSON.stringify(Array.from(completedVideoIds)));
-      localStorage.setItem("3dev_active_user", activeAthleteId);
-      updateStats();
-    }
-
-    function onAthleteChange(newId) {
-      activeAthleteId = newId;
-      loadAthleteData(newId);
-      switchFilter(groupRosters[newId].tier || "ALL");
-    }
-
-    function switchPlatform(platform) {
-      activePlatform = platform;
-      document.querySelectorAll(".platform-tab").forEach(tab => tab.classList.remove("active"));
-      const platMap = { 'ALL': 0, 'YouTube': 1, 'Instagram': 2 };
-      if (platMap[platform] !== undefined) {
-        document.querySelectorAll(".platform-tab")[platMap[platform]].classList.add("active");
-      }
-      renderGrid();
-    }
-
-    function switchFilter(tier) {
-      activeFilter = tier;
-      document.querySelectorAll(".tier-tab").forEach(tab => tab.classList.remove("active"));
-
-      const tabMap = { 'ALL': 0, 'D1': 1, 'D2': 2, 'D3V': 3, 'GROUP_D': 4 };
-      if (tabMap[tier] !== undefined) {
-        document.querySelectorAll(".tier-tab")[tabMap[tier]].classList.add("active");
-      }
-
-      const panelEl = document.getElementById("drdevRosterPanel");
-      if (tier === 'GROUP_D' || activeAthleteId === 'drdev') {
-        panelEl.classList.add("visible");
-      } else {
-        panelEl.classList.remove("visible");
-      }
-
-      const titleEl = document.getElementById("view-title");
-      const descEl = document.getElementById("view-desc");
-      const d1Count = drDevVideos.filter(v => v.tier === 'D1').length;
-      const d2Count = drDevVideos.filter(v => v.tier === 'D2').length;
-      const d3vCount = drDevVideos.filter(v => v.tier === 'D3V').length;
-      const total = drDevVideos.length;
-
-      if (tier === 'ALL') {
-        titleEl.textContent = `Full Program Curriculum (${total} Total YouTube & Instagram Drills)`;
-        descEl.textContent = "Access high-precision mechanics drills, physical regimes, and IQ breakdowns across all development tiers.";
-      } else if (tier === 'D1') {
-        titleEl.textContent = `Group A (D1): Foundational Development (${d1Count} Drills)`;
-        descEl.textContent = "Foundational footwork, ball handling, passing, finishing, and shooting mechanics required for Group B promotion.";
-      } else if (tier === 'D2') {
-        titleEl.textContent = `Group B (D2): Competitive Progression (${d2Count} Drills)`;
-        descEl.textContent = "Competitive skill acceleration, separation moves, deceleration integrity, and mid-range precision.";
-      } else if (tier === 'D3V') {
-        titleEl.textContent = `Group C (D3V): Game-Ready Mastery (${d3vCount} Drills)`;
-        descEl.textContent = "Advanced game-speed execution, spatial awareness, and situational decision-making.";
-      } else if (tier === 'GROUP_D') {
-        titleEl.textContent = `Dr. DEV Master Hub: Grouped Athletes & Complete Curriculum (${total} Videos)`;
-        descEl.textContent = "All athletes organized by Group A (D1), Group B (D2), and Group C (D3V) alongside the full YouTube & Instagram curriculum.";
-      }
-
-      renderGrid();
-    }
-
-    function toggleCompletion(videoId) {
-      if (completedVideoIds.has(videoId)) {
-        completedVideoIds.delete(videoId);
-      } else {
-        completedVideoIds.add(videoId);
-      }
-      saveAthleteData();
-      renderGrid();
-    }
-
-    function updateCounts() {
-      const total = drDevVideos.length;
-      const d1Count = drDevVideos.filter(v => v.tier === 'D1').length;
-      const d2Count = drDevVideos.filter(v => v.tier === 'D2').length;
-      const d3vCount = drDevVideos.filter(v => v.tier === 'D3V').length;
-
-      document.getElementById("stat-total-vids").textContent = total;
-      document.getElementById("stat-tier-breakdown").textContent = `${d1Count} / ${d2Count} / ${d3vCount}`;
-      document.getElementById("badge-all").textContent = total;
-      document.getElementById("badge-d1").textContent = d1Count;
-      document.getElementById("badge-d2").textContent = d2Count;
-      document.getElementById("badge-d3v").textContent = d3vCount;
-      document.getElementById("badge-group-d").textContent = total;
-    }
-
-    function getFilteredVideos() {
-      let filtered = drDevVideos;
-      if (activeFilter === 'D1') filtered = filtered.filter(v => v.tier === 'D1');
-      else if (activeFilter === 'D2') filtered = filtered.filter(v => v.tier === 'D2');
-      else if (activeFilter === 'D3V') filtered = filtered.filter(v => v.tier === 'D3V');
-
-      if (activePlatform !== 'ALL') {
-        filtered = filtered.filter(v => (v.platform || 'YouTube') === activePlatform);
-      }
-      return filtered;
-    }
-
-    function updateStats() {
-      const filteredPool = getFilteredVideos();
-      const completedInFilter = filteredPool.filter(v => completedVideoIds.has(v.id)).length;
-      const pct = filteredPool.length > 0 ? Math.round((completedInFilter / filteredPool.length) * 100) : 0;
-      document.getElementById("stat-progress-pct").textContent = `${pct}% (${completedInFilter}/${filteredPool.length})`;
-    }
-
-    function renderGrid() {
-      const container = document.getElementById("videoGrid");
-      container.innerHTML = "";
-
-      const filtered = getFilteredVideos();
-
-      filtered.forEach(item => {
-        const isDone = completedVideoIds.has(item.id);
-        const isIG = item.platform === "Instagram";
-        const card = document.createElement("div");
-        card.className = `video-card ${isDone ? 'status-done' : 'status-todo'}`;
-
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="video-id-badge">${item.id}</span>
-              <span class="duration-badge">${item.duration}</span>
-            </div>
-            <h3 class="video-title">${item.title}</h3>
-            <div class="card-metadata">
-              <span class="meta-tag tag-tier">${item.tier}</span>
-              <span class="meta-tag tag-group">${item.group}</span>
-              <span class="meta-tag tag-cat">${item.category}</span>
-              <span class="meta-tag ${isIG ? 'tag-ig' : 'tag-cat'}">${item.platform || 'YouTube'}</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="watch-btn ${isIG ? 'ig-btn' : ''}">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              ${isIG ? 'Watch Reel' : 'Watch Video'}
-            </a>
-            <label class="completion-toggle">
-              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCompletion('${item.id}')">
-              <span>${isDone ? 'Completed' : 'Pending'}</span>
-            </label>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-      updateStats();
-    }
-
-    document.addEventListener("DOMContentLoaded", initPortal);
-  </script>
+document.addEventListener("DOMContentLoaded", initPortal)
+;
 </body>
 </html>
