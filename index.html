@@ -197,47 +197,62 @@
     </div>
   </div>
 
-  <main id="coachingView" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
+  <main id="coachingView" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-5">
 
-    <!-- Streamlined Hero Section -->
-    <section class="py-8 sm:py-12 text-center max-w-3xl mx-auto space-y-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
-        <span>★ Coach Devin "Mr. Biz" Thompson</span>
-      </div>
-
-      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
-        Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
-        NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials, track progress, or check the training schedule.
-      </p>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-          Open Video Checklist
+    <!-- Opening Flow Video Showcase -->
+    <section id="flow-opener" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">3DEV Opening Feature • Flow</span>
+          <h1 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Coach Devin "Mr. Biz" Thompson — <span class="gold-gradient-text">Flow Showcase</span>
+          </h1>
+        </div>
+        <a href="https://flow.google.com/shared/video/1729de6d-6caa-4c4e-b556-a706c72ebbe7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-all">
+          <span>Open Full Flow Video ↗</span>
         </a>
-        <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-          View Schedule
-        </button>
       </div>
 
-      <!-- Compressed Coach Credentials (Click to Expand) -->
-      <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
+      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-obsidian-950 border border-slate-800">
+        <iframe
+          src="https://flow.google.com/shared/video/1729de6d-6caa-4c4e-b556-a706c72ebbe7"
+          title="3DEV Flow Opening Video"
+          class="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <p class="text-xs sm:text-sm text-slate-400">
+          NCAA Division I &amp; international pro player development. Expand any section below when you're ready to dive in.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-4 py-2 rounded-xl text-xs transition-all">
+            Jump to Video Checklist
+          </a>
+          <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-850 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-4 py-2 rounded-xl text-xs transition-all">
+            View Schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- Compressed Coach Credentials (Starts Collapsed) -->
+      <details class="bg-obsidian-950/75 border border-slate-800/90 rounded-xl text-left">
         <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
-          <span>Coach Credentials &amp; Certifications</span>
+          <span>Expand: Coach Credentials &amp; Certifications</span>
           <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
         <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 grid sm:grid-cols-3 gap-2.5 text-xs">
-          <div class="bg-obsidian-950/80 rounded-xl p-3">
+          <div class="bg-obsidian-900/90 rounded-xl p-3">
             <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
             <div class="text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
           </div>
-          <div class="bg-obsidian-950/80 rounded-xl p-3">
+          <div class="bg-obsidian-900/90 rounded-xl p-3">
             <div class="text-topaz-400 font-display font-bold uppercase">Pro Champ &amp; MVP</div>
             <div class="text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
           </div>
-          <div class="bg-obsidian-950/80 rounded-xl p-3">
+          <div class="bg-obsidian-900/90 rounded-xl p-3">
             <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
             <div class="text-slate-400 mt-0.5">Red Cross CPR/AED &amp; Praesidium</div>
           </div>
@@ -246,25 +261,24 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (BODY • MIND • SOUL)                     -->
+    <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (STARTS COLLAPSED UNTIL EXPANDED)        -->
     <!-- ===================================================================== -->
-    <details id="three-fold-system" open class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+    <details id="three-fold-system" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">3DEV Core Architecture • Body • Mind • Soul</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            The 3-Fold <span class="gold-gradient-text">Development System</span>
+            Expand: The 3-Fold <span class="gold-gradient-text">Development System</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span class="hidden sm:inline">Click to expand / collapse</span>
+          <span>Click to expand</span>
           <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
       </summary>
 
       <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 space-y-4">
         <div class="grid md:grid-cols-3 gap-4">
-          <!-- Fold 1: BODY -->
           <div class="bg-obsidian-950/85 border border-gold-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -283,7 +297,6 @@
             </ul>
           </div>
 
-          <!-- Fold 2: MIND -->
           <div class="bg-obsidian-950/85 border border-topaz-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -302,7 +315,6 @@
             </ul>
           </div>
 
-          <!-- Fold 3: SOUL -->
           <div class="bg-obsidian-950/85 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -322,7 +334,6 @@
           </div>
         </div>
 
-        <!-- Quick Pillar Filter Bar -->
         <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <span class="text-xs text-slate-400">Jump straight to videos by 3-Fold Pillar:</span>
           <div class="flex flex-wrap gap-2">
@@ -336,24 +347,23 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 1. ATHLETE VIDEO CHECKLIST (YOUTUBE + INSTAGRAM + EXECUTED LESSONS)   -->
+    <!-- 1. ATHLETE VIDEO CHECKLIST (STARTS COLLAPSED UNTIL EXPANDED)          -->
     <!-- ===================================================================== -->
-    <details id="athlete-portal" open class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+    <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
           <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">138 Tutorials • YouTube &amp; Instagram • D1 / D2 / D3V</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Athlete <span class="gold-gradient-text">Video Checklist</span>
+            Expand: Athlete <span class="gold-gradient-text">Video Checklist</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span class="hidden sm:inline">Click to expand / collapse</span>
+          <span>Click to expand</span>
           <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
       </summary>
 
       <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-5">
-        <!-- Selector & Filter Bar -->
         <div class="grid lg:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
           <div class="lg:col-span-5 space-y-1.5">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
@@ -389,7 +399,6 @@
           </div>
         </div>
 
-        <!-- Source & 3-Fold Pillar Sub-Filter Strip -->
         <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
           <div class="flex flex-wrap items-center gap-1.5" id="platformFilterTabs">
             <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All Sources (<span id="platCountAll">138</span>)</button>
@@ -405,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Compact Athlete Progress Strip -->
         <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">AD</span>
@@ -429,12 +437,11 @@
           </div>
         </div>
 
-        <!-- Newly Executed & Tracked Lessons Log (Live Updates on Check/Uncheck) -->
-        <details id="executedLessonsDrawer" open class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
+        <details id="executedLessonsDrawer" class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
           <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="executedLessonsTitle">Newly Executed &amp; Tracked Lessons (6 Completed)</span>
+              <span id="executedLessonsTitle">Expand: Newly Executed &amp; Tracked Lessons (6 Completed)</span>
             </div>
             <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
@@ -444,16 +451,13 @@
           </div>
         </details>
 
-        <!-- Video Cards Grid -->
         <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
 
-        <!-- Toast Notification -->
         <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
 
-        <!-- Compressed Coach Sync Tools -->
         <details class="bg-obsidian-950/70 border border-slate-800/80 rounded-xl">
           <summary class="px-4 py-2.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200">
-            <span>Coach Sync &amp; Sheet Controls</span>
+            <span>Expand: Coach Sync &amp; Sheet Controls</span>
             <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <div class="p-4 border-t border-slate-800/80 space-y-3 text-xs">
@@ -496,14 +500,14 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (COMPRESSED, CLICK TO EXPAND)        -->
+    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (STARTS COLLAPSED UNTIL EXPANDED)    -->
     <!-- ===================================================================== -->
     <details id="drills" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">On-Court Workouts &amp; Levels 0–6</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Signature Drills &amp; <span class="gold-gradient-text">Skill Levels</span>
+            Expand: Signature Drills &amp; <span class="gold-gradient-text">Skill Levels</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
@@ -525,7 +529,7 @@
 
         <details id="methodology" class="bg-obsidian-950/70 border border-slate-800 rounded-2xl">
           <summary class="px-4 py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-400">
-            <span>Team KJ Project Swish — Levels 0–6 Pathway</span>
+            <span>Expand: Team KJ Project Swish — Levels 0–6 Pathway</span>
             <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <div class="p-4 border-t border-slate-800/80 space-y-4">
@@ -543,14 +547,14 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 3. 3-STAR GOLD RANKINGS (COMPRESSED, CLICK TO EXPAND)                 -->
+    <!-- 3. 3-STAR GOLD RANKINGS (STARTS COLLAPSED UNTIL EXPANDED)             -->
     <!-- ===================================================================== -->
     <details id="rankings" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Tier Progression Gates</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            3-Star <span class="gold-gradient-text">Gold Rankings</span>
+            Expand: 3-Star <span class="gold-gradient-text">Gold Rankings</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
@@ -608,14 +612,14 @@
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 4. HIGHLIGHTS & TESTIMONIALS (COMPRESSED, CLICK TO EXPAND)            -->
+    <!-- 4. HIGHLIGHTS & TESTIMONIALS (STARTS COLLAPSED UNTIL EXPANDED)        -->
     <!-- ===================================================================== -->
-    <details id="highlights" open class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+    <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage &amp; Parent Reviews</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
+            Expand: Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
@@ -625,7 +629,6 @@
       </summary>
 
       <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
-        <!-- Highlights Grid -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <a href="https://www.youtube.com/watch?v=H4HyGm3WLtc" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
             <div class="relative aspect-video bg-obsidian-900">
@@ -664,20 +667,19 @@
           </a>
         </div>
 
-        <!-- Compressed Testimonials List -->
         <div id="testimonialCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </details>
 
     <!-- ===================================================================== -->
-    <!-- 5. CONTACT & QR CODE (COMPRESSED, CLICK TO EXPAND)                    -->
+    <!-- 5. CONTACT & QR CODE (STARTS COLLAPSED UNTIL EXPANDED)                -->
     <!-- ===================================================================== -->
     <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
       <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Inquiries &amp; Campaign QR</span>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
+            Expand: Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
           </h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
@@ -729,7 +731,7 @@
 
         <details id="qr-tracker" class="lg:col-span-5 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5">
           <summary class="flex items-center justify-between text-sm font-display font-bold uppercase text-white">
-            <span>Campaign QR Code Generator</span>
+            <span>Expand: Campaign QR Code Generator</span>
             <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
@@ -919,7 +921,7 @@
       ];
 
       // =====================================================================
-      // 2. ATHLETE ROSTERS BY GROUP (WITH NEWLY EXECUTED LESSONS TRACKED)
+      // 2. ATHLETE ROSTERS BY GROUP (ELIANA & LIANA IN GROUP A / D1)
       // =====================================================================
       const groupRosters = {
         D1: {
@@ -929,6 +931,8 @@
             { id: 'adrian', name: 'Adrian', badge: 'Group A • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
             { id: 'eli', name: 'Eli', badge: 'Group A • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
             { id: 'ryan', name: 'Ryan', badge: 'Group A • 4/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
+            { id: 'eliana', name: 'Eliana', badge: 'Group A • 0/37 D1', defaultCompleted: [] },
+            { id: 'liana', name: 'Liana', badge: 'Group A • 0/37 D1', defaultCompleted: [] },
             { id: 'nolan', name: 'Nolan', badge: 'Group A • 0/37 D1', defaultCompleted: [] },
             { id: 'zoe', name: 'Zoe', badge: 'Group A • 0/37 D1', defaultCompleted: [] },
             { id: 'isaac', name: 'Isaac', badge: 'Group A • 0/37 D1', defaultCompleted: [] },
@@ -954,8 +958,6 @@
             { id: 'max', name: 'Max', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
             { id: 'clyde', name: 'Clyde', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
             { id: 'talia', name: 'Talia', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
-            { id: 'eliana', name: 'Eliana', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
-            { id: 'liana', name: 'Liana', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
             { id: 'anastella', name: 'Anastella', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
             { id: 'anthony', name: 'Anthony', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
             { id: 'ben', name: 'Ben', badge: 'Group B • 0/53 D2', defaultCompleted: [] },
@@ -985,7 +987,7 @@
       // =====================================================================
       // 3. PORTAL STATE & 2-WAY GOOGLE SHEET SYNC
       // =====================================================================
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v6';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v7';
       const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v1';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
 
@@ -1073,7 +1075,7 @@
           opt.value = ath.id;
           const compSet = getCompletedSet(groupKey, ath);
           const totalTier = getTierVideos(groupKey).length;
-          opt.textContent = `${ath.name} — ${ath.groupLabel || groupKey} (${compSet.size}/${totalTier})`;
+          opt.textContent = `${ath.name} — ${groupKey} (${compSet.size}/${totalTier})`;
           athleteDropdown.appendChild(opt);
         });
         if (roster.some(a => a.id === prevSelected)) {
@@ -1187,7 +1189,7 @@
         if (!listEl || !titleEl) return;
 
         const completedVideos = tierVideos.filter(v => completedSet.has(v.id));
-        titleEl.textContent = `Newly Executed & Tracked Lessons — ${athleteObj.name} (${completedVideos.length} Completed)`;
+        titleEl.textContent = `Expand: Newly Executed & Tracked Lessons — ${athleteObj.name} (${completedVideos.length} Completed)`;
 
         if (completedVideos.length === 0) {
           listEl.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-2">No lessons executed yet for ${athleteObj.name}. Click "Mark Done" on any video card below to track it here.</div>`;
