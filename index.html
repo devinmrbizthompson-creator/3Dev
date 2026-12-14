@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3DEV Development v6 — Coach Devin "Mr. Biz" Thompson</title>
+  <title>3DEV Development — Coach Devin "Mr. Biz" Thompson</title>
+
+  <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <script>
     tailwind.config = {
       theme: {
@@ -18,17 +25,36 @@
             display: ['Oswald', 'sans-serif'],
           },
           colors: {
-            obsidian: { 950: '#06070A', 900: '#0B0D12', 850: '#11141C', 800: '#181C26' },
-            gold: { 300: '#FDE047', 400: '#FACC15', 500: '#D4AF37', 600: '#B48E1E' },
-            topaz: { 400: '#38BDF8', 500: '#0284C7', 600: '#0369A1' },
-            bronze: { 400: '#D97706', 500: '#B45309' }
+            obsidian: {
+              950: '#06070A',
+              900: '#0B0D12',
+              850: '#11141C',
+              800: '#181C26',
+            },
+            gold: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#D4AF37',
+              600: '#B48E1E',
+            },
+            topaz: {
+              400: '#38BDF8',
+              500: '#0284C7',
+              600: '#0369A1',
+            }
           }
         }
       }
     }
   </script>
+
   <style>
-    body { background-color: #06070A; color: #F8FAFC; overflow-x: hidden; }
+    body {
+      background-color: #06070A;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
     .court-grid-bg {
       background-image:
         radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.10) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 75%),
@@ -36,18 +62,72 @@
         linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 56px 56px, 56px 56px;
     }
+
     .gold-gradient-text {
       background: linear-gradient(135deg, #FDE047 0%, #D4AF37 50%, #F59E0B 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    details > summary { list-style: none; cursor: pointer; user-select: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    details .chevron-icon { transition: transform 0.2s ease; }
-    details[open] > summary .chevron-icon { transform: rotate(180deg); }
+
+    .topaz-gold-border {
+      position: relative;
+    }
+    .topaz-gold-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(56, 189, 248, 0.25), rgba(212, 175, 55, 0.15));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details .chevron-icon {
+      transition: transform 0.2s ease;
+    }
+    details[open] > summary .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06070A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E2433;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    #qrcode img, #qrcode canvas {
+      margin: 0 auto;
+      border-radius: 0.5rem;
+    }
   </style>
 </head>
 <body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+  <!-- Hidden Source Tracker Badge (Silent Attribution, Zero Clutter) -->
+  <div id="sourceBanner" class="hidden" aria-hidden="true">
+    <span id="detectedSourceBadge">Direct / Organic</span>
+  </div>
+
+  <!-- Minimalist Sticky Navigation Header -->
   <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3 shrink-0">
@@ -57,234 +137,1966 @@
           </div>
         </div>
         <div class="font-display font-bold text-lg tracking-wide text-white leading-none">
-          3DEV <span class="text-gold-400">BASKETBALL</span> <span class="text-[10px] font-mono text-topaz-400">v6</span>
+          3DEV <span class="text-gold-400">BASKETBALL</span>
         </div>
       </a>
+
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
         <a href="#three-fold-system" class="text-gold-400 hover:text-gold-300 transition-colors">3-Fold System</a>
-        <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Portal &amp; Checklist</a>
+        <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Videos (<span id="navTotalVideos">138</span>)</a>
         <a href="#drills" class="hover:text-white transition-colors">Drills</a>
         <a href="#rankings" class="hover:text-white transition-colors">Rankings</a>
+        <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
         <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
       </nav>
+
       <div class="flex items-center gap-2">
-        <button type="button" id="openScheduleGateBtn" class="inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all">
-          <span>Schedule Gate</span>
+        <button type="button" id="openCalendarWidgetBtn" class="inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all" title="Open Protected Schedule View">
+          <svg class="w-3.5 h-3.5 text-topaz-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Schedule</span>
         </button>
+
+        <a href="#contact-section" id="headerContactCta" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
+          <span>Message</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Schedule Access Code Gate Modal -->
-  <div id="scheduleGateModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-obsidian-900 border border-gold-500/35 rounded-2xl max-w-4xl w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="font-display font-bold text-lg text-white uppercase">KJ Pro Training Schedule Gate</h3>
-        <button type="button" id="closeScheduleGateBtn" class="px-3 py-1 rounded-lg bg-obsidian-850 text-slate-300 text-xs font-bold">Close</button>
-      </div>
-      <div id="scheduleLockBox" class="space-y-3">
-        <p class="text-xs text-slate-400">Enter access code (<code>GroupA</code> Mini, <code>gb</code> Learner, <code>gc</code> Advanced, <code>DrDev</code> All):</p>
-        <div class="flex gap-2">
-          <input type="password" id="scheduleCodeInput" placeholder="Enter access code..." class="flex-1 bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
-          <button type="button" id="unlockScheduleBtn" class="px-4 py-2 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-xs">Unlock</button>
+  <!-- KJ Pro Calendar Role-Based Passcode-Protected Modal Overlay -->
+  <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">📅</span>
+          <div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-none">KJ Pro Training Schedule</h3>
+            <p class="text-[11px] text-slate-400 mt-1">Passcode-Protected Family &amp; Coach Access • Auto-adjusts to local time</p>
+          </div>
         </div>
-        <p id="scheduleCodeMsg" class="text-xs text-rose-400 hidden">Invalid code. Use GroupA, gb, gc, or DrDev.</p>
+        <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close Schedule">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
-      <div id="scheduleUnlockedView" class="hidden space-y-2">
-        <div id="scheduleAccessBanner" class="text-xs font-bold text-emerald-400"></div>
-        <div class="w-full h-[420px] bg-white rounded-xl overflow-hidden">
-          <iframe src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0" class="w-full h-full border-0"></iframe>
+
+      <!-- Parent & Coach Access Gate (Shown Before Unlocking) -->
+      <div id="scheduleAccessGate" class="flex-1 flex flex-col items-center justify-center bg-obsidian-950/90 rounded-xl border border-slate-800 p-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/35 flex items-center justify-center text-gold-400 font-display font-bold text-xl">
+          🔒
         </div>
+        <div class="space-y-1.5 max-w-md">
+          <h4 class="font-display font-bold text-xl text-white uppercase">Parent &amp; Coach Schedule Access</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Training times are protected for enrolled families. Enter your group access code from Coach Dev to view your schedule and unlock your group roster.
+          </p>
+        </div>
+
+        <form id="scheduleUnlockForm" class="w-full max-w-xs space-y-2.5">
+          <input
+            type="password"
+            id="schedulePasscodeInput"
+            autocomplete="off"
+            placeholder="Enter access code"
+            class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white text-center tracking-wider outline-none"
+            required
+          />
+          <button
+            type="submit"
+            class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors cursor-pointer">
+            Unlock Schedule
+          </button>
+        </form>
+
+        <p id="scheduleGateError" class="hidden text-xs text-rose-400 font-medium">
+          Invalid code. Contact Coach Dev for your group access code.
+        </p>
+      </div>
+
+      <!-- Unlocked Calendar View (Iframe only loads after valid passcode) -->
+      <div id="scheduleUnlockedView" class="hidden relative w-full flex-1 flex flex-col gap-2.5 min-h-0">
+        <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
+          <iframe
+            id="kjProScheduleIframe"
+            data-src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0"
+            style="border: 0"
+            class="w-full h-full"
+            frameborder="0"
+            scrolling="yes">
+          </iframe>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 shrink-0">
+          <span id="scheduleUnlockedStatusBadge" class="text-emerald-400 font-semibold">Unlocked</span>
+          <button type="button" id="lockScheduleBtn" class="text-gold-400 hover:text-gold-300 underline cursor-pointer">
+            Lock Schedule
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end pt-3 shrink-0">
+        <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors">
+          Close Window
+        </button>
       </div>
     </div>
   </div>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
-    <section class="py-6 text-center max-w-3xl mx-auto space-y-4">
+  <main id="coachingView" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
+
+    <!-- Streamlined Hero Section -->
+    <section class="py-8 sm:py-12 text-center max-w-3xl mx-auto space-y-5">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
-        <span>3DEV v6 &bull; Mini &bull; Learner &bull; Advanced &bull; Dr. Dev</span>
+        <span>★ Coach Devin "Mr. Biz" Thompson</span>
       </div>
-      <h1 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight leading-[1.06] text-white">
+
+      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
         Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
       </h1>
-      <p class="text-sm text-slate-400">Group A = Mini &bull; Group B = Learner (Talia) &bull; Group C = Advanced. All sections start collapsed—click Expand to open.</p>
+
+      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+        NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials, track progress, or check the training schedule.
+      </p>
+
+      <!-- Welcome / Workflow Intro Video (YouTube Short: OY41MRNmUdw) -->
+      <div class="max-w-[260px] sm:max-w-[280px] mx-auto rounded-2xl overflow-hidden topaz-gold-border bg-obsidian-900 shadow-2xl">
+        <div class="relative aspect-[9/16] bg-obsidian-950">
+          <iframe
+            src="https://www.youtube.com/embed/OY41MRNmUdw?rel=0&playsinline=1"
+            title="Welcome to 3DEV — Coach Devin Thompson"
+            class="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="px-3 py-2 bg-obsidian-900/95 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+          <span class="font-display font-bold uppercase text-gold-400">Welcome to 3DEV</span>
+          <a href="https://youtube.com/shorts/OY41MRNmUdw" target="_blank" rel="noopener noreferrer" class="font-mono text-topaz-400 hover:text-topaz-300 transition-colors">YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+          Open Video Checklist
+        </a>
+        <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+          View Schedule
+        </button>
+      </div>
+
+      <!-- Compressed Coach Credentials (Click to Expand) -->
+      <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
+        <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
+          <span>Coach Credentials &amp; Certifications</span>
+          <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 grid sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-obsidian-950/80 rounded-xl p-3">
+            <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
+            <div class="text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
+          </div>
+          <div class="bg-obsidian-950/80 rounded-xl p-3">
+            <div class="text-topaz-400 font-display font-bold uppercase">Pro Champ &amp; MVP</div>
+            <div class="text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
+          </div>
+          <div class="bg-obsidian-950/80 rounded-xl p-3">
+            <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
+            <div class="text-slate-400 mt-0.5">Red Cross CPR/AED &amp; Praesidium</div>
+          </div>
+        </div>
+      </details>
     </section>
 
-    <!-- All main sections start COLLAPSED by default -->
-    <details id="three-fold-system" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50">
+    <!-- ===================================================================== -->
+    <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (BODY • MIND • SOUL)                     -->
+    <!-- ===================================================================== -->
+    <details id="three-fold-system" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Expand to View</span>
-          <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">The 3-Fold Development System</h2>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">3DEV Core Architecture • Body • Mind • Soul</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            The 3-Fold <span class="gold-gradient-text">Development System</span>
+          </h2>
         </div>
-        <span class="text-xs font-bold text-gold-400">Expand ▾</span>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Click to expand / collapse</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
       </summary>
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid md:grid-cols-3 gap-4 text-xs text-slate-300">
-        <div class="bg-obsidian-950 p-4 rounded-xl border border-gold-500/30"><strong class="text-gold-400 uppercase">Fold 01 • Body:</strong> Biomechanics, stance, footwork &amp; finishing.</div>
-        <div class="bg-obsidian-950 p-4 rounded-xl border border-topaz-500/30"><strong class="text-topaz-400 uppercase">Fold 02 • Mind:</strong> Pace, reads, hesitation &amp; spacing.</div>
-        <div class="bg-obsidian-950 p-4 rounded-xl border border-emerald-500/30"><strong class="text-emerald-400 uppercase">Fold 03 • Soul:</strong> Composure, grit, counters &amp; clutch reps.</div>
-      </div>
-    </details>
 
-    <details id="athlete-portal" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Expand to View • Group A (Mini) • Group B (Learner) • Group C (Advanced)</span>
-          <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">Athlete Roster &amp; Dr. Dev Daily Activities Checklist</h2>
-        </div>
-        <span class="text-xs font-bold text-gold-400">Expand ▾</span>
-      </summary>
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 space-y-6">
-        <div class="grid sm:grid-cols-3 gap-4">
-          <div class="bg-obsidian-950 p-4 rounded-xl border border-gold-500/30">
-            <div class="text-xs font-bold uppercase text-gold-400">Group A — Mini</div>
-            <p class="text-xs text-slate-300 mt-1">Adrian, Eli M, Eli O, Ryan, Nolan, Zoe, Gabby, Eliana, Liana, Teddy, Leo, Zibby, James, Salim, Kit Kat, Gabriel Coll, Levi</p>
-          </div>
-          <div class="bg-obsidian-950 p-4 rounded-xl border border-topaz-500/30">
-            <div class="text-xs font-bold uppercase text-topaz-400">Group B — Learner</div>
-            <p class="text-xs text-slate-300 mt-1"><strong>Talia</strong>, Oliver, Devany, Max, Clyde, Phord, Isaac, Anastella, Schmuel, Anthony, Ben, Marc, Veer</p>
-          </div>
-          <div class="bg-obsidian-950 p-4 rounded-xl border border-emerald-500/30">
-            <div class="text-xs font-bold uppercase text-emerald-400">Group C — Advanced</div>
-            <p class="text-xs text-slate-300 mt-1">Will, Beatrice, Mac, Jack</p>
-          </div>
-        </div>
-
-        <!-- Dr. Dev Daily Activities Checklist (Gold / Topaz / Bronze / Pending) -->
-        <div class="bg-obsidian-950/90 border border-gold-500/35 rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 space-y-4">
+        <div class="grid md:grid-cols-3 gap-4">
+          <!-- Fold 1: BODY -->
+          <div class="bg-obsidian-950/85 border border-gold-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
             <div>
-              <h3 class="font-display font-bold text-lg text-white uppercase">Dr. Dev Daily Activities Checklist</h3>
-              <p class="text-xs text-slate-400">Grade each daily activity as <span class="text-gold-400 font-bold">Gold</span>, <span class="text-topaz-400 font-bold">Topaz</span>, <span class="text-bronze-400 font-bold">Bronze</span>, or <span class="text-slate-400 font-bold">Pending</span> (unchecked/ungraded).</p>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">FOLD 01 • BODY</span>
+                <span id="foldBodyCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white uppercase">Biomechanics &amp; Physical Mastery</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Kinetic chain activation from ankle to neck, shooting pocket alignment, weak-hand finishing, and ground-force rhythm so every movement is repeatable at game speed.
+              </p>
             </div>
-            <div id="dailySummaryBar" class="text-xs font-mono text-gold-300"></div>
+            <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
+              <li>• 3-Step Layup &amp; High-Gather Takeoff</li>
+              <li>• One-Motion &amp; Two-Motion Shot Alignment</li>
+              <li>• Stationary &amp; Live 1-2-3 Handle Mechanics</li>
+            </ul>
           </div>
-          <div id="drDevDailyChecklist" class="space-y-2.5"></div>
+
+          <!-- Fold 2: MIND -->
+          <div class="bg-obsidian-950/85 border border-topaz-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-topaz-500/15 text-topaz-300 border border-topaz-500/30">FOLD 02 • MIND</span>
+                <span id="foldMindCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white uppercase">Tactical IQ &amp; Pace Manipulation</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Reading defender hips, weight shifts, and closeouts—turning hesitation jabs, step-backs, and legal gather-step footwork into automatic decisions.
+              </p>
+            </div>
+            <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
+              <li>• Brunson 4-Phase &amp; Shai Deceleration Reads</li>
+              <li>• Legal Step-Back &amp; Gather Timing</li>
+              <li>• Pre-Dribble Probe &amp; Advantage Recognition</li>
+            </ul>
+          </div>
+
+          <!-- Fold 3: SOUL -->
+          <div class="bg-obsidian-950/85 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FOLD 03 • SOUL</span>
+                <span id="foldSoulCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white uppercase">Poise, Grit &amp; Pro Creativity</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Competitive composure under contact, clutch free-throw focus, defensive hustle, and elite Kobe/Kyrie airborne counters forged through high-accountability reps.
+              </p>
+            </div>
+            <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
+              <li>• Kobe DreamShake &amp; Double-Spin Fadeaways</li>
+              <li>• Kyrie Airborne Double-Pump &amp; Flip Finishes</li>
+              <li>• Make 50 Volume &amp; Super 21 Clutch Composure</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Quick Pillar Filter Bar -->
+        <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-slate-400">Jump straight to videos by 3-Fold Pillar:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterByPillar('ALL')" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-white border border-slate-700 text-xs font-bold transition-colors">All Pillars</button>
+            <button type="button" onclick="filterByPillar('Body')" class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/35 text-xs font-bold transition-colors">Body Drills</button>
+            <button type="button" onclick="filterByPillar('Mind')" class="px-3 py-1.5 rounded-lg bg-topaz-500/15 hover:bg-topaz-500/25 text-topaz-300 border border-topaz-500/35 text-xs font-bold transition-colors">Mind Drills</button>
+            <button type="button" onclick="filterByPillar('Soul')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition-colors">Soul Drills</button>
+          </div>
         </div>
       </div>
     </details>
 
+    <!-- ===================================================================== -->
+    <!-- 1. ATHLETE PORTAL (DAILY ACTIVITIES + YOUTUBE + INSTAGRAM + LOGS)     -->
+    <!-- ===================================================================== -->
+    <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Daily Activities • YouTube &amp; Instagram • Mini / Learner / Advanced</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Athlete <span class="gold-gradient-text">Activity &amp; Video Checklist</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Click to expand / collapse</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-5">
+        <!-- Active Access Scope Banner -->
+        <div id="portalAccessScopeBanner" class="hidden bg-obsidian-950/90 border border-gold-500/30 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="portalAccessScopeText" class="text-gold-300 font-semibold">Group Access Scope Active</span>
+          <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="text-topaz-400 hover:text-topaz-300 underline font-semibold">Switch Code / Schedule</button>
+        </div>
+
+        <!-- Selector & Filter Bar -->
+        <div class="grid lg:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
+          <div class="lg:col-span-5 space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
+            <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
+              <button type="button" data-group="D1" class="portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
+                Mini <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">37</span>
+              </button>
+              <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
+                Learner <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">53</span>
+              </button>
+              <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
+                Advanced <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">48</span>
+              </button>
+              <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
+                All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">138</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-1.5">
+            <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete Name</label>
+            <div class="relative">
+              <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none appearance-none cursor-pointer"></select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gold-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 space-y-1.5">
+            <label for="portalSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Search</label>
+            <input type="text" id="portalSearchInput" placeholder="Daily, YouTube, IG, ID, Body/Mind/Soul..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-topaz-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- Source & 3-Fold Pillar Sub-Filter Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" id="platformFilterTabs">
+            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">143</span>)</button>
+            <button type="button" data-platform="Daily" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/35 hover:border-gold-400 transition-all">Daily Activities (<span id="platCountDaily">5</span>)</button>
+            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">123</span>)</button>
+            <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram Reels (<span id="platCountIG">15</span>)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="pillarFilterTabs">
+            <button type="button" data-pillar="ALL" class="pillar-filter-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950">All 3-Fold</button>
+            <button type="button" data-pillar="Body" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Body</button>
+            <button type="button" data-pillar="Mind" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Mind</button>
+            <button type="button" data-pillar="Soul" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Soul</button>
+          </div>
+        </div>
+
+        <!-- Compact Athlete Progress Strip -->
+        <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">AD</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Adrian</h3>
+                <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A (Mini) • 6/37 D1</span>
+              </div>
+              <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Complete required videos to advance.</p>
+            </div>
+          </div>
+
+          <div class="sm:w-80 space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span id="portalGoldStatusLabel" class="text-gold-400">Gold: 0 • Topaz: 0 • Bronze: 0 • Pending: 5</span>
+              <span id="portalProgressText" class="text-emerald-400 font-mono">6 / 37 (16.2%)</span>
+            </div>
+            <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
+              <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 16.2%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newly Executed & Tracked Lessons Log (Live Updates on Check/Uncheck) -->
+        <details id="executedLessonsDrawer" class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
+          <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="executedLessonsTitle">Newly Executed &amp; Tracked Lessons (6 Completed)</span>
+            </div>
+            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-2">
+            <p class="text-[11px] text-slate-400">Every video marked Done below is automatically logged here with its 3-Fold pillar (Body / Mind / Soul), platform source, and completion timestamp.</p>
+            <div id="executedLessonsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
+          </div>
+        </details>
+
+        <!-- Unified Checklist Grid: Daily Activities (Gold / Topaz / Bronze / Pending) + YouTube + Instagram -->
+        <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- Toast Notification -->
+        <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
+
+        <!-- Compressed Coach Sync Tools -->
+        <details class="bg-obsidian-950/70 border border-slate-800/80 rounded-xl">
+          <summary class="px-4 py-2.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200">
+            <span>Coach Sync &amp; Sheet Controls</span>
+            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="p-4 border-t border-slate-800/80 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="pullLiveFeedBtn" class="px-3.5 py-2 rounded-lg bg-topaz-500 hover:bg-topaz-400 text-white font-bold transition-all">
+                <span id="pullLiveFeedLabel">Refresh Live Sheet Feed</span>
+              </button>
+              <button type="button" id="togglePortalSyncConfigBtn" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-bold transition-all">
+                <span id="portalLiveSyncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
+                <span id="portalLiveSyncBtnLabel">Connect Sheet URL</span>
+              </button>
+              <button type="button" id="copyGeminiSyncPromptBtn" class="px-3.5 py-2 rounded-lg bg-obsidian-850 text-topaz-300 border border-slate-700 font-bold transition-all">
+                Copy Sync Prompt
+              </button>
+              <button type="button" id="toggleSheetEmbedBtn" class="px-3.5 py-2 rounded-lg bg-gold-500 text-obsidian-950 font-bold transition-all">
+                <span id="toggleSheetEmbedLabel">View Live Sheet</span>
+              </button>
+              <button type="button" id="resetAthleteProgressBtn" class="ml-auto text-slate-500 hover:text-rose-400 underline">
+                Reset Athlete Checks
+              </button>
+            </div>
+
+            <div id="portalSyncConfigPanel" class="hidden pt-2 space-y-2.5">
+              <div id="portalSyncConnectionStatus" class="text-[11px] text-amber-300 font-semibold">Local Baseline Active • Paste Apps Script /exec URL</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono outline-none" />
+                <button type="button" id="savePortalScriptUrlBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-obsidian-950 font-bold">Save &amp; Sync</button>
+                <button type="button" id="copyAppsScriptCodeBtn" class="px-3 py-2 rounded-lg bg-obsidian-850 text-topaz-400 border border-slate-700 font-bold">Copy Code.gs</button>
+              </div>
+            </div>
+
+            <div id="embeddedSheetContainer" class="hidden pt-2">
+              <div class="w-full h-[420px] rounded-xl overflow-hidden bg-white border border-slate-800">
+                <iframe src="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (COMPRESSED, CLICK TO EXPAND)        -->
+    <!-- ===================================================================== -->
     <details id="drills" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Expand to View</span>
-          <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">Signature Drills &amp; Levels 0–6</h2>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">On-Court Workouts &amp; Levels 0–6</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Signature Drills &amp; <span class="gold-gradient-text">Skill Levels</span>
+          </h2>
         </div>
-        <span class="text-xs font-bold text-gold-400">Expand ▾</span>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
       </summary>
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
-        Levels 0–6 progression: 0 Pound, 1 Crossover, 2 Tween, 3 Behind Back, 4 Wrap, 5 In &amp; Out, 6 Spin.
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
+        <div class="flex flex-wrap gap-2" id="drillFilters">
+          <button data-filter="all" class="drill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950">All (9)</button>
+          <button data-filter="Physical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Footwork &amp; Shooting</button>
+          <button data-filter="Mental" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Volume &amp; Pace</button>
+          <button data-filter="Tactical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Game Reads</button>
+          <button data-filter="Pro Series" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Pro Series</button>
+        </div>
+
+        <div id="drillGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <details id="methodology" class="bg-obsidian-950/70 border border-slate-800 rounded-2xl">
+          <summary class="px-4 py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-400">
+            <span>Team KJ Project Swish — Levels 0–6 Pathway</span>
+            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="p-4 border-t border-slate-800/80 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="levelSelector"></div>
+            <div id="levelDetailBox" class="bg-obsidian-900 border border-topaz-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase text-topaz-400" id="levelTitle">Level 0: Athletic Foundation &amp; Ball Familiarity</div>
+                <p class="text-xs text-slate-300 mt-1" id="levelDesc">Two-hand stationary control, head/waist/legs ball wraps, basic ladder footwork, and balanced set-shot form on mini/adjustable rims.</p>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 border border-gold-500/30 shrink-0" id="levelBadge">Foundation Tier</span>
+            </div>
+          </div>
+        </details>
       </div>
     </details>
 
+    <!-- ===================================================================== -->
+    <!-- 3. 3-STAR GOLD RANKINGS (COMPRESSED, CLICK TO EXPAND)                 -->
+    <!-- ===================================================================== -->
     <details id="rankings" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Expand to View</span>
-          <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">3-Star Rankings &amp; Promotion Gates</h2>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Tier Progression Gates</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            3-Star <span class="gold-gradient-text">Gold Rankings</span>
+          </h2>
         </div>
-        <span class="text-xs font-bold text-gold-400">Expand ▾</span>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
       </summary>
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid md:grid-cols-3 gap-4 text-xs text-slate-300">
-        <div class="bg-obsidian-950 p-4 rounded-xl border border-bronze-500/40"><strong class="text-bronze-400">Bronze / Group A (Mini):</strong> Foundation mechanics &amp; D1 gate.</div>
-        <div class="bg-obsidian-950 p-4 rounded-xl border border-topaz-500/40"><strong class="text-topaz-400">Topaz / Group B (Learner):</strong> Mid-tier counters, footwork &amp; D2 gate.</div>
-        <div class="bg-obsidian-950 p-4 rounded-xl border border-gold-500/40"><strong class="text-gold-400">Gold / Group C (Advanced):</strong> High-level game reads, finishers &amp; D3V gate.</div>
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid md:grid-cols-3 gap-4">
+        <details class="bg-obsidian-950/80 border border-amber-700/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-amber-400 text-sm tracking-widest">★<span class="text-slate-700">★★</span></div>
+              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">1-Star: Bronze (Group A / Mini)</h3>
+            </div>
+            <svg class="w-4 h-4 text-amber-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete all 37 D1 YouTube &amp; Instagram lessons</li>
+            <li>• Eliminate traveling &amp; double-dribble habits</li>
+            <li>• Pass Levels 0–2</li>
+          </ul>
+        </details>
+
+        <details class="bg-obsidian-950/80 border border-topaz-500/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-topaz-400 text-sm tracking-widest">★★<span class="text-slate-700">★</span></div>
+              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">2-Star: Topaz (Group B / Learner)</h3>
+            </div>
+            <svg class="w-4 h-4 text-topaz-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete all 53 D2 YouTube &amp; Instagram lessons</li>
+            <li>• Kyrie Weak-Hand &amp; Brunson 4-Phase Counters</li>
+            <li>• Pass Levels 3–4</li>
+          </ul>
+        </details>
+
+        <details class="bg-obsidian-950/80 border border-gold-500/40 rounded-2xl p-4">
+          <summary class="flex items-center justify-between">
+            <div>
+              <div class="text-gold-400 text-sm tracking-widest">★★★</div>
+              <h3 class="font-display font-bold text-lg gold-gradient-text uppercase mt-0.5">3-Star: Gold (Group C / Advanced)</h3>
+            </div>
+            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+            <li>• Complete all 48 D3V YouTube &amp; Instagram lessons</li>
+            <li>• Full Kobe, Kyrie &amp; Shai Tactical Arsenal</li>
+            <li>• Pass Levels 5–6</li>
+          </ul>
+        </details>
       </div>
     </details>
 
-    <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50">
+    <!-- ===================================================================== -->
+    <!-- 4. HIGHLIGHTS & TESTIMONIALS (COMPRESSED, CLICK TO EXPAND)            -->
+    <!-- ===================================================================== -->
+    <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Expand to View</span>
-          <h2 class="font-display font-bold text-2xl text-white uppercase mt-0.5">Contact Coach Dev</h2>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage &amp; Parent Reviews</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
+          </h2>
         </div>
-        <span class="text-xs font-bold text-gold-400">Expand ▾</span>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
       </summary>
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 text-xs text-slate-300">
-        Email: <a href="mailto:DevinMrBizThompson@gmail.com" class="text-gold-400 underline">DevinMrBizThompson@gmail.com</a>
+
+      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
+        <!-- Highlights Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://www.youtube.com/watch?v=H4HyGm3WLtc" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/H4HyGm3WLtc/hqdefault.jpg" alt="2017 LMB Slam Dunk Contest" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">2017 LMB Slam Dunk Contest ↗</h3>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=DDHtrD4AiLo" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/DDHtrD4AiLo/hqdefault.jpg" alt="Nike Commercial w/ Jason Kidd" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">Nike Commercial w/ Jason Kidd ↗</h3>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=btZNs0g_AQU" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/btZNs0g_AQU/hqdefault.jpg" alt="NCAA Division I & NYC Mixtape" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">NCAA D-I &amp; NYC Mixtape ↗</h3>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=XAVD8YX10SE" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
+            <div class="relative aspect-video bg-obsidian-900">
+              <img src="https://img.youtube.com/vi/XAVD8YX10SE/hqdefault.jpg" alt="International Exhibition Tour" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">International Exhibition Tour ↗</h3>
+            </div>
+          </a>
+        </div>
+
+        <!-- Compressed Testimonials List -->
+        <div id="testimonialCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </details>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CONTACT & QR CODE (COMPRESSED, CLICK TO EXPAND)                    -->
+    <!-- ===================================================================== -->
+    <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Inquiries &amp; Campaign QR</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+            Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span>Click to expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+
+      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid lg:grid-cols-12 gap-6 items-start">
+        <div id="contact-coach" class="lg:col-span-7 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <form id="coachInquiryForm" class="space-y-3.5">
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <input type="text" id="parentName" required placeholder="Your Name (Parent / Athlete) *" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+              <input type="text" id="athleteGrade" placeholder="Athlete Age / Grade" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <select id="inquiryTopic" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
+                <option value="Training Inquiry">1-on-1 / Group Training Inquiry</option>
+                <option value="Question">Question for Coach Dev</option>
+                <option value="Feedback / Testimonial">Positive Feedback / Testimonial</option>
+                <option value="Concern / Focal Point">Parental Focal Point or Concern</option>
+              </select>
+
+              <div class="flex items-center gap-1.5 bg-obsidian-900 border border-slate-700 rounded-xl px-2.5 py-1.5" id="starRatingGroup">
+                <button type="button" data-stars="1" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400">★ 1</button>
+                <button type="button" data-stars="2" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400">★★ 2</button>
+                <button type="button" data-stars="3" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">★★★ 3</button>
+              </div>
+              <input type="hidden" id="selectedStars" value="3 Stars (Gold Standard)" />
+            </div>
+
+            <textarea id="visitorMessage" rows="3" required placeholder="Write your message, athlete goals, or question here..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
+
+            <span id="formSourceTag" class="hidden">Direct / Organic</span>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="submit" id="submitInquiryBtn" class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs sm:text-sm py-3 px-5 rounded-xl transition-all">
+                Send to Coach Dev
+              </button>
+              <button type="button" id="copyMessageFallbackBtn" class="bg-obsidian-900 hover:bg-obsidian-800 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all">
+                Copy Message
+              </button>
+            </div>
+          </form>
+
+          <div id="feedbackToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200"></div>
+        </div>
+
+        <details id="qr-tracker" class="lg:col-span-5 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5">
+          <summary class="flex items-center justify-between text-sm font-display font-bold uppercase text-white">
+            <span>Campaign QR Code Generator</span>
+            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
+            <select id="qrCampaignSelect" class="w-full bg-obsidian-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              <option value="flyer">Gym Flyer (?source=flyer)</option>
+              <option value="gym_banner">Court Banner (?source=gym_banner)</option>
+              <option value="business_card">Business Card (?source=business_card)</option>
+              <option value="instagram">Instagram (?source=instagram)</option>
+              <option value="facebook">Facebook (?source=facebook)</option>
+              <option value="sar_academy">SAR Academy (?source=sar_academy)</option>
+            </select>
+            <div class="bg-white p-4 rounded-xl text-center">
+              <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
+              <div id="qrUrlLabel" class="text-[10px] font-mono text-slate-600 break-all mt-2"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="downloadQrBtn" type="button" class="bg-topaz-500 hover:bg-topaz-400 text-white font-bold text-xs py-2.5 px-3 rounded-xl">Download PNG</button>
+              <button id="copyCampaignLinkBtn" type="button" class="bg-obsidian-900 text-gold-400 border border-gold-500/40 font-bold text-xs py-2.5 px-3 rounded-xl">Copy Link</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </details>
+
   </main>
 
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-300">3DEV Development</strong> • Coach Devin "Mr. Biz" Thompson
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a>
+        <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="hover:text-topaz-400 transition-colors">Facebook</a>
+        <a href="mailto:DevinMrBizThompson@gmail.com" class="hover:text-white transition-colors">DevinMrBizThompson@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    const DAILY_ACTIVITIES = [
-      '0: Pound Dribble & Stance Control',
-      '1–6 Handle Combo Progression (Cross, Tween, BTB, Wrap, In & Out, Spin)',
-      'LTU & 12-Spot Shooting Circuit',
-      'Footwork, Slides & Two-Foot Jump-Stop Finishes',
-      'Daily Video Proof & Session Log Sync'
-    ];
-    const GRADES = ['Pending', 'Gold', 'Topaz', 'Bronze'];
-    const STORAGE_KEY_V6 = '3dev_drdev_daily_grades_v6';
+    document.addEventListener('DOMContentLoaded', () => {
+      // =====================================================================
+      // 1. DAILY ACTIVITIES (SHOWN IN CHECKLIST FOR SELECTED ATHLETE)
+      //    GRADED WITH: Gold | Topaz | Bronze | Pending
+      // =====================================================================
+      const dailyActivitiesList = [
+        { id: 'DAILY-01', tier: 'D1', groupLabel: 'Daily Activity', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '0: Pound Dribble & Athletic Stance Control', cue: 'Low wide stance, head up, heavy wrist-snap pound dribbles on both hands.' },
+        { id: 'DAILY-02', tier: 'D1', groupLabel: 'Daily Activity', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '1–6 Handle Progression (Cross, Tween, BTB, Wrap, In & Out, Spin)', cue: 'Clean ball control and footwork alignment across all six dribble levels.' },
+        { id: 'DAILY-03', tier: 'D2', groupLabel: 'Daily Activity', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'LTU & 12-Spot Shooting Circuit', cue: 'Balanced catch-and-shoot form, high arc, and consistent follow-through.' },
+        { id: 'DAILY-04', tier: 'D2', groupLabel: 'Daily Activity', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Footwork, Defensive Slides & Two-Foot Jump-Stop Finishes', cue: 'Controlled deceleration, low hip slides, and balanced two-foot finishes.' },
+        { id: 'DAILY-05', tier: 'D3V', groupLabel: 'Daily Activity', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: 'Daily Video Proof & Session Accountability Log', cue: 'Record key reps and submit daily progress for Gold / Topaz / Bronze review.' }
+      ];
 
-    let dailyGrades = {};
-    try { dailyGrades = JSON.parse(localStorage.getItem(STORAGE_KEY_V6) || '{}'); } catch (e) { dailyGrades = {}; }
+      // =====================================================================
+      // 2. ALL 138 TUTORIALS (YOUTUBE SHORTS + KB PRO SERIES + INSTAGRAM REELS)
+      //    MAPPED TO 3-FOLD PILLARS: BODY • MIND • SOUL
+      // =====================================================================
+      let drDevVideos = [
+        // D1 — Group A (Mini) -> Group B (37 Tutorials)
+        { id: 'MED-191B', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Three-Step Beginner Layup (Big Step → Quick Step → Takeoff)', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.' },
+        { id: 'MED-192', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Jab Right, Use 1 (Crossover) to Go Left', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.' },
+        { id: 'MED-194', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: '12pm Hops 3 Times, Shoot (Ground-Force Rhythm)', url: 'https://youtube.com/shorts/BqfXbvxP8GA', cue: '3 rhythmic pogo hops facing 12pm; legs drop the ball while hands & feet fire together.' },
+        { id: 'MED-195', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: '3pm Jab, 9pm Jab, 3pm Spin Go Right', url: 'https://youtube.com/shorts/wvqNSQMYFmo', cue: 'Sharp 3pm jab, cross-jab to 9pm, spin back to 3pm right into high-arc floater.' },
+        { id: 'MED-196', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '14s', title: 'Two-Hand Chest Pass & Receiving Ready Stance', url: 'https://www.youtube.com/shorts/tVj1rOjhuGU', cue: 'Staggered front/back base, forward weight shift & arm extension, two-hand catch.' },
+        { id: 'MED-197', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '10s', title: 'Three-Step Reverse Layup (Both Hands)', url: 'https://www.youtube.com/shorts/0mpDZYPsNdw', cue: 'Big gather step, quick 2nd step, takeoff using rim to shield ball on both hands.' },
+        { id: 'MED-198', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Stationary Anywhere Handle Circuit (3 → 1 → 2 → 3)', url: 'https://www.youtube.com/shorts/3ZTZXg20q3g', cue: 'Planted feet behind-the-back (3), crossover (1), between-the-legs (2) without traveling.' },
+        { id: 'MED-204', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '14s', title: 'Room Stationary One-Hand & Two-Hand Low Crossover', url: 'https://www.youtube.com/shorts/BdSj69nx-bU', cue: 'Low wide stance, fingertip V-crossover (1) and two-hand crossover in tight space.' },
+        { id: 'MED-205', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'YouTube', duration: '12s', title: 'Pre-Dribble Quick-Step & First-Step Blow-By', url: 'https://www.youtube.com/shorts/nVLzyVZb18c', cue: 'Quick release step before dribbling, reading defender weight shift on step one.' },
+        { id: 'MED-206', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Soul', platform: 'YouTube', duration: '11s', title: 'Proactive Steal Anticipation & Transition Contact Layup', url: 'https://www.youtube.com/shorts/Bo3MW1VdO6w', cue: 'Anticipate passing lane for steal, push transition, absorb contact at rim.' },
+        { id: 'MED-207', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '14s', title: 'Three-Step High-Gather Takeoff Footwork', url: 'https://www.youtube.com/shorts/lxzsMGnpygY', cue: 'Big 1st stride for distance, quick 2nd gather step for vertical takeoff extension.' },
+        { id: 'MED-208', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: 'Two-Motion Contested Pull-Up / Step-Back Jumper', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', cue: 'Set feet under contest, plant & step back to open airspace, clean two-motion shot.' },
+        { id: 'MED-209', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Low Ball-Graze Drive Fake, Pause & Pull-Up Jumper', url: 'https://www.youtube.com/shorts/Se46onrDDaE', cue: 'Low drive fake with shoulder shake, hesitation pause, sudden vertical pull-up.' },
+        { id: 'MED-227', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '9s', title: 'Unexpected Behind-the-Back Shot', url: 'https://www.youtube.com/shorts/bxUV2j7Q11k', cue: 'Behind-the-back ball wrap into quick release and clean rim finish.' },
+        { id: 'MED-228', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '9s', title: 'Correct and Incorrect Shooting Form', url: 'https://www.youtube.com/shorts/xTLpBg14318', cue: 'Align shooting elbow under the ball, keep guide hand quiet, and hold follow-through.' },
+        { id: 'MED-229', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '7s', title: 'Lazy or Genius? The Bed Shooting Drill', url: 'https://www.youtube.com/shorts/6WlwmP-OBy0', cue: 'Isolate wrist snap, vertical backspin rotation, and clean finger-tip release.' },
+        { id: 'MED-245', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '9s', title: 'Can’t Shoot Three-Pointer, What to Do?', url: 'https://www.youtube.com/shorts/-W6KZrEztWA', cue: 'Load knees and hips together, bring ball cleanly through shot pocket, transfer ground force upward.' },
+        { id: 'MED-246', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Solo Rhythm & Swish Repetition', url: 'https://www.youtube.com/shorts/1-zzX2W7G78', cue: 'Maintain consistent catch-and-shoot rhythm and balanced landing on solo reps.' },
+        { id: 'MED-247', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'YouTube', duration: '9s', title: 'Step Back & Connect Four Offensive Moves', url: 'https://www.youtube.com/shorts/AX8J9mAOWpY', cue: 'Link step-back spacing into jumper, behind-the-back, between-the-legs, and crossover options.' },
+        { id: 'MED-248', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'What Is a Perfect Shooting Form?', url: 'https://www.youtube.com/shorts/Uh0Gbe7P6mk', cue: 'Proper off-hand placement, high release point, relaxed wrist snap, and tight backspin.' },
+        { id: 'MED-249', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'How to Master the Behind-the-Back Wrap', url: 'https://www.youtube.com/shorts/xD-POmDzyvk', cue: 'Fake opposite direction, wrap ball tightly behind hips to create lane, finish layup.' },
+        { id: 'MED-250', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Soul', platform: 'YouTube', duration: '8s', title: 'Playing Alone: Solo Rebound Hustle & Reset', url: 'https://www.youtube.com/shorts/HskHOLT6V3Q', cue: 'Sprint after misses, secure rebound at peak, reset footwork immediately into next rep.' },
+        { id: 'MED-270', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'What Beginners Should Learn First to Advance', url: 'https://www.youtube.com/shorts/9F6l_3ZZ0Jw', cue: 'Push speed dribble forward from chest with eyes up and athletic forward torso lean.' },
+        { id: 'MED-271', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Left-Hand Shooting Alignment & Follow-Through', url: 'https://www.youtube.com/shorts/GOF8Und8Jas', cue: 'Square weak-hand base, lock elbow alignment, and follow through straight to target.' },
+        { id: 'MED-272', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Soul', platform: 'YouTube', duration: '9s', title: 'Unimaginable Long-Range Shooting Practice', url: 'https://www.youtube.com/shorts/7ft__xnb3v8', cue: 'Hold follow-through with composure and patience on high-arc long-range set shots.' },
+        { id: 'MED-273', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'Three-Point Shot Composure Under Pressure', url: 'https://www.youtube.com/shorts/XdVbsWDjKeQ', cue: 'Stay composed through release and follow-through under closeout pressure.' },
+        { id: 'KB-01', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'Lateral Behind-the-Back Dribble', url: 'https://www.youtube.com/shorts/lDCY5-Ng6Vw', cue: 'Wide lateral slide paired with tight behind-the-back wrap to shift defender angle.' },
+        { id: 'KB-02', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'YouTube', duration: 'Short', title: 'Hesitation Drive (Pocket Dribble)', url: 'https://www.youtube.com/shorts/J-43AAYPoOQ', cue: 'Float ball into hip pocket while reading defender stance before exploding downhill.' },
+        { id: 'KB-04', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'No-Dribble Launch Step', url: 'https://www.youtube.com/shorts/Ei9KFJVCXGg', cue: 'Explosive first-step launch from triple threat without wasting a preparatory dribble.' },
+        { id: 'KB-12', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'Deep Three-Point Shooting Mechanics', url: 'https://www.youtube.com/shorts/BqfXbvxP8GA', cue: 'Synchronize lower-body dip with early ball rise for effortless deep range.' },
+        { id: 'BB-01', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'Chase Your Goal', url: 'https://www.instagram.com/reel/Dg5l68uMwyF/', cue: 'Relentless daily discipline, mental resilience, and competitive focus.' },
+        { id: 'BB-03', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Ball Buddy 1-on-1 Dribble / Attack', url: 'https://www.instagram.com/reel/Dg3hoD3MpJz/', cue: 'Tight ball control under live 1-on-1 pressure with protected off-arm.' },
+        { id: 'BB-04', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Pound Jab / Cross Jab / BTL Jab / BTB Jab', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Pair sharp footwork jabs with all four core dribble changes (1, 2, 3).' },
+        { id: 'BB-09', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'Keep Showing Up', url: 'https://www.instagram.com/reel/Dg1NfasMHxZ/', cue: 'Consistency over intensity—stacking quality reps day after day.' },
+        { id: 'BB-11', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Master the Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.' },
+        { id: 'BB-15', tier: 'D1', groupLabel: 'Group A (Mini)', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'Control / Pace / Combo / Speed', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Shift gears cleanly from slow control into explosive combo bursts.' },
 
-    function renderDailyChecklist() {
-      const container = document.getElementById('drDevDailyChecklist');
-      const summary = document.getElementById('dailySummaryBar');
-      if (!container) return;
+        // D2 — Group B (Learner) -> Group C (53 Tutorials)
+        { id: 'MED-185', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.' },
+        { id: 'MED-186', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.' },
+        { id: 'MED-187', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater Gather', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.' },
+        { id: 'MED-188', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Speed-to-Bounce Vertical Pull-Up Jumper (Stop Fading)', url: 'https://youtube.com/shorts/6jvMvzIC23c', cue: 'Convert forward sprint momentum into vertical brake and straight-up jumper.' },
+        { id: 'MED-193', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: '2-1 Pro Hop (Derrick Rose Crossover + Jump-Stop Floater)', url: 'https://youtube.com/shorts/YmecwKz-mWA', cue: 'Between-the-legs (2), low no-slowdown crossover (1), wide pro hop & floater.' },
+        { id: 'MED-199', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '14s', title: 'Anthony Edwards Step-Back, Between-Legs & Up-and-Under', url: 'https://www.youtube.com/shorts/XvpWTg9haXM', cue: 'Step-back, low between-the-legs (2), 2nd step-back, shot fake & legal step-through.' },
+        { id: 'MED-200', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: 'Jump-Step Opposite to Between-Legs (2) & Stop BTB (3)', url: 'https://www.youtube.com/shorts/8LQOmOcNEJM', cue: 'Jump-step opposite to shift hips, explosive between-the-legs (2) & stop BTB (3).' },
+        { id: 'MED-201', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '15s', title: 'Two-Dribble Retreat & Pull-Back vs. Taller Defenders', url: 'https://www.youtube.com/shorts/0sW-O-AwHuM', cue: 'Retreat dribble to draw big out, read eyes/hips, pull-back crossover into finish.' },
+        { id: 'MED-210', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Half-Turn Hesitation Dribble & Pace Acceleration', url: 'https://www.youtube.com/shorts/IhDaxZQ1zGw', cue: 'Half-turn shoulder/head fake to mislead defense, drop hips & explode downhill.' },
+        { id: 'MED-211', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Dribble-Down Probe Step to Crossover Pull-Back Jumper', url: 'https://www.youtube.com/shorts/4QflZUe0w3s', cue: 'Wide dribble-down probe step, quick crossover (1), pull-back behind arc & shoot.' },
+        { id: 'MED-212', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Wide Turnaround Step & Airborne Gap Split Finish', url: 'https://www.youtube.com/shorts/wh1I4KnhUsM', cue: 'Absorb contact, plant wide turnaround step, glide airborne through defensive gap.' },
+        { id: 'MED-213', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Curry Double Step-Back Three-Pointer', url: 'https://www.youtube.com/shorts/Iy36i0vSQo4', cue: 'Plant left foot for 1st step-back, gather into 2nd step-back, deep three release.' },
+        { id: 'MED-214', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Giannis 3-Point Line Euro-Step & Wide Crossover Blow-By', url: 'https://www.youtube.com/shorts/lDqol8mpOoE', cue: 'Gather near arc, wide euro-step crossover past defender into long-stride finish.' },
+        { id: 'MED-215', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Up-and-Down Pivot Step-Through & Shot-Fake Jumper', url: 'https://www.youtube.com/shorts/Feuk7lP0JT8', cue: 'Dribble into pivot, upward shot fake to lift defender, step-through mid-range jumper.' },
+        { id: 'MED-216', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Cross-Leg Dribble into Large Leaping Stride Jumper', url: 'https://www.youtube.com/shorts/bzAwDvd8MtE', cue: 'Low between-the-legs dribble (2) into large leaping gather stride for contested shot.' },
+        { id: 'MED-217', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '11s', title: 'Long-Stride Pivot Turnaround Mid-Range Jump Shot', url: 'https://www.youtube.com/shorts/4jo4j4hA6_A', cue: 'Long stride for separation, compact turnaround push-off, balanced mid-range shot.' },
+        { id: 'MED-230', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Master Drop-Step & Hip Rotation', url: 'https://www.youtube.com/shorts/rFvuKA6NYrU', cue: 'Drop hips low and snap hip rotation to seal defender and explode past.' },
+        { id: 'MED-231', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '8s', title: 'Practical, Cool & Fun Lateral Step Back', url: 'https://www.youtube.com/shorts/zSeS5nGwls8', cue: 'Push laterally off inside foot to create clean perimeter space and square shoulders.' },
+        { id: 'MED-232', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '15s', title: 'Iverson-Style Crossover & Drive Finish', url: 'https://www.youtube.com/shorts/h7GN9PgBplk', cue: 'Sell wide shoulder/head fake before snapping low crossover across body into drive.' },
+        { id: 'MED-233', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '11s', title: 'Is This Multi-Step Layup Legal?', url: 'https://www.youtube.com/shorts/TVPNkiV6Jgk', cue: 'Time gather step cleanly with dribble termination into legal two-step finish.' },
+        { id: 'MED-234', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: 'Footwork Keeping Defender Half a Beat Behind', url: 'https://www.youtube.com/shorts/tBorPigGa3c', cue: 'Sync micro-hesitation footwork and shoulder fakes to keep defender off balance.' },
+        { id: 'MED-235', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '15s', title: 'Curry-Style Step-Back Three-Pointer', url: 'https://www.youtube.com/shorts/v7GTQpdknkc', cue: 'Hard downhill threat into sudden step-back gather behind three-point arc.' },
+        { id: 'MED-236', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'This Hip Swivel Variation Is UNGUARDABLE', url: 'https://www.youtube.com/shorts/ZUY1vTvxyYI', cue: 'Snap hip swivel freeze into behind-the-back counter to blow by defender.' },
+        { id: 'MED-237', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Drop Step Hesi — Carry or Elite Handles?', url: 'https://www.youtube.com/shorts/4tNz_-5f6Io', cue: 'Keep hand on side/top of ball during drop-step hesitation before crossing over.' },
+        { id: 'MED-251', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Soul', platform: 'YouTube', duration: '13s', title: 'Mid-Air Pull-Back vs. Trailing Block', url: 'https://www.youtube.com/shorts/jtespYFz2Qo', cue: 'Tuck and pull ball back mid-air to evade trailing shot-blocker before soft glass finish.' },
+        { id: 'MED-252', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '11s', title: 'Floater Layup: Good or Travel?', url: 'https://www.youtube.com/shorts/SKHEcaOZukc', cue: 'Control gather step timing into high-arc paint floater without extra pivot drag.' },
+        { id: 'MED-253', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'Foot-Lift Fake & Handle Shift', url: 'https://www.youtube.com/shorts/1HL3WS1mS-k', cue: 'Pair quick foot-lift jab with low between-the-legs/crossover shift to freeze defender.' },
+        { id: 'MED-254', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'Between-the-Legs Gather & Crossover', url: 'https://www.youtube.com/shorts/mzJI_YJkXv0', cue: 'Probe step into crossover and between-the-legs gather fake before two-step layup.' },
+        { id: 'MED-255', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '18s', title: 'How to Shake Someone Off', url: 'https://www.youtube.com/shorts/77LAlzlAVmQ', cue: 'Chain drive fake, between-the-legs crossover, rhythm-breaking stop, and step-back jumper.' },
+        { id: 'MED-256', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Curry Double Step-Back Behind-the-Back Three', url: 'https://www.youtube.com/shorts/-5GUVCong7Y', cue: 'Quick-stop behind-the-back wrap into double step-back separation behind arc.' },
+        { id: 'MED-257', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '11s', title: '2-Point or 3-Point Shot Line Awareness', url: 'https://www.youtube.com/shorts/Y8Ql6Qn-oRg', cue: 'Check foot placement behind three-point line before rising into pull-up shot.' },
+        { id: 'MED-258', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Blurry Crossover Without Slowing Down', url: 'https://www.youtube.com/shorts/CiLXi2m7XiQ', cue: 'Keep crossover low below knees at full speed into wide jump-step pull-up jumper.' },
+        { id: 'MED-259', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '11s', title: 'Legal or Not? Step-Back Footwork Call', url: 'https://www.youtube.com/shorts/iizbZOgflgU', cue: 'Anchor pivot foot cleanly during step-back gather to avoid traveling violation.' },
+        { id: 'MED-260', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '14s', title: 'Take One Dribble & Shoot Without Fear of Block', url: 'https://www.youtube.com/shorts/I1wNVugQ2_E', cue: 'Fake drive, take one hard dribble into big-step stop and step-back jumper.' },
+        { id: 'MED-268', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Kobe Teaches You The Probing Step', url: 'https://www.youtube.com/shorts/4KpklU7-TLQ', cue: 'Anchor pivot foot, sell head-fake probe step right, and explode past defender.' },
+        { id: 'MED-274', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '17s', title: 'How to Effectively Change Direction', url: 'https://www.youtube.com/shorts/bsx0h-gQNFE', cue: 'Abrupt stop-and-pivot into wide back-dribble crossover for instant shooting space.' },
+        { id: 'MED-275', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: 'Low-Center Drop Work Footwork & Separation', url: 'https://www.youtube.com/shorts/Jf1CJOUBSsc', cue: 'Drop center of gravity, lift-and-back outer foot with eye deception into jumper.' },
+        { id: 'MED-276', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '13s', title: 'Double Between-the-Legs Jab & Pull-Up', url: 'https://www.youtube.com/shorts/fiMi6eR1FRk', cue: 'Double between-the-legs fake, drive-through jab step, and quick vertical pull-up.' },
+        { id: 'MED-277', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '17s', title: 'Behind-the-Back Layup Weapon', url: 'https://www.youtube.com/shorts/m7Boi8NPsnU', cue: 'Burst behind-the-back dribble into cross-step hold and three-step layup finish.' },
+        { id: 'MED-278', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: 'What to Do After Stopping the Ball (Pivot Counter)', url: 'https://www.youtube.com/shorts/JJv-IjdMKJU', cue: 'Wide misleading stride on dead ball, reverse pivot lifting ball, quick diagonal layup.' },
+        { id: 'MED-279', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '17s', title: 'Step-Back Jumper After Between-the-Legs', url: 'https://www.youtube.com/shorts/D3lqB6tAbQk', cue: 'Quick-stop between-the-legs pullback into front crossover and lateral jump-step shot.' },
+        { id: 'MED-280', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: '14s', title: 'Why Isn’t This Step Back a Traveling Violation?', url: 'https://www.youtube.com/shorts/EYmop58t7Ic', cue: 'Time live-dribble gather step so two-step step-back separation remains 100% legal.' },
+        { id: 'MED-281', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Eurostep Floater for Smaller Players', url: 'https://www.youtube.com/shorts/GVe75aqER4s', cue: 'Quick two-step Euro-step sidestep into high-arc floater over tall rim protectors.' },
+        { id: 'MED-282', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: '20s', title: 'Create MASSIVE Space with a Wide Crossover', url: 'https://www.youtube.com/shorts/MKtPX0OUVzw', cue: 'Wide lunge fake into behind-the-back crossover and big leap-step downhill burst.' },
+        { id: 'KB-03', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'Derrick Rose No-Slowdown Crossover + Floater', url: 'https://www.youtube.com/shorts/YmecwKz-mWA', cue: 'Full-speed low crossover without decelerating into high-arc paint floater.' },
+        { id: 'KB-05', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'YouTube', duration: 'Short', title: 'Triple-Threat Jab Steps & Spin', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', cue: 'Read defender balance on jab steps before spinning back into open lane.' },
+        { id: 'KB-06', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'Fast-Break Layup & Floater', url: 'https://www.youtube.com/shorts/KNymUKNkVRQ', cue: 'Transition stride control into soft glass layup or early help-defender floater.' },
+        { id: 'KB-08', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'Jump-Step (Hop Step) Blow-By + Floater', url: 'https://www.youtube.com/shorts/Wxyuz_alro0', cue: 'Explosive two-foot hop-step landing on balance into soft paint floater.' },
+        { id: 'BB-02', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'Hesi Pull Up', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', cue: 'Freeze defender with eyes and shoulder hesitation before rising into balanced pull-up.' },
+        { id: 'BB-06', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'Blow By / Create Space / Protect the Ball / Finish Strong', url: 'https://www.instagram.com/reel/Dg2E-HnMY8T/', cue: 'Four-part attacking sequence: first-step blow-by, space creation, ball security, strong finish.' },
+        { id: 'BB-07', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: '1-on-1 Defender Footwork / Jab Read', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.' },
+        { id: 'BB-14', tier: 'D2', groupLabel: 'Group B (Learner)', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Scissor Step Crossover', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.' },
 
-      let counts = { Gold: 0, Topaz: 0, Bronze: 0, Pending: 0 };
-      container.innerHTML = '';
+        // D3V — Group C (Advanced) -> Pro Activities (48 Tutorials)
+        { id: 'MED-189', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '17s', title: 'Hover Step Crossover to Step-Back Jumper', url: 'https://youtube.com/shorts/QhCKKbYbXbY', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.' },
+        { id: 'MED-190', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '38s', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.' },
+        { id: 'MED-191', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Mind', platform: 'YouTube', duration: '14s', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', url: 'https://youtube.com/shorts/GNfQVeyX9Os', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).' },
+        { id: 'MED-202', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '13s', title: 'Paint Spin Shot-Fake, Stride-Across Feint & Jumper', url: 'https://www.youtube.com/shorts/31tTkomIGbE', cue: 'Left-foot paint spin + shot fake, stride-across ball pull feint, reverse pivot jumper.' },
+        { id: 'MED-203', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '12s', title: 'Legal Two-Foot Jump-Stop & Single-Pivot Rotation Counter', url: 'https://www.youtube.com/shorts/6eQwibpDu2A', cue: 'Two-foot jump-stop gather + multi-step legal rotation around anchored pivot foot.' },
+        { id: 'MED-218', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '14s', title: 'Dead-Ball Shoulder Squeeze & Dirk One-Leg Fadeaway', url: 'https://www.youtube.com/shorts/_iAimZcs6zY', cue: 'Dead-ball composure: subtle shoulder squeeze to create space into one-leg fadeaway.' },
+        { id: 'MED-219', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '15s', title: 'Opposite-Direction Between-the-Legs (2) Split-Lunge', url: 'https://www.youtube.com/shorts/Ppn-GlZWQy0', cue: 'Opposite dribble quick-stop into low between-the-legs (2) split lunge & rim blow-by.' },
+        { id: 'MED-220', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '11s', title: 'Paint Reverse-Pivot Spin Around Ball & Protected Layup', url: 'https://www.youtube.com/shorts/fX9H_L4vXKo', cue: 'Step-back direction change in paint, spin around ball on anchored pivot, shielded finish.' },
+        { id: 'MED-221', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '15s', title: 'Double-Spin Counter & Fadeaway Jump Shot', url: 'https://www.youtube.com/shorts/wGQ5QUmnLmE', cue: '1st turnaround spin + head fake to read defense, immediate counter-spin fadeaway.' },
+        { id: 'MED-222', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '13s', title: 'Opposite-Dribble Step-Back Turnaround Fadeaway Jumper', url: 'https://www.youtube.com/shorts/IjoDVgG7WPQ', cue: 'Opposite dribble, right-foot step-back, sweep left foot through turnaround fadeaway.' },
+        { id: 'MED-223', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '12s', title: 'Behind-the-Back (3) Quick-Stop to Step-Back Three', url: 'https://www.youtube.com/shorts/fkDdceBlLQg', cue: 'Full-speed drive into sudden BTB (3) quick-stop brake, step-back behind arc & shoot.' },
+        { id: 'MED-224', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '13s', title: 'Kyrie Irving Double-Pump Airborne Reverse Finger Roll', url: 'https://www.youtube.com/shorts/4pDBBq1Mr3Q', cue: 'Lift ball high at takeoff, mid-air double-pump evasion around blocker, soft finger roll.' },
+        { id: 'MED-225', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '10s', title: 'Curry Wide-Step-Back Three-Pointer', url: 'https://www.youtube.com/shorts/j_s2iBjYrPA', cue: 'Load right foot toward left, explode into extra-wide step-back separation behind arc.' },
+        { id: 'MED-226', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '12s', title: 'Forward-Momentum Pump-Fake & Turnaround Jumper', url: 'https://www.youtube.com/shorts/-44_Aez5tZ0', cue: 'Drive-stop pump fake, tight pivot turnaround, balanced jump shot going forward.' },
+        { id: 'MED-238', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'Kobe-Style Spin Jump-Shot', url: 'https://www.youtube.com/shorts/x-mm7Y8gYuM', cue: 'Low spin counter into balanced two-motion fadeaway jump shot.' },
+        { id: 'MED-239', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '15s', title: 'Kevin Durant-Style Drag Step Spin', url: 'https://www.youtube.com/shorts/CDlOeQMjhyg', cue: 'Wide drag-step separation into tight spin counter and rim finish.' },
+        { id: 'MED-240', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '15s', title: 'Ultimate Kobe DreamShake Tutorial', url: 'https://www.youtube.com/shorts/SJ3FKQFGI8U', cue: 'Multi-fake shoulder/head pivot sequence into up-and-under two-foot finish.' },
+        { id: 'MED-241', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: 'Move Looks Illegal But Refs Say It’s CLEAN', url: 'https://www.youtube.com/shorts/UUOX4aa3Hn8', cue: 'Drive-stop-spin counter and hesitation shake executed with legal gather timing.' },
+        { id: 'MED-242', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '14s', title: 'How Do You Stop Shaq-Style Bully Ball?', url: 'https://www.youtube.com/shorts/9SGp3C0VBho', cue: 'Absorb post contact, seal defender hip, and spin into high-percentage paint finish.' },
+        { id: 'MED-243', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '13s', title: 'Travel, Foul, or Pure Genius? Flip Layup', url: 'https://www.youtube.com/shorts/hxB7aIL2CDY', cue: 'Control footwork gather into creative mid-air flip layup finish.' },
+        { id: 'MED-244', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'No Vertical? The No-Jump Fadeaway Guide', url: 'https://www.youtube.com/shorts/iGLjpcvOOeo', cue: 'Create contact spin into step-back separation and high-release fadeaway.' },
+        { id: 'MED-261', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'Learn This Spin, Pass Smoothly & Finish', url: 'https://www.youtube.com/shorts/VTEdF5Oxixk', cue: 'Push-and-spin direction change into leap step/pivot and two-hand rim finish.' },
+        { id: 'MED-262', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '11s', title: 'Multi-Step Aerial Rotation & Rim Finish', url: 'https://www.youtube.com/shorts/EBGHRZoblx0', cue: 'Coordinate multi-step gather into mid-air body rotation and rim finish.' },
+        { id: 'MED-263', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'Triple-Gather Double-Pump Rim Finish', url: 'https://www.youtube.com/shorts/6z2cMY7SxVA', cue: 'Running gather into double-pump mid-air adjustment and rim finish.' },
+        { id: 'MED-264', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '14s', title: 'Drag Step Crossover & Pull-Up Jumper', url: 'https://www.youtube.com/shorts/_sdwErp9Xjs', cue: 'Wide drag step and pocket dribble into crossover step and balanced pull-up.' },
+        { id: 'MED-265', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '12s', title: 'Classic Streetball Hesitation Shake-Off', url: 'https://www.youtube.com/shorts/vqQVykn-Weg', cue: 'Hesitation fake into low cross/shake-off sequence and pull-up finish.' },
+        { id: 'MED-266', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'Spin, Behind-Back & Pull Step-Back Fadeaway', url: 'https://www.youtube.com/shorts/iR9VbFf2yIY', cue: 'Chain spin back, behind-the-back dribble, and big step-back fadeaway jumper.' },
+        { id: 'MED-267', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Low-Pocket Release & Rhythm Follow-Through', url: 'https://www.youtube.com/shorts/n-WLb36qRF0', cue: 'Maintain upward kinetic flow and clean wrist follow-through from low pocket.' },
+        { id: 'MED-269', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '10s', title: 'Change Hands on the Fly Mid-Air Layup', url: 'https://www.youtube.com/shorts/JOoUIxf0YVQ', cue: 'Launch high and switch ball cleanly across hands mid-air to finish opposite side.' },
+        { id: 'MED-283', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '17s', title: 'The Ceiling Move for Dribbling Past Defenders', url: 'https://www.youtube.com/shorts/25jPYYVJ-t4', cue: 'Behind-leg drag dribble into left-to-right push crossover and wide push-off finish.' },
+        { id: 'MED-284', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '11s', title: 'Double-Clutch Airborne Reverse Layup', url: 'https://www.youtube.com/shorts/E5dCOSxFLYM', cue: 'High-hangtime mid-air body control and double-clutch reverse rim finish.' },
+        { id: 'MED-285', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Is This Eurostep Dunk Legal?', url: 'https://www.youtube.com/shorts/LWOJWz8_exo', cue: 'Giannis-style wide Euro-step gather into airborne finish through help defense.' },
+        { id: 'MED-286', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '16s', title: 'Kobe Head-Fake Double-Spin Fadeaway Jumper', url: 'https://www.youtube.com/shorts/CfSsatgePks', cue: 'Quick-stop hold, head-fake spin, second counter-spin, and two-foot fadeaway.' },
+        { id: 'MED-287', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'Steal-Attempt Pull-Back to Wide Spin Layup', url: 'https://www.youtube.com/shorts/1gAuTU6hHGU', cue: 'Protect ball on sudden steal reach into wide spin move and finger-roll layup.' },
+        { id: 'MED-288', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '18s', title: 'Dribble, Wide Spin & Step-Through Layup', url: 'https://www.youtube.com/shorts/QE13jtujcTo', cue: 'Right-drive jab fake into wide spin, up-and-under shot fake, and step-through layup.' },
+        { id: 'MED-289', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '19s', title: 'Catch-Spin, Shot-Fake Crossover & Fadeaway', url: 'https://www.youtube.com/shorts/og1wYRX0X8A', cue: 'Catch-and-spin left, shot fake, live crossover, head probe left, and right spin fadeaway.' },
+        { id: 'MED-290', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: '15s', title: 'Behind-Back Pullback, Jump Tween & Spin Three', url: 'https://www.youtube.com/shorts/wlvkfvaVEdU', cue: 'Behind-the-back pullback, forward-jump between-the-legs, and spin fadeaway three.' },
+        { id: 'KB-07', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'YouTube', duration: 'Short', title: 'Giannis 3-Point Line Euro Step', url: 'https://www.youtube.com/shorts/lDqol8mpOoE', cue: 'Long-stride gather from perimeter arc into wide Euro-step finish around help.' },
+        { id: 'KB-09', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: 'Short', title: 'Kyrie Irving Same-Foot Pivot Spin', url: 'https://www.youtube.com/shorts/-Cb81NSMpB0', cue: 'Tight same-foot pivot spin off defender contact into soft glass finish.' },
+        { id: 'KB-10', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Mind', platform: 'YouTube', duration: 'Short', title: 'Shooting When Tightly Guarded', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', cue: 'Create micro-separation with footwork and high release against tight closeouts.' },
+        { id: 'KB-11', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'YouTube', duration: 'Short', title: 'Kobe Bryant Up-and-Under (Soma Step)', url: 'https://www.youtube.com/shorts/NotwhAkckH0', cue: 'Sell upward shot fake on anchored pivot, step through cleanly for uncontested finish.' },
+        { id: 'BB-05', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'BTL BTB + Hang Cross + Euro', url: 'https://www.instagram.com/reel/Dg3LnQwMwEt/', cue: 'Chain between-the-legs behind-back into hang crossover and wide Euro finish.' },
+        { id: 'BB-08', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'BTL Retreat + Hesi + Push Cross', url: 'https://www.instagram.com/reel/Dg1PilyM0rt/', cue: 'Retreat between-the-legs to reset spacing, freeze with hesi, attack with push cross.' },
+        { id: 'BB-10', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Pump-Step Through Right', url: 'https://www.instagram.com/reel/Dg08IDwMZ59/', cue: 'Balanced pump fake into legal right-side step-through finish.' },
+        { id: 'BB-12', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'The Dream Shake (Gather & Pump Fake)', url: 'https://www.instagram.com/reel/DgzYYfWM1Ei/', cue: 'Shimmy shoulder fake on gather into deceptive pump fake and pivot finish.' },
+        { id: 'BB-13', tier: 'D3V', groupLabel: 'Group C (Advanced)', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'BTL Cross + Swivel Step Cross', url: 'https://www.instagram.com/reel/DgzKaUzx9IU/', cue: 'Combine low between-the-legs cross with hip-swivel step crossover.' }
+      ];
 
-      DAILY_ACTIVITIES.forEach((act, idx) => {
-        const key = 'act_' + idx;
-        const val = GRADES.includes(dailyGrades[key]) ? dailyGrades[key] : 'Pending';
-        counts[val] = (counts[val] || 0) + 1;
+      // =====================================================================
+      // 3. ATHLETE ROSTERS (Group A = Mini | Group B = Learner | Group C = Advanced)
+      // =====================================================================
+      const groupRosters = {
+        D1: {
+          title: 'Group A — Mini (37 Videos)',
+          ruleNote: 'Group A (Mini): Complete all 37 YouTube & Instagram D1 videos and track Daily Activities.',
+          athletes: [
+            { id: 'adrian', name: 'Adrian', badge: 'Group A (Mini) • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'eli', name: 'Eli', badge: 'Group A (Mini) • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'ryan', name: 'Ryan', badge: 'Group A (Mini) • 4/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
+            { id: 'nolan', name: 'Nolan', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'zoe', name: 'Zoe', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'isaac', name: 'Isaac', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'eli_o', name: 'Eli O', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'leo', name: 'Leo', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'teddy', name: 'Teddy', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'gabby', name: 'Gabby', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'zibby', name: 'Zibby', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'phord', name: 'Phord', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'james', name: 'James', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'salim', name: 'Salim', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'schmuel', name: 'Schmuel', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'eliana', name: 'Eliana', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'liana', name: 'Liana', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] }
+          ]
+        },
+        D2: {
+          title: 'Group B — Learner (53 Videos)',
+          ruleNote: 'Group B (Learner): Complete all 53 YouTube & Instagram D2 videos and track Daily Activities.',
+          athletes: [
+            { id: 'talia', name: 'Talia', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'oliver', name: 'Oliver', badge: 'Group B (Learner) • 3/53 D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
+            { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'max', name: 'Max', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'clyde', name: 'Clyde', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'phord', name: 'Phord', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'anastella', name: 'Anastella', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'anthony', name: 'Anthony', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'ben', name: 'Ben', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'levi', name: 'Levi', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'veer', name: 'Veer', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] }
+          ]
+        },
+        D3V: {
+          title: 'Group C — Advanced (48 Videos)',
+          ruleNote: 'Group C (Advanced): Complete all 48 YouTube & Instagram D3V videos and track Daily Activities.',
+          athletes: [
+            { id: 'will', name: 'Will', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] },
+            { id: 'beatrice', name: 'Beatrice', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] },
+            { id: 'mac', name: 'Mac', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] },
+            { id: 'jack', name: 'Jack', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] }
+          ]
+        },
+        DRDEV: {
+          title: 'All Groups Roster (138 Videos)',
+          ruleNote: 'All Groups: Select any athlete below to view and grade Daily Activities alongside videos.',
+          athletes: [
+            { id: 'adrian', name: 'Adrian (Group A • Mini)', badge: 'Group A (Mini) • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'talia', name: 'Talia (Group B • Learner)', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'oliver', name: 'Oliver (Group B • Learner)', badge: 'Group B (Learner) • 3/53 D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
+            { id: 'will', name: 'Will (Group C • Advanced)', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] },
+            { id: 'beatrice', name: 'Beatrice (Group C • Advanced)', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] }
+          ]
+        }
+      };
 
-        const row = document.createElement('div');
-        row.className = 'flex flex-wrap items-center justify-between gap-3 bg-obsidian-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs';
-        row.innerHTML = `
-          <span class="font-semibold text-white">${act}</span>
-          <select data-key="${key}" class="daily-grade-select bg-obsidian-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-gold-300 outline-none">
-            ${GRADES.map(g => `<option value="${g}" ${g === val ? 'selected' : ''}>${g}</option>`).join('')}
-          </select>
-        `;
-        container.appendChild(row);
-      });
+      // =====================================================================
+      // 4. ROLE-BASED SCHEDULE & GROUP ACCESS GATE
+      //    GroupA -> Group A (Mini) | gb -> Group B (Learner) | gc -> Group C (Advanced) | DrDev -> ALL
+      // =====================================================================
+      const SCHEDULE_ACCESS_KEY = '3dev_schedule_access_v1';
+      const SCHEDULE_ACCESS_CODES = {
+        groupa: { tier: 'D1', label: 'Group A (Mini) Unlocked', allowAll: false },
+        gb:     { tier: 'D2', label: 'Group B (Learner) Unlocked', allowAll: false },
+        gc:     { tier: 'D3V', label: 'Group C (Advanced) Unlocked', allowAll: false },
+        drdev:  { tier: 'DRDEV', label: 'Coach DrDev Master Access (All Groups)', allowAll: true }
+      };
 
-      summary.textContent = `Gold: ${counts.Gold} | Topaz: ${counts.Topaz} | Bronze: ${counts.Bronze} | Pending: ${counts.Pending}`;
+      let activeScheduleAccess = null;
+      try {
+        activeScheduleAccess = JSON.parse(sessionStorage.getItem(SCHEDULE_ACCESS_KEY) || 'null');
+      } catch (e) {
+        activeScheduleAccess = null;
+      }
 
-      document.querySelectorAll('.daily-grade-select').forEach(sel => {
-        sel.addEventListener('change', (e) => {
-          dailyGrades[e.target.dataset.key] = e.target.value;
-          localStorage.setItem(STORAGE_KEY_V6, JSON.stringify(dailyGrades));
-          renderDailyChecklist();
+      // =====================================================================
+      // 5. PORTAL STATE, DAILY ACTIVITY GRADES (GOLD/TOPAZ/BRONZE/PENDING) & SYNC
+      // =====================================================================
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v6';
+      const DAILY_GRADES_KEY = '3dev_athlete_daily_grades_v6';
+      const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v1';
+      const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
+      const VALID_GRADES = ['Pending', 'Gold', 'Topaz', 'Bronze'];
+
+      const bootParams = new URLSearchParams(window.location.search);
+
+      const feedParamUrl = bootParams.get('feed') || bootParams.get('script');
+      if (feedParamUrl) {
+        localStorage.setItem(PORTAL_SCRIPT_KEY, feedParamUrl.trim());
+      }
+
+      let savedProgressState = {};
+      try {
+        savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        savedProgressState = {};
+      }
+
+      let athleteDailyGrades = {};
+      try {
+        athleteDailyGrades = JSON.parse(localStorage.getItem(DAILY_GRADES_KEY) || '{}');
+      } catch (e) {
+        athleteDailyGrades = {};
+      }
+
+      let executedLessonTimestamps = {};
+      try {
+        executedLessonTimestamps = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || '{}');
+      } catch (e) {
+        executedLessonTimestamps = {};
+      }
+
+      let currentGroup = activeScheduleAccess ? activeScheduleAccess.tier : 'D1';
+      let currentAthleteId = 'adrian';
+      let currentPlatform = 'ALL';
+      let currentPillar = 'ALL';
+      let searchQuery = '';
+
+      const athleteDropdown = document.getElementById('athleteSelectDropdown');
+      const portalSearchInput = document.getElementById('portalSearchInput');
+      const checklistGrid = document.getElementById('portalChecklistGrid');
+
+      function getDailyGrade(athleteObj, activityId) {
+        const key = `${athleteObj.id}_${activityId}`;
+        const g = athleteDailyGrades[key];
+        return VALID_GRADES.includes(g) ? g : 'Pending';
+      }
+
+      function setDailyGrade(athleteObj, activityId, grade) {
+        const key = `${athleteObj.id}_${activityId}`;
+        athleteDailyGrades[key] = VALID_GRADES.includes(grade) ? grade : 'Pending';
+        localStorage.setItem(DAILY_GRADES_KEY, JSON.stringify(athleteDailyGrades));
+      }
+
+      function applyPortalAccessScope() {
+        const scopeBanner = document.getElementById('portalAccessScopeBanner');
+        const scopeText = document.getElementById('portalAccessScopeText');
+        const groupBtns = document.querySelectorAll('.portal-group-btn');
+
+        if (!activeScheduleAccess) {
+          if (scopeBanner) scopeBanner.classList.add('hidden');
+          groupBtns.forEach(b => {
+            b.disabled = false;
+            b.classList.remove('opacity-40', 'cursor-not-allowed');
+          });
+          return;
+        }
+
+        if (scopeBanner && scopeText) {
+          scopeBanner.classList.remove('hidden');
+          scopeText.textContent = `✓ ${activeScheduleAccess.label}`;
+        }
+
+        groupBtns.forEach(b => {
+          const btnGroup = b.dataset.group;
+          const allowed = activeScheduleAccess.allowAll || btnGroup === activeScheduleAccess.tier;
+          b.disabled = !allowed;
+          if (!allowed) {
+            b.classList.add('opacity-40', 'cursor-not-allowed');
+          } else {
+            b.classList.remove('opacity-40', 'cursor-not-allowed');
+          }
+        });
+
+        if (!activeScheduleAccess.allowAll && currentGroup !== activeScheduleAccess.tier) {
+          currentGroup = activeScheduleAccess.tier;
+        }
+
+        groupBtns.forEach(b => {
+          if (b.dataset.group === currentGroup) {
+            b.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
+          } else {
+            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center' + (!activeScheduleAccess.allowAll ? ' opacity-40 cursor-not-allowed' : '');
+          }
+        });
+      }
+
+      function updateDynamicCounters() {
+        const totalVideos = drDevVideos.length;
+        const totalDaily = dailyActivitiesList.length;
+        const totalAll = totalVideos + totalDaily;
+        const totalD1 = drDevVideos.filter(v => v.tier === 'D1').length;
+        const totalD2 = drDevVideos.filter(v => v.tier === 'D2').length;
+        const totalD3V = drDevVideos.filter(v => v.tier === 'D3V').length;
+        const totalYT = drDevVideos.filter(v => (v.platform || 'YouTube') === 'YouTube').length;
+        const totalIG = drDevVideos.filter(v => v.platform === 'Instagram').length;
+        const allItems = [...dailyActivitiesList, ...drDevVideos];
+        const totalBody = allItems.filter(v => v.pillar === 'Body').length;
+        const totalMind = allItems.filter(v => v.pillar === 'Mind').length;
+        const totalSoul = allItems.filter(v => v.pillar === 'Soul').length;
+
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('navTotalVideos', totalVideos);
+        setTxt('tabCountD1', totalD1);
+        setTxt('tabCountD2', totalD2);
+        setTxt('tabCountD3V', totalD3V);
+        setTxt('tabCountAll', totalVideos);
+        setTxt('platCountAll', totalAll);
+        setTxt('platCountDaily', totalDaily);
+        setTxt('platCountYT', totalYT);
+        setTxt('platCountIG', totalIG);
+        setTxt('foldBodyCount', `${totalBody} Items`);
+        setTxt('foldMindCount', `${totalMind} Items`);
+        setTxt('foldSoulCount', `${totalSoul} Items`);
+      }
+
+      function getTierVideos(groupKey) {
+        if (groupKey === 'DRDEV') return drDevVideos;
+        return drDevVideos.filter(v => v.tier === groupKey);
+      }
+
+      function getCompletedSet(groupKey, athleteObj) {
+        const stateKey = `${groupKey}_${athleteObj.id}`;
+        if (Array.isArray(savedProgressState[stateKey])) {
+          return new Set(savedProgressState[stateKey]);
+        }
+        return new Set(athleteObj.defaultCompleted || []);
+      }
+
+      function saveCompletedSet(groupKey, athleteId, completedSet) {
+        const stateKey = `${groupKey}_${athleteId}`;
+        savedProgressState[stateKey] = Array.from(completedSet);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProgressState));
+      }
+
+      function populateAthleteDropdown(groupKey) {
+        const roster = groupRosters[groupKey].athletes;
+        const prevSelected = currentAthleteId;
+        athleteDropdown.innerHTML = '';
+        roster.forEach(ath => {
+          const opt = document.createElement('option');
+          opt.value = ath.id;
+          const compSet = getCompletedSet(groupKey, ath);
+          const totalTier = getTierVideos(groupKey).length;
+          opt.textContent = `${ath.name} (${compSet.size}/${totalTier})`;
+          athleteDropdown.appendChild(opt);
+        });
+        if (roster.some(a => a.id === prevSelected)) {
+          currentAthleteId = prevSelected;
+        } else {
+          currentAthleteId = roster[0].id;
+        }
+        athleteDropdown.value = currentAthleteId;
+      }
+
+      function showPortalToast(msg) {
+        const toast = document.getElementById('portalToast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window._portalToastTimer);
+        window._portalToastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4200);
+      }
+
+      window.filterByPillar = function(pillar) {
+        currentPillar = pillar;
+        document.querySelectorAll('.pillar-filter-btn').forEach(b => {
+          if (b.dataset.pillar === pillar) {
+            b.className = 'pillar-filter-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950';
+          } else {
+            b.className = 'pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700';
+          }
+        });
+        const portalDetails = document.getElementById('athlete-portal');
+        if (portalDetails) {
+          portalDetails.open = true;
+          portalDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        renderPortal();
+      };
+
+      async function pullFromGitHubFeed(silent = false) {
+        const feedUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
+        if (!feedUrl) {
+          if (!silent) {
+            showPortalToast('Paste your Apps Script /exec URL under "Connect Sheet URL" to pull live updates.');
+            document.getElementById('portalSyncConfigPanel').classList.remove('hidden');
+          }
+          return;
+        }
+        const pullLabel = document.getElementById('pullLiveFeedLabel');
+        if (pullLabel) pullLabel.textContent = 'Syncing...';
+        try {
+          const res = await fetch(feedUrl, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+
+          if (Array.isArray(payload.videos) && payload.videos.length > 0) {
+            payload.videos.forEach(v => {
+              if (v.id && v.url && !drDevVideos.some(existing => existing.id === v.id)) {
+                drDevVideos.push({
+                  id: v.id,
+                  tier: v.tier || 'D1',
+                  groupLabel: v.groupLabel || `Group (${v.tier || 'D1'})`,
+                  pillar: v.pillar || 'Body',
+                  platform: v.platform || (v.url.includes('instagram.com') ? 'Instagram' : 'YouTube'),
+                  duration: v.duration || '15s',
+                  title: v.title || v.id,
+                  url: v.url,
+                  cue: v.cue || 'Tutorial Drill'
+                });
+              }
+            });
+          }
+
+          if (Array.isArray(payload.athletes) && payload.athletes.length > 0) {
+            payload.athletes.forEach(item => {
+              const grp = (item.group || 'D1').toUpperCase();
+              const aid = (item.id || '').toLowerCase();
+              const completedArr = Array.isArray(item.completedIds)
+                ? item.completedIds
+                : typeof item.completedIds === 'string' && item.completedIds !== 'None'
+                ? item.completedIds.split(',').map(s => s.trim()).filter(Boolean)
+                : [];
+
+              if (groupRosters[grp]) {
+                const targetAth = groupRosters[grp].athletes.find(a => a.id === aid || a.name.toLowerCase().startsWith((item.name || '').toLowerCase()));
+                if (targetAth) {
+                  targetAth.defaultCompleted = completedArr;
+                  if (item.badge) targetAth.badge = item.badge;
+                  saveCompletedSet(grp, targetAth.id, new Set(completedArr));
+                }
+              }
+            });
+          }
+
+          updateDynamicCounters();
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+          if (!silent) {
+            showPortalToast('✓ Live Sheet Feed Synced!');
+          }
+        } catch (err) {
+          if (!silent) {
+            showPortalToast('Could not fetch live JSON. Verify Apps Script is deployed as "Anyone".');
+          }
+        } finally {
+          if (pullLabel) pullLabel.textContent = 'Refresh Live Sheet Feed';
+        }
+      }
+
+      function renderExecutedLessons(athleteObj, tierVideos, completedSet) {
+        const listEl = document.getElementById('executedLessonsList');
+        const titleEl = document.getElementById('executedLessonsTitle');
+        if (!listEl || !titleEl) return;
+
+        const completedVideos = tierVideos.filter(v => completedSet.has(v.id));
+        titleEl.textContent = `Newly Executed & Tracked Lessons — ${athleteObj.name} (${completedVideos.length} Completed)`;
+
+        if (completedVideos.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-2">No lessons executed yet for ${athleteObj.name}. Click "Mark Done" on any video card below to track it here.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = completedVideos.map(v => {
+          const logKey = `${currentGroup}_${athleteObj.id}_${v.id}`;
+          const stamp = executedLessonTimestamps[logKey] || 'Verified Baseline';
+          const isIG = (v.platform || 'YouTube') === 'Instagram';
+          return `
+            <div class="bg-obsidian-900/90 border border-emerald-500/30 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono font-bold text-[10px] text-emerald-400">${v.id}</span>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase ${isIG ? 'bg-pink-500/20 text-pink-300' : 'bg-topaz-500/20 text-topaz-300'}">${v.platform || 'YouTube'}</span>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase bg-gold-500/15 text-gold-300">${v.pillar}</span>
+                </div>
+                <div class="font-semibold text-white truncate mt-0.5">${v.title}</div>
+                <div class="text-[10px] text-slate-400">${stamp}</div>
+              </div>
+              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-1 rounded bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 text-[10px] font-bold">Open ↗</a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPortal() {
+        const groupData = groupRosters[currentGroup];
+        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
+        const tierVideos = getTierVideos(currentGroup);
+        const completedSet = getCompletedSet(currentGroup, athleteObj);
+
+        const totalCount = tierVideos.length;
+        const doneCount = tierVideos.filter(v => completedSet.has(v.id)).length;
+        const pct = totalCount > 0 ? ((doneCount / totalCount) * 100).toFixed(1) : '0.0';
+
+        // Daily activity grade summary for selected athlete
+        let gCounts = { Gold: 0, Topaz: 0, Bronze: 0, Pending: 0 };
+        dailyActivitiesList.forEach(act => {
+          const gr = getDailyGrade(athleteObj, act.id);
+          gCounts[gr] = (gCounts[gr] || 0) + 1;
+        });
+
+        const initials = athleteObj.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        document.getElementById('activeAthleteAvatar').textContent = initials;
+        document.getElementById('activeAthleteName').textContent = athleteObj.name;
+        document.getElementById('activeAthleteBadge').textContent = `${currentGroup === 'D1' ? 'Group A (Mini)' : currentGroup === 'D2' ? 'Group B (Learner)' : currentGroup === 'D3V' ? 'Group C (Advanced)' : 'All Groups'} • ${doneCount}/${totalCount} (${pct}%)`;
+        document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
+
+        document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%)`;
+        document.getElementById('portalProgressBar').style.width = `${pct}%`;
+
+        const statusLabel = document.getElementById('portalGoldStatusLabel');
+        statusLabel.textContent = `Gold: ${gCounts.Gold} • Topaz: ${gCounts.Topaz} • Bronze: ${gCounts.Bronze} • Pending: ${gCounts.Pending}`;
+        statusLabel.className = 'text-gold-400 font-semibold';
+
+        renderExecutedLessons(athleteObj, tierVideos, completedSet);
+
+        const q = searchQuery.trim().toLowerCase();
+        // Daily Activities appear right inside the main checklist grid for the selected athlete
+        let visibleItems = [...dailyActivitiesList, ...tierVideos];
+
+        if (currentPlatform !== 'ALL') {
+          visibleItems = visibleItems.filter(v => (v.platform || 'YouTube') === currentPlatform);
+        }
+
+        if (currentPillar !== 'ALL') {
+          visibleItems = visibleItems.filter(v => (v.pillar || 'Body') === currentPillar);
+        }
+
+        if (q) {
+          visibleItems = visibleItems.filter(v =>
+            v.id.toLowerCase().includes(q) ||
+            v.title.toLowerCase().includes(q) ||
+            v.tier.toLowerCase().includes(q) ||
+            (v.pillar || '').toLowerCase().includes(q) ||
+            (v.platform || '').toLowerCase().includes(q) ||
+            v.cue.toLowerCase().includes(q)
+          );
+        }
+
+        checklistGrid.innerHTML = '';
+
+        if (visibleItems.length === 0) {
+          checklistGrid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400 bg-obsidian-950/60 rounded-2xl border border-slate-800">No items matched your current filters.</div>`;
+          return;
+        }
+
+        visibleItems.forEach(item => {
+          const isDaily = item.platform === 'Daily';
+          const isCompleted = !isDaily && completedSet.has(item.id);
+          const isIG = item.platform === 'Instagram';
+          const currentGrade = isDaily ? getDailyGrade(athleteObj, item.id) : 'Pending';
+
+          const tierBadgeClass = item.tier === 'D1'
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+            : item.tier === 'D2'
+            ? 'bg-topaz-500/15 text-topaz-300 border-topaz-500/35'
+            : 'bg-gold-500/20 text-gold-300 border-gold-500/40';
+
+          const pillarBadgeClass = item.pillar === 'Body'
+            ? 'bg-gold-500/15 text-gold-300 border-gold-500/30'
+            : item.pillar === 'Mind'
+            ? 'bg-topaz-500/15 text-topaz-300 border-topaz-500/30'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+          const gradeBadgeStyle = currentGrade === 'Gold'
+            ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+            : currentGrade === 'Topaz'
+            ? 'bg-topaz-500/20 text-topaz-300 border-topaz-500/50'
+            : currentGrade === 'Bronze'
+            ? 'bg-amber-700/25 text-amber-300 border-amber-600/50'
+            : 'bg-slate-800/80 text-slate-400 border-slate-700';
+
+          const card = document.createElement('div');
+          card.className = isDaily
+            ? `bg-obsidian-950/90 border ${currentGrade === 'Gold' ? 'border-gold-500/50' : currentGrade === 'Topaz' ? 'border-topaz-500/50' : currentGrade === 'Bronze' ? 'border-amber-600/50' : 'border-slate-800'} rounded-xl p-4 flex flex-col justify-between transition-all`
+            : isCompleted
+            ? 'bg-emerald-950/20 border border-emerald-500/45 rounded-xl p-4 flex flex-col justify-between transition-all'
+            : 'bg-obsidian-950/85 hover:bg-obsidian-850 border border-slate-800 hover:border-gold-500/35 rounded-xl p-4 flex flex-col justify-between transition-all';
+
+          const sourceTag = isDaily
+            ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-gold-500/20 text-gold-300 border border-gold-500/40">Daily</span>`
+            : `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${isIG ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40' : 'bg-slate-800 text-slate-300'}">${isIG ? 'IG Reel' : 'YT'}</span>`;
+
+          const actionFooter = isDaily
+            ? `
+              <span class="px-2 py-1 rounded-md text-[10px] font-bold uppercase border ${gradeBadgeStyle}">${currentGrade}</span>
+              <select data-daily-id="${item.id}" class="daily-grade-select bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white outline-none cursor-pointer">
+                <option value="Pending" ${currentGrade === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Gold" ${currentGrade === 'Gold' ? 'selected' : ''}>Gold</option>
+                <option value="Topaz" ${currentGrade === 'Topaz' ? 'selected' : ''}>Topaz</option>
+                <option value="Bronze" ${currentGrade === 'Bronze' ? 'selected' : ''}>Bronze</option>
+              </select>
+            `
+            : `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/30'} text-xs font-bold transition-colors">
+                <svg class="w-3 h-3 ${isIG ? 'text-pink-400' : 'text-rose-500'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
+              </a>
+
+              <button type="button" data-video-id="${item.id}" class="toggle-check-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                isCompleted
+                  ? 'bg-emerald-500 text-obsidian-950 hover:bg-emerald-400'
+                  : 'bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 hover:border-emerald-500/40'
+              }">
+                <span>${isCompleted ? '✓ Done' : 'Mark Done'}</span>
+              </button>
+            `;
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-obsidian-900 text-slate-300 border border-slate-700">${item.id}</span>
+                  ${!isDaily ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${tierBadgeClass}">${item.tier}</span>` : ''}
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${pillarBadgeClass}">${item.pillar}</span>
+                  ${sourceTag}
+                </div>
+                <span class="text-[10px] font-mono text-slate-500 shrink-0">${item.duration}</span>
+              </div>
+
+              <details class="group">
+                <summary class="flex items-start justify-between gap-2">
+                  <h4 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-gold-400 uppercase leading-snug transition-colors">
+                    ${item.title}
+                  </h4>
+                  <svg class="w-4 h-4 text-slate-500 shrink-0 mt-0.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <p class="text-xs text-slate-400 mt-2 pt-2 border-t border-slate-800/70 leading-relaxed">${item.cue}</p>
+              </details>
+            </div>
+
+            <div class="mt-3.5 pt-3 border-t border-slate-800/70 flex items-center justify-between gap-2">
+              ${actionFooter}
+            </div>
+          `;
+
+          checklistGrid.appendChild(card);
+        });
+
+        // Daily Activity Gold / Topaz / Bronze / Pending selector listeners
+        document.querySelectorAll('.daily-grade-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const actId = e.target.dataset.dailyId;
+            const newGrade = e.target.value;
+            setDailyGrade(athleteObj, actId, newGrade);
+            renderPortal();
+            showPortalToast(`✓ ${athleteObj.name} • ${actId}: ${newGrade}`);
+          });
+        });
+
+        // Video Done toggle listeners
+        document.querySelectorAll('.toggle-check-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const vid = btn.dataset.videoId;
+            const videoObj = tierVideos.find(v => v.id === vid) || { id: vid, title: vid, tier: currentGroup, pillar: 'Body', platform: 'YouTube' };
+            const updatedSet = getCompletedSet(currentGroup, athleteObj);
+            const logKey = `${currentGroup}_${athleteObj.id}_${vid}`;
+            let actionType = 'COMPLETED';
+
+            if (updatedSet.has(vid)) {
+              updatedSet.delete(vid);
+              delete executedLessonTimestamps[logKey];
+              actionType = 'UNCHECKED';
+            } else {
+              updatedSet.add(vid);
+              executedLessonTimestamps[logKey] = 'Executed ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+              actionType = 'COMPLETED';
+            }
+
+            localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(executedLessonTimestamps));
+            saveCompletedSet(currentGroup, athleteObj.id, updatedSet);
+            populateAthleteDropdown(currentGroup);
+            renderPortal();
+
+            const doneCountNow = tierVideos.filter(v => updatedSet.has(v.id)).length;
+            const totalNow = tierVideos.length;
+            const pendingNow = totalNow - doneCountNow;
+            const pctNow = ((doneCountNow / totalNow) * 100).toFixed(1);
+            const ptsNow = doneCountNow * 3;
+            const completedIdsStr = tierVideos.filter(v => updatedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+            const pendingIdsStr = tierVideos.filter(v => !updatedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+
+            const scriptUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || localStorage.getItem('3dev_webhook_url') || '';
+            if (scriptUrl) {
+              try {
+                await fetch(scriptUrl, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({
+                    source: '3DEV_ATHLETE_PORTAL',
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('en-US'),
+                    group: currentGroup,
+                    athleteId: athleteObj.id,
+                    athleteName: athleteObj.name,
+                    videoId: vid,
+                    videoTitle: videoObj.title,
+                    videoTier: videoObj.tier,
+                    pillar: videoObj.pillar,
+                    platform: videoObj.platform || 'YouTube',
+                    action: actionType,
+                    completedCount: doneCountNow,
+                    pendingCount: pendingNow,
+                    totalCount: totalNow,
+                    percentage: `${pctNow}%`,
+                    points: ptsNow,
+                    completedIds: completedIdsStr,
+                    pendingIds: pendingIdsStr
+                  })
+                });
+                showPortalToast(`✓ Synced: ${athleteObj.name} • ${vid} (${doneCountNow}/${totalNow} • ${pctNow}%)`);
+              } catch (err) {
+                showPortalToast(`✓ Saved locally (${vid}).`);
+              }
+            } else {
+              showPortalToast(`✓ ${actionType === 'COMPLETED' ? 'Logged & Saved' : 'Updated'}: ${vid} (${doneCountNow}/${totalNow} • ${pctNow}%)`);
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.portal-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          document.querySelectorAll('.portal-group-btn').forEach(b => {
+            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
+          });
+          btn.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
+          currentGroup = btn.dataset.group;
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
         });
       });
-    }
 
-    renderDailyChecklist();
+      document.querySelectorAll('.platform-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.platform-filter-btn').forEach(b => {
+            b.className = 'platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all';
+          });
+          btn.className = 'platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all';
+          currentPlatform = btn.dataset.platform;
+          renderPortal();
+        });
+      });
 
-    // Schedule Gate with GroupA, gb, gc, DrDev
-    const gateModal = document.getElementById('scheduleGateModal');
-    const lockBox = document.getElementById('scheduleLockBox');
-    const unlockedView = document.getElementById('scheduleUnlockedView');
-    const codeInput = document.getElementById('scheduleCodeInput');
-    const codeMsg = document.getElementById('scheduleCodeMsg');
-    const banner = document.getElementById('scheduleAccessBanner');
+      document.querySelectorAll('.pillar-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterByPillar(btn.dataset.pillar);
+        });
+      });
 
-    document.getElementById('openScheduleGateBtn').addEventListener('click', () => gateModal.classList.remove('hidden'));
-    document.getElementById('closeScheduleGateBtn').addEventListener('click', () => gateModal.classList.add('hidden'));
+      athleteDropdown.addEventListener('change', (e) => {
+        currentAthleteId = e.target.value;
+        renderPortal();
+      });
 
-    const CODE_MAP = {
-      'groupa': 'Unlocked: Group A (Mini) Schedule',
-      'gb': 'Unlocked: Group B (Learner) Schedule',
-      'gc': 'Unlocked: Group C (Advanced) Schedule',
-      'drdev': 'Unlocked: Dr. Dev Master Access (All Groups & Full Schedule)'
-    };
+      portalSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderPortal();
+      });
 
-    document.getElementById('unlockScheduleBtn').addEventListener('click', () => {
-      const entered = (codeInput.value || '').trim().toLowerCase();
-      if (CODE_MAP[entered]) {
-        codeMsg.classList.add('hidden');
-        lockBox.classList.add('hidden');
-        unlockedView.classList.remove('hidden');
-        banner.textContent = CODE_MAP[entered];
-      } else {
-        codeMsg.classList.remove('hidden');
+      document.getElementById('pullLiveFeedBtn').addEventListener('click', () => {
+        pullFromGitHubFeed(false);
+      });
+
+      document.getElementById('resetAthleteProgressBtn').addEventListener('click', () => {
+        const groupData = groupRosters[currentGroup];
+        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
+        saveCompletedSet(currentGroup, athleteObj.id, new Set());
+        dailyActivitiesList.forEach(act => setDailyGrade(athleteObj, act.id, 'Pending'));
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+        showPortalToast(`Reset checks & daily grades for ${athleteObj.name}.`);
+      });
+
+      const portalSyncConfigPanel = document.getElementById('portalSyncConfigPanel');
+      const portalSheetScriptUrlInput = document.getElementById('portalSheetScriptUrlInput');
+      const portalSyncConnectionStatus = document.getElementById('portalSyncConnectionStatus');
+      const portalLiveSyncDot = document.getElementById('portalLiveSyncDot');
+      const portalLiveSyncBtnLabel = document.getElementById('portalLiveSyncBtnLabel');
+
+      function updatePortalSyncBadge() {
+        const activeUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
+        if (activeUrl) {
+          portalSheetScriptUrlInput.value = activeUrl;
+          portalLiveSyncDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5';
+          portalLiveSyncBtnLabel.textContent = 'Sheet: LIVE';
+          portalSyncConnectionStatus.textContent = '✓ Connected to Live Google Sheet';
+        } else {
+          portalLiveSyncDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5';
+          portalLiveSyncBtnLabel.textContent = 'Connect Sheet URL';
+          portalSyncConnectionStatus.textContent = 'Local Baseline Active • Paste Apps Script /exec URL';
+        }
       }
+      updatePortalSyncBadge();
+
+      document.getElementById('togglePortalSyncConfigBtn').addEventListener('click', () => {
+        portalSyncConfigPanel.classList.toggle('hidden');
+      });
+
+      document.getElementById('savePortalScriptUrlBtn').addEventListener('click', async () => {
+        const val = portalSheetScriptUrlInput.value.trim();
+        if (!val) {
+          localStorage.removeItem(PORTAL_SCRIPT_KEY);
+          updatePortalSyncBadge();
+          showPortalToast('Disconnected live Sheet URL.');
+          return;
+        }
+        localStorage.setItem(PORTAL_SCRIPT_KEY, val);
+        updatePortalSyncBadge();
+        await pullFromGitHubFeed(false);
+      });
+
+      const appsScriptTemplate = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var feedSheet = ss.getSheetByName('GitHub_Feed');
+  var athletes = [];
+  if (feedSheet) {
+    var rows = feedSheet.getRange('A23:L54').getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r[0]) continue;
+      athletes.push({
+        id: String(r[0]).trim(),
+        name: String(r[1]).trim(),
+        group: String(r[2]).trim(),
+        badge: String(r[3]).trim(),
+        required: Number(r[4]) || 0,
+        completed: Number(r[5]) || 0,
+        pending: Number(r[6]) || 0,
+        completionRate: r[7],
+        ratio: String(r[8]),
+        completedIds: String(r[9] || 'None'),
+        pendingIds: String(r[10] || 'None'),
+        rankStatus: String(r[11] || '')
+      });
+    }
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', syncedAt: new Date().toISOString(), athletes: athletes }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var logSheet = ss.getSheetByName('Portal_Video_Logs');
+  if (!logSheet) {
+    logSheet = ss.insertSheet('Portal_Video_Logs');
+    logSheet.appendRow(['Timestamp', 'Date', 'Group', 'Athlete ID', 'Athlete Name', 'Video ID', 'Video Title', 'Tier', 'Pillar', 'Platform', 'Action', 'Completed', 'Pending', 'Total', 'Completion %', 'Completed Video IDs', 'Pending Video IDs']);
+    logSheet.getRange('1:1').setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#FFFFFF');
+  }
+  var data = JSON.parse(e.postData.contents);
+  logSheet.appendRow([data.timestamp, data.date, data.group, data.athleteId, data.athleteName, data.videoId, data.videoTitle, data.videoTier, data.pillar, data.platform || 'YouTube', data.action, data.completedCount, data.pendingCount, data.totalCount, data.percentage, data.completedIds, data.pendingIds]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', athlete: data.athleteName, video: data.videoId })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      document.getElementById('copyAppsScriptCodeBtn').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = appsScriptTemplate;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showPortalToast('✓ Copied Apps Script (Code.gs) to clipboard.');
+      });
+
+      document.getElementById('copyGeminiSyncPromptBtn').addEventListener('click', () => {
+        const groupData = groupRosters[currentGroup];
+        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
+        const tierVideos = getTierVideos(currentGroup);
+        const completedSet = getCompletedSet(currentGroup, athleteObj);
+        const doneIds = tierVideos.filter(v => completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+        const pendingIds = tierVideos.filter(v => !completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
+        const pct = ((completedSet.size / tierVideos.length) * 100).toFixed(1);
+
+        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in Coach Dev Thompson Google Sheet & GitHub_Feed: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}] | Pending [${pendingIds}].`;
+        const temp = document.createElement('textarea');
+        temp.value = geminiPrompt;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showPortalToast(`✓ Copied sync summary for ${athleteObj.name}.`);
+      });
+
+      const toggleSheetBtn = document.getElementById('toggleSheetEmbedBtn');
+      const embeddedSheetContainer = document.getElementById('embeddedSheetContainer');
+      const toggleSheetLabel = document.getElementById('toggleSheetEmbedLabel');
+      toggleSheetBtn.addEventListener('click', () => {
+        const isHidden = embeddedSheetContainer.classList.contains('hidden');
+        embeddedSheetContainer.classList.toggle('hidden');
+        toggleSheetLabel.textContent = isHidden ? 'Hide Sheet' : 'View Live Sheet';
+      });
+
+      updateDynamicCounters();
+      applyPortalAccessScope();
+      populateAthleteDropdown(currentGroup);
+      renderPortal();
+      if (localStorage.getItem(PORTAL_SCRIPT_KEY)) {
+        pullFromGitHubFeed(true);
+      }
+
+      // =====================================================================
+      // 6. SCHEDULE CALENDAR PASSCODE MODAL, DRILLS, TESTIMONIALS, QR & CONTACT
+      // =====================================================================
+      const calendarModal = document.getElementById('calendarModal');
+      const openCalBtn = document.getElementById('openCalendarWidgetBtn');
+      const closeCalBtn = document.getElementById('closeCalendarModalBtn');
+      const closeCalBottomBtn = document.getElementById('closeCalendarModalBottomBtn');
+
+      const scheduleGate = document.getElementById('scheduleAccessGate');
+      const scheduleUnlocked = document.getElementById('scheduleUnlockedView');
+      const scheduleUnlockForm = document.getElementById('scheduleUnlockForm');
+      const schedulePasscodeInput = document.getElementById('schedulePasscodeInput');
+      const scheduleGateError = document.getElementById('scheduleGateError');
+      const kjProIframe = document.getElementById('kjProScheduleIframe');
+      const scheduleUnlockedStatusBadge = document.getElementById('scheduleUnlockedStatusBadge');
+      const lockScheduleBtn = document.getElementById('lockScheduleBtn');
+
+      function syncScheduleGateUI() {
+        if (activeScheduleAccess) {
+          if (kjProIframe && !kjProIframe.src && kjProIframe.dataset.src) {
+            kjProIframe.src = kjProIframe.dataset.src;
+          }
+          if (scheduleUnlockedStatusBadge) {
+            scheduleUnlockedStatusBadge.textContent = `✓ ${activeScheduleAccess.label}`;
+          }
+          scheduleGate.classList.add('hidden');
+          scheduleUnlocked.classList.remove('hidden');
+        } else {
+          scheduleGate.classList.remove('hidden');
+          scheduleUnlocked.classList.add('hidden');
+        }
+      }
+
+      scheduleUnlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = schedulePasscodeInput.value.trim().toLowerCase();
+        const matched = SCHEDULE_ACCESS_CODES[key];
+        if (matched) {
+          activeScheduleAccess = matched;
+          sessionStorage.setItem(SCHEDULE_ACCESS_KEY, JSON.stringify(matched));
+          scheduleGateError.classList.add('hidden');
+          schedulePasscodeInput.value = '';
+          syncScheduleGateUI();
+          applyPortalAccessScope();
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+        } else {
+          scheduleGateError.classList.remove('hidden');
+        }
+      });
+
+      lockScheduleBtn.addEventListener('click', () => {
+        activeScheduleAccess = null;
+        sessionStorage.removeItem(SCHEDULE_ACCESS_KEY);
+        if (kjProIframe) kjProIframe.removeAttribute('src');
+        syncScheduleGateUI();
+        applyPortalAccessScope();
+      });
+
+      openCalBtn.addEventListener('click', () => {
+        syncScheduleGateUI();
+        calendarModal.classList.remove('hidden');
+      });
+      closeCalBtn.addEventListener('click', () => calendarModal.classList.add('hidden'));
+      closeCalBottomBtn.addEventListener('click', () => calendarModal.classList.add('hidden'));
+      calendarModal.addEventListener('click', (e) => {
+        if (e.target === calendarModal) calendarModal.classList.add('hidden');
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawSource = urlParams.get('source') || urlParams.get('utm_source') || urlParams.get('ref');
+      const activeSource = rawSource ? rawSource.replace(/[_-]+/g, ' ').toUpperCase() : 'Direct / Organic';
+      document.getElementById('detectedSourceBadge').textContent = activeSource;
+      document.getElementById('formSourceTag').textContent = activeSource;
+
+      if (rawSource) {
+        const selectEl = document.getElementById('qrCampaignSelect');
+        const normalized = rawSource.toLowerCase();
+        for (let opt of selectEl.options) {
+          if (opt.value === normalized) {
+            selectEl.value = normalized;
+            break;
+          }
+        }
+      }
+
+      const signatureDrills = [
+        { name: 'Make 50 Volume Challenge', pillar: 'Mental', reps: '50 Made Shots', desc: 'High-accountability shooting endurance test building poise, repeatable release, and focus under fatigue.' },
+        { name: 'Brunson 4-Phase Series', pillar: 'Tactical', reps: '4 Counter Phases', desc: 'Pro-level pace manipulation, paint-touch pivot footwork, bump-create space, and mid-range/floater reads.' },
+        { name: 'Kobe Basics & Footwork', pillar: 'Pro Series', reps: 'Triple-Threat & Pivots', desc: 'Drop-step balance, jab-series discipline, fadeaway body control, and laser-sharp pivot angles.' },
+        { name: 'Kyrie Weak-Hand & Back-to-Basket', pillar: 'Pro Series', reps: 'Off-Hand Finishing', desc: 'Ambidextrous ball control, tight handle counters, and high-glass weak-hand finishes against contact.' },
+        { name: 'Shai Gil Deceleration', pillar: 'Pro Series', reps: 'Change-of-Pace', desc: 'Sudden braking strides, long gather steps, and defender-freezing hesitation angles.' },
+        { name: '12-Spot Shooting Circuit', pillar: 'Physical', reps: '12 Court Spots', desc: 'Structured perimeter and mid-range catch-and-shoot progression tracking arc, foot alignment, and consistency.' },
+        { name: 'Kinetic Chain Activation (Ankle-to-Neck)', pillar: 'Physical', reps: '9-Joint Sequence', desc: 'Full-body biomechanical primer linking ankles, calves, quads, lats, hips, glutes, arms, shoulders & neck to 1-foot/2-foot jumps.' },
+        { name: 'Super 21 Footwork Breakdown', pillar: 'Mental', reps: 'Competitive Scoring', desc: 'Live competitive point-accumulation game combining free throws, footwork reads, and clutch decision-making.' },
+        { name: '1v1 Challenge Shooter Drill', pillar: 'Tactical', reps: 'Live Contest & Attack', desc: 'Closeout contest discipline transitioning immediately into live 1v1 offensive attack off the bounce.' }
+      ];
+
+      const drillGrid = document.getElementById('drillGrid');
+      function renderDrills(filter = 'all') {
+        drillGrid.innerHTML = '';
+        const filtered = filter === 'all' ? signatureDrills : signatureDrills.filter(d => d.pillar === filter);
+        filtered.forEach(drill => {
+          const card = document.createElement('details');
+          card.className = 'bg-obsidian-950/85 border border-slate-800 hover:border-gold-500/40 rounded-xl p-4 transition-all';
+          card.innerHTML = `
+            <summary class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-white uppercase tracking-wide">${drill.name}</h3>
+                <span class="text-[11px] font-mono text-gold-400">${drill.reps}</span>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-slate-800/80 leading-relaxed">${drill.desc}</p>
+          `;
+          drillGrid.appendChild(card);
+        });
+      }
+      renderDrills();
+
+      document.querySelectorAll('.drill-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.drill-filter-btn').forEach(b => {
+            b.className = 'drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800';
+          });
+          btn.className = 'drill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950';
+          renderDrills(btn.dataset.filter);
+        });
+      });
+
+      const levelsData = [
+        { lvl: 0, title: 'Level 0: Athletic Foundation & Ball Familiarity', desc: 'Two-hand stationary control, head/waist/legs ball wraps, basic ladder footwork, and balanced set-shot form on mini/adjustable rims.', badge: 'Foundation Tier' },
+        { lvl: 1, title: 'Level 1: Stationary Dribble & Footwork Balance', desc: 'Pound dribbles (strong & weak hand), jump-stop stability, basic pivoting without traveling, and layup footwork on Spots 1, 3, 5.', badge: '1-Star Benchmark' },
+        { lvl: 2, title: 'Level 2: Moving Ball Control & 12-Spot Form', desc: 'Dribble back & forth with eyes up, bounce-over-cone moves, and consistent form shooting across all 12 court spots.', badge: '1-Star Complete' },
+        { lvl: 3, title: 'Level 3: Multi-Height Shooting & Pace Transitions', desc: 'Take 10 / Take 20 across rim heights 1–5, 0-into-1-2 shooting at Walk, Jog, and Run paces, and defensive slide fundamentals.', badge: '2-Star Competitor' },
+        { lvl: 4, title: 'Level 4: Pro Archetype Counters & Weak-Hand Finish', desc: 'Executing Brunson 4-Phase, Kobe triple-threat pivots, and Kyrie weak-hand finishes against live closeout pressure.', badge: '2-Star Complete' },
+        { lvl: 5, title: 'Level 5: Live 1v1 Reads & Volume Endurance', desc: 'Make 50 volume shooting, 1v1 Challenge Shooter contests, and Shai Gil deceleration reads in live competitive play.', badge: '3-Star Contender' },
+        { lvl: 6, title: 'Level 6: "Learn 6 & Protect" — Varsity Mastery', desc: 'Complete autonomy: protecting the ball under trap pressure, clutch free-throw execution, and vocal on-court leadership.', badge: '3-Star Gold Champion' }
+      ];
+
+      const levelSelector = document.getElementById('levelSelector');
+      levelsData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `level-btn py-2 px-2.5 rounded-xl font-display font-bold text-xs uppercase border transition-all ${idx === 0 ? 'bg-gold-500 text-obsidian-950 border-gold-400' : 'bg-obsidian-900 text-slate-300 border-slate-800 hover:border-topaz-500/50'}`;
+        btn.textContent = `Level ${item.lvl}`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.level-btn').forEach(b => {
+            b.className = 'level-btn py-2 px-2.5 rounded-xl font-display font-bold text-xs uppercase border transition-all bg-obsidian-900 text-slate-300 border-slate-800 hover:border-topaz-500/50';
+          });
+          btn.className = 'level-btn py-2 px-2.5 rounded-xl font-display font-bold text-xs uppercase border transition-all bg-gold-500 text-obsidian-950 border-gold-400';
+          document.getElementById('levelTitle').textContent = item.title;
+          document.getElementById('levelDesc').textContent = item.desc;
+          document.getElementById('levelBadge').textContent = item.badge;
+        });
+        levelSelector.appendChild(btn);
+      });
+
+      const testimonials = [
+        { author: 'Youth Athlete Parent', role: 'Verified Parent SMS', quote: 'I can see by the relationships you have with the other kids that you guys are more than just coaches to these kids. We appreciate everything and trust you with our daughter.' },
+        { author: "Anthony's Parent", role: 'Verified Parent SMS', quote: 'Btw: Anthony made his school team. I think he’s on varsity this year 🎉🎊' },
+        { author: "Nolan's Parent", role: 'Verified Parent SMS', quote: 'Nolan shot for ages on this crazy ~7 basket hoop. And started pulling out passing the ball through his legs' },
+        { author: 'Youth Athlete Parent', role: 'Verified Parent SMS', quote: 'She’s gotten so good thanks to you' },
+        { author: 'Jack Bryant, President/Owner', role: 'The Harlem MagicMasters Int’l (NYCDOE Vendor #HAR008326)', quote: 'Official endorsement recognizing Coach Devin Thompson’s elite basketball skill, crowd-engaging showmanship, and positive youth assembly mentorship.' }
+      ];
+
+      const testimonialContainer = document.getElementById('testimonialCards');
+      testimonials.forEach(item => {
+        const card = document.createElement('details');
+        card.className = 'bg-obsidian-950/85 border border-slate-800 hover:border-topaz-500/40 rounded-xl p-4 transition-all';
+        card.innerHTML = `
+          <summary class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-gold-400 text-xs tracking-widest">★★★</div>
+              <div class="font-display font-bold text-white uppercase text-sm mt-0.5">${item.author}</div>
+              <div class="text-[11px] text-slate-400">${item.role}</div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-xs text-slate-200 italic mt-3 pt-3 border-t border-slate-800/80 leading-relaxed">"${item.quote}"</p>
+        `;
+        testimonialContainer.appendChild(card);
+      });
+
+      const qrContainer = document.getElementById('qrcode');
+      const qrSelect = document.getElementById('qrCampaignSelect');
+      const qrUrlLabel = document.getElementById('qrUrlLabel');
+
+      function getTrackedUrl() {
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const cleanBase = baseUrl.startsWith('http') ? baseUrl : 'https://devinmrbizthompson-creator.github.io/3Dev/';
+        return `${cleanBase}?source=${encodeURIComponent(qrSelect.value)}`;
+      }
+
+      function generateQR() {
+        const targetUrl = getTrackedUrl();
+        qrContainer.innerHTML = '';
+        qrUrlLabel.textContent = targetUrl;
+        new QRCode(qrContainer, {
+          text: targetUrl,
+          width: 150,
+          height: 150,
+          colorDark: '#06070A',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+      generateQR();
+      qrSelect.addEventListener('change', generateQR);
+
+      document.getElementById('downloadQrBtn').addEventListener('click', () => {
+        const canvas = qrContainer.querySelector('canvas');
+        const img = qrContainer.querySelector('img');
+        const dataUrl = canvas ? canvas.toDataURL('image/png') : (img && img.src ? img.src : '');
+        if (dataUrl) {
+          const link = document.createElement('a');
+          link.download = `3DEV-QR-${qrSelect.value}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast(`QR Code (${qrSelect.value.toUpperCase()}) downloaded.`);
+        }
+      });
+
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      document.getElementById('copyCampaignLinkBtn').addEventListener('click', () => {
+        const url = getTrackedUrl();
+        copyTextToClipboard(url);
+        showToast(`Copied: ${url}`);
+      });
+
+      const starBtns = document.querySelectorAll('.star-btn');
+      const selectedStarsInput = document.getElementById('selectedStars');
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const count = btn.dataset.stars;
+          starBtns.forEach(b => {
+            b.className = 'star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400';
+          });
+          btn.className = 'star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40';
+          selectedStarsInput.value = count === '3' ? '3 Stars (Gold Standard)' : count === '2' ? '2 Stars (Topaz)' : '1 Star (Bronze)';
+        });
+      });
+
+      function buildFormattedEmailBody() {
+        const name = document.getElementById('parentName').value.trim() || 'Parent / Visitor';
+        const grade = document.getElementById('athleteGrade').value.trim() || 'Not specified';
+        const topic = document.getElementById('inquiryTopic').value;
+        const stars = selectedStarsInput.value;
+        const msg = document.getElementById('visitorMessage').value.trim();
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+        return `Coach Devin "Mr. Biz" Thompson — 3DEV Inquiry\n` +
+               `From: ${name}\n` +
+               `Athlete Age/Grade: ${grade}\n` +
+               `Topic: ${topic}\n` +
+               `Rating: ${stars}\n` +
+               `Source: ${activeSource}\n` +
+               `Date: ${today}\n\n` +
+               `Message:\n${msg}`;
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('feedbackToast');
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+      }
+
+      document.getElementById('coachInquiryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('inquiryTopic').value;
+        const name = document.getElementById('parentName').value.trim();
+        const subject = encodeURIComponent(`[3DEV ${topic}] From ${name}`);
+        const body = encodeURIComponent(buildFormattedEmailBody());
+        showToast('Opening email app addressed to DevinMrBizThompson@gmail.com...');
+        window.location.href = `mailto:DevinMrBizThompson@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      document.getElementById('copyMessageFallbackBtn').addEventListener('click', () => {
+        copyTextToClipboard(`To: DevinMrBizThompson@gmail.com\n\n` + buildFormattedEmailBody());
+        showToast('Message copied to clipboard.');
+      });
     });
   </script>
 </body>
