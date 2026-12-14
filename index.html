@@ -253,7 +253,7 @@
       </h1>
 
       <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
-        NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials, track progress, or check the training schedule.
+        NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials, track daily activities, or check the training schedule.
       </p>
 
       <!-- Welcome / Workflow Intro Video (YouTube Short: OY41MRNmUdw) -->
@@ -276,7 +276,7 @@
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-          Open Video Checklist
+          Open Activity &amp; Video Checklist
         </a>
         <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
           View Schedule
@@ -330,7 +330,7 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">FOLD 01 • BODY</span>
-                <span id="foldBodyCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+                <span id="foldBodyCount" class="text-[11px] font-mono text-slate-400">0 Items</span>
               </div>
               <h3 class="font-display font-bold text-xl text-white uppercase">Biomechanics &amp; Physical Mastery</h3>
               <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -349,7 +349,7 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-topaz-500/15 text-topaz-300 border border-topaz-500/30">FOLD 02 • MIND</span>
-                <span id="foldMindCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+                <span id="foldMindCount" class="text-[11px] font-mono text-slate-400">0 Items</span>
               </div>
               <h3 class="font-display font-bold text-xl text-white uppercase">Tactical IQ &amp; Pace Manipulation</h3>
               <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -368,7 +368,7 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FOLD 03 • SOUL</span>
-                <span id="foldSoulCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+                <span id="foldSoulCount" class="text-[11px] font-mono text-slate-400">0 Items</span>
               </div>
               <h3 class="font-display font-bold text-xl text-white uppercase">Poise, Grit &amp; Pro Creativity</h3>
               <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -385,7 +385,7 @@
 
         <!-- Quick Pillar Filter Bar -->
         <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs text-slate-400">Jump straight to videos by 3-Fold Pillar:</span>
+          <span class="text-xs text-slate-400">Jump straight to items by 3-Fold Pillar:</span>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="filterByPillar('ALL')" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-white border border-slate-700 text-xs font-bold transition-colors">All Pillars</button>
             <button type="button" onclick="filterByPillar('Body')" class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/35 text-xs font-bold transition-colors">Body Drills</button>
@@ -476,11 +476,11 @@
         <!-- Compact Athlete Progress Strip -->
         <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">AD</span>
+            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">LE</span>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Adrian</h3>
-                <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A (Mini) • 6/37 D1</span>
+                <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Levi</h3>
+                <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A (Mini) • 0/37 D1</span>
               </div>
               <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Complete required videos to advance.</p>
             </div>
@@ -489,10 +489,10 @@
           <div class="sm:w-80 space-y-1.5 shrink-0">
             <div class="flex items-center justify-between text-[11px] font-bold">
               <span id="portalGoldStatusLabel" class="text-gold-400">Gold: 0 • Topaz: 0 • Bronze: 0 • Pending: 5</span>
-              <span id="portalProgressText" class="text-emerald-400 font-mono">6 / 37 (16.2%)</span>
+              <span id="portalProgressText" class="text-emerald-400 font-mono">0 / 37 (0.0%)</span>
             </div>
             <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
-              <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 16.2%"></div>
+              <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -502,7 +502,7 @@
           <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="executedLessonsTitle">Newly Executed &amp; Tracked Lessons (6 Completed)</span>
+              <span id="executedLessonsTitle">Newly Executed &amp; Tracked Lessons (0 Completed)</span>
             </div>
             <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
@@ -1006,22 +1006,16 @@
           title: 'Group A — Mini (37 Videos)',
           ruleNote: 'Group A (Mini): Complete all 37 YouTube & Instagram D1 videos and track Daily Activities.',
           athletes: [
-            { id: 'adrian', name: 'Adrian', badge: 'Group A (Mini) • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
-            { id: 'eli', name: 'Eli', badge: 'Group A (Mini) • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'levi', name: 'Levi', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'ryan', name: 'Ryan', badge: 'Group A (Mini) • 4/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
             { id: 'nolan', name: 'Nolan', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'zoe', name: 'Zoe', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
-            { id: 'isaac', name: 'Isaac', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'eli_o', name: 'Eli O', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'leo', name: 'Leo', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'teddy', name: 'Teddy', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'gabby', name: 'Gabby', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'zibby', name: 'Zibby', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
-            { id: 'phord', name: 'Phord', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
-            { id: 'james', name: 'James', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
-            { id: 'salim', name: 'Salim', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
-            { id: 'schmuel', name: 'Schmuel', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'eliana', name: 'Eliana', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'liana', name: 'Liana', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] }
@@ -1032,15 +1026,21 @@
           ruleNote: 'Group B (Learner): Complete all 53 YouTube & Instagram D2 videos and track Daily Activities.',
           athletes: [
             { id: 'talia', name: 'Talia', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'james', name: 'James', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'phord', name: 'Phord', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'schmuel', name: 'Schmuel', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'eli', name: 'Eli M (Eli)', badge: 'Group B (Learner) • 6/53 D2', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'adrian', name: 'Adrian', badge: 'Group B (Learner) • 6/53 D2', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'salim', name: 'Salim', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'oliver', name: 'Oliver', badge: 'Group B (Learner) • 3/53 D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
             { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'max', name: 'Max', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'clyde', name: 'Clyde', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
-            { id: 'phord', name: 'Phord', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'isaac', name: 'Isaac', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'anastella', name: 'Anastella', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'anthony', name: 'Anthony', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'ben', name: 'Ben', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
-            { id: 'levi', name: 'Levi', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'marc', name: 'Marc', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'veer', name: 'Veer', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] }
           ]
         },
@@ -1058,8 +1058,16 @@
           title: 'All Groups Roster (138 Videos)',
           ruleNote: 'All Groups: Select any athlete below to view and grade Daily Activities alongside videos.',
           athletes: [
-            { id: 'adrian', name: 'Adrian (Group A • Mini)', badge: 'Group A (Mini) • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'levi', name: 'Levi (Group A • Mini)', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'eliana', name: 'Eliana (Group A • Mini)', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
+            { id: 'liana', name: 'Liana (Group A • Mini)', badge: 'Group A (Mini) • 0/37 D1', defaultCompleted: [] },
             { id: 'talia', name: 'Talia (Group B • Learner)', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'james', name: 'James (Group B • Learner)', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'phord', name: 'Phord (Group B • Learner)', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'schmuel', name: 'Schmuel (Group B • Learner)', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
+            { id: 'eli', name: 'Eli M (Group B • Learner)', badge: 'Group B (Learner) • 6/53 D2', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'adrian', name: 'Adrian (Group B • Learner)', badge: 'Group B (Learner) • 6/53 D2', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'salim', name: 'Salim (Group B • Learner)', badge: 'Group B (Learner) • 0/53 D2', defaultCompleted: [] },
             { id: 'oliver', name: 'Oliver (Group B • Learner)', badge: 'Group B (Learner) • 3/53 D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
             { id: 'will', name: 'Will (Group C • Advanced)', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] },
             { id: 'beatrice', name: 'Beatrice (Group C • Advanced)', badge: 'Group C (Advanced) • 0/48 D3V', defaultCompleted: [] }
@@ -1089,8 +1097,8 @@
       // =====================================================================
       // 5. PORTAL STATE, DAILY ACTIVITY GRADES (GOLD/TOPAZ/BRONZE/PENDING) & SYNC
       // =====================================================================
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v6';
-      const DAILY_GRADES_KEY = '3dev_athlete_daily_grades_v6';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v7';
+      const DAILY_GRADES_KEY = '3dev_athlete_daily_grades_v7';
       const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v1';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
       const VALID_GRADES = ['Pending', 'Gold', 'Topaz', 'Bronze'];
@@ -1124,7 +1132,7 @@
       }
 
       let currentGroup = activeScheduleAccess ? activeScheduleAccess.tier : 'D1';
-      let currentAthleteId = 'adrian';
+      let currentAthleteId = 'levi';
       let currentPlatform = 'ALL';
       let currentPillar = 'ALL';
       let searchQuery = '';
@@ -1397,7 +1405,6 @@
         const doneCount = tierVideos.filter(v => completedSet.has(v.id)).length;
         const pct = totalCount > 0 ? ((doneCount / totalCount) * 100).toFixed(1) : '0.0';
 
-        // Daily activity grade summary for selected athlete
         let gCounts = { Gold: 0, Topaz: 0, Bronze: 0, Pending: 0 };
         dailyActivitiesList.forEach(act => {
           const gr = getDailyGrade(athleteObj, act.id);
@@ -1420,7 +1427,6 @@
         renderExecutedLessons(athleteObj, tierVideos, completedSet);
 
         const q = searchQuery.trim().toLowerCase();
-        // Daily Activities appear right inside the main checklist grid for the selected athlete
         let visibleItems = [...dailyActivitiesList, ...tierVideos];
 
         if (currentPlatform !== 'ALL') {
@@ -1542,7 +1548,6 @@
           checklistGrid.appendChild(card);
         });
 
-        // Daily Activity Gold / Topaz / Bronze / Pending selector listeners
         document.querySelectorAll('.daily-grade-select').forEach(sel => {
           sel.addEventListener('change', (e) => {
             const actId = e.target.dataset.dailyId;
@@ -1553,7 +1558,6 @@
           });
         });
 
-        // Video Done toggle listeners
         document.querySelectorAll('.toggle-check-btn').forEach(btn => {
           btn.addEventListener('click', async () => {
             const vid = btn.dataset.videoId;
