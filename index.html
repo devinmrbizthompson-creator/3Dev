@@ -169,7 +169,7 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalVideos">204</span>)</a>
+          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Pending (<span id="navTotalVideos">0</span>)</a>
           <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
           <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
         </nav>
@@ -231,7 +231,7 @@
       <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">204</span> Items • Group Daily Activities, YouTube, Instagram &amp; 11-Step Signature (0–10)</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">0</span> Pending for <span id="eyebrowAthleteName">Adrian</span> • Group Daily Activities, YouTube, Instagram &amp; 11-Step Signature (0–10)</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
               Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
             </h2>
@@ -246,16 +246,16 @@
           <!-- Group & Athlete Selector -->
           <div class="grid md:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
             <div class="md:col-span-6 space-y-1.5">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group (Pending Items)</label>
               <div class="grid grid-cols-3 gap-2" id="portalGroupTabs">
                 <button type="button" data-group="D1" class="portal-group-btn active py-2 px-3 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
-                  Group A (D1) <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">0</span>
+                  Group A (D1) <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">0 Pending</span>
                 </button>
                 <button type="button" data-group="D2" class="portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
-                  Group B (D2) <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">0</span>
+                  Group B (D2) <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">0 Pending</span>
                 </button>
                 <button type="button" data-group="D3V" class="portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
-                  Group C (D3V) <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">0</span>
+                  Group C (D3V) <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">0 Pending</span>
                 </button>
               </div>
             </div>
@@ -271,9 +271,9 @@
             </div>
           </div>
 
-          <!-- Source / Type Filter Strip -->
+          <!-- Source / Type Filter Strip (Shows Selected Athlete's Pending Count Per Type) -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="platformFilterTabs">
-            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">0</span>)</button>
+            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All Pending (<span id="platCountAll">0</span>)</button>
             <button type="button" data-platform="Daily" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/60 transition-all">Daily Activities (<span id="platCountDaily">0</span>)</button>
             <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">0</span>)</button>
             <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">0</span>)</button>
@@ -295,7 +295,7 @@
 
             <div class="sm:w-80 space-y-1.5 shrink-0">
               <div class="flex items-center justify-between text-[11px] font-bold">
-                <span id="portalGoldStatusLabel" class="text-gold-400">Pending</span>
+                <span id="portalGoldStatusLabel" class="text-gold-400">0 Pending</span>
                 <span id="portalProgressText" class="text-emerald-400 font-mono">0 / 0 (0.0%)</span>
               </div>
               <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
@@ -802,9 +802,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v24';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v24';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v24';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v25';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v25';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v25';
 
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
@@ -882,27 +882,41 @@
         localStorage.setItem(RATINGS_STORAGE_KEY, JSON.stringify(savedRatingsState));
       }
 
-      function updateDynamicCounters() {
-        const totalAll = drDevVideos.length;
-        const totalD1 = getTierVideos('D1').length;
-        const totalD2 = getTierVideos('D2').length;
-        const totalD3V = getTierVideos('D3V').length;
-        const totalYT = drDevVideos.filter(v => v.platform === 'YouTube').length;
-        const totalIG = drDevVideos.filter(v => v.platform === 'Instagram').length;
-        const totalDaily = drDevVideos.filter(v => v.platform === 'Daily').length;
-        const totalSig = drDevVideos.filter(v => v.platform === 'Signature').length;
+      function getGroupPendingForAthlete(groupKey, athleteObj) {
+        const items = getTierVideos(groupKey);
+        const compSet = getCompletedSet(groupKey, athleteObj);
+        return items.filter(v => !compSet.has(v.id)).length;
+      }
+
+      function updateDynamicCounters(activeAthleteObj) {
+        const groupData = groupRosters[currentGroup];
+        const ath = activeAthleteObj || groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
+        const tierVideos = getTierVideos(currentGroup);
+        const completedSet = getCompletedSet(currentGroup, ath);
+
+        const pendingItems = tierVideos.filter(v => !completedSet.has(v.id));
+        const pendingAll = pendingItems.length;
+        const pendingYT = pendingItems.filter(v => v.platform === 'YouTube').length;
+        const pendingIG = pendingItems.filter(v => v.platform === 'Instagram').length;
+        const pendingDaily = pendingItems.filter(v => v.platform === 'Daily').length;
+        const pendingSig = pendingItems.filter(v => v.platform === 'Signature').length;
+
+        const d1Pending = currentGroup === 'D1' ? pendingAll : getGroupPendingForAthlete('D1', groupRosters.D1.athletes[0]);
+        const d2Pending = currentGroup === 'D2' ? pendingAll : getGroupPendingForAthlete('D2', groupRosters.D2.athletes[0]);
+        const d3vPending = currentGroup === 'D3V' ? pendingAll : getGroupPendingForAthlete('D3V', groupRosters.D3V.athletes[0]);
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setTxt('navTotalVideos', totalAll);
-        setTxt('eyebrowTotalCount', totalAll);
-        setTxt('tabCountD1', totalD1);
-        setTxt('tabCountD2', totalD2);
-        setTxt('tabCountD3V', totalD3V);
-        setTxt('platCountAll', totalAll);
-        setTxt('platCountYT', totalYT);
-        setTxt('platCountIG', totalIG);
-        setTxt('platCountDaily', totalDaily);
-        setTxt('platCountSig', totalSig);
+        setTxt('navTotalVideos', pendingAll);
+        setTxt('eyebrowTotalCount', pendingAll);
+        setTxt('eyebrowAthleteName', ath.name);
+        setTxt('tabCountD1', `${d1Pending} Pending`);
+        setTxt('tabCountD2', `${d2Pending} Pending`);
+        setTxt('tabCountD3V', `${d3vPending} Pending`);
+        setTxt('platCountAll', pendingAll);
+        setTxt('platCountYT', pendingYT);
+        setTxt('platCountIG', pendingIG);
+        setTxt('platCountDaily', pendingDaily);
+        setTxt('platCountSig', pendingSig);
       }
 
       function populateAthleteDropdown(groupKey) {
@@ -914,7 +928,8 @@
           opt.value = ath.id;
           const compSet = getCompletedSet(groupKey, ath);
           const totalTier = getTierVideos(groupKey).length;
-          opt.textContent = `${ath.name} — ${groupKey} (${compSet.size}/${totalTier})`;
+          const pendingForAth = totalTier - compSet.size;
+          opt.textContent = `${ath.name} — ${groupKey} (${pendingForAth} Pending • ${compSet.size}/${totalTier} Done)`;
           athleteDropdown.appendChild(opt);
         });
         currentAthleteId = roster.some(a => a.id === prevSelected) ? prevSelected : roster[0].id;
@@ -946,6 +961,8 @@
         const tierVideos = getTierVideos(currentGroup);
         const completedSet = getCompletedSet(currentGroup, athleteObj);
 
+        updateDynamicCounters(athleteObj);
+
         const totalCount = tierVideos.length;
         const doneCount = tierVideos.filter(v => completedSet.has(v.id)).length;
         const pendingCount = totalCount - doneCount;
@@ -962,7 +979,7 @@
         const initials = athleteObj.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
         document.getElementById('activeAthleteAvatar').textContent = initials;
         document.getElementById('activeAthleteName').textContent = athleteObj.name;
-        document.getElementById('activeAthleteBadge').textContent = `${currentGroup} • ${doneCount}/${totalCount} (${pct}%)`;
+        document.getElementById('activeAthleteBadge').textContent = `${currentGroup} • ${pendingCount} Pending (${doneCount}/${totalCount} Done)`;
         document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
 
         document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%)`;
@@ -975,7 +992,7 @@
 
         const statusLabel = document.getElementById('portalGoldStatusLabel');
         if (doneCount === totalCount && totalCount > 0) {
-          statusLabel.textContent = '★★★ 100% Complete';
+          statusLabel.textContent = '★★★ 0 Pending';
           statusLabel.className = 'text-emerald-400 font-bold';
         } else {
           statusLabel.textContent = `${pendingCount} Pending`;
@@ -1091,7 +1108,6 @@
             const cur = getItemRating(currentGroup, athleteObj, vid);
             const nextVal = cur === ratingVal ? '' : ratingVal;
             setItemRating(currentGroup, athleteObj, vid, nextVal);
-            updateDynamicCounters();
             populateAthleteDropdown(currentGroup);
             renderPortal();
             showPortalToast(nextVal ? `✓ Rated ${athleteObj.name} on ${vid} → ${nextVal} (Shared with group)` : `Cleared rating on ${vid}`);
@@ -1114,14 +1130,13 @@
             }
 
             saveCompletedSet(currentGroup, athleteObj.id, updatedSet);
-            updateDynamicCounters();
             populateAthleteDropdown(currentGroup);
             renderPortal();
 
             const doneCountNow = tierVideos.filter(v => updatedSet.has(v.id)).length;
             const totalNow = tierVideos.length;
-            const pctNow = ((doneCountNow / totalNow) * 100).toFixed(1);
-            showPortalToast(`✓ ${actionType === 'COMPLETED' ? 'Logged & Shared with Group' : 'Updated'}: ${vid} (${doneCountNow}/${totalNow} • ${pctNow}%)`);
+            const pendingNow = totalNow - doneCountNow;
+            showPortalToast(`✓ ${actionType === 'COMPLETED' ? 'Completed' : 'Updated'} ${vid} for ${athleteObj.name} (${pendingNow} Pending • ${doneCountNow}/${totalNow} Done)`);
           });
         });
       }
@@ -1148,7 +1163,6 @@
         renderPortal();
       });
 
-      updateDynamicCounters();
       populateAthleteDropdown(currentGroup);
       renderPortal();
 
