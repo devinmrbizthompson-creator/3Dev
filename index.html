@@ -340,26 +340,16 @@
               </ul>
             </div>
           </div>
-
-          <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs text-slate-400">Jump straight to items by 3-Fold Pillar:</span>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="filterByPillar('ALL')" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-white border border-slate-700 text-xs font-bold transition-colors">All Pillars</button>
-              <button type="button" onclick="filterByPillar('Body')" class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/35 text-xs font-bold transition-colors">Body Drills</button>
-              <button type="button" onclick="filterByPillar('Mind')" class="px-3 py-1.5 rounded-lg bg-topaz-500/15 hover:bg-topaz-500/25 text-topaz-300 border border-topaz-500/35 text-xs font-bold transition-colors">Mind Drills</button>
-              <button type="button" onclick="filterByPillar('Soul')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition-colors">Soul Drills</button>
-            </div>
-          </div>
         </div>
       </details>
 
       <!-- ===================================================================== -->
-      <!-- 1. UNIFIED ATHLETE CHECKLIST (STARTS COLLAPSED; NO SEARCH BAR)      -->
+      <!-- 1. UNIFIED ATHLETE CHECKLIST (STARTS COLLAPSED)                       -->
       <!-- ===================================================================== -->
       <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
-            <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">186</span> Items • Hero, YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V</span>
+            <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">186</span> Items • YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
               Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
             </h2>
@@ -371,7 +361,7 @@
         </summary>
 
         <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-5">
-          <!-- Group & Athlete Selector (No Search Input, No Dr. Dev Choice) -->
+          <!-- Group & Athlete Selector -->
           <div class="grid md:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
             <div class="md:col-span-6 space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
@@ -399,30 +389,12 @@
             </div>
           </div>
 
-          <!-- Type & 3-Fold Pillar Filter Strip + Add Group Item Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-            <div class="flex flex-wrap items-center gap-1.5" id="platformFilterTabs">
-              <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">186</span>)</button>
-              <button type="button" data-platform="Hero" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/30 hover:border-amber-500/60 transition-all">Hero (<span id="platCountHero">1</span>)</button>
-              <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">125</span>)</button>
-              <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">39</span>)</button>
-              <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">21</span>)</button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5" id="pillarFilterTabs">
-              <button type="button" data-pillar="ALL" class="pillar-filter-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950">All 3-Fold</button>
-              <button type="button" data-pillar="Body" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Body</button>
-              <button type="button" data-pillar="Mind" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Mind</button>
-              <button type="button" data-pillar="Soul" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Soul</button>
-            </div>
-          </div>
-
-          <!-- Shared Group Add-On Input -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-obsidian-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
-            <input type="text" id="newGroupActivityInput" placeholder="Add a new checklist item for all members in this group..." class="flex-1 bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
-            <button type="button" id="addGroupActivityBtn" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase shrink-0">
-              + Add to Group Checklist
-            </button>
+          <!-- Source / Type Filter Strip (Blue-circled Hero, 3-Fold Pillar & Add-On inputs removed) -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="platformFilterTabs">
+            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">186</span>)</button>
+            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">125</span>)</button>
+            <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">39</span>)</button>
+            <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">21</span>)</button>
           </div>
 
           <!-- Compact Athlete Progress Strip -->
@@ -434,7 +406,7 @@
                   <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Adrian</h3>
                   <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A • 6/40 D1</span>
                 </div>
-                <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Any completed or added item becomes a shared group checklist item.</p>
+                <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Any completed or graded item becomes a shared group checklist item.</p>
               </div>
             </div>
 
@@ -787,9 +759,10 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =====================================================================
-      // SITE LOCK GATE (No Passcodes Shown in UI; No Dr. Dev Choice)
+      // SITE LOCK GATE (3105 grants full access to all groups; no passcodes shown)
       // =====================================================================
       const ACCESS_MAP = {
+        '3105': 'ALL',
         'GroupA': 'D1',
         'gb': 'D2',
         'gc': 'D3V'
@@ -804,15 +777,26 @@
       siteUnlockForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const code = (siteLockInput.value || '').trim();
-        const targetGroup = ACCESS_MAP[code];
-        if (!targetGroup) {
+        const accessScope = ACCESS_MAP[code];
+        if (!accessScope) {
           siteLockMessage.textContent = 'Invalid access code.';
           return;
         }
         siteLockScreen.classList.add('hidden');
         lockedSiteContent.classList.remove('hidden');
+
+        // Scope group tabs: 'ALL' (3105) enables all 3 groups; group passcodes scope to their group
+        document.querySelectorAll('.portal-group-btn').forEach(btn => {
+          if (accessScope === 'ALL' || btn.dataset.group === accessScope) {
+            btn.classList.remove('hidden');
+          } else {
+            btn.classList.add('hidden');
+          }
+        });
+
+        const initialGroup = accessScope === 'ALL' ? 'D1' : accessScope;
         if (typeof window.selectPortalGroup === 'function') {
-          window.selectPortalGroup(targetGroup);
+          window.selectPortalGroup(initialGroup);
         }
       });
 
@@ -1075,10 +1059,10 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v13';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v13';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v13';
-      const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v13';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v14';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v14';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v14';
+      const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v14';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
 
       let savedProgressState = {};
@@ -1096,7 +1080,6 @@
       let currentGroup = 'D1';
       let currentAthleteId = 'adrian';
       let currentPlatform = 'ALL';
-      let currentPillar = 'ALL';
 
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
@@ -1154,7 +1137,6 @@
         const totalD1 = getTierVideos('D1').length;
         const totalD2 = getTierVideos('D2').length;
         const totalD3V = getTierVideos('D3V').length;
-        const totalHero = drDevVideos.filter(v => v.platform === 'Hero').length;
         const totalYT = drDevVideos.filter(v => (v.platform || 'YouTube') === 'YouTube').length;
         const totalIG = drDevVideos.filter(v => v.platform === 'Instagram').length;
         const totalSig = drDevVideos.filter(v => v.platform === 'Signature').length;
@@ -1169,7 +1151,6 @@
         setTxt('tabCountD2', totalD2);
         setTxt('tabCountD3V', totalD3V);
         setTxt('platCountAll', totalAll);
-        setTxt('platCountHero', totalHero);
         setTxt('platCountYT', totalYT);
         setTxt('platCountIG', totalIG);
         setTxt('platCountSig', totalSig);
@@ -1203,23 +1184,6 @@
         toast.textContent = msg;
         toast.classList.remove('hidden');
       }
-
-      window.filterByPillar = function(pillar) {
-        currentPillar = pillar;
-        document.querySelectorAll('.pillar-filter-btn').forEach(b => {
-          if (b.dataset.pillar === pillar) {
-            b.className = 'pillar-filter-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950';
-          } else {
-            b.className = 'pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700';
-          }
-        });
-        const portalDetails = document.getElementById('athlete-portal');
-        if (portalDetails) {
-          portalDetails.open = true;
-          portalDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        renderPortal();
-      };
 
       window.selectPortalGroup = function(grp) {
         currentGroup = grp;
@@ -1317,10 +1281,6 @@
 
         if (currentPlatform !== 'ALL') {
           visibleVideos = visibleVideos.filter(v => (v.platform || 'YouTube') === currentPlatform);
-        }
-
-        if (currentPillar !== 'ALL') {
-          visibleVideos = visibleVideos.filter(v => (v.pillar || 'Body') === currentPillar);
         }
 
         checklistGrid.innerHTML = '';
@@ -1484,30 +1444,6 @@
         });
       }
 
-      document.getElementById('addGroupActivityBtn').addEventListener('click', () => {
-        const inp = document.getElementById('newGroupActivityInput');
-        const title = (inp.value || '').trim();
-        if (!title) return;
-        const newId = 'ADD-' + (drDevVideos.length + 1);
-        drDevVideos.unshift({
-          id: newId,
-          tier: currentGroup,
-          groupLabel: `${currentGroup} Group Add-On`,
-          pillar: 'Body',
-          platform: 'Signature',
-          duration: 'Daily',
-          title: title,
-          url: 'https://youtube.com/shorts/OY41MRNmUdw',
-          cue: `Shared group checklist item added for all ${currentGroup} members.`
-        });
-        propagateItemToGroup(currentGroup, newId);
-        inp.value = '';
-        updateDynamicCounters();
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-        showPortalToast(`✓ Added "${title}" (${newId}) to all ${currentGroup} checklists.`);
-      });
-
       document.querySelectorAll('.portal-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           window.selectPortalGroup(btn.dataset.group);
@@ -1522,12 +1458,6 @@
           btn.className = 'platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all';
           currentPlatform = btn.dataset.platform;
           renderPortal();
-        });
-      });
-
-      document.querySelectorAll('.pillar-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterByPillar(btn.dataset.pillar);
         });
       });
 
@@ -1632,8 +1562,6 @@
       const urlParams = new URLSearchParams(window.location.search);
       const rawSource = urlParams.get('source') || urlParams.get('utm_source') || urlParams.get('ref');
       const activeSource = rawSource ? rawSource.replace(/[_-]+/g, ' ').toUpperCase() : 'Direct / Organic';
-      document.getElementById('detectedSourceBadge').textContent = activeSource;
-      document.getElementById('formSourceTag').textContent = activeSource;
 
       const signatureDrills = [
         { name: 'Make 50 Volume Challenge', pillar: 'Mental', reps: '50 Made Shots', desc: 'High-accountability shooting endurance test building poise, repeatable release, and focus under fatigue.' },
