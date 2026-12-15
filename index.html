@@ -193,7 +193,7 @@
         </h1>
 
         <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
-          NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials and complete shared group Daily Activities &amp; 11-step dribbling (0–10) in Gold / Silver / Bronze.
+          NCAA Division I &amp; international pro player development. Group A: Dribbles 0–3 • Group B: Dribbles 0–6 • Group C: Dribbles 0–10.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -231,7 +231,7 @@
       <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">0</span> Pending for <span id="eyebrowAthleteName">Adrian</span> • Group Daily Activities, YouTube, Instagram &amp; 11-Step Signature (0–10)</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">0</span> Pending for <span id="eyebrowAthleteName">Adrian</span> • Group A (0–3) • Group B (0–6) • Group C (0–10)</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
               Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
             </h2>
@@ -271,13 +271,13 @@
             </div>
           </div>
 
-          <!-- Source / Type Filter Strip (Shows Selected Athlete's Pending Count Per Type) -->
+          <!-- Source / Type Filter Strip -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="platformFilterTabs">
             <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All Pending (<span id="platCountAll">0</span>)</button>
             <button type="button" data-platform="Daily" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/60 transition-all">Daily Activities (<span id="platCountDaily">0</span>)</button>
             <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">0</span>)</button>
             <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">0</span>)</button>
-            <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">0</span>)</button>
+            <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature &amp; Add-Ons (<span id="platCountSig">0</span>)</button>
           </div>
 
           <!-- Compact Athlete Progress Strip -->
@@ -516,13 +516,13 @@
 
       // =====================================================================
       // 1. UNIFIED CHECKLIST ITEMS:
-      //    - Group Daily Activities (shared across group members; no Watch)
-      //    - Website Checklist Videos (YouTube, Instagram, 11-Step & Bone)
+      //    - Group A (D1): Dribbles 0, 1, 2, 3 + D1 Daily Activities & D1 Videos
+      //    - Group B (D2): Dribbles 0, 1, 2, 3, 4, 5, 6 + D2 Daily & Bone + D2 Videos
+      //    - Group C (D3V): Dribbles 0..10 + D3V Daily & Bone + D3V Videos/Reels
       // =====================================================================
       const drDevVideos = [
         // --- GROUP A (D1) DAILY ACTIVITIES (SHARED ACROSS D1) ---
         { id: 'DAILY-A01', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '0: Pound Dribble & Athletic Stance Control', cue: 'Group A Daily Activity: Low wide stance, head up, heavy wrist-snap pound dribbles on both hands.' },
-        { id: 'DAILY-A02', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '1–6 Handle Progression (Cross, Tween, BTB, Wrap, In & Out, Spin)', cue: 'Group A Daily Activity: Ball control and footwork across all six dribble levels.' },
         { id: 'DAILY-A03', tier: 'D1', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Stepback Form Shooting & Slides', cue: 'Group A Daily Activity: Stepback form shooting and offensive/defensive slides.' },
         { id: 'DAILY-A04', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Cone Dribble & 5-Finger Dribbling', cue: 'Group A Daily Activity: Cone dribble and 5-finger dribbling.' },
         { id: 'DAILY-A05', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Ladder O, Split & Hop, Rabbit Hop 3x, Frog Hop & Ladder Sprint', cue: 'Group A Daily Activity: Agility ladder and hop sequence.' },
@@ -555,20 +555,35 @@
         { id: 'DAILY-C06', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: 'Bone', title: 'BT-C5: Heavy Backpack Split Squats & 5x5 Compound Lift', cue: 'Group C Daily Activity: 3x8 split squats @ 20–30 lbs + 5x5 compound lift @ 85%+ max.' },
         { id: 'DAILY-C07', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: '12-Spot Spatial Conditioning, Clutch Ladders & Paint Counters', cue: 'Group C Daily Activity: 12-spot spatial conditioning, clutch shooting ladders, and paint counters.' },
 
-        // --- 11-STEP DRIBBLING (0–10) ---
-        { id: 'STEP-00', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 0', title: 'Move 0: Pound (11-Step Dribbling)', cue: 'Heavy wrist-snap pound dribble in a low athletic stance. Completed by Gabby & Zibby today (Gold).' },
-        { id: 'STEP-01', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 1', title: 'Move 1: Crossover (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body. Completed by Gabby & Zibby today (Gold).' },
-        { id: 'STEP-02', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 2', title: 'Move 2: Between the Legs (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift a defender hips and create a clean lane or setup.' },
-        { id: 'STEP-03', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 3', title: 'Move 3: Behind the Back (11-Step Dribbling)', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'Tight behind-the-back dribble that protects the ball from pressure and angles the body toward the next move.' },
-        { id: 'STEP-04', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 4', title: 'Move 4: Wrap (11-Step Dribbling)', url: 'https://www.youtube.com/shorts/xD-POmDzyvk', cue: 'Wide wrap dribble around the body or hips to manipulate defender leverage and open space.' },
-        { id: 'STEP-05', tier: 'D2', pillar: 'Mind', platform: 'Signature', duration: 'Step 5', title: 'Move 5: In & Out (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', cue: 'Ball-fake outward shift followed immediately by a snap back in the same direction to freeze the defender.' },
-        { id: 'STEP-06', tier: 'D2', pillar: 'Soul', platform: 'Signature', duration: 'Step 6', title: 'Move 6: Spin Move (11-Step Dribbling)', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', cue: 'Controlled pivot spin keeping a low center of gravity and tight handle to clear the defender.' },
-        { id: 'STEP-07', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Step 7', title: 'Move 7: Bended Knee (11-Step Dribbling)', url: 'https://www.youtube.com/shorts/6jvMvzIC23c', cue: 'Low knee-bend deceleration and suspension mechanic used to absorb pace and set up counters.' },
-        { id: 'STEP-08', tier: 'D3V', pillar: 'Mind', platform: 'Signature', duration: 'Step 8', title: 'Move 8: Snatch (11-Step Dribbling)', url: 'https://www.youtube.com/shorts/GNfQVeyX9Os', cue: 'Sharp snatch-back / snap pull of the ball to break rhythm, create separation, and open a jumper or drive window.' },
-        { id: 'STEP-09', tier: 'D3V', pillar: 'Soul', platform: 'Signature', duration: 'Step 9', title: 'Move 9: Spin & Drop (11-Step Dribbling)', url: 'https://www.youtube.com/shorts/rFvuKA6NYrU', cue: 'Spin combined with a drop-step / low drop counter to seal or slip past a recovering defender.' },
-        { id: 'STEP-10', tier: 'D3V', pillar: 'Soul', platform: 'Signature', duration: 'Step 10', title: 'Move 10: Push-Pull (11-Step Dribbling)', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Dynamic push-pull pace change combining forward push pressure with a controlled pull to manipulate defender balance.' },
+        // --- DRIBBLES 0–3 (GROUP A: D1) ---
+        { id: 'STEP-00', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Dribble 0', title: 'Dribble 0: Pound', cue: 'Heavy wrist-snap pound dribble in a low athletic stance.' },
+        { id: 'STEP-01', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Dribble 1', title: 'Dribble 1: Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body.' },
+        { id: 'STEP-02', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Dribble 2', title: 'Dribble 2: Between the Legs', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift defender balance and create a clean lane.' },
+        { id: 'STEP-03', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Dribble 3', title: 'Dribble 3: Behind the Back', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'Tight behind-the-back dribble that protects the ball from pressure.' },
 
-        // Bone Training Add-On Items
+        // --- DRIBBLES 0–6 (GROUP B: D2 — INCLUDES 0..3 + 4..6) ---
+        { id: 'STEP-00-B', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Dribble 0', title: 'Dribble 0: Pound', cue: 'Heavy wrist-snap pound dribble in a low athletic stance.' },
+        { id: 'STEP-01-B', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Dribble 1', title: 'Dribble 1: Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body.' },
+        { id: 'STEP-02-B', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Dribble 2', title: 'Dribble 2: Between the Legs', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift defender balance and create a clean lane.' },
+        { id: 'STEP-03-B', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Dribble 3', title: 'Dribble 3: Behind the Back', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'Tight behind-the-back dribble that protects the ball from pressure.' },
+        { id: 'STEP-04', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Dribble 4', title: 'Dribble 4: Wrap', url: 'https://www.youtube.com/shorts/xD-POmDzyvk', cue: 'Wide wrap dribble around the body or hips to manipulate defender leverage.' },
+        { id: 'STEP-05', tier: 'D2', pillar: 'Mind', platform: 'Signature', duration: 'Dribble 5', title: 'Dribble 5: In & Out', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', cue: 'Ball-fake outward shift followed immediately by a snap back in the same direction.' },
+        { id: 'STEP-06', tier: 'D2', pillar: 'Soul', platform: 'Signature', duration: 'Dribble 6', title: 'Dribble 6: Spin Move', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', cue: 'Controlled pivot spin keeping a low center of gravity and tight handle.' },
+
+        // --- DRIBBLES 0–10 (GROUP C: D3V — INCLUDES 0..6 + 7..10) ---
+        { id: 'STEP-00-C', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Dribble 0', title: 'Dribble 0: Pound', cue: 'Heavy wrist-snap pound dribble in a low athletic stance.' },
+        { id: 'STEP-01-C', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Dribble 1', title: 'Dribble 1: Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body.' },
+        { id: 'STEP-02-C', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Dribble 2', title: 'Dribble 2: Between the Legs', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift defender balance and create a clean lane.' },
+        { id: 'STEP-03-C', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Dribble 3', title: 'Dribble 3: Behind the Back', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'Tight behind-the-back dribble that protects the ball from pressure.' },
+        { id: 'STEP-04-C', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Dribble 4', title: 'Dribble 4: Wrap', url: 'https://www.youtube.com/shorts/xD-POmDzyvk', cue: 'Wide wrap dribble around the body or hips to manipulate defender leverage.' },
+        { id: 'STEP-05-C', tier: 'D3V', pillar: 'Mind', platform: 'Signature', duration: 'Dribble 5', title: 'Dribble 5: In & Out', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', cue: 'Ball-fake outward shift followed immediately by a snap back in the same direction.' },
+        { id: 'STEP-06-C', tier: 'D3V', pillar: 'Soul', platform: 'Signature', duration: 'Dribble 6', title: 'Dribble 6: Spin Move', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', cue: 'Controlled pivot spin keeping a low center of gravity and tight handle.' },
+        { id: 'STEP-07', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Dribble 7', title: 'Dribble 7: Bended Knee', url: 'https://www.youtube.com/shorts/6jvMvzIC23c', cue: 'Low knee-bend deceleration and suspension mechanic used to absorb pace.' },
+        { id: 'STEP-08', tier: 'D3V', pillar: 'Mind', platform: 'Signature', duration: 'Dribble 8', title: 'Dribble 8: Snatch', url: 'https://www.youtube.com/shorts/GNfQVeyX9Os', cue: 'Sharp snatch-back / snap pull of the ball to break rhythm and create space.' },
+        { id: 'STEP-09', tier: 'D3V', pillar: 'Soul', platform: 'Signature', duration: 'Dribble 9', title: 'Dribble 9: Spin & Drop', url: 'https://www.youtube.com/shorts/rFvuKA6NYrU', cue: 'Spin combined with a drop-step / low drop counter.' },
+        { id: 'STEP-10', tier: 'D3V', pillar: 'Soul', platform: 'Signature', duration: 'Dribble 10', title: 'Dribble 10: Push-Pull', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Dynamic push-pull pace change combining forward push pressure with a pull.' },
+
+        // --- BONE TRAINING ADD-ONS FOR GROUP B & GROUP C ---
         { id: 'BT-B1', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-B1: Standing Long Jump Baseline Test', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: 'Best of 3 tries, measured in inches.' },
         { id: 'BT-B2', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-B2: Stair Drop Jumps — Foundational', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: '3 sets x 10 reps off bottom stair, quiet soft landing.' },
         { id: 'BT-B3', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-B3: Low Quick Side Hops', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: '3 sets x 20 contacts over floor line, minimal ground contact.' },
@@ -580,7 +595,7 @@
         { id: 'BT-C4', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-C4: Explosive Plyo Push-Up Catch', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: '3 sets x 8 reps from full push-up stance, soft elbow catch.' },
         { id: 'BT-C5', tier: 'D3V', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-C5: Heavy Backpack Split Squats & 5x5 Lift', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: '3x8 @ 20–30 lbs + 5x5 Squat/Deadlift @ 85%+ max, 2-sec eccentric.' },
 
-        // D1 — Group A (36 Tutorials)
+        // D1 — Group A Tutorials (36)
         { id: 'MED-191B', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Three-Step Beginner Layup (Big Step → Quick Step → Takeoff)', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.' },
         { id: 'MED-192', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Jab Right, Use 1 (Crossover) to Go Left', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.' },
         { id: 'MED-194', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '13s', title: '12pm Hops 3 Times, Shoot (Ground-Force Rhythm)', url: 'https://youtube.com/shorts/BqfXbvxP8GA', cue: '3 rhythmic pogo hops facing 12pm; legs drop the ball while hands & feet fire together.' },
@@ -618,7 +633,7 @@
         { id: 'BB-11', tier: 'D1', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Master the Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.' },
         { id: 'BB-15', tier: 'D1', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'Control / Pace / Combo / Speed', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Shift gears cleanly from slow control into explosive combo bursts.' },
 
-        // D2 — Group B (53 Tutorials)
+        // D2 — Group B Tutorials (53)
         { id: 'MED-185', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.' },
         { id: 'MED-186', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.' },
         { id: 'MED-187', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater Gather', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.' },
@@ -673,7 +688,7 @@
         { id: 'BB-14', tier: 'D2', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Scissor Step Crossover', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.' },
         { id: 'BT-YT-01-B', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: 'Video', title: 'Bone Training Will Make Your Body Way Stronger (Green Gains)', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: 'Dynamic osteogenic loading & bone density mechanics for Group B & Group C.' },
 
-        // D3V — Group C (71 Tutorials & Reels)
+        // D3V — Group C Tutorials & Reels (71)
         { id: 'MED-189', tier: 'D3V', pillar: 'Soul', platform: 'YouTube', duration: '17s', title: 'Hover Step Crossover to Step-Back Jumper', url: 'https://youtube.com/shorts/QhCKKbYbXbY', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.' },
         { id: 'MED-190', tier: 'D3V', pillar: 'Body', platform: 'YouTube', duration: '38s', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.' },
         { id: 'MED-191', tier: 'D3V', pillar: 'Mind', platform: 'YouTube', duration: '14s', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', url: 'https://youtube.com/shorts/GNfQVeyX9Os', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).' },
@@ -752,7 +767,7 @@
       // =====================================================================
       const groupRosters = {
         D1: {
-          ruleNote: 'Group A (D1): All group Daily Activities apply to every member of Group A; uncompleted items show as Pending.',
+          ruleNote: 'Group A (D1): Dribbles 0–3 + Group A Daily Activities shared across Group A; uncompleted items show as Pending.',
           athletes: [
             { id: 'adrian', name: 'Adrian', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
             { id: 'eli', name: 'Eli', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
@@ -773,7 +788,7 @@
           ]
         },
         D2: {
-          ruleNote: 'Group B (D2): All group Daily Activities apply to every member of Group B (including Marc); uncompleted items show as Pending.',
+          ruleNote: 'Group B (D2): Dribbles 0–6 + Group B Daily Activities shared across Group B (including Marc); uncompleted items show as Pending.',
           athletes: [
             { id: 'oliver', name: 'Oliver', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
             { id: 'devany', name: 'Devany ("Dev2")', defaultCompleted: [] },
@@ -792,7 +807,7 @@
           ]
         },
         D3V: {
-          ruleNote: 'Group C (D3V): All group Daily Activities apply to every member of Group C; uncompleted items show as Pending.',
+          ruleNote: 'Group C (D3V): Dribbles 0–10 + Group C Daily Activities shared across Group C; uncompleted items show as Pending.',
           athletes: [
             { id: 'will', name: 'Will', defaultCompleted: [] },
             { id: 'beatrice', name: 'Beatrice', defaultCompleted: [] },
@@ -802,9 +817,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v25';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v25';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v25';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v26';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v26';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v26';
 
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
