@@ -343,63 +343,9 @@
             </div>
           </div>
 
-          <!-- Newly Executed & Tracked Items Log -->
-          <details id="executedLessonsDrawer" class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
-            <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="executedLessonsTitle">Newly Executed &amp; Tracked Items (6 Completed)</span>
-              </div>
-              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-2">
-              <p class="text-[11px] text-slate-400">Every item marked Done or graded Gold / Silver / Bronze below is logged here and shared across all members of that group.</p>
-              <div id="executedLessonsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
-            </div>
-          </details>
-
           <!-- Unified Checklist Grid -->
           <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
-
-          <!-- Compressed Coach Sync Tools -->
-          <details class="bg-obsidian-950/70 border border-slate-800/80 rounded-xl">
-            <summary class="px-4 py-2.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200">
-              <span>Coach Sync &amp; Sheet Controls</span>
-              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="p-4 border-t border-slate-800/80 space-y-3 text-xs">
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="togglePortalSyncConfigBtn" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-bold transition-all">
-                  <span id="portalLiveSyncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
-                  <span id="portalLiveSyncBtnLabel">Connect Sheet URL</span>
-                </button>
-                <button type="button" id="copyGeminiSyncPromptBtn" class="px-3.5 py-2 rounded-lg bg-obsidian-850 text-topaz-300 border border-slate-700 font-bold transition-all">
-                  Copy Sync Prompt
-                </button>
-                <button type="button" id="toggleSheetEmbedBtn" class="px-3.5 py-2 rounded-lg bg-gold-500 text-obsidian-950 font-bold transition-all">
-                  <span id="toggleSheetEmbedLabel">View Live Sheet</span>
-                </button>
-                <button type="button" id="resetAthleteProgressBtn" class="ml-auto text-slate-500 hover:text-rose-400 underline">
-                  Reset Athlete Checks
-                </button>
-              </div>
-
-              <div id="portalSyncConfigPanel" class="hidden pt-2 space-y-2.5">
-                <div id="portalSyncConnectionStatus" class="text-[11px] text-amber-300 font-semibold">Local Baseline Active • Paste Apps Script /exec URL</div>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono outline-none" />
-                  <button type="button" id="savePortalScriptUrlBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-obsidian-950 font-bold">Save &amp; Sync</button>
-                </div>
-              </div>
-
-              <div id="embeddedSheetContainer" class="hidden pt-2">
-                <div class="w-full h-[420px] rounded-xl overflow-hidden bg-white border border-slate-800">
-                  <iframe src="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
-                </div>
-              </div>
-            </div>
-          </details>
         </div>
       </details>
 
@@ -867,10 +813,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v15';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v15';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v15';
-      const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v15';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v16';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v16';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v16';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
 
       let savedProgressState = {};
@@ -881,9 +826,6 @@
 
       let sharedGroupItems = {};
       try { sharedGroupItems = JSON.parse(localStorage.getItem(SHARED_ITEMS_KEY) || '{}'); } catch (e) {}
-
-      let executedLessonTimestamps = {};
-      try { executedLessonTimestamps = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || '{}'); } catch (e) {}
 
       let currentGroup = 'D1';
       let currentAthleteId = 'adrian';
@@ -948,9 +890,6 @@
         const totalYT = drDevVideos.filter(v => (v.platform || 'YouTube') === 'YouTube').length;
         const totalIG = drDevVideos.filter(v => v.platform === 'Instagram').length;
         const totalSig = drDevVideos.filter(v => v.platform === 'Signature').length;
-        const totalBody = drDevVideos.filter(v => v.pillar === 'Body').length;
-        const totalMind = drDevVideos.filter(v => v.pillar === 'Mind').length;
-        const totalSoul = drDevVideos.filter(v => v.pillar === 'Soul').length;
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         setTxt('navTotalVideos', totalAll);
@@ -962,9 +901,6 @@
         setTxt('platCountYT', totalYT);
         setTxt('platCountIG', totalIG);
         setTxt('platCountSig', totalSig);
-        setTxt('foldBodyCount', `${totalBody} Drills`);
-        setTxt('foldMindCount', `${totalMind} Drills`);
-        setTxt('foldSoulCount', `${totalSoul} Drills`);
       }
 
       function populateAthleteDropdown(groupKey) {
@@ -1005,41 +941,6 @@
         populateAthleteDropdown(currentGroup);
         renderPortal();
       };
-
-      function renderExecutedLessons(athleteObj, tierVideos, completedSet) {
-        const listEl = document.getElementById('executedLessonsList');
-        const titleEl = document.getElementById('executedLessonsTitle');
-        if (!listEl || !titleEl) return;
-
-        const completedVideos = tierVideos.filter(v => completedSet.has(v.id));
-        titleEl.textContent = `Newly Executed & Tracked Items — ${athleteObj.name} (${completedVideos.length} Completed)`;
-
-        if (completedVideos.length === 0) {
-          listEl.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-2">No items executed yet for ${athleteObj.name}. Mark Done or grade Gold / Silver / Bronze below.</div>`;
-          return;
-        }
-
-        listEl.innerHTML = completedVideos.map(v => {
-          const logKey = `${currentGroup}_${athleteObj.id}_${v.id}`;
-          const rating = getItemRating(currentGroup, athleteObj, v.id);
-          const stamp = executedLessonTimestamps[logKey] || (rating ? `Rated ${rating}` : 'Verified Baseline');
-          const isIG = (v.platform || 'YouTube') === 'Instagram';
-          return `
-            <div class="bg-obsidian-900/90 border border-emerald-500/30 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-mono font-bold text-[10px] text-emerald-400">${v.id}</span>
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${isIG ? 'bg-pink-500/20 text-pink-300' : 'bg-topaz-500/20 text-topaz-300'}">${v.platform || 'YouTube'}</span>
-                  ${rating ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-gold-500/20 text-gold-300">${rating}</span>` : ''}
-                </div>
-                <div class="font-semibold text-white truncate mt-0.5">${v.title}</div>
-                <div class="text-[10px] text-slate-400">${stamp}</div>
-              </div>
-              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-1 rounded bg-obsidian-850 hover:bg-obsidian-800 text-topaz-400 text-[10px] font-bold">Open ↗</a>
-            </div>
-          `;
-        }).join('');
-      }
 
       function renderPortal() {
         const groupData = groupRosters[currentGroup];
@@ -1082,8 +983,6 @@
           statusLabel.textContent = `${pendingCount} Remaining`;
           statusLabel.className = 'text-gold-400 font-semibold';
         }
-
-        renderExecutedLessons(athleteObj, tierVideos, completedSet);
 
         let visibleVideos = tierVideos;
 
@@ -1178,11 +1077,6 @@
             const cur = getItemRating(currentGroup, athleteObj, vid);
             const nextVal = cur === ratingVal ? '' : ratingVal;
             setItemRating(currentGroup, athleteObj, vid, nextVal);
-            if (nextVal) {
-              const logKey = `${currentGroup}_${athleteObj.id}_${vid}`;
-              executedLessonTimestamps[logKey] = `Graded ${nextVal} • ` + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-              localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(executedLessonTimestamps));
-            }
             updateDynamicCounters();
             populateAthleteDropdown(currentGroup);
             renderPortal();
@@ -1195,21 +1089,17 @@
             const vid = btn.dataset.videoId;
             const videoObj = tierVideos.find(v => v.id === vid) || { id: vid, title: vid, tier: currentGroup, pillar: 'Body', platform: 'YouTube' };
             const updatedSet = getCompletedSet(currentGroup, athleteObj);
-            const logKey = `${currentGroup}_${athleteObj.id}_${vid}`;
             let actionType = 'COMPLETED';
 
             if (updatedSet.has(vid)) {
               updatedSet.delete(vid);
-              delete executedLessonTimestamps[logKey];
               actionType = 'UNCHECKED';
             } else {
               updatedSet.add(vid);
-              executedLessonTimestamps[logKey] = 'Executed ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
               actionType = 'COMPLETED';
               propagateItemToGroup(currentGroup, vid);
             }
 
-            localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(executedLessonTimestamps));
             saveCompletedSet(currentGroup, athleteObj.id, updatedSet);
             updateDynamicCounters();
             populateAthleteDropdown(currentGroup);
@@ -1272,80 +1162,6 @@
       athleteDropdown.addEventListener('change', (e) => {
         currentAthleteId = e.target.value;
         renderPortal();
-      });
-
-      document.getElementById('resetAthleteProgressBtn').addEventListener('click', () => {
-        const groupData = groupRosters[currentGroup];
-        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
-        saveCompletedSet(currentGroup, athleteObj.id, new Set());
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-        showPortalToast(`Reset checks for ${athleteObj.name} to 0/${getTierVideos(currentGroup).length}.`);
-      });
-
-      const portalSyncConfigPanel = document.getElementById('portalSyncConfigPanel');
-      const portalSheetScriptUrlInput = document.getElementById('portalSheetScriptUrlInput');
-      const portalSyncConnectionStatus = document.getElementById('portalSyncConnectionStatus');
-      const portalLiveSyncDot = document.getElementById('portalLiveSyncDot');
-      const portalLiveSyncBtnLabel = document.getElementById('portalLiveSyncBtnLabel');
-
-      function updatePortalSyncBadge() {
-        const activeUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
-        if (activeUrl) {
-          portalSheetScriptUrlInput.value = activeUrl;
-          portalLiveSyncDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5';
-          portalLiveSyncBtnLabel.textContent = 'Sheet: LIVE';
-          portalSyncConnectionStatus.textContent = '✓ Connected to Live Google Sheet';
-        } else {
-          portalLiveSyncDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5';
-          portalLiveSyncBtnLabel.textContent = 'Connect Sheet URL';
-          portalSyncConnectionStatus.textContent = 'Local Baseline Active • Paste Apps Script /exec URL';
-        }
-      }
-      updatePortalSyncBadge();
-
-      document.getElementById('togglePortalSyncConfigBtn').addEventListener('click', () => {
-        portalSyncConfigPanel.classList.toggle('hidden');
-      });
-
-      document.getElementById('savePortalScriptUrlBtn').addEventListener('click', () => {
-        const val = portalSheetScriptUrlInput.value.trim();
-        if (!val) {
-          localStorage.removeItem(PORTAL_SCRIPT_KEY);
-          updatePortalSyncBadge();
-          showPortalToast('Disconnected live Sheet URL.');
-          return;
-        }
-        localStorage.setItem(PORTAL_SCRIPT_KEY, val);
-        updatePortalSyncBadge();
-        showPortalToast('✓ Saved CDT Sheet URL.');
-      });
-
-      document.getElementById('copyGeminiSyncPromptBtn').addEventListener('click', () => {
-        const groupData = groupRosters[currentGroup];
-        const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
-        const tierVideos = getTierVideos(currentGroup);
-        const completedSet = getCompletedSet(currentGroup, athleteObj);
-        const doneIds = tierVideos.filter(v => completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
-        const pct = ((completedSet.size / tierVideos.length) * 100).toFixed(1);
-
-        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in CDT sheet: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}].`;
-        const temp = document.createElement('textarea');
-        temp.value = geminiPrompt;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showPortalToast(`✓ Copied sync summary for ${athleteObj.name}.`);
-      });
-
-      const toggleSheetBtn = document.getElementById('toggleSheetEmbedBtn');
-      const embeddedSheetContainer = document.getElementById('embeddedSheetContainer');
-      const toggleSheetLabel = document.getElementById('toggleSheetEmbedLabel');
-      toggleSheetBtn.addEventListener('click', () => {
-        const isHidden = embeddedSheetContainer.classList.contains('hidden');
-        embeddedSheetContainer.classList.toggle('hidden');
-        toggleSheetLabel.textContent = isHidden ? 'Hide Sheet' : 'View Live Sheet';
       });
 
       updateDynamicCounters();
