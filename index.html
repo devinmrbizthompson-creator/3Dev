@@ -289,7 +289,7 @@
                   <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Adrian</h3>
                   <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A • D1</span>
                 </div>
-                <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">All group Daily Activities (11/9–present) apply across every member of the group; uncompleted items show as Pending.</p>
+                <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">All group Daily Activities apply across every member of the group; uncompleted items show as Pending.</p>
               </div>
             </div>
 
@@ -516,48 +516,47 @@
 
       // =====================================================================
       // 1. UNIFIED CHECKLIST ITEMS:
-      //    - Group Daily Activities (11/9–present, including photo/handwritten
-      //      session drills & Gold/Silver/Bronze/Topaz rated exercises; no Watch)
+      //    - Group Daily Activities (shared across group members; no Watch)
       //    - Website Checklist Videos (YouTube, Instagram, 11-Step & Bone)
       // =====================================================================
       const drDevVideos = [
-        // --- GROUP A (D1) DAILY ACTIVITIES (11/9–PRESENT, SHARED ACROSS D1) ---
-        { id: 'DAILY-A01', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '0: Pound Dribble & Athletic Stance Control', cue: 'Group A Daily Activity (11/9–present): Low wide stance, head up, heavy wrist-snap pound dribbles on both hands.' },
-        { id: 'DAILY-A02', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '1–6 Handle Progression (Cross, Tween, BTB, Wrap, In & Out, Spin)', cue: 'Group A Daily Activity (11/9–present): Ball control and footwork across all six dribble levels.' },
-        { id: 'DAILY-A03', tier: 'D1', pillar: 'Mind', platform: 'Daily', duration: '11/9 Session', title: '11/9 Weekend Kickoff — Stepback Form Shooting & Slides', cue: 'Group A Daily Activity from 11/9 session (Teddy, Talia & group): Stepback form shooting and offensive/defensive slides.' },
-        { id: 'DAILY-A04', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: '11/20 Plan', title: '11/20 Handwritten Plan — Cone Dribble & 5-Finger Dribbling', cue: 'Group A Daily Activity from 11/20 session plan: Cone dribble and 5-finger dribbling.' },
-        { id: 'DAILY-A05', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: '11/20 Plan', title: '11/20 Handwritten Plan — Ladder O, Split & Hop, Rabbit Hop 3x, Frog Hop & Ladder Sprint', cue: 'Group A Daily Activity from 11/20 session plan: Agility ladder and hop sequence.' },
-        { id: 'DAILY-A06', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: '11/20 Plan', title: '11/20 Handwritten Plan — Take 20 / Take 30 Over Bar & LTU Over Bar', cue: 'Group A Daily Activity from 11/20 session plan (Gold & Topaz rated): Over-bar shooting and LTU reps.' },
-        { id: 'DAILY-A07', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: '11/20 Plan', title: '11/20 Handwritten Plan — Med Ball Rolls & Med Ball Dribbling', cue: 'Group A Daily Activity from 11/20 session plan: Medicine ball rolls and dribbling.' },
-        { id: 'DAILY-A08', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: '11/20 Plan', title: '11/20 Handwritten Plan — Karaoke x3, Squats x20, High Knees x20 & Sprints 25/50/50/100', cue: 'Group A Daily Activity from 11/20 session plan: Conditioning and sprint intervals.' },
+        // --- GROUP A (D1) DAILY ACTIVITIES (SHARED ACROSS D1) ---
+        { id: 'DAILY-A01', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '0: Pound Dribble & Athletic Stance Control', cue: 'Group A Daily Activity: Low wide stance, head up, heavy wrist-snap pound dribbles on both hands.' },
+        { id: 'DAILY-A02', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: '1–6 Handle Progression (Cross, Tween, BTB, Wrap, In & Out, Spin)', cue: 'Group A Daily Activity: Ball control and footwork across all six dribble levels.' },
+        { id: 'DAILY-A03', tier: 'D1', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Stepback Form Shooting & Slides', cue: 'Group A Daily Activity: Stepback form shooting and offensive/defensive slides.' },
+        { id: 'DAILY-A04', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Cone Dribble & 5-Finger Dribbling', cue: 'Group A Daily Activity: Cone dribble and 5-finger dribbling.' },
+        { id: 'DAILY-A05', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Ladder O, Split & Hop, Rabbit Hop 3x, Frog Hop & Ladder Sprint', cue: 'Group A Daily Activity: Agility ladder and hop sequence.' },
+        { id: 'DAILY-A06', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Take 20 / Take 30 Over Bar & LTU Over Bar', cue: 'Group A Daily Activity: Over-bar shooting and LTU reps.' },
+        { id: 'DAILY-A07', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Med Ball Rolls & Med Ball Dribbling', cue: 'Group A Daily Activity: Medicine ball rolls and dribbling.' },
+        { id: 'DAILY-A08', tier: 'D1', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Karaoke x3, Squats x20, High Knees x20 & Sprints 25/50/50/100', cue: 'Group A Daily Activity: Conditioning and sprint intervals.' },
 
-        // --- GROUP B (D2) DAILY ACTIVITIES (11/9–PRESENT, SHARED ACROSS D2 INCLUDING MARC) ---
-        { id: 'DAILY-B01', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'LTU & 12-Spot Shooting Circuit', cue: 'Group B Daily Activity (11/9–present): Balanced catch-and-shoot form, high arc, and consistent follow-through.' },
-        { id: 'DAILY-B02', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Footwork, Defensive Slides & Two-Foot Jump-Stop Finishes', cue: 'Group B Daily Activity (11/9–present): Controlled deceleration, low hip slides, and balanced two-foot finishes.' },
+        // --- GROUP B (D2) DAILY ACTIVITIES (SHARED ACROSS D2 INCLUDING MARC) ---
+        { id: 'DAILY-B01', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'LTU & 12-Spot Shooting Circuit', cue: 'Group B Daily Activity: Balanced catch-and-shoot form, high arc, and consistent follow-through.' },
+        { id: 'DAILY-B02', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Footwork, Defensive Slides & Two-Foot Jump-Stop Finishes', cue: 'Group B Daily Activity: Controlled deceleration, low hip slides, and balanced two-foot finishes.' },
         { id: 'DAILY-B03', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-B1: Standing Long Jump Baseline Test', cue: 'Group B Daily Activity: Best of 3 tries measured in inches.' },
         { id: 'DAILY-B04', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-B2: Stair Drop Jumps', cue: 'Group B Daily Activity: 3 sets x 10 drop jumps off bottom stair with soft knee absorption.' },
         { id: 'DAILY-B05', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Bone', title: 'BT-B3: Low Quick Side Hops', cue: 'Group B Daily Activity: 3 sets x 20 rapid lateral contacts over floor line.' },
         { id: 'DAILY-B06', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-B4: Kneeling Fall Push-Ups', cue: 'Group B Daily Activity: 3 sets x 8 fall push-ups onto soft surface with bent elbows.' },
         { id: 'DAILY-B07', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-B5: Light Backpack Split Squats', cue: 'Group B Daily Activity: 3 sets x 8 reps/leg rear-foot elevated split squats (10–15 lbs).' },
-        { id: 'DAILY-B08', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: '11/11 Lab', title: '11/11 Veteran Lab — Kobe Basics, Brunson Pivots & Cone Progression Jumpers', cue: 'Group B Daily Activity from 11/11 session: Kobe basics, Brunson pivots, and cone progression jumpers.' },
-        { id: 'DAILY-B09', tier: 'D2', pillar: 'Soul', platform: 'Daily', duration: '11/15 1v1', title: '11/15 Live 1v1 — Limited-Dribble Battles, Contested Rim Finishes & Backdoor Cuts', cue: 'Group B Daily Activity from 11/15 session: Limited-dribble 1v1 battles, rim finishes, and backdoor cuts.' },
-        { id: 'DAILY-B10', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: '11/20 Plan', title: '11/20 Ryan & Leo Plan — 0-to-Half Dribble Battle, Spot Ladders, Tap & Go, Swiper No Swiping & 1v1 to 3', cue: 'Group B Daily Activity from 11/20 session plan: Transition dribble battle, spot ladders, Tap & Go, Swiper No Swiping, and 1v1 to 3.' },
-        { id: 'DAILY-B11', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Session', title: 'JCC Session — Free-Throw Set-Shot Alignment & Rebound Routine (Ben & Marc)', cue: 'Group B Daily Activity from JCC session: Repeatable free-throw alignment and active rebound.' },
-        { id: 'DAILY-B12', tier: 'D2', pillar: 'Soul', platform: 'Daily', duration: 'Session', title: 'JCC Session — Live 1v1 Floor Scramble & Loose-Ball Recovery (Ben & Marc)', cue: 'Group B Daily Activity from JCC session: Competitive loose-ball pursuit and body control.' },
-        { id: 'DAILY-B13', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Session', title: 'JCC Session — Live 1v1 Top-of-Key Attack & Counter Read (Ben & Marc)', cue: 'Group B Daily Activity from JCC session: Reading defender hips at top of key and attacking downhill.' },
-        { id: 'DAILY-B14', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Session', title: 'JCC Session — Live 1v1 On-Ball Containment & Closeout Discipline (Ben & Marc)', cue: 'Group B Daily Activity from JCC session: Mirroring ball handler and contesting without fouling.' },
+        { id: 'DAILY-B08', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Kobe Basics, Brunson Pivots & Cone Progression Jumpers', cue: 'Group B Daily Activity: Kobe basics, Brunson pivots, and cone progression jumpers.' },
+        { id: 'DAILY-B09', tier: 'D2', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: 'Limited-Dribble Battles, Contested Rim Finishes & Backdoor Cuts', cue: 'Group B Daily Activity: Limited-dribble 1v1 battles, rim finishes, and backdoor cuts.' },
+        { id: 'DAILY-B10', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: '0-to-Half Dribble Battle, Spot Ladders, Tap & Go, Swiper No Swiping & 1v1 to 3', cue: 'Group B Daily Activity: Transition dribble battle, spot ladders, Tap & Go, Swiper No Swiping, and 1v1 to 3.' },
+        { id: 'DAILY-B11', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Daily', title: 'Free-Throw Set-Shot Alignment & Rebound Routine', cue: 'Group B Daily Activity: Repeatable free-throw alignment and active rebound.' },
+        { id: 'DAILY-B12', tier: 'D2', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: 'Live 1v1 Floor Scramble & Loose-Ball Recovery', cue: 'Group B Daily Activity: Competitive loose-ball pursuit and body control.' },
+        { id: 'DAILY-B13', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Live 1v1 Top-of-Key Attack & Counter Read', cue: 'Group B Daily Activity: Reading defender hips at top of key and attacking downhill.' },
+        { id: 'DAILY-B14', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Daily', title: 'Live 1v1 On-Ball Containment & Closeout Discipline', cue: 'Group B Daily Activity: Mirroring ball handler and contesting without fouling.' },
 
-        // --- GROUP C (D3V) DAILY ACTIVITIES (11/9–PRESENT, SHARED ACROSS D3V) ---
-        { id: 'DAILY-C01', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: 'Daily Video Proof & Session Accountability Log', cue: 'Group C Daily Activity (11/9–present): Record key reps and submit daily progress for Gold / Silver / Bronze review.' },
-        { id: 'DAILY-C02', tier: 'D3V', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-C1: Standing Long Jump Power Benchmark', cue: 'Group C Daily Activity: Maximum explosive standing long jump test and 12-week re-test tracking.' },
+        // --- GROUP C (D3V) DAILY ACTIVITIES (SHARED ACROSS D3V) ---
+        { id: 'DAILY-C01', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: 'Daily Video Proof & Session Accountability Log', cue: 'Group C Daily Activity: Record key reps and submit daily progress for Gold / Silver / Bronze review.' },
+        { id: 'DAILY-C02', tier: 'D3V', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-C1: Standing Long Jump Power Benchmark', cue: 'Group C Daily Activity: Maximum explosive standing long jump test and 12-week re-test.' },
         { id: 'DAILY-C03', tier: 'D3V', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-C2: Split-Bout Drop Jumps', cue: 'Group C Daily Activity: 25 AM + 25 PM drop jumps separated by 8+ hours.' },
         { id: 'DAILY-C04', tier: 'D3V', pillar: 'Mind', platform: 'Daily', duration: 'Bone', title: 'BT-C3: Single-Leg Multi-Directional Hops', cue: 'Group C Daily Activity: 50 single-leg hops per leg across varied angles.' },
         { id: 'DAILY-C05', tier: 'D3V', pillar: 'Body', platform: 'Daily', duration: 'Bone', title: 'BT-C4: Explosive Plyo Push-Up Catch', cue: 'Group C Daily Activity: 3 sets x 8 plyometric drop catches from full push-up stance.' },
         { id: 'DAILY-C06', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: 'Bone', title: 'BT-C5: Heavy Backpack Split Squats & 5x5 Compound Lift', cue: 'Group C Daily Activity: 3x8 split squats @ 20–30 lbs + 5x5 compound lift @ 85%+ max.' },
-        { id: 'DAILY-C07', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: '11/13 Series', title: '11/13 Elite Series — 12-Spot Spatial Conditioning, Clutch Ladders & Paint Counters', cue: 'Group C Daily Activity from 11/13 session: 12-spot spatial conditioning, clutch shooting ladders, and paint counters.' },
+        { id: 'DAILY-C07', tier: 'D3V', pillar: 'Soul', platform: 'Daily', duration: 'Daily', title: '12-Spot Spatial Conditioning, Clutch Ladders & Paint Counters', cue: 'Group C Daily Activity: 12-spot spatial conditioning, clutch shooting ladders, and paint counters.' },
 
         // --- 11-STEP DRIBBLING (0–10) ---
-        { id: 'STEP-00', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 0', title: 'Move 0: Pound (11-Step Dribbling)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Heavy wrist-snap pound dribble in a low athletic stance. Completed by Gabby & Zibby today (Gold).' },
+        { id: 'STEP-00', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 0', title: 'Move 0: Pound (11-Step Dribbling)', cue: 'Heavy wrist-snap pound dribble in a low athletic stance. Completed by Gabby & Zibby today (Gold).' },
         { id: 'STEP-01', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 1', title: 'Move 1: Crossover (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body. Completed by Gabby & Zibby today (Gold).' },
         { id: 'STEP-02', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 2', title: 'Move 2: Between the Legs (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift a defender hips and create a clean lane or setup.' },
         { id: 'STEP-03', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 3', title: 'Move 3: Behind the Back (11-Step Dribbling)', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'Tight behind-the-back dribble that protects the ball from pressure and angles the body toward the next move.' },
@@ -803,9 +802,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v23';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v23';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v23';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v24';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v24';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v24';
 
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
@@ -816,8 +815,6 @@
       let sharedGroupItems = {};
       try { sharedGroupItems = JSON.parse(localStorage.getItem(SHARED_ITEMS_KEY) || '{}'); } catch (e) {}
 
-      // Seed all Daily Activities for each group so every member of that group
-      // has every group Daily Activity in their checklist (Pending until done).
       ['D1', 'D2', 'D3V'].forEach(grpKey => {
         if (!Array.isArray(sharedGroupItems[grpKey])) sharedGroupItems[grpKey] = [];
         drDevVideos
