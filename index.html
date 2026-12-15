@@ -758,8 +758,8 @@
 
       // =====================================================================
       // 2. UPDATED ATHLETE ROSTERS BY GROUP
-      //    - Moved from D2 -> D1: Clyde, Eliana, Liana, Levi
-      //    - Moved from D1 -> D2: Zoe, Teddy, Phord, James, Schmuel
+      //    - Group A / D1 includes: Eliana, Liana, Levi, Zoe, Teddy
+      //    - Group B / D2 includes: Clyde, Phord, James, Schmuel
       // =====================================================================
       const groupRosters = {
         D1: {
@@ -778,10 +778,11 @@
             { id: 'salim', name: 'Salim', badge: 'Group A • D1', defaultCompleted: [] },
             { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • D1', defaultCompleted: [] },
             { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • D1', defaultCompleted: [] },
-            { id: 'clyde', name: 'Clyde', badge: 'Group A • D1', defaultCompleted: [] },
             { id: 'eliana', name: 'Eliana', badge: 'Group A • D1', defaultCompleted: [] },
             { id: 'liana', name: 'Liana', badge: 'Group A • D1', defaultCompleted: [] },
-            { id: 'levi', name: 'Levi', badge: 'Group A • D1', defaultCompleted: [] }
+            { id: 'levi', name: 'Levi', badge: 'Group A • D1', defaultCompleted: [] },
+            { id: 'zoe', name: 'Zoe', badge: 'Group A • D1', defaultCompleted: [] },
+            { id: 'teddy', name: 'Teddy', badge: 'Group A • D1', defaultCompleted: [] }
           ]
         },
         D2: {
@@ -796,8 +797,7 @@
             { id: 'anthony', name: 'Anthony', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'ben', name: 'Ben', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'veer', name: 'Veer', badge: 'Group B • D2', defaultCompleted: [] },
-            { id: 'zoe', name: 'Zoe', badge: 'Group B • D2', defaultCompleted: [] },
-            { id: 'teddy', name: 'Teddy', badge: 'Group B • D2', defaultCompleted: [] },
+            { id: 'clyde', name: 'Clyde', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'phord', name: 'Phord', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'james', name: 'James', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'schmuel', name: 'Schmuel', badge: 'Group B • D2', defaultCompleted: [] }
@@ -815,9 +815,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v17';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v17';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v17';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v18';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v18';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v18';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
 
       let savedProgressState = {};
