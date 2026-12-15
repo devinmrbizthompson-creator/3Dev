@@ -231,7 +231,7 @@
       <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">189</span> Items • YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">189</span> Items • YouTube, Instagram, Daily Activities &amp; 11-Step Signature (0–10)</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
               Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
             </h2>
@@ -274,8 +274,9 @@
           <!-- Source / Type Filter Strip -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="platformFilterTabs">
             <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">189</span>)</button>
-            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">129</span>)</button>
+            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">125</span>)</button>
             <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">39</span>)</button>
+            <button type="button" data-platform="Daily" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/60 transition-all">Daily Activities (<span id="platCountDaily">4</span>)</button>
             <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">21</span>)</button>
           </div>
 
@@ -516,11 +517,11 @@
       // =====================================================================
       // 1. UNIFIED CHECKLIST ITEMS:
       //    11-STEP DRIBBLING (0-10) + BONE TRAINING + YOUTUBE & INSTAGRAM
-      //    + SHARED GROUP B SESSION DRILLS (MED-321..MED-324 FOR BEN & MARC)
+      //    + DAILY ACTIVITIES (MED-321..MED-324 — NO WATCH BUTTON, G/S/B RATED)
       // =====================================================================
       const drDevVideos = [
         // 11-Step Dribbling (0–10)
-        { id: 'STEP-00', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 0', title: 'Move 0: Pound (11-Step Dribbling)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Heavy wrist-snap pound dribble in a low athletic stance. Completed by Gabby & Zibby today (Gold).' },
+        { id: 'STEP-00', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 0', title: 'Move 0: Pound (11-Step Dribbling)', cue: 'Heavy wrist-snap pound dribble in a low athletic stance. Completed by Gabby & Zibby today (Gold).' },
         { id: 'STEP-01', tier: 'D1', pillar: 'Body', platform: 'Signature', duration: 'Step 1', title: 'Move 1: Crossover (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body. Completed by Gabby & Zibby today (Gold).' },
         { id: 'STEP-02', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 2', title: 'Move 2: Between the Legs (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift a defender hips and create a clean lane or setup.' },
         { id: 'STEP-03', tier: 'D2', pillar: 'Body', platform: 'Signature', duration: 'Step 3', title: 'Move 3: Behind the Back (11-Step Dribbling)', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'Tight behind-the-back dribble that protects the ball from pressure and angles the body toward the next move.' },
@@ -582,11 +583,13 @@
         { id: 'BB-11', tier: 'D1', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Master the Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.' },
         { id: 'BB-15', tier: 'D1', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'Control / Pace / Combo / Speed', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Shift gears cleanly from slow control into explosive combo bursts.' },
 
-        // D2 — Group B (57 Tutorials including Ben & Marc's Shared Session Drills MED-321..MED-324)
-        { id: 'MED-321', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: 'Session', title: 'Free-Throw Set-Shot Alignment & Rebound Routine (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: repeatable free-throw alignment and active rebound.' },
-        { id: 'MED-322', tier: 'D2', pillar: 'Soul', platform: 'YouTube', duration: 'Session', title: 'Live 1v1 Floor Scramble & Loose-Ball Recovery (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: competitive loose-ball pursuit and body control.' },
-        { id: 'MED-323', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: 'Session', title: 'Live 1v1 Top-of-Key Attack & Counter Read (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: reading defender hips at top of key and attacking downhill.' },
-        { id: 'MED-324', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: 'Session', title: 'Live 1v1 On-Ball Containment & Closeout Discipline (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: mirroring ball handler and contesting without fouling.' },
+        // D2 — Group B Daily Activities (No Watch Option; Rated Gold / Silver / Bronze)
+        { id: 'MED-321', tier: 'D2', pillar: 'Body', platform: 'Daily', duration: 'Session', title: 'Free-Throw Set-Shot Alignment & Rebound Routine (Ben & Marc)', cue: 'Marlene Meyerson JCC Manhattan joint session daily activity: repeatable free-throw alignment and active rebound.' },
+        { id: 'MED-322', tier: 'D2', pillar: 'Soul', platform: 'Daily', duration: 'Session', title: 'Live 1v1 Floor Scramble & Loose-Ball Recovery (Ben & Marc)', cue: 'Marlene Meyerson JCC Manhattan joint session daily activity: competitive loose-ball pursuit and body control.' },
+        { id: 'MED-323', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Session', title: 'Live 1v1 Top-of-Key Attack & Counter Read (Ben & Marc)', cue: 'Marlene Meyerson JCC Manhattan joint session daily activity: reading defender hips at top of key and attacking downhill.' },
+        { id: 'MED-324', tier: 'D2', pillar: 'Mind', platform: 'Daily', duration: 'Session', title: 'Live 1v1 On-Ball Containment & Closeout Discipline (Ben & Marc)', cue: 'Marlene Meyerson JCC Manhattan joint session daily activity: mirroring ball handler and contesting without fouling.' },
+
+        // D2 — Group B (53 Tutorials)
         { id: 'MED-185', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.' },
         { id: 'MED-186', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.' },
         { id: 'MED-187', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater Gather', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.' },
@@ -770,9 +773,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v21';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v21';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v21';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v22';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v22';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v22';
 
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
@@ -845,6 +848,7 @@
         const totalD3V = getTierVideos('D3V').length;
         const totalYT = drDevVideos.filter(v => v.platform === 'YouTube').length;
         const totalIG = drDevVideos.filter(v => v.platform === 'Instagram').length;
+        const totalDaily = drDevVideos.filter(v => v.platform === 'Daily').length;
         const totalSig = drDevVideos.filter(v => v.platform === 'Signature').length;
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -856,6 +860,7 @@
         setTxt('platCountAll', totalAll);
         setTxt('platCountYT', totalYT);
         setTxt('platCountIG', totalIG);
+        setTxt('platCountDaily', totalDaily);
         setTxt('platCountSig', totalSig);
       }
 
@@ -952,6 +957,8 @@
           const currentRating = getItemRating(currentGroup, athleteObj, video.id);
           const plat = video.platform;
           const isIG = plat === 'Instagram';
+          const isDaily = plat === 'Daily';
+          const hasWatchLink = Boolean(video.url) && !isDaily;
 
           const tierBadgeClass = video.tier === 'D1'
             ? 'bg-amber-500/15 text-amber-300 border-amber-500/35'
@@ -965,6 +972,21 @@
             ? 'bg-topaz-500/15 text-topaz-300 border-topaz-500/30'
             : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
 
+          const platformBadgeClass = isDaily
+            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+            : isIG
+            ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40'
+            : plat === 'Signature'
+            ? 'bg-gold-500/20 text-gold-300 border border-gold-500/40'
+            : 'bg-slate-800 text-slate-300';
+
+          const watchButtonHtml = hasWatchLink
+            ? `<a href="${video.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/30'} text-xs font-bold transition-colors">
+                <svg class="w-3 h-3 ${isIG ? 'text-pink-400' : 'text-rose-500'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
+              </a>`
+            : `<span></span>`;
+
           const card = document.createElement('div');
           card.className = isCompleted
             ? 'bg-emerald-950/20 border border-emerald-500/45 rounded-xl p-4 flex flex-col justify-between transition-all'
@@ -977,7 +999,7 @@
                   <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-obsidian-900 text-slate-300 border border-slate-700">${video.id}</span>
                   <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${tierBadgeClass}">${video.tier}</span>
                   <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${pillarBadgeClass}">${video.pillar}</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${isIG ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40' : plat === 'Signature' ? 'bg-gold-500/20 text-gold-300 border border-gold-500/40' : 'bg-slate-800 text-slate-300'}">${plat}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${platformBadgeClass}">${plat}</span>
                 </div>
                 <span class="text-[10px] font-mono text-slate-500 shrink-0">${video.duration}</span>
               </div>
@@ -1001,10 +1023,7 @@
               </div>
 
               <div class="flex items-center justify-between gap-2">
-                <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-topaz-400 border border-topaz-500/30'} text-xs font-bold transition-colors">
-                  <svg class="w-3 h-3 ${isIG ? 'text-pink-400' : 'text-rose-500'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
-                </a>
+                ${watchButtonHtml}
 
                 <button type="button" data-video-id="${video.id}" class="toggle-check-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   isCompleted
