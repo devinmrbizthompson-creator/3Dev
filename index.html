@@ -100,20 +100,6 @@
       transform: rotate(180deg);
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #06070A;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E2433;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
-    }
-
     #qrcode img, #qrcode canvas {
       margin: 0 auto;
       border-radius: 0.5rem;
@@ -122,700 +108,714 @@
 </head>
 <body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-  <!-- Hidden Source Tracker Badge -->
-  <div id="sourceBanner" class="hidden" aria-hidden="true">
-    <span id="detectedSourceBadge">Direct / Organic</span>
-  </div>
-
-  <!-- Minimalist Sticky Navigation Header -->
-  <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-topaz-500 p-[1.5px]">
-          <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
-            <span class="font-display font-bold text-base tracking-tight gold-gradient-text">3DEV</span>
-          </div>
-        </div>
-        <div class="font-display font-bold text-lg tracking-wide text-white leading-none">
-          3DEV <span class="text-gold-400">BASKETBALL</span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-        <a href="#three-fold-system" class="text-gold-400 hover:text-gold-300 transition-colors">3-Fold System</a>
-        <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalVideos">186</span>)</a>
-        <a href="#drills" class="hover:text-white transition-colors">Drills</a>
-        <a href="#rankings" class="hover:text-white transition-colors">Rankings</a>
-        <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
-        <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button type="button" id="openCalendarWidgetBtn" class="inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all" title="Open Schedule View">
-          <svg class="w-3.5 h-3.5 text-topaz-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span>Schedule</span>
+  <!-- Site Lock Screen (Starts Locked on Load; No Passcodes Shown Anywhere) -->
+  <div id="siteLockScreen" class="fixed inset-0 z-50 bg-obsidian-950/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-gold-500/15 border border-gold-500/35 flex items-center justify-center font-display font-bold text-xl text-gold-400">
+        3DEV
+      </div>
+      <div>
+        <h2 class="font-display font-bold text-2xl text-white uppercase">Portal Locked</h2>
+        <p class="text-xs text-slate-400 mt-1">Enter access code to unlock 3DEV Basketball.</p>
+      </div>
+      <form id="siteUnlockForm" class="space-y-3">
+        <input type="password" id="siteLockInput" required placeholder="Access code" class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white text-center outline-none" />
+        <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase tracking-wider py-3 rounded-xl transition-all">
+          Unlock Portal
         </button>
-
-        <a href="#contact-section" id="headerContactCta" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
-          <span>Message</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- KJ Pro Calendar Expanded Schedule-Only Modal Overlay -->
-  <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
-    <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="text-lg">📅</span>
-          <div>
-            <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-none">KJ Pro Training Schedule</h3>
-            <p class="text-[11px] text-slate-400 mt-1">Passcodes: <span class="text-gold-400 font-mono">GroupA</span> • <span class="text-topaz-400 font-mono">gb</span> • <span class="text-amber-400 font-mono">gc</span> • <span class="text-emerald-400 font-mono">DrDev</span></p>
-          </div>
-        </div>
-        <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close Schedule">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 mb-3 shrink-0">
-        <input type="password" id="schedulePasscodeInput" placeholder="Enter Passcode (GroupA, gb, gc, DrDev)" class="bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2 text-xs text-white outline-none w-64" />
-        <button type="button" id="unlockSchedulePasscodeBtn" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase">Unlock Group</button>
-        <span id="schedulePasscodeStatus" class="text-xs text-slate-400"></span>
-      </div>
-      <div id="scheduleGroupRosterSummary" class="hidden mb-3 p-2.5 rounded-xl bg-obsidian-950 border border-slate-800 text-xs text-slate-300 shrink-0"></div>
-
-      <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
-        <iframe
-          src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0"
-          style="border: 0"
-          class="w-full h-full"
-          frameborder="0"
-          scrolling="yes">
-        </iframe>
-      </div>
-
-      <div class="flex items-center justify-end pt-3 shrink-0">
-        <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors">
-          Close Schedule
-        </button>
-      </div>
+      </form>
+      <div id="siteLockMessage" class="text-xs text-rose-400 font-semibold min-h-[1rem]"></div>
     </div>
   </div>
 
-  <main id="coachingView" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
+  <!-- Main Locked Content -->
+  <div id="lockedSiteContent" class="hidden">
 
-    <!-- Streamlined Hero Section + Working Top Welcome Video -->
-    <section class="py-6 sm:py-10 text-center max-w-3xl mx-auto space-y-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
-        <span>★ Coach Devin "Mr. Biz" Thompson</span>
-      </div>
-
-      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
-        Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
-        NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials, rate 11-step dribbling (0–10) &amp; daily activities in Gold / Silver / Bronze, or check the schedule.
-      </p>
-
-      <!-- Working Top Hero Video (Short OY41MRNmUdw) -->
-      <div class="max-w-md mx-auto rounded-2xl overflow-hidden border border-gold-500/40 bg-obsidian-900 p-3 shadow-2xl space-y-2">
-        <div class="flex items-center justify-between text-xs px-1">
-          <span class="font-bold uppercase tracking-wider text-gold-400">▶ 3DEV Welcome Short</span>
-          <a href="https://youtube.com/shorts/OY41MRNmUdw?is=LwM7B3mSSoe5OXGk" target="_blank" rel="noopener noreferrer" class="text-topaz-400 hover:underline font-semibold">Open on YouTube ↗</a>
-        </div>
-        <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
-          <iframe
-            class="w-full h-full"
-            src="https://www.youtube-nocookie.com/embed/OY41MRNmUdw"
-            title="3DEV Welcome Message"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-          Open Athlete Checklist
+    <!-- Minimalist Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-topaz-500 p-[1.5px]">
+            <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
+              <span class="font-display font-bold text-base tracking-tight gold-gradient-text">3DEV</span>
+            </div>
+          </div>
+          <div class="font-display font-bold text-lg tracking-wide text-white leading-none">
+            3DEV <span class="text-gold-400">BASKETBALL</span>
+          </div>
         </a>
-        <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-          View Schedule
-        </button>
-      </div>
 
-      <!-- Compressed Coach Credentials (Starts Collapsed) -->
-      <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
-        <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
-          <span>Coach Credentials &amp; Certifications</span>
-          <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </summary>
-        <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 grid sm:grid-cols-3 gap-2.5 text-xs">
-          <div class="bg-obsidian-950/80 rounded-xl p-3">
-            <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
-            <div class="text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
-          </div>
-          <div class="bg-obsidian-950/80 rounded-xl p-3">
-            <div class="text-topaz-400 font-display font-bold uppercase">Pro Champ &amp; MVP</div>
-            <div class="text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
-          </div>
-          <div class="bg-obsidian-950/80 rounded-xl p-3">
-            <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
-            <div class="text-slate-400 mt-0.5">Red Cross CPR/AED &amp; Praesidium</div>
-          </div>
-        </div>
-      </details>
-    </section>
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <a href="#three-fold-system" class="text-gold-400 hover:text-gold-300 transition-colors">3-Fold System</a>
+          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalVideos">186</span>)</a>
+          <a href="#drills" class="hover:text-white transition-colors">Drills</a>
+          <a href="#rankings" class="hover:text-white transition-colors">Rankings</a>
+          <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
+          <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
+        </nav>
 
-    <!-- ===================================================================== -->
-    <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (BODY • MIND • SOUL — STARTS COLLAPSED)  -->
-    <!-- ===================================================================== -->
-    <details id="three-fold-system" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">3DEV Core Architecture • Body • Mind • Soul</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            The 3-Fold <span class="gold-gradient-text">Development System</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span class="hidden sm:inline">Click to expand / collapse</span>
-          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-      </summary>
+        <div class="flex items-center gap-2">
+          <button type="button" id="openCalendarWidgetBtn" class="inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all" title="Open Schedule View">
+            <svg class="w-3.5 h-3.5 text-topaz-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>Schedule</span>
+          </button>
 
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 space-y-4">
-        <div class="grid md:grid-cols-3 gap-4">
-          <div class="bg-obsidian-950/85 border border-gold-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">FOLD 01 • BODY</span>
-                <span id="foldBodyCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white uppercase">Biomechanics &amp; Physical Mastery</h3>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Kinetic chain activation from ankle to neck, shooting pocket alignment, weak-hand finishing, and ground-force rhythm so every movement is repeatable at game speed.
-              </p>
-            </div>
-            <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
-              <li>• 3-Step Layup &amp; High-Gather Takeoff</li>
-              <li>• One-Motion &amp; Two-Motion Shot Alignment</li>
-              <li>• Stationary &amp; Live 1-2-3 Handle Mechanics</li>
-            </ul>
-          </div>
-
-          <div class="bg-obsidian-950/85 border border-topaz-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-topaz-500/15 text-topaz-300 border border-topaz-500/30">FOLD 02 • MIND</span>
-                <span id="foldMindCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white uppercase">Tactical IQ &amp; Pace Manipulation</h3>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Reading defender hips, weight shifts, and closeouts—turning hesitation jabs, step-backs, and legal gather-step footwork into automatic decisions.
-              </p>
-            </div>
-            <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
-              <li>• Brunson 4-Phase &amp; Shai Deceleration Reads</li>
-              <li>• Legal Step-Back &amp; Gather Timing</li>
-              <li>• Pre-Dribble Probe &amp; Advantage Recognition</li>
-            </ul>
-          </div>
-
-          <div class="bg-obsidian-950/85 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FOLD 03 • SOUL</span>
-                <span id="foldSoulCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-white uppercase">Poise, Grit &amp; Pro Creativity</h3>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Competitive composure under contact, clutch free-throw focus, defensive hustle, and elite Kobe/Kyrie airborne counters forged through high-accountability reps.
-              </p>
-            </div>
-            <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
-              <li>• Kobe DreamShake &amp; Double-Spin Fadeaways</li>
-              <li>• Kyrie Airborne Double-Pump &amp; Flip Finishes</li>
-              <li>• Make 50 Volume &amp; Super 21 Clutch Composure</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs text-slate-400">Jump straight to items by 3-Fold Pillar:</span>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="filterByPillar('ALL')" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-white border border-slate-700 text-xs font-bold transition-colors">All Pillars</button>
-            <button type="button" onclick="filterByPillar('Body')" class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/35 text-xs font-bold transition-colors">Body Drills</button>
-            <button type="button" onclick="filterByPillar('Mind')" class="px-3 py-1.5 rounded-lg bg-topaz-500/15 hover:bg-topaz-500/25 text-topaz-300 border border-topaz-500/35 text-xs font-bold transition-colors">Mind Drills</button>
-            <button type="button" onclick="filterByPillar('Soul')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition-colors">Soul Drills</button>
-          </div>
+          <a href="#contact-section" id="headerContactCta" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
+            <span>Message</span>
+          </a>
         </div>
       </div>
-    </details>
+    </header>
 
-    <!-- ===================================================================== -->
-    <!-- 1. UNIFIED ATHLETE CHECKLIST (HERO + YOUTUBE + INSTAGRAM + SIGNATURE 0-10 + GROUP ADD-ONS) -->
-    <!-- ===================================================================== -->
-    <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-        <div>
-          <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">186</span> Items • Hero, YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V / Dr. Dev</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span class="hidden sm:inline">Click to expand / collapse</span>
-          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-      </summary>
-
-      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-5">
-        <!-- Selector & Filter Bar -->
-        <div class="grid lg:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
-          <div class="lg:col-span-5 space-y-1.5">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
-            <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
-              <button type="button" data-group="D1" class="portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
-                D1 <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">40</span>
-              </button>
-              <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
-                D2 <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">64</span>
-              </button>
-              <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
-                D3V <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">83</span>
-              </button>
-              <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
-                Dr. Dev <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">186</span>
-              </button>
+    <!-- KJ Pro Calendar Modal -->
+    <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+      <div class="bg-obsidian-900 topaz-gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">📅</span>
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-none">KJ Pro Training Schedule</h3>
+              <p class="text-[11px] text-slate-400 mt-1">Schedule View • Auto-adjusts to your local time zone</p>
             </div>
           </div>
-
-          <div class="lg:col-span-4 space-y-1.5">
-            <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete</label>
-            <div class="relative">
-              <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none appearance-none cursor-pointer"></select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gold-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-3 space-y-1.5">
-            <label for="portalSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Search</label>
-            <input type="text" id="portalSearchInput" placeholder="Hero, YouTube, Instagram, Move 0–10..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-topaz-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
-          </div>
-        </div>
-
-        <!-- Source / Type & 3-Fold Pillar Sub-Filter Strip + Add Group Item Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-          <div class="flex flex-wrap items-center gap-1.5" id="platformFilterTabs">
-            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">186</span>)</button>
-            <button type="button" data-platform="Hero" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/30 hover:border-amber-500/60 transition-all">Hero (<span id="platCountHero">1</span>)</button>
-            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">125</span>)</button>
-            <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">39</span>)</button>
-            <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">21</span>)</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5" id="pillarFilterTabs">
-            <button type="button" data-pillar="ALL" class="pillar-filter-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950">All 3-Fold</button>
-            <button type="button" data-pillar="Body" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Body</button>
-            <button type="button" data-pillar="Mind" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Mind</button>
-            <button type="button" data-pillar="Soul" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Soul</button>
-          </div>
-        </div>
-
-        <!-- Quick Group-Wide Add-On Input (Adds to ALL members in the selected group & Dr. Dev Master Hub) -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-obsidian-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
-          <input type="text" id="newGroupActivityInput" placeholder="Add a new checklist item (automatically populated for ALL members in this group & Dr. Dev)..." class="flex-1 bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
-          <button type="button" id="addGroupActivityBtn" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase shrink-0">
-            + Add to Group Checklist
+          <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close Schedule">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <!-- Compact Athlete Progress Strip (Videos + Gold / Silver / Bronze Counts) -->
-        <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">AD</span>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Adrian</h3>
-                <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A • 6/40 D1</span>
-              </div>
-              <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Complete required videos &amp; group checklist items to advance.</p>
-            </div>
-          </div>
-
-          <div class="sm:w-80 space-y-1.5 shrink-0">
-            <div class="flex items-center justify-between text-[11px] font-bold">
-              <span id="portalGoldStatusLabel" class="text-gold-400">34 Remaining</span>
-              <span id="portalProgressText" class="text-emerald-400 font-mono">6 / 40 (15.0%)</span>
-            </div>
-            <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
-              <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 15.0%"></div>
-            </div>
-            <div id="athleteTierMedalCounts" class="flex items-center justify-end gap-2 text-[10px] font-mono text-slate-300"></div>
-          </div>
+        <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
+          <iframe
+            src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0"
+            style="border: 0"
+            class="w-full h-full"
+            frameborder="0"
+            scrolling="yes">
+          </iframe>
         </div>
 
-        <!-- Dr. Dev Master Grouped Athlete Roster & Live Grading Panel (Visible in Dr. Dev View or Toggleable) -->
-        <div id="drdevRosterPanel" class="hidden bg-obsidian-950/90 border border-gold-500/40 rounded-2xl p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <h3 class="font-display font-bold text-lg text-gold-300 uppercase">Dr. Dev Master Hub • Grouped Athletes &amp; Gold / Silver / Bronze Grader</h3>
-              <p class="text-[11px] text-slate-400">Every item completed by any athlete propagates to their entire group and can be graded Gold, Silver, or Bronze right here.</p>
-            </div>
-            <button type="button" id="copyCdtGradesBtn" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs uppercase">
-              Copy CDT Sheet Grades
-            </button>
-          </div>
-          <div id="drdevGroupsGrid" class="grid md:grid-cols-3 gap-3.5"></div>
+        <div class="flex items-center justify-end pt-3 shrink-0">
+          <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors">
+            Close Schedule
+          </button>
         </div>
-
-        <!-- Newly Executed & Tracked Lessons Log -->
-        <details id="executedLessonsDrawer" class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
-          <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="executedLessonsTitle">Newly Executed &amp; Tracked Items (6 Completed)</span>
-            </div>
-            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-2">
-            <p class="text-[11px] text-slate-400">Every item marked Done or graded Gold / Silver / Bronze below is logged here and shared across all members of that group.</p>
-            <div id="executedLessonsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
-          </div>
-        </details>
-
-        <!-- Unified Checklist Grid (Hero + YouTube + Instagram + 11-Step Signature 0-10 + Group Add-Ons) -->
-        <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-
-        <!-- Toast Notification -->
-        <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
-
-        <!-- Compressed Coach Sync Tools -->
-        <details class="bg-obsidian-950/70 border border-slate-800/80 rounded-xl">
-          <summary class="px-4 py-2.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200">
-            <span>Coach Sync &amp; Sheet Controls</span>
-            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="p-4 border-t border-slate-800/80 space-y-3 text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="pullLiveFeedBtn" class="px-3.5 py-2 rounded-lg bg-topaz-500 hover:bg-topaz-400 text-white font-bold transition-all">
-                <span id="pullLiveFeedLabel">Refresh Live Sheet Feed</span>
-              </button>
-              <button type="button" id="togglePortalSyncConfigBtn" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-bold transition-all">
-                <span id="portalLiveSyncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
-                <span id="portalLiveSyncBtnLabel">Connect Sheet URL</span>
-              </button>
-              <button type="button" id="copyGeminiSyncPromptBtn" class="px-3.5 py-2 rounded-lg bg-obsidian-850 text-topaz-300 border border-slate-700 font-bold transition-all">
-                Copy Sync Prompt
-              </button>
-              <button type="button" id="toggleSheetEmbedBtn" class="px-3.5 py-2 rounded-lg bg-gold-500 text-obsidian-950 font-bold transition-all">
-                <span id="toggleSheetEmbedLabel">View Live Sheet</span>
-              </button>
-              <button type="button" id="resetAthleteProgressBtn" class="ml-auto text-slate-500 hover:text-rose-400 underline">
-                Reset Athlete Checks
-              </button>
-            </div>
-
-            <div id="portalSyncConfigPanel" class="hidden pt-2 space-y-2.5">
-              <div id="portalSyncConnectionStatus" class="text-[11px] text-amber-300 font-semibold">Local Baseline Active • Paste Apps Script /exec URL</div>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono outline-none" />
-                <button type="button" id="savePortalScriptUrlBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-obsidian-950 font-bold">Save &amp; Sync</button>
-                <button type="button" id="copyAppsScriptCodeBtn" class="px-3 py-2 rounded-lg bg-obsidian-850 text-topaz-400 border border-slate-700 font-bold">Copy Code.gs</button>
-              </div>
-            </div>
-
-            <div id="embeddedSheetContainer" class="hidden pt-2">
-              <div class="w-full h-[420px] rounded-xl overflow-hidden bg-white border border-slate-800">
-                <iframe src="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
-    </details>
-
-    <!-- ===================================================================== -->
-    <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (STARTS COLLAPSED)                   -->
-    <!-- ===================================================================== -->
-    <details id="drills" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">On-Court Workouts &amp; Levels 0–6</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Signature Drills &amp; <span class="gold-gradient-text">Skill Levels</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span>Click to expand</span>
-          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-      </summary>
-
-      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
-        <div class="flex flex-wrap gap-2" id="drillFilters">
-          <button data-filter="all" class="drill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950">All (9)</button>
-          <button data-filter="Physical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Footwork &amp; Shooting</button>
-          <button data-filter="Mental" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Volume &amp; Pace</button>
-          <button data-filter="Tactical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Game Reads</button>
-          <button data-filter="Pro Series" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Pro Series</button>
-        </div>
-
-        <div id="drillGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-
-        <details id="methodology" class="bg-obsidian-950/70 border border-slate-800 rounded-2xl">
-          <summary class="px-4 py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-400">
-            <span>Team KJ Project Swish — Levels 0–6 Pathway</span>
-            <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="p-4 border-t border-slate-800/80 space-y-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="levelSelector"></div>
-            <div id="levelDetailBox" class="bg-obsidian-900 border border-topaz-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold uppercase text-topaz-400" id="levelTitle">Level 0: Athletic Foundation &amp; Ball Familiarity</div>
-                <p class="text-xs text-slate-300 mt-1" id="levelDesc">Two-hand stationary control, head/waist/legs ball wraps, basic ladder footwork, and balanced set-shot form on mini/adjustable rims.</p>
-              </div>
-              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 border border-gold-500/30 shrink-0" id="levelBadge">Foundation Tier</span>
-            </div>
-          </div>
-        </details>
-      </div>
-    </details>
-
-    <!-- ===================================================================== -->
-    <!-- 3. 3-STAR GOLD RANKINGS (STARTS COLLAPSED)                            -->
-    <!-- ===================================================================== -->
-    <details id="rankings" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Tier Progression Gates</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            3-Star <span class="gold-gradient-text">Gold Rankings</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span>Click to expand</span>
-          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-      </summary>
-
-      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid md:grid-cols-3 gap-4">
-        <details class="bg-obsidian-950/80 border border-amber-700/40 rounded-2xl p-4">
-          <summary class="flex items-center justify-between">
-            <div>
-              <div class="text-amber-400 text-sm tracking-widest">★<span class="text-slate-700">★★</span></div>
-              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">1-Star: Bronze (D1)</h3>
-            </div>
-            <svg class="w-4 h-4 text-amber-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
-            <li>• Complete all D1 YouTube, Instagram &amp; Signature Move 0–1 items</li>
-            <li>• Eliminate traveling &amp; double-dribble habits</li>
-            <li>• Pass Levels 0–2</li>
-          </ul>
-        </details>
-
-        <details class="bg-obsidian-950/80 border border-slate-400/40 rounded-2xl p-4">
-          <summary class="flex items-center justify-between">
-            <div>
-              <div class="text-slate-200 text-sm tracking-widest">★★<span class="text-slate-700">★</span></div>
-              <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">2-Star: Silver (D2)</h3>
-            </div>
-            <svg class="w-4 h-4 text-slate-300 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
-            <li>• Complete all D2 YouTube, Instagram, 11-Step Dribbling &amp; Bone Training</li>
-            <li>• Kyrie Weak-Hand &amp; Brunson 4-Phase Counters</li>
-            <li>• Pass Levels 3–4</li>
-          </ul>
-        </details>
-
-        <details class="bg-obsidian-950/80 border border-gold-500/40 rounded-2xl p-4">
-          <summary class="flex items-center justify-between">
-            <div>
-              <div class="text-gold-400 text-sm tracking-widest">★★★</div>
-              <h3 class="font-display font-bold text-lg gold-gradient-text uppercase mt-0.5">3-Star: Gold (D3V)</h3>
-            </div>
-            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
-            <li>• Complete all D3V YouTube &amp; 24 Group C Instagram Reels</li>
-            <li>• Full Kobe, Kyrie &amp; Shai Tactical Arsenal</li>
-            <li>• Pass Levels 5–6</li>
-          </ul>
-        </details>
-      </div>
-    </details>
-
-    <!-- ===================================================================== -->
-    <!-- 4. HIGHLIGHTS & TESTIMONIALS (STARTS COLLAPSED)                       -->
-    <!-- ===================================================================== -->
-    <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage &amp; Parent Reviews</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span>Click to expand</span>
-          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-      </summary>
-
-      <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <a href="https://www.youtube.com/watch?v=H4HyGm3WLtc" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
-            <div class="relative aspect-video bg-obsidian-900">
-              <img src="https://img.youtube.com/vi/H4HyGm3WLtc/hqdefault.jpg" alt="2017 LMB Slam Dunk Contest" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
-            </div>
-            <div class="p-3.5">
-              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">2017 LMB Slam Dunk Contest ↗</h3>
-            </div>
-          </a>
-
-          <a href="https://www.youtube.com/watch?v=DDHtrD4AiLo" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
-            <div class="relative aspect-video bg-obsidian-900">
-              <img src="https://img.youtube.com/vi/DDHtrD4AiLo/hqdefault.jpg" alt="Nike Commercial w/ Jason Kidd" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
-            </div>
-            <div class="p-3.5">
-              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">Nike Commercial w/ Jason Kidd ↗</h3>
-            </div>
-          </a>
-
-          <a href="https://www.youtube.com/watch?v=btZNs0g_AQU" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
-            <div class="relative aspect-video bg-obsidian-900">
-              <img src="https://img.youtube.com/vi/btZNs0g_AQU/hqdefault.jpg" alt="NCAA Division I & NYC Mixtape" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
-            </div>
-            <div class="p-3.5">
-              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">NCAA D-I &amp; NYC Mixtape ↗</h3>
-            </div>
-          </a>
-
-          <a href="https://www.youtube.com/watch?v=XAVD8YX10SE" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
-            <div class="relative aspect-video bg-obsidian-900">
-              <img src="https://img.youtube.com/vi/XAVD8YX10SE/hqdefault.jpg" alt="International Exhibition Tour" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
-            </div>
-            <div class="p-3.5">
-              <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">International Exhibition Tour ↗</h3>
-            </div>
-          </a>
-        </div>
-
-        <div id="testimonialCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-      </div>
-    </details>
-
-    <!-- ===================================================================== -->
-    <!-- 5. CONTACT & QR CODE (STARTS COLLAPSED)                               -->
-    <!-- ===================================================================== -->
-    <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Inquiries &amp; Campaign QR</span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-            Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-slate-400">
-          <span>Click to expand</span>
-          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
-      </summary>
-
-      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid lg:grid-cols-12 gap-6 items-start">
-        <div id="contact-coach" class="lg:col-span-7 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <form id="coachInquiryForm" class="space-y-3.5">
-            <div class="grid sm:grid-cols-2 gap-3.5">
-              <input type="text" id="parentName" required placeholder="Your Name (Parent / Athlete) *" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
-              <input type="text" id="athleteGrade" placeholder="Athlete Age / Grade" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-3.5">
-              <select id="inquiryTopic" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
-                <option value="Training Inquiry">1-on-1 / Group Training Inquiry</option>
-                <option value="Question">Question for Coach Dev</option>
-                <option value="Feedback / Testimonial">Positive Feedback / Testimonial</option>
-                <option value="Concern / Focal Point">Parental Focal Point or Concern</option>
-              </select>
-
-              <div class="flex items-center gap-1.5 bg-obsidian-900 border border-slate-700 rounded-xl px-2.5 py-1.5" id="starRatingGroup">
-                <button type="button" data-stars="1" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400">Bronze</button>
-                <button type="button" data-stars="2" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200">Silver</button>
-                <button type="button" data-stars="3" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">Gold</button>
-              </div>
-              <input type="hidden" id="selectedStars" value="Gold" />
-            </div>
-
-            <textarea id="visitorMessage" rows="3" required placeholder="Write your message, athlete goals, or question here..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
-
-            <span id="formSourceTag" class="hidden">Direct / Organic</span>
-
-            <div class="flex flex-wrap gap-2.5">
-              <button type="submit" id="submitInquiryBtn" class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs sm:text-sm py-3 px-5 rounded-xl transition-all">
-                Send to Coach Dev
-              </button>
-              <button type="button" id="copyMessageFallbackBtn" class="bg-obsidian-900 hover:bg-obsidian-800 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all">
-                Copy Message
-              </button>
-            </div>
-          </form>
-
-          <div id="feedbackToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200"></div>
-        </div>
-
-        <details id="qr-tracker" class="lg:col-span-5 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5">
-          <summary class="flex items-center justify-between text-sm font-display font-bold uppercase text-white">
-            <span>Campaign QR Code Generator</span>
-            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
-            <select id="qrCampaignSelect" class="w-full bg-obsidian-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
-              <option value="flyer">Gym Flyer (?source=flyer)</option>
-              <option value="gym_banner">Court Banner (?source=gym_banner)</option>
-              <option value="business_card">Business Card (?source=business_card)</option>
-              <option value="instagram">Instagram (?source=instagram)</option>
-              <option value="facebook">Facebook (?source=facebook)</option>
-              <option value="sar_academy">SAR Academy (?source=sar_academy)</option>
-            </select>
-            <div class="bg-white p-4 rounded-xl text-center">
-              <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
-              <div id="qrUrlLabel" class="text-[10px] font-mono text-slate-600 break-all mt-2"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="downloadQrBtn" type="button" class="bg-topaz-500 hover:bg-topaz-400 text-white font-bold text-xs py-2.5 px-3 rounded-xl">Download PNG</button>
-              <button id="copyCampaignLinkBtn" type="button" class="bg-obsidian-900 text-gold-400 border border-gold-500/40 font-bold text-xs py-2.5 px-3 rounded-xl">Copy Link</button>
-            </div>
-          </div>
-        </details>
-      </div>
-    </details>
-
-  </main>
-
-  <!-- Minimal Footer -->
-  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>
-        <strong class="text-slate-300">3DEV Development</strong> • Coach Devin "Mr. Biz" Thompson
-      </div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a>
-        <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="hover:text-topaz-400 transition-colors">Facebook</a>
-        <a href="mailto:DevinMrBizThompson@gmail.com" class="hover:text-white transition-colors">DevinMrBizThompson@gmail.com</a>
       </div>
     </div>
-  </footer>
+
+    <main id="coachingView" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
+
+      <!-- Streamlined Hero Section + Working Top Welcome Video -->
+      <section class="py-6 sm:py-10 text-center max-w-3xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
+          <span>★ Coach Devin "Mr. Biz" Thompson</span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
+          Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+          NCAA Division I &amp; international pro player development. Select your group below to watch YouTube &amp; Instagram tutorials, rate 11-step dribbling (0–10) &amp; daily items in Gold / Silver / Bronze, or check the schedule.
+        </p>
+
+        <!-- Working Top Hero Video (Short OY41MRNmUdw) -->
+        <div class="max-w-md mx-auto rounded-2xl overflow-hidden border border-gold-500/40 bg-obsidian-900 p-3 shadow-2xl space-y-2">
+          <div class="flex items-center justify-between text-xs px-1">
+            <span class="font-bold uppercase tracking-wider text-gold-400">▶ 3DEV Welcome Short</span>
+            <a href="https://youtube.com/shorts/OY41MRNmUdw?is=LwM7B3mSSoe5OXGk" target="_blank" rel="noopener noreferrer" class="text-topaz-400 hover:underline font-semibold">Open on YouTube ↗</a>
+          </div>
+          <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/OY41MRNmUdw"
+              title="3DEV Welcome Message"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="#athlete-portal" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+            Open Athlete Checklist
+          </a>
+          <button type="button" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
+            View Schedule
+          </button>
+        </div>
+
+        <!-- Compressed Coach Credentials (Starts Collapsed) -->
+        <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
+          <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
+            <span>Coach Credentials &amp; Certifications</span>
+            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 grid sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="bg-obsidian-950/80 rounded-xl p-3">
+              <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
+              <div class="text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
+            </div>
+            <div class="bg-obsidian-950/80 rounded-xl p-3">
+              <div class="text-topaz-400 font-display font-bold uppercase">Pro Champ &amp; MVP</div>
+              <div class="text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
+            </div>
+            <div class="bg-obsidian-950/80 rounded-xl p-3">
+              <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
+              <div class="text-slate-400 mt-0.5">Red Cross CPR/AED &amp; Praesidium</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (STARTS COLLAPSED)                        -->
+      <!-- ===================================================================== -->
+      <details id="three-fold-system" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">3DEV Core Architecture • Body • Mind • Soul</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+              The 3-Fold <span class="gold-gradient-text">Development System</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span class="hidden sm:inline">Click to expand / collapse</span>
+            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </summary>
+
+        <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 space-y-4">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-obsidian-950/85 border border-gold-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">FOLD 01 • BODY</span>
+                  <span id="foldBodyCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white uppercase">Biomechanics &amp; Physical Mastery</h3>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Kinetic chain activation from ankle to neck, shooting pocket alignment, weak-hand finishing, and ground-force rhythm so every movement is repeatable at game speed.
+                </p>
+              </div>
+              <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
+                <li>• 3-Step Layup &amp; High-Gather Takeoff</li>
+                <li>• One-Motion &amp; Two-Motion Shot Alignment</li>
+                <li>• Stationary &amp; Live 1-2-3 Handle Mechanics</li>
+              </ul>
+            </div>
+
+            <div class="bg-obsidian-950/85 border border-topaz-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-topaz-500/15 text-topaz-300 border border-topaz-500/30">FOLD 02 • MIND</span>
+                  <span id="foldMindCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white uppercase">Tactical IQ &amp; Pace Manipulation</h3>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Reading defender hips, weight shifts, and closeouts—turning hesitation jabs, step-backs, and legal gather-step footwork into automatic decisions.
+                </p>
+              </div>
+              <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
+                <li>• Brunson 4-Phase &amp; Shai Deceleration Reads</li>
+                <li>• Legal Step-Back &amp; Gather Timing</li>
+                <li>• Pre-Dribble Probe &amp; Advantage Recognition</li>
+              </ul>
+            </div>
+
+            <div class="bg-obsidian-950/85 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FOLD 03 • SOUL</span>
+                  <span id="foldSoulCount" class="text-[11px] font-mono text-slate-400">0 Drills</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white uppercase">Poise, Grit &amp; Pro Creativity</h3>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Competitive composure under contact, clutch free-throw focus, defensive hustle, and elite Kobe/Kyrie airborne counters forged through high-accountability reps.
+                </p>
+              </div>
+              <ul class="pt-3 border-t border-slate-800/80 space-y-1 text-xs text-slate-300">
+                <li>• Kobe DreamShake &amp; Double-Spin Fadeaways</li>
+                <li>• Kyrie Airborne Double-Pump &amp; Flip Finishes</li>
+                <li>• Make 50 Volume &amp; Super 21 Clutch Composure</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-obsidian-950/70 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">Jump straight to items by 3-Fold Pillar:</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="filterByPillar('ALL')" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-white border border-slate-700 text-xs font-bold transition-colors">All Pillars</button>
+              <button type="button" onclick="filterByPillar('Body')" class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/35 text-xs font-bold transition-colors">Body Drills</button>
+              <button type="button" onclick="filterByPillar('Mind')" class="px-3 py-1.5 rounded-lg bg-topaz-500/15 hover:bg-topaz-500/25 text-topaz-300 border border-topaz-500/35 text-xs font-bold transition-colors">Mind Drills</button>
+              <button type="button" onclick="filterByPillar('Soul')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition-colors">Soul Drills</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ===================================================================== -->
+      <!-- 1. UNIFIED ATHLETE CHECKLIST (STARTS COLLAPSED; NO SEARCH BAR)      -->
+      <!-- ===================================================================== -->
+      <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+          <div>
+            <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">186</span> Items • Hero, YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+              Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span class="hidden sm:inline">Click to expand / collapse</span>
+            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </summary>
+
+        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-5">
+          <!-- Group & Athlete Selector (No Search Input, No Dr. Dev Choice) -->
+          <div class="grid md:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
+            <div class="md:col-span-6 space-y-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
+              <div class="grid grid-cols-3 gap-2" id="portalGroupTabs">
+                <button type="button" data-group="D1" class="portal-group-btn active py-2 px-3 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
+                  Group A (D1) <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">40</span>
+                </button>
+                <button type="button" data-group="D2" class="portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
+                  Group B (D2) <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">64</span>
+                </button>
+                <button type="button" data-group="D3V" class="portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
+                  Group C (D3V) <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">83</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="md:col-span-6 space-y-1.5">
+              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete</label>
+              <div class="relative">
+                <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none appearance-none cursor-pointer"></select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gold-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Type & 3-Fold Pillar Filter Strip + Add Group Item Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" id="platformFilterTabs">
+              <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">186</span>)</button>
+              <button type="button" data-platform="Hero" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/30 hover:border-amber-500/60 transition-all">Hero (<span id="platCountHero">1</span>)</button>
+              <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">125</span>)</button>
+              <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">39</span>)</button>
+              <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">21</span>)</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5" id="pillarFilterTabs">
+              <button type="button" data-pillar="ALL" class="pillar-filter-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950">All 3-Fold</button>
+              <button type="button" data-pillar="Body" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Body</button>
+              <button type="button" data-pillar="Mind" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Mind</button>
+              <button type="button" data-pillar="Soul" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Soul</button>
+            </div>
+          </div>
+
+          <!-- Shared Group Add-On Input -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-obsidian-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
+            <input type="text" id="newGroupActivityInput" placeholder="Add a new checklist item for all members in this group..." class="flex-1 bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+            <button type="button" id="addGroupActivityBtn" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase shrink-0">
+              + Add to Group Checklist
+            </button>
+          </div>
+
+          <!-- Compact Athlete Progress Strip -->
+          <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span id="activeAthleteAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-sm flex items-center justify-center shrink-0">AD</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase">Adrian</h3>
+                  <span id="activeAthleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">Group A • 6/40 D1</span>
+                </div>
+                <p id="activeAthleteRuleNote" class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Any completed or added item becomes a shared group checklist item.</p>
+              </div>
+            </div>
+
+            <div class="sm:w-80 space-y-1.5 shrink-0">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span id="portalGoldStatusLabel" class="text-gold-400">34 Remaining</span>
+                <span id="portalProgressText" class="text-emerald-400 font-mono">6 / 40 (15.0%)</span>
+              </div>
+              <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
+                <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 15.0%"></div>
+              </div>
+              <div id="athleteTierMedalCounts" class="flex items-center justify-end gap-2 text-[10px] font-mono text-slate-300"></div>
+            </div>
+          </div>
+
+          <!-- Newly Executed & Tracked Items Log -->
+          <details id="executedLessonsDrawer" class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
+            <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="executedLessonsTitle">Newly Executed &amp; Tracked Items (6 Completed)</span>
+              </div>
+              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-2">
+              <p class="text-[11px] text-slate-400">Every item marked Done or graded Gold / Silver / Bronze below is logged here and shared across all members of that group.</p>
+              <div id="executedLessonsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
+            </div>
+          </details>
+
+          <!-- Unified Checklist Grid -->
+          <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
+
+          <!-- Compressed Coach Sync Tools -->
+          <details class="bg-obsidian-950/70 border border-slate-800/80 rounded-xl">
+            <summary class="px-4 py-2.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200">
+              <span>Coach Sync &amp; Sheet Controls</span>
+              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="p-4 border-t border-slate-800/80 space-y-3 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="togglePortalSyncConfigBtn" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-bold transition-all">
+                  <span id="portalLiveSyncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
+                  <span id="portalLiveSyncBtnLabel">Connect Sheet URL</span>
+                </button>
+                <button type="button" id="copyGeminiSyncPromptBtn" class="px-3.5 py-2 rounded-lg bg-obsidian-850 text-topaz-300 border border-slate-700 font-bold transition-all">
+                  Copy Sync Prompt
+                </button>
+                <button type="button" id="toggleSheetEmbedBtn" class="px-3.5 py-2 rounded-lg bg-gold-500 text-obsidian-950 font-bold transition-all">
+                  <span id="toggleSheetEmbedLabel">View Live Sheet</span>
+                </button>
+                <button type="button" id="resetAthleteProgressBtn" class="ml-auto text-slate-500 hover:text-rose-400 underline">
+                  Reset Athlete Checks
+                </button>
+              </div>
+
+              <div id="portalSyncConfigPanel" class="hidden pt-2 space-y-2.5">
+                <div id="portalSyncConnectionStatus" class="text-[11px] text-amber-300 font-semibold">Local Baseline Active • Paste Apps Script /exec URL</div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="url" id="portalSheetScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono outline-none" />
+                  <button type="button" id="savePortalScriptUrlBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-obsidian-950 font-bold">Save &amp; Sync</button>
+                </div>
+              </div>
+
+              <div id="embeddedSheetContainer" class="hidden pt-2">
+                <div class="w-full h-[420px] rounded-xl overflow-hidden bg-white border border-slate-800">
+                  <iframe src="https://docs.google.com/spreadsheets/d/1B7tC-HCoqWiunPowQkCQYjQ0Y6en8bRFfv43w-s3sVQ/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ===================================================================== -->
+      <!-- 2. SIGNATURE DRILLS & LEVELS 0-6 (STARTS COLLAPSED)                   -->
+      <!-- ===================================================================== -->
+      <details id="drills" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">On-Court Workouts &amp; Levels 0–6</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+              Signature Drills &amp; <span class="gold-gradient-text">Skill Levels</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Click to expand</span>
+            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </summary>
+
+        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
+          <div class="flex flex-wrap gap-2" id="drillFilters">
+            <button data-filter="all" class="drill-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950">All (9)</button>
+            <button data-filter="Physical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Footwork &amp; Shooting</button>
+            <button data-filter="Mental" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Volume &amp; Pace</button>
+            <button data-filter="Tactical" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Game Reads</button>
+            <button data-filter="Pro Series" class="drill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase bg-obsidian-850 text-slate-300 border border-slate-800">Pro Series</button>
+          </div>
+
+          <div id="drillGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+          <details id="methodology" class="bg-obsidian-950/70 border border-slate-800 rounded-2xl">
+            <summary class="px-4 py-3.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-400">
+              <span>Team KJ Project Swish — Levels 0–6 Pathway</span>
+              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="p-4 border-t border-slate-800/80 space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="levelSelector"></div>
+              <div id="levelDetailBox" class="bg-obsidian-900 border border-topaz-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold uppercase text-topaz-400" id="levelTitle">Level 0: Athletic Foundation &amp; Ball Familiarity</div>
+                  <p class="text-xs text-slate-300 mt-1" id="levelDesc">Two-hand stationary control, head/waist/legs ball wraps, basic ladder footwork, and balanced set-shot form on mini/adjustable rims.</p>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 border border-gold-500/30 shrink-0" id="levelBadge">Foundation Tier</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ===================================================================== -->
+      <!-- 3. 3-STAR GOLD RANKINGS (STARTS COLLAPSED)                            -->
+      <!-- ===================================================================== -->
+      <details id="rankings" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Tier Progression Gates</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+              3-Star <span class="gold-gradient-text">Gold Rankings</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Click to expand</span>
+            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </summary>
+
+        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid md:grid-cols-3 gap-4">
+          <details class="bg-obsidian-950/80 border border-amber-700/40 rounded-2xl p-4">
+            <summary class="flex items-center justify-between">
+              <div>
+                <div class="text-amber-400 text-sm tracking-widest">★<span class="text-slate-700">★★</span></div>
+                <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">1-Star: Bronze (D1)</h3>
+              </div>
+              <svg class="w-4 h-4 text-amber-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+              <li>• Complete D1 YouTube, Instagram &amp; Signature Move 0–1 items</li>
+              <li>• Eliminate traveling &amp; double-dribble habits</li>
+              <li>• Pass Levels 0–2</li>
+            </ul>
+          </details>
+
+          <details class="bg-obsidian-950/80 border border-slate-400/40 rounded-2xl p-4">
+            <summary class="flex items-center justify-between">
+              <div>
+                <div class="text-slate-200 text-sm tracking-widest">★★<span class="text-slate-700">★</span></div>
+                <h3 class="font-display font-bold text-lg text-white uppercase mt-0.5">2-Star: Silver (D2)</h3>
+              </div>
+              <svg class="w-4 h-4 text-slate-300 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+              <li>• Complete D2 YouTube, Instagram, 11-Step Dribbling &amp; Bone Training</li>
+              <li>• Kyrie Weak-Hand &amp; Brunson 4-Phase Counters</li>
+              <li>• Pass Levels 3–4</li>
+            </ul>
+          </details>
+
+          <details class="bg-obsidian-950/80 border border-gold-500/40 rounded-2xl p-4">
+            <summary class="flex items-center justify-between">
+              <div>
+                <div class="text-gold-400 text-sm tracking-widest">★★★</div>
+                <h3 class="font-display font-bold text-lg gold-gradient-text uppercase mt-0.5">3-Star: Gold (D3V)</h3>
+              </div>
+              <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <ul class="mt-3 pt-3 border-t border-slate-800 space-y-1.5 text-xs text-slate-300">
+              <li>• Complete D3V YouTube &amp; 24 Group C Instagram Reels</li>
+              <li>• Full Kobe, Kyrie &amp; Shai Tactical Arsenal</li>
+              <li>• Pass Levels 5–6</li>
+            </ul>
+          </details>
+        </div>
+      </details>
+
+      <!-- ===================================================================== -->
+      <!-- 4. HIGHLIGHTS & TESTIMONIALS (STARTS COLLAPSED)                       -->
+      <!-- ===================================================================== -->
+      <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage &amp; Parent Reviews</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+              Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Click to expand</span>
+            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </summary>
+
+        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="https://www.youtube.com/watch?v=H4HyGm3WLtc" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
+              <div class="relative aspect-video bg-obsidian-900">
+                <img src="https://img.youtube.com/vi/H4HyGm3WLtc/hqdefault.jpg" alt="2017 LMB Slam Dunk Contest" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">2017 LMB Slam Dunk Contest ↗</h3>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=DDHtrD4AiLo" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
+              <div class="relative aspect-video bg-obsidian-900">
+                <img src="https://img.youtube.com/vi/DDHtrD4AiLo/hqdefault.jpg" alt="Nike Commercial w/ Jason Kidd" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">Nike Commercial w/ Jason Kidd ↗</h3>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=btZNs0g_AQU" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-gold-500/50 rounded-xl overflow-hidden transition-all">
+              <div class="relative aspect-video bg-obsidian-900">
+                <img src="https://img.youtube.com/vi/btZNs0g_AQU/hqdefault.jpg" alt="NCAA Division I & NYC Mixtape" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-gold-400">NCAA D-I &amp; NYC Mixtape ↗</h3>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=XAVD8YX10SE" target="_blank" rel="noopener noreferrer" class="group bg-obsidian-950 border border-slate-800 hover:border-topaz-500/50 rounded-xl overflow-hidden transition-all">
+              <div class="relative aspect-video bg-obsidian-900">
+                <img src="https://img.youtube.com/vi/XAVD8YX10SE/hqdefault.jpg" alt="International Exhibition Tour" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform" />
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-display font-bold text-sm text-white uppercase group-hover:text-topaz-400">International Exhibition Tour ↗</h3>
+              </div>
+            </a>
+          </div>
+
+          <div id="testimonialCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </details>
+
+      <!-- ===================================================================== -->
+      <!-- 5. CONTACT & QR CODE (STARTS COLLAPSED)                               -->
+      <!-- ===================================================================== -->
+      <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">Inquiries &amp; Campaign QR</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
+              Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Click to expand</span>
+            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </summary>
+
+        <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid lg:grid-cols-12 gap-6 items-start">
+          <div id="contact-coach" class="lg:col-span-7 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <form id="coachInquiryForm" class="space-y-3.5">
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <input type="text" id="parentName" required placeholder="Your Name (Parent / Athlete) *" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+                <input type="text" id="athleteGrade" placeholder="Athlete Age / Grade" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <select id="inquiryTopic" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none">
+                  <option value="Training Inquiry">1-on-1 / Group Training Inquiry</option>
+                  <option value="Question">Question for Coach Dev</option>
+                  <option value="Feedback / Testimonial">Positive Feedback / Testimonial</option>
+                  <option value="Concern / Focal Point">Parental Focal Point or Concern</option>
+                </select>
+
+                <div class="flex items-center gap-1.5 bg-obsidian-900 border border-slate-700 rounded-xl px-2.5 py-1.5" id="starRatingGroup">
+                  <button type="button" data-stars="1" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-gold-400">Bronze</button>
+                  <button type="button" data-stars="2" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200">Silver</button>
+                  <button type="button" data-stars="3" class="star-btn flex-1 py-1 rounded-lg text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">Gold</button>
+                </div>
+                <input type="hidden" id="selectedStars" value="Gold" />
+              </div>
+
+              <textarea id="visitorMessage" rows="3" required placeholder="Write your message, athlete goals, or question here..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
+
+              <span id="formSourceTag" class="hidden">Direct / Organic</span>
+
+              <div class="flex flex-wrap gap-2.5">
+                <button type="submit" id="submitInquiryBtn" class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs sm:text-sm py-3 px-5 rounded-xl transition-all">
+                  Send to Coach Dev
+                </button>
+                <button type="button" id="copyMessageFallbackBtn" class="bg-obsidian-900 hover:bg-obsidian-800 text-slate-200 border border-slate-700 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all">
+                  Copy Message
+                </button>
+              </div>
+            </form>
+
+            <div id="feedbackToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200"></div>
+          </div>
+
+          <details id="qr-tracker" class="lg:col-span-5 bg-obsidian-950/80 border border-slate-800 rounded-2xl p-5">
+            <summary class="flex items-center justify-between text-sm font-display font-bold uppercase text-white">
+              <span>Campaign QR Code Generator</span>
+              <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
+              <select id="qrCampaignSelect" class="w-full bg-obsidian-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="flyer">Gym Flyer (?source=flyer)</option>
+                <option value="gym_banner">Court Banner (?source=gym_banner)</option>
+                <option value="business_card">Business Card (?source=business_card)</option>
+                <option value="instagram">Instagram (?source=instagram)</option>
+                <option value="facebook">Facebook (?source=facebook)</option>
+                <option value="sar_academy">SAR Academy (?source=sar_academy)</option>
+              </select>
+              <div class="bg-white p-4 rounded-xl text-center">
+                <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
+                <div id="qrUrlLabel" class="text-[10px] font-mono text-slate-600 break-all mt-2"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="downloadQrBtn" type="button" class="bg-topaz-500 hover:bg-topaz-400 text-white font-bold text-xs py-2.5 px-3 rounded-xl">Download PNG</button>
+                <button id="copyCampaignLinkBtn" type="button" class="bg-obsidian-900 text-gold-400 border border-gold-500/40 font-bold text-xs py-2.5 px-3 rounded-xl">Copy Link</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
+          <strong class="text-slate-300">3DEV Development</strong> • Coach Devin "Mr. Biz" Thompson
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a>
+          <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="hover:text-topaz-400 transition-colors">Facebook</a>
+          <a href="mailto:DevinMrBizThompson@gmail.com" class="hover:text-white transition-colors">DevinMrBizThompson@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // =====================================================================
+      // SITE LOCK GATE (No Passcodes Shown in UI; No Dr. Dev Choice)
+      // =====================================================================
+      const ACCESS_MAP = {
+        'GroupA': 'D1',
+        'gb': 'D2',
+        'gc': 'D3V'
+      };
+
+      const siteLockScreen = document.getElementById('siteLockScreen');
+      const lockedSiteContent = document.getElementById('lockedSiteContent');
+      const siteUnlockForm = document.getElementById('siteUnlockForm');
+      const siteLockInput = document.getElementById('siteLockInput');
+      const siteLockMessage = document.getElementById('siteLockMessage');
+
+      siteUnlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = (siteLockInput.value || '').trim();
+        const targetGroup = ACCESS_MAP[code];
+        if (!targetGroup) {
+          siteLockMessage.textContent = 'Invalid access code.';
+          return;
+        }
+        siteLockScreen.classList.add('hidden');
+        lockedSiteContent.classList.remove('hidden');
+        if (typeof window.selectPortalGroup === 'function') {
+          window.selectPortalGroup(targetGroup);
+        }
+      });
+
       // =====================================================================
       // 1. UNIFIED CHECKLIST ITEMS:
       //    HERO + ALL 138 12/13 YOUTUBE & INSTAGRAM TUTORIALS
@@ -824,10 +824,9 @@
       //    + 11-STEP DRIBBLING (0-10) RATEABLE IN GOLD / SILVER / BRONZE
       // =====================================================================
       let drDevVideos = [
-        // Hero Opening Short
         { id: 'HERO-01', tier: 'D1', groupLabel: 'All Groups (Hero)', pillar: 'Soul', platform: 'Hero', duration: 'Short', title: '3DEV Welcome & Intro Short (OY41MRNmUdw)', url: 'https://youtube.com/shorts/OY41MRNmUdw?is=LwM7B3mSSoe5OXGk', cue: 'Official 3DEV portal welcome video & coaching overview.' },
 
-        // 11-Step Dribbling (0–10) Integrated Directly in the Unified Checklist
+        // 11-Step Dribbling (0–10)
         { id: 'STEP-00', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', platform: 'Signature', duration: 'Step 0', title: 'Move 0: Pound (11-Step Dribbling)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Heavy wrist-snap pound dribble in a low athletic stance. Completed by Gabby & Zibby today (Gold).' },
         { id: 'STEP-01', tier: 'D1', groupLabel: 'Group A (D1)', pillar: 'Body', platform: 'Signature', duration: 'Step 1', title: 'Move 1: Crossover (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low, sharp front crossover snapping across the body. Completed by Gabby & Zibby today (Gold).' },
         { id: 'STEP-02', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', platform: 'Signature', duration: 'Step 2', title: 'Move 2: Between the Legs (11-Step Dribbling)', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', cue: 'Low dribble between the legs to shift a defender hips and create a clean lane or setup.' },
@@ -840,7 +839,7 @@
         { id: 'STEP-09', tier: 'D3V', groupLabel: 'Group C (D3V)', pillar: 'Soul', platform: 'Signature', duration: 'Step 9', title: 'Move 9: Spin & Drop (11-Step Dribbling)', url: 'https://www.youtube.com/shorts/rFvuKA6NYrU', cue: 'Spin combined with a drop-step / low drop counter to seal or slip past a recovering defender.' },
         { id: 'STEP-10', tier: 'D3V', groupLabel: 'Group C (D3V)', pillar: 'Soul', platform: 'Signature', duration: 'Step 10', title: 'Move 10: Push-Pull (11-Step Dribbling)', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Dynamic push-pull pace change combining forward push pressure with a controlled pull to manipulate defender balance.' },
 
-        // Bone Training Add-On Checklist Items (Group B & Group C)
+        // Bone Training Add-On Items
         { id: 'BT-B1', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-B1: Standing Long Jump Baseline Test', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: 'Best of 3 tries, measured in inches.' },
         { id: 'BT-B2', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-B2: Stair Drop Jumps — Foundational', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: '3 sets x 10 reps off bottom stair, quiet soft landing.' },
         { id: 'BT-B3', tier: 'D2', groupLabel: 'Group B (D2)', pillar: 'Body', platform: 'Signature', duration: 'Bone', title: 'BT-B3: Low Quick Side Hops', url: 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0', cue: '3 sets x 20 contacts over floor line, minimal ground contact.' },
@@ -1020,16 +1019,16 @@
       ];
 
       // =====================================================================
-      // 2. EXACT 12/13 ATHLETE ROSTERS BY GROUP + GABBY & ZIBBY MOVE 0 & 1 TODAY
+      // 2. ATHLETE ROSTERS BY GROUP (GABBY & ZIBBY MOVE 0 & 1 TODAY IN GOLD)
       // =====================================================================
       const groupRosters = {
         D1: {
           title: 'Group A — D1 Progression',
-          ruleNote: 'Group A (D1): Includes 12/13 YouTube & Instagram D1 videos + Move 0 & Move 1 (completed today by Gabby & Zibby).',
+          ruleNote: 'Group A (D1): Completed or graded items become shared checklist items across Group A.',
           athletes: [
-            { id: 'adrian', name: 'Adrian', badge: 'Group A • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
-            { id: 'eli', name: 'Eli', badge: 'Group A • 6/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
-            { id: 'ryan', name: 'Ryan', badge: 'Group A • 4/37 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
+            { id: 'adrian', name: 'Adrian', badge: 'Group A • 6/40 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'eli', name: 'Eli', badge: 'Group A • 6/40 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] },
+            { id: 'ryan', name: 'Ryan', badge: 'Group A • 4/40 D1', defaultCompleted: ['MED-191B', 'MED-192', 'MED-194', 'MED-196'] },
             { id: 'gabby', name: 'Gabby', badge: 'Group A • Move 0 & 1 Gold Today', defaultCompleted: ['STEP-00', 'STEP-01'], defaultRatings: { 'STEP-00': 'Gold', 'STEP-01': 'Gold' } },
             { id: 'zibby', name: 'Zibby', badge: 'Group A • Move 0 & 1 Gold Today', defaultCompleted: ['STEP-00', 'STEP-01'], defaultRatings: { 'STEP-00': 'Gold', 'STEP-01': 'Gold' } },
             { id: 'nolan', name: 'Nolan', badge: 'Group A • D1', defaultCompleted: [] },
@@ -1048,9 +1047,9 @@
         },
         D2: {
           title: 'Group B — D2 Progression',
-          ruleNote: 'Group B (D2): Includes 12/13 YouTube & Instagram D2 videos + 11-Step Dribbling + Bone Training (BT-B1–BT-B5).',
+          ruleNote: 'Group B (D2): Completed or graded items become shared checklist items across Group B.',
           athletes: [
-            { id: 'oliver', name: 'Oliver', badge: 'Group B • 3/53 D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
+            { id: 'oliver', name: 'Oliver', badge: 'Group B • 3/64 D2', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
             { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'max', name: 'Max', badge: 'Group B • D2', defaultCompleted: [] },
             { id: 'clyde', name: 'Clyde', badge: 'Group B • D2', defaultCompleted: [] },
@@ -1066,37 +1065,21 @@
         },
         D3V: {
           title: 'Group C — D3V Progression',
-          ruleNote: 'Group C (D3V): Includes 12/13 D3V videos + 24 Group C Instagram Reels (GC-IG-01–24) + 11-Step Dribbling + Bone Training.',
+          ruleNote: 'Group C (D3V): Completed or graded items become shared checklist items across Group C.',
           athletes: [
             { id: 'will', name: 'Will', badge: 'Group C • D3V', defaultCompleted: [] },
             { id: 'beatrice', name: 'Beatrice', badge: 'Group C • D3V', defaultCompleted: [] },
             { id: 'mac', name: 'Mac', badge: 'Group C • D3V', defaultCompleted: [] },
             { id: 'jack', name: 'Jack', badge: 'Group C • D3V', defaultCompleted: [] }
           ]
-        },
-        DRDEV: {
-          title: 'Dr. Dev Master Hub (All Items & All Groups)',
-          ruleNote: 'Dr. Dev Master Hub: All videos, 11-Step Dribbling (0–10), Bone Training, and group-propagated activities for Gold / Silver / Bronze grading.',
-          athletes: [
-            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • Master Vault', defaultCompleted: ['HERO-01', 'STEP-00', 'STEP-01', 'MED-185', 'MED-186', 'MED-187', 'MED-188', 'MED-191B', 'MED-192', 'MED-194', 'MED-195', 'MED-196', 'MED-197'] }
-          ]
         }
       };
 
-      // =====================================================================
-      // 3. PORTAL STATE, GOLD/SILVER/BRONZE GRADING & GROUP PROPAGATION
-      // =====================================================================
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v12';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v12';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v12';
-      const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v12';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v13';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v13';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v13';
+      const LOGS_STORAGE_KEY = '3dev_executed_lessons_log_v13';
       const PORTAL_SCRIPT_KEY = '3dev_portal_sheets_script_url';
-
-      const bootParams = new URLSearchParams(window.location.search);
-      const feedParamUrl = bootParams.get('feed') || bootParams.get('script');
-      if (feedParamUrl) {
-        localStorage.setItem(PORTAL_SCRIPT_KEY, feedParamUrl.trim());
-      }
 
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
@@ -1114,20 +1097,16 @@
       let currentAthleteId = 'adrian';
       let currentPlatform = 'ALL';
       let currentPillar = 'ALL';
-      let searchQuery = '';
 
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
-      const portalSearchInput = document.getElementById('portalSearchInput');
       const checklistGrid = document.getElementById('portalChecklistGrid');
 
       function getTierVideos(groupKey) {
-        if (groupKey === 'DRDEV') return drDevVideos;
         const extraIds = new Set(sharedGroupItems[groupKey] || []);
         return drDevVideos.filter(v => v.tier === groupKey || v.id === 'HERO-01' || extraIds.has(v.id));
       }
 
       function propagateItemToGroup(groupKey, itemId) {
-        if (groupKey === 'DRDEV') return;
         if (!Array.isArray(sharedGroupItems[groupKey])) sharedGroupItems[groupKey] = [];
         if (!sharedGroupItems[groupKey].includes(itemId)) {
           sharedGroupItems[groupKey].push(itemId);
@@ -1189,7 +1168,6 @@
         setTxt('tabCountD1', totalD1);
         setTxt('tabCountD2', totalD2);
         setTxt('tabCountD3V', totalD3V);
-        setTxt('tabCountAll', totalAll);
         setTxt('platCountAll', totalAll);
         setTxt('platCountHero', totalHero);
         setTxt('platCountYT', totalYT);
@@ -1224,10 +1202,6 @@
         const toast = document.getElementById('portalToast');
         toast.textContent = msg;
         toast.classList.remove('hidden');
-        clearTimeout(window._portalToastTimer);
-        window._portalToastTimer = setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 4200);
       }
 
       window.filterByPillar = function(pillar) {
@@ -1247,46 +1221,16 @@
         renderPortal();
       };
 
-      function renderDrDevMasterPanel() {
-        const grid = document.getElementById('drdevGroupsGrid');
-        if (!grid) return;
-        const sections = [
-          { grp: 'D1', title: 'Group A (D1)', color: 'text-topaz-400' },
-          { grp: 'D2', title: 'Group B (D2)', color: 'text-gold-400' },
-          { grp: 'D3V', title: 'Group C (D3V)', color: 'text-emerald-400' }
-        ];
-
-        grid.innerHTML = sections.map(sec => {
-          const aths = groupRosters[sec.grp].athletes;
-          const tierVids = getTierVideos(sec.grp);
-          return `
-            <div class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                <span class="font-display font-bold text-sm uppercase ${sec.color}">${sec.title}</span>
-                <span class="text-[10px] font-mono text-slate-400">${aths.length} Athletes • ${tierVids.length} Items</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                ${aths.map(a => {
-                  const cSet = getCompletedSet(sec.grp, a);
-                  return `<button type="button" onclick="jumpToAthlete('${sec.grp}', '${a.id}')" class="px-2.5 py-1 rounded-lg bg-obsidian-950 hover:bg-gold-500 hover:text-obsidian-950 border border-slate-700 text-[11px] font-semibold text-slate-200 transition-colors">${a.name} (${cSet.size}/${tierVids.length})</button>`;
-                }).join('')}
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      window.jumpToAthlete = function(grp, athId) {
+      window.selectPortalGroup = function(grp) {
         currentGroup = grp;
-        currentAthleteId = athId;
         document.querySelectorAll('.portal-group-btn').forEach(b => {
           if (b.dataset.group === grp) {
-            b.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
+            b.className = 'portal-group-btn active py-2 px-3 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
           } else {
-            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
+            b.className = 'portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
           }
         });
-        populateAthleteDropdown(grp);
+        populateAthleteDropdown(currentGroup);
         renderPortal();
       };
 
@@ -1331,14 +1275,6 @@
         const tierVideos = getTierVideos(currentGroup);
         const completedSet = getCompletedSet(currentGroup, athleteObj);
 
-        const panelEl = document.getElementById('drdevRosterPanel');
-        if (currentGroup === 'DRDEV' || currentAthleteId === 'dr_dev') {
-          panelEl.classList.remove('hidden');
-          renderDrDevMasterPanel();
-        } else {
-          panelEl.classList.add('hidden');
-        }
-
         const totalCount = tierVideos.length;
         const doneCount = tierVideos.filter(v => completedSet.has(v.id)).length;
         const pendingCount = totalCount - doneCount;
@@ -1355,7 +1291,7 @@
         const initials = athleteObj.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
         document.getElementById('activeAthleteAvatar').textContent = initials;
         document.getElementById('activeAthleteName').textContent = athleteObj.name;
-        document.getElementById('activeAthleteBadge').textContent = `${currentGroup === 'DRDEV' ? 'Master' : currentGroup} • ${doneCount}/${totalCount} (${pct}%)`;
+        document.getElementById('activeAthleteBadge').textContent = `${currentGroup} • ${doneCount}/${totalCount} (${pct}%)`;
         document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
 
         document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%)`;
@@ -1377,7 +1313,6 @@
 
         renderExecutedLessons(athleteObj, tierVideos, completedSet);
 
-        const q = searchQuery.trim().toLowerCase();
         let visibleVideos = tierVideos;
 
         if (currentPlatform !== 'ALL') {
@@ -1386,17 +1321,6 @@
 
         if (currentPillar !== 'ALL') {
           visibleVideos = visibleVideos.filter(v => (v.pillar || 'Body') === currentPillar);
-        }
-
-        if (q) {
-          visibleVideos = visibleVideos.filter(v =>
-            v.id.toLowerCase().includes(q) ||
-            v.title.toLowerCase().includes(q) ||
-            v.tier.toLowerCase().includes(q) ||
-            (v.pillar || '').toLowerCase().includes(q) ||
-            (v.platform || '').toLowerCase().includes(q) ||
-            v.cue.toLowerCase().includes(q)
-          );
         }
 
         checklistGrid.innerHTML = '';
@@ -1453,7 +1377,6 @@
             </div>
 
             <div class="mt-3 pt-2.5 border-t border-slate-800/70 space-y-2">
-              <!-- Gold / Silver / Bronze Quick Rating Pills -->
               <div class="grid grid-cols-3 gap-1">
                 <button type="button" data-video-id="${video.id}" data-rating="Gold" class="gsb-btn py-1 rounded text-[10px] font-bold uppercase border transition-all ${currentRating === 'Gold' ? 'bg-gold-500 text-obsidian-950 border-gold-400' : 'bg-obsidian-900 text-gold-300 border-gold-500/30 hover:bg-gold-500/15'}">Gold</button>
                 <button type="button" data-video-id="${video.id}" data-rating="Silver" class="gsb-btn py-1 rounded text-[10px] font-bold uppercase border transition-all ${currentRating === 'Silver' ? 'bg-slate-200 text-obsidian-950 border-white' : 'bg-obsidian-900 text-slate-200 border-slate-600 hover:bg-slate-800'}">Silver</button>
@@ -1480,7 +1403,6 @@
           checklistGrid.appendChild(card);
         });
 
-        // Gold / Silver / Bronze button handlers
         document.querySelectorAll('.gsb-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const vid = btn.dataset.videoId;
@@ -1496,11 +1418,10 @@
             updateDynamicCounters();
             populateAthleteDropdown(currentGroup);
             renderPortal();
-            showPortalToast(nextVal ? `✓ Rated ${athleteObj.name} on ${vid} → ${nextVal} (Shared with group & Dr. Dev Hub)` : `Cleared rating on ${vid}`);
+            showPortalToast(nextVal ? `✓ Rated ${athleteObj.name} on ${vid} → ${nextVal} (Shared with group)` : `Cleared rating on ${vid}`);
           });
         });
 
-        // Mark Done button handlers
         document.querySelectorAll('.toggle-check-btn').forEach(btn => {
           btn.addEventListener('click', async () => {
             const vid = btn.dataset.videoId;
@@ -1530,7 +1451,7 @@
             const totalNow = tierVideos.length;
             const pctNow = ((doneCountNow / totalNow) * 100).toFixed(1);
 
-            const scriptUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || localStorage.getItem('3dev_webhook_url') || '';
+            const scriptUrl = localStorage.getItem(PORTAL_SCRIPT_KEY) || '';
             if (scriptUrl) {
               try {
                 await fetch(scriptUrl, {
@@ -1567,58 +1488,29 @@
         const inp = document.getElementById('newGroupActivityInput');
         const title = (inp.value || '').trim();
         if (!title) return;
-        const targetTier = currentGroup === 'DRDEV' ? 'D1' : currentGroup;
         const newId = 'ADD-' + (drDevVideos.length + 1);
         drDevVideos.unshift({
           id: newId,
-          tier: targetTier,
-          groupLabel: `${targetTier} Group Add-On`,
+          tier: currentGroup,
+          groupLabel: `${currentGroup} Group Add-On`,
           pillar: 'Body',
           platform: 'Signature',
           duration: 'Daily',
           title: title,
           url: 'https://youtube.com/shorts/OY41MRNmUdw',
-          cue: `Shared group checklist item added for all ${targetTier} members & Dr. Dev Master Hub.`
+          cue: `Shared group checklist item added for all ${currentGroup} members.`
         });
-        propagateItemToGroup(targetTier, newId);
+        propagateItemToGroup(currentGroup, newId);
         inp.value = '';
         updateDynamicCounters();
         populateAthleteDropdown(currentGroup);
         renderPortal();
-        showPortalToast(`✓ Added "${title}" (${newId}) to all ${targetTier} checklists & Dr. Dev Hub.`);
-      });
-
-      document.getElementById('copyCdtGradesBtn').addEventListener('click', () => {
-        const lines = [];
-        ['D1', 'D2', 'D3V'].forEach(g => {
-          groupRosters[g].athletes.forEach(a => {
-            const cSet = getCompletedSet(g, a);
-            const rated = Object.entries(savedRatingsState)
-              .filter(([k]) => k.startsWith(`${g}_${a.id}_`))
-              .map(([k, v]) => `${k.replace(`${g}_${a.id}_`, '')}:${v}`);
-            if (cSet.size > 0 || rated.length > 0) {
-              lines.push(`${g} | ${a.name} | Completed: ${Array.from(cSet).join(', ')} | Ratings: ${rated.join(', ') || 'Default'}`);
-            }
-          });
-        });
-        const temp = document.createElement('textarea');
-        temp.value = lines.join('\n') || 'No updates yet.';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showPortalToast('✓ Copied CDT Sheet athlete progress & Gold/Silver/Bronze grades.');
+        showPortalToast(`✓ Added "${title}" (${newId}) to all ${currentGroup} checklists.`);
       });
 
       document.querySelectorAll('.portal-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
-          });
-          btn.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
-          currentGroup = btn.dataset.group;
-          populateAthleteDropdown(currentGroup);
-          renderPortal();
+          window.selectPortalGroup(btn.dataset.group);
         });
       });
 
@@ -1641,11 +1533,6 @@
 
       athleteDropdown.addEventListener('change', (e) => {
         currentAthleteId = e.target.value;
-        renderPortal();
-      });
-
-      portalSearchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
         renderPortal();
       });
 
@@ -1696,29 +1583,6 @@
         showPortalToast('✓ Saved CDT Sheet URL.');
       });
 
-      const appsScriptTemplate = `function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var logSheet = ss.getSheetByName('Portal_Video_Logs');
-  if (!logSheet) {
-    logSheet = ss.insertSheet('Portal_Video_Logs');
-    logSheet.appendRow(['Timestamp', 'Date', 'Group', 'Athlete ID', 'Athlete Name', 'Item ID', 'Title', 'Tier', 'Pillar', 'Platform', 'Rating', 'Action', 'Completed', 'Total', 'Completion %']);
-    logSheet.getRange('1:1').setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#FFFFFF');
-  }
-  var data = JSON.parse(e.postData.contents);
-  logSheet.appendRow([data.timestamp, data.date, data.group, data.athleteId, data.athleteName, data.videoId, data.videoTitle, data.videoTier, data.pillar, data.platform, data.rating, data.action, data.completedCount, data.totalCount, data.percentage]);
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
-}`;
-
-      document.getElementById('copyAppsScriptCodeBtn').addEventListener('click', () => {
-        const temp = document.createElement('textarea');
-        temp.value = appsScriptTemplate;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showPortalToast('✓ Copied Apps Script (Code.gs) to clipboard.');
-      });
-
       document.getElementById('copyGeminiSyncPromptBtn').addEventListener('click', () => {
         const groupData = groupRosters[currentGroup];
         const athleteObj = groupData.athletes.find(a => a.id === currentAthleteId) || groupData.athletes[0];
@@ -1727,7 +1591,7 @@
         const doneIds = tierVideos.filter(v => completedSet.has(v.id)).map(v => v.id).join(', ') || 'None';
         const pct = ((completedSet.size / tierVideos.length) * 100).toFixed(1);
 
-        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in Coach Dev Thompson Google Sheet & GitHub_Feed: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}].`;
+        const geminiPrompt = `Update ${athleteObj.name} (${currentGroup}) in CDT sheet: Completed ${completedSet.size}/${tierVideos.length} (${pct}%) [${doneIds}].`;
         const temp = document.createElement('textarea');
         temp.value = geminiPrompt;
         document.body.appendChild(temp);
@@ -1751,7 +1615,7 @@
       renderPortal();
 
       // =====================================================================
-      // 4. SCHEDULE CALENDAR MODAL, PASSCODES, DRILLS, TESTIMONIALS, QR & CONTACT
+      // 3. SCHEDULE CALENDAR MODAL, DRILLS, TESTIMONIALS, QR & CONTACT
       // =====================================================================
       const calendarModal = document.getElementById('calendarModal');
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
@@ -1763,28 +1627,6 @@
       closeCalBottomBtn.addEventListener('click', () => calendarModal.classList.add('hidden'));
       calendarModal.addEventListener('click', (e) => {
         if (e.target === calendarModal) calendarModal.classList.add('hidden');
-      });
-
-      document.getElementById('unlockSchedulePasscodeBtn').addEventListener('click', () => {
-        const code = (document.getElementById('schedulePasscodeInput').value || '').trim();
-        const statusEl = document.getElementById('schedulePasscodeStatus');
-        const summaryEl = document.getElementById('scheduleGroupRosterSummary');
-        const map = {
-          GroupA: 'Group A (D1): Adrian, Eli, Ryan, Gabby, Zibby, Nolan, Zoe, Isaac, Eli O, Leo, Teddy, Phord, James, Salim, Kit Kat, Schmuel, Gabriel Coll',
-          gb: 'Group B (D2): Oliver, Devany ("Dev2"), Max, Clyde, Talia, Eliana, Liana, Anastella, Anthony, Ben, Levi, Veer',
-          gc: 'Group C (D3V): Will, Beatrice, Mac, Jack',
-          DrDev: 'Dr. Dev All-Access: All Groups (A, B, C), 11-Step Dribbling (0–10), Bone Training & Full Checklist'
-        };
-        if (map[code]) {
-          statusEl.textContent = '✓ Unlocked';
-          statusEl.className = 'text-xs text-emerald-400 font-bold';
-          summaryEl.textContent = map[code];
-          summaryEl.classList.remove('hidden');
-        } else {
-          statusEl.textContent = 'Invalid passcode. Use GroupA, gb, gc, or DrDev.';
-          statusEl.className = 'text-xs text-rose-400 font-bold';
-          summaryEl.classList.add('hidden');
-        }
       });
 
       const urlParams = new URLSearchParams(window.location.search);
