@@ -169,7 +169,7 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalVideos">185</span>)</a>
+          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalVideos">189</span>)</a>
           <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
           <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
         </nav>
@@ -231,7 +231,7 @@
       <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">185</span> Items • YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400"><span id="eyebrowTotalCount">189</span> Items • YouTube, Instagram &amp; 11-Step Signature (0–10) • D1 / D2 / D3V</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
               Athlete <span class="gold-gradient-text">Video &amp; Skill Checklist</span>
             </h2>
@@ -252,7 +252,7 @@
                   Group A (D1) <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">38</span>
                 </button>
                 <button type="button" data-group="D2" class="portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
-                  Group B (D2) <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">63</span>
+                  Group B (D2) <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">67</span>
                 </button>
                 <button type="button" data-group="D3V" class="portal-group-btn py-2 px-3 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
                   Group C (D3V) <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">84</span>
@@ -273,8 +273,8 @@
 
           <!-- Source / Type Filter Strip -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="platformFilterTabs">
-            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">185</span>)</button>
-            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">125</span>)</button>
+            <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">189</span>)</button>
+            <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">129</span>)</button>
             <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram (<span id="platCountIG">39</span>)</button>
             <button type="button" data-platform="Signature" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:border-gold-500/60 transition-all">Signature 0–10 &amp; Add-Ons (<span id="platCountSig">21</span>)</button>
           </div>
@@ -516,6 +516,7 @@
       // =====================================================================
       // 1. UNIFIED CHECKLIST ITEMS:
       //    11-STEP DRIBBLING (0-10) + BONE TRAINING + YOUTUBE & INSTAGRAM
+      //    + SHARED GROUP B SESSION DRILLS (MED-321..MED-324 FOR BEN & MARC)
       // =====================================================================
       const drDevVideos = [
         // 11-Step Dribbling (0–10)
@@ -581,7 +582,11 @@
         { id: 'BB-11', tier: 'D1', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Master the Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.' },
         { id: 'BB-15', tier: 'D1', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'Control / Pace / Combo / Speed', url: 'https://www.instagram.com/reel/DgwROaosJLP/', cue: 'Shift gears cleanly from slow control into explosive combo bursts.' },
 
-        // D2 — Group B (53 Tutorials)
+        // D2 — Group B (57 Tutorials including Ben & Marc's Shared Session Drills MED-321..MED-324)
+        { id: 'MED-321', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: 'Session', title: 'Free-Throw Set-Shot Alignment & Rebound Routine (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: repeatable free-throw alignment and active rebound.' },
+        { id: 'MED-322', tier: 'D2', pillar: 'Soul', platform: 'YouTube', duration: 'Session', title: 'Live 1v1 Floor Scramble & Loose-Ball Recovery (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: competitive loose-ball pursuit and body control.' },
+        { id: 'MED-323', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: 'Session', title: 'Live 1v1 Top-of-Key Attack & Counter Read (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: reading defender hips at top of key and attacking downhill.' },
+        { id: 'MED-324', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: 'Session', title: 'Live 1v1 On-Ball Containment & Closeout Discipline (Ben & Marc)', url: 'https://youtube.com/shorts/OY41MRNmUdw', cue: 'Marlene Meyerson JCC Manhattan joint session drill: mirroring ball handler and contesting without fouling.' },
         { id: 'MED-185', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.' },
         { id: 'MED-186', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.' },
         { id: 'MED-187', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater Gather', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.' },
@@ -711,7 +716,7 @@
       ];
 
       // =====================================================================
-      // 2. ATHLETE ROSTERS BY GROUP
+      // 2. ATHLETE ROSTERS BY GROUP (MARC ADDED TO GROUP B & SYNCED WITH BEN)
       // =====================================================================
       const groupRosters = {
         D1: {
@@ -736,7 +741,7 @@
           ]
         },
         D2: {
-          ruleNote: 'Group B (D2): Completed or graded items become shared checklist items across Group B.',
+          ruleNote: 'Group B (D2): Completed or graded items become shared checklist items across Group B (Ben & Marc synced).',
           athletes: [
             { id: 'oliver', name: 'Oliver', defaultCompleted: ['MED-185', 'MED-186', 'MED-187'] },
             { id: 'devany', name: 'Devany ("Dev2")', defaultCompleted: [] },
@@ -744,7 +749,8 @@
             { id: 'talia', name: 'Talia', defaultCompleted: [] },
             { id: 'anastella', name: 'Anastella', defaultCompleted: [] },
             { id: 'anthony', name: 'Anthony', defaultCompleted: [] },
-            { id: 'ben', name: 'Ben', defaultCompleted: [] },
+            { id: 'ben', name: 'Ben', defaultCompleted: ['MED-321', 'MED-322', 'MED-323', 'MED-324'] },
+            { id: 'marc', name: 'Marc', defaultCompleted: ['MED-321', 'MED-322', 'MED-323', 'MED-324'] },
             { id: 'clyde', name: 'Clyde', defaultCompleted: [] },
             { id: 'phord', name: 'Phord', defaultCompleted: [] },
             { id: 'james', name: 'James', defaultCompleted: [] },
@@ -764,9 +770,9 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v20';
-      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v20';
-      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v20';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v21';
+      const RATINGS_STORAGE_KEY = '3dev_athlete_gsb_ratings_v21';
+      const SHARED_ITEMS_KEY = '3dev_shared_group_items_v21';
 
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
