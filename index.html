@@ -363,18 +363,15 @@
           <div class="grid sm:grid-cols-2 gap-3.5 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
             <div class="space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
-              <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
-                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
+              <div class="grid grid-cols-3 gap-1.5" id="portalGroupTabs">
+                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer">
                   A <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">0</span>
                 </button>
-                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center">
+                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer">
                   B <span id="tabCountD2" class="block text-[10px] font-normal text-gold-400">0</span>
                 </button>
-                <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 text-center">
+                <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 text-center cursor-pointer">
                   C <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">0</span>
-                </button>
-                <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 text-center">
-                  All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">0</span>
                 </button>
               </div>
             </div>
@@ -386,10 +383,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="sourceFilterTabs">
-            <button type="button" data-source="ALL" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">
-              All (<span id="countAllSrc">0</span>)
-            </button>
-            <button type="button" data-source="Daily" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer">
+            <button type="button" data-source="Daily" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">
               Daily Activities (<span id="countDailySrc">0</span>)
             </button>
             <button type="button" data-source="YouTube" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">
@@ -401,8 +395,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="statusFilterTabs">
-            <button type="button" data-status="ALL" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">All</button>
-            <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 cursor-pointer">Graded</button>
+            <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Graded</button>
             <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
           </div>
 
@@ -501,7 +494,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const ACCESS_GATES = {
         '3105': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'D1' },
-        'drdev': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'DRDEV' },
+        'drdev': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'D1' },
         'groupa': { scope: 'D1', label: 'Group A Access (16 Athletes)', defaultGroup: 'D1' },
         'gb': { scope: 'D2', label: 'Group B Access (14 Athletes)', defaultGroup: 'D2' },
         'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
@@ -709,11 +702,10 @@
           { id: 'will', name: 'Will', badge: 'Group C • Leader' },
           { id: 'beatrice', name: 'Beatrice', badge: 'Group C • D3V' },
           { id: 'mac', name: 'Mac', badge: 'Group C • D3V' }
-        ],
-        DRDEV: [{ id: 'dr_dev', name: 'Dr. Dev (All Groups)', badge: 'Master Coach View' }]
+        ]
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_v29';
+      const STORAGE_KEY = '3dev_grades_gsb_v30';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -721,21 +713,19 @@
       } catch (e) { items = DEFAULT_ITEMS; }
       function saveItems() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
 
-      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'ALL', currentStatus = 'ALL';
+      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
 
       function getAthleteGrade(item, athId) {
-        if (currentGroup === 'DRDEV') return 'Gold';
-        return (item.grades && item.grades[athId]) || null; // 'Gold' | 'Silver' | 'Bronze' | null
+        return (item.grades && item.grades[athId]) || null;
       }
 
       function getGroupItems(groupKey) {
-        return groupKey === 'DRDEV' ? items : items.filter(x => x.group === groupKey);
+        return items.filter(x => x.group === groupKey);
       }
 
       function updateCounters(groupItems) {
-        document.getElementById('countAllSrc').textContent = groupItems.length;
         document.getElementById('countDailySrc').textContent = groupItems.filter(x => x.source === 'Daily').length;
         document.getElementById('countYtSrc').textContent = groupItems.filter(x => x.source === 'YouTube').length;
         document.getElementById('countIgSrc').textContent = groupItems.filter(x => x.source === 'Instagram').length;
@@ -743,20 +733,19 @@
         document.getElementById('tabCountD1').textContent = items.filter(x => x.group === 'D1').length;
         document.getElementById('tabCountD2').textContent = items.filter(x => x.group === 'D2').length;
         document.getElementById('tabCountD3V').textContent = items.filter(x => x.group === 'D3V').length;
-        document.getElementById('tabCountAll').textContent = items.length;
         document.getElementById('navTotalItems').textContent = items.length;
         document.getElementById('heroTotalItems').textContent = items.length;
       }
 
       function populateAthleteDropdown(groupKey) {
-        const roster = groupRosters[groupKey];
+        const roster = groupRosters[groupKey] || groupRosters.D1;
         const groupItems = getGroupItems(groupKey);
         document.getElementById('athleteCountInGroup').textContent = roster.length;
         athleteDropdown.innerHTML = '';
         roster.forEach(ath => {
           const opt = document.createElement('option');
           opt.value = ath.id;
-          const graded = groupKey === 'DRDEV' ? groupItems.length : groupItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
+          const graded = groupItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
           opt.textContent = `${ath.name} (${graded}/${groupItems.length} Graded)`;
           athleteDropdown.appendChild(opt);
         });
@@ -765,7 +754,7 @@
       }
 
       function renderPortal() {
-        const roster = groupRosters[currentGroup];
+        const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
         const groupItems = getGroupItems(currentGroup);
         updateCounters(groupItems);
@@ -791,8 +780,7 @@
         document.getElementById('portalProgressText').textContent = `${gradedCount} / ${total} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
-        let visible = groupItems;
-        if (currentSource !== 'ALL') visible = visible.filter(x => x.source === currentSource);
+        let visible = groupItems.filter(x => x.source === currentSource);
         if (currentStatus === 'GRADED') visible = visible.filter(x => !!getAthleteGrade(x, ath.id));
         else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
 
@@ -832,7 +820,6 @@
                   </span>
                 </div>
 
-                <!-- Grade Gold / Silver / Bronze buttons on every item (especially Pending) -->
                 <div class="grid grid-cols-3 gap-1.5" data-iid="${x.id}">
                   <button type="button" data-grade="Gold" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:bg-gold-500/15'}">
                     Gold
@@ -850,15 +837,13 @@
 
         document.querySelectorAll('.grade-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (currentGroup === 'DRDEV') return;
-            const parentBox = btn.parentElement;
-            const itemId = parentBox.dataset.iid;
+            const itemId = btn.parentElement.dataset.iid;
             const chosenGrade = btn.dataset.grade;
             const target = items.find(x => x.id === itemId);
             if (!target) return;
             if (!target.grades) target.grades = {};
             if (target.grades[ath.id] === chosenGrade) {
-              delete target.grades[ath.id]; // clicking active grade returns it to Pending
+              delete target.grades[ath.id];
             } else {
               target.grades[ath.id] = chosenGrade;
             }
@@ -877,10 +862,10 @@
         syncScheduleLockUI();
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         activeRoleBadge.textContent = `★ ${gate.label}`;
-        currentGroup = gate.defaultGroup;
+        currentGroup = gate.defaultGroup === 'DRDEV' ? 'D1' : gate.defaultGroup;
         document.querySelectorAll('.portal-group-btn').forEach(btn => {
           btn.style.display = (gate.scope === 'ALL' || btn.dataset.group === gate.scope) ? '' : 'none';
-          btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center';
+          btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
         });
         populateAthleteDropdown(currentGroup);
         renderPortal();
@@ -902,8 +887,8 @@
       });
 
       document.querySelectorAll('.portal-group-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center');
-        btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center';
+        document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer');
+        btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
         currentGroup = btn.dataset.group; populateAthleteDropdown(currentGroup); renderPortal();
       }));
 
