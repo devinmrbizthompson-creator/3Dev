@@ -785,10 +785,146 @@
         document.getElementById('activeAthleteName').textContent = athleteObj.name;
         document.getElementById('activeAthleteBadge').textContent = athleteObj.badge;
         document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
-        document.getElementById('portalProgressText').textContent = `${doneCount} /${totalCount} (${pct}\%)`; document.getElementById('portalProgressBar').style.width = `${pct}%`;
+        document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%)`;
+        document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
         // Executed lessons drawer
         const completedList = tierVideos.filter(v => completedSet.has(v.id));
         document.getElementById('executedLessonsTitle').textContent = `Executed Daily Activities & Lessons — ${athleteObj.name} (${completedList.length} Done) • Click to expand`;
         document.getElementById('executedLessonsList').innerHTML = completedList.length
-          ? completedList.map(v => `<div class="bg-obsidian-900 border border-emerald-500/30 rounded-xl p-2.5 text-xs"><div class="font-mono text-[10
+          ? completedList.map(v => `<div class="bg-obsidian-900 border border-emerald-500/30 rounded-xl p-2.5 text-xs"><div class="font-mono text-[10px] text-emerald-400 font-bold">${v.id}</div><div class="text-white font-semibold truncate">${v.title}</div></div>`).join('')
+          : `<div class="text-xs text-slate-500 col-span-full">No items marked done yet for ${athleteObj.name}.</div>`;
+
+        let visible = tierVideos;
+        if (currentPlatform !== 'ALL') visible = visible.filter(v => v.platform === currentPlatform);
+        if (currentPillar !== 'ALL') visible = visible.filter(v => v.pillar === currentPillar);
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          visible = visible.filter(v => v.title.toLowerCase().includes(q) || v.cue.toLowerCase().includes(q) || v.id.toLowerCase().includes(q));
+        }
+
+        checklistGrid.innerHTML = visible.map(v => {
+          const done = completedSet.has(v.id);
+          return `
+            <div class="${done ? 'bg-emerald-950/20 border-emerald-500/45' : 'bg-obsidian-950/85 border-slate-800'} border rounded-xl p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2 text-[10px] font-bold uppercase">
+                  <span class="px-2 py-0.5 rounded bg-obsidian-900 text-slate-300 border border-slate-700 font-mono">${v.id}</span>
+                  <span class="text-emerald-300">${v.platform}</span>
+                </div>
+                <h4 class="font-display font-bold text-sm text-white uppercase">${v.title}</h4>
+                <p class="text-xs text-slate-400 mt-1.5">${v.cue}</p>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between">
+                <span class="text-[11px] font-mono text-gold-400">${v.pillar}</span>
+                <button type="button" data-vid="${v.id}" class="toggle-vid px-3 py-1 rounded-lg text-xs font-bold ${done ? 'bg-emerald-500 text-obsidian-950' : 'bg-obsidian-900 text-slate-300 border border-slate-700'}">
+                  ${done ? '✓ Done' : 'Mark Done'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.toggle-vid').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const set = getCompletedSet(currentGroup, athleteObj);
+            if (set.has(btn.dataset.vid)) set.delete(btn.dataset.vid); else set.add(btn.dataset.vid);
+            saveCompletedSet(currentGroup, athleteObj.id, set);
+            populateAthleteDropdown(currentGroup);
+            renderPortal();
+          });
+        });
+      }
+
+      function unlockPortal(gate) {
+        lockError.classList.add('hidden');
+        lockScreen.classList.add('hidden');
+        portalAppContent.classList.remove('hidden');
+
+        // Reveal KJ Pro Training Schedule ONLY after unlocking
+        openCalBtn.classList.remove('hidden');
+        heroScheduleBtn.classList.remove('hidden');
+        if (kjProCalendarFrame && kjProCalendarFrame.dataset.src) {
+          kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
+        }
+        if (firstScreenVideo) firstScreenVideo.pause();
+
+        activeRoleBadge.textContent = `★ ${gate.label}`;
+        currentGroup = gate.defaultGroup;
+        document.querySelectorAll('.portal-group-btn').forEach(btn => {
+          btn.style.display = (gate.scope === 'ALL' || btn.dataset.group === gate.scope) ? '' : 'none';
+          btn.className = btn.dataset.group === currentGroup
+            ? 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center'
+            : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
+        });
+        updateCounters();
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      }
+
+      function lockPortal() {
+        portalAppContent.classList.add('hidden');
+        openCalBtn.classList.add('hidden');
+        heroScheduleBtn.classList.add('hidden');
+        if (kjProCalendarFrame) kjProCalendarFrame.src = 'about:blank';
+        if (firstScreenVideo) {
+          firstScreenVideo.currentTime = 0;
+          firstScreenVideo.play().catch(() => {});
+        }
+        passInput.value = '';
+        lockScreen.classList.remove('hidden');
+      }
+
+      lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = passInput.value.trim().toLowerCase();
+        const matched = ACCESS_GATES[entered];
+        if (matched) unlockPortal(matched);
+        else lockError.classList.remove('hidden');
+      });
+
+      document.getElementById('lockPortalBtn').addEventListener('click', lockPortal);
+
+      document.querySelectorAll('.portal-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.portal-group-btn').forEach(b => {
+            b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center';
+          });
+          btn.className = 'portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center';
+          currentGroup = btn.dataset.group;
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+        });
+      });
+
+      document.querySelectorAll('.platform-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPlatform = btn.dataset.platform;
+          renderPortal();
+        });
+      });
+
+      document.querySelectorAll('.pillar-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPillar = btn.dataset.pillar;
+          renderPortal();
+        });
+      });
+
+      athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
+      portalSearchInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderPortal(); });
+
+      const calendarModal = document.getElementById('calendarModal');
+      openCalBtn.addEventListener('click', () => calendarModal.classList.remove('hidden'));
+      document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
+      document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
+      calendarModal.addEventListener('click', (e) => { if (e.target === calendarModal) calendarModal.classList.add('hidden'); });
+
+      const qrEl = document.getElementById('qrcode');
+      if (qrEl && window.QRCode) {
+        new QRCode(qrEl, { text: 'https://devinmrbizthompson-creator.github.io/3Dev/', width: 150, height: 150 });
+      }
+    });
+  </script>
+</body>
+</html>
