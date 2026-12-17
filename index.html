@@ -482,7 +482,7 @@
         <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
       </details>
 
-      <!-- 1. DAILY ACTIVITIES & FULL YOUTUBE / INSTAGRAM CHECKLIST (SECTION 3 MATRIX + SCORING LEGEND) -->
+      <!-- 1. DAILY ACTIVITIES & FULL YOUTUBE / INSTAGRAM CHECKLIST (DAILY ACTIVE FIRST WITH WATCHABLE JR. NBA VIDEO FOR ALL GROUPS) -->
       <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
@@ -643,6 +643,7 @@
       const SCHEDULE_UNLOCK_KEY = 'KJPRO';
       const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/OY41MRNmUdw?autoplay=1&mute=1&loop=1&playlist=OY41MRNmUdw&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
       const BONE_VIDEO_URL = 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0';
+      const JRNBA_SKILLS_CHALLENGE_URL = 'https://youtu.be/3arDYyc3E6E?si=NyZf7o0__H6oRHii';
 
       const GRADE_POINTS = { Gold: 3, Silver: 2, Bronze: 1 };
 
@@ -720,7 +721,8 @@
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
       const DEFAULT_ITEMS = [
-        // --- GROUP A (D1): 39 DAILY ACTIVITIES ---
+        // --- GROUP A (D1): DAILY ACTIVITIES (INCLUDING PENDING WATCHABLE JR. NBA SKILLS CHALLENGE) ---
+        { id: 'JR-SC-A', group: 'D1', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
         { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
         { id: 'A-03', group: 'D1', source: 'Daily', title: 'Mini-Hoop Volume & Rebound Hustle', cue: 'Quick shot reset & rebound hustle.', grades: { nolan: 'Gold' } },
@@ -801,7 +803,8 @@
         { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
         { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
 
-        // --- GROUP B (D2): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 & DA-20261216-22 ---
+        // --- GROUP B (D2): DAILY ACTIVITIES (INCLUDING PENDING WATCHABLE JR. NBA SKILLS CHALLENGE) ---
+        { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
         { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
@@ -886,7 +889,8 @@
         { id: 'BB-07', group: 'D2', source: 'Instagram', title: '1-on-1 Defender Footwork / Jab Read', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', grades: {} },
         { id: 'BB-14', group: 'D2', source: 'Instagram', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', grades: {} },
 
-        // --- GROUP C (D3V): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 ---
+        // --- GROUP C (D3V): DAILY ACTIVITIES (INCLUDING PENDING WATCHABLE JR. NBA SKILLS CHALLENGE) ---
+        { id: 'JR-SC-C', group: 'D3V', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'C-01', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { jack: 'Gold' } },
         { id: 'C-02', group: 'D3V', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', grades: { jack: 'Gold' } },
         { id: 'C-03', group: 'D3V', source: 'Daily', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', grades: { will: 'Gold' } },
@@ -1029,7 +1033,7 @@
         Instagram: 'Instagram'
       };
 
-      const STORAGE_KEY = '3dev_v17_yt_bone_v41';
+      const STORAGE_KEY = '3dev_v17_jr_nba_daily_v44';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -1051,6 +1055,18 @@
 
       function getRootSourceItems(groupKey, sourceKey) {
         return items.filter(x => x.group === groupKey && x.source === sourceKey);
+      }
+
+      function syncSourceTabStyles() {
+        document.querySelectorAll('.source-filter-btn').forEach(b => {
+          if (b.dataset.source === currentSource) {
+            b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
+          } else if (b.dataset.source === 'Daily') {
+            b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer';
+          } else {
+            b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer';
+          }
+        });
       }
 
       function updateCounters(groupItems) {
@@ -1082,6 +1098,7 @@
 
       function renderPortal() {
         applyGroupBackground(currentGroup);
+        syncSourceTabStyles();
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
         const groupItems = getGroupItems(currentGroup);
@@ -1229,13 +1246,8 @@
       }));
 
       document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.source-filter-btn').forEach(b => {
-          b.className = b.dataset.source === 'Daily'
-            ? 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer'
-            : 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer';
-        });
-        btn.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
         currentSource = btn.dataset.source;
+        syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
         renderPortal();
       }));
