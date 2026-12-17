@@ -100,20 +100,6 @@
       transform: rotate(180deg);
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #06070A;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E2433;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
-    }
-
     #qrcode img, #qrcode canvas {
       margin: 0 auto;
       border-radius: 0.5rem;
@@ -123,12 +109,11 @@
 <body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
   <!-- ===================================================================== -->
-  <!-- PASSWORD-PROTECTED FIRST SCREEN (VIDEO_1.MP4 PLAYING + HIDDEN CAL)    -->
+  <!-- PASSWORD-PROTECTED FIRST SCREEN (VIDEO PLAYER + HIDDEN CALENDAR)      -->
   <!-- ===================================================================== -->
   <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 court-grid-bg flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
     <div class="w-full max-w-md bg-obsidian-900/95 topaz-gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
 
-      <!-- Brand Header -->
       <div class="flex flex-col items-center text-center space-y-1.5">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 via-gold-500 to-topaz-500 p-[2px]">
           <div class="w-full h-full bg-obsidian-950 rounded-[14px] flex items-center justify-center">
@@ -143,18 +128,25 @@
         </p>
       </div>
 
-      <!-- First Screen Welcome Video (video_1.mp4) -->
-      <div class="relative w-full aspect-[9/16] max-h-[370px] mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-lg">
+      <!-- First Screen Video (video_1.mp4 / 1000055778.mp4) -->
+      <div class="relative w-full aspect-[9/16] max-h-[360px] mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-lg">
         <video
           id="firstScreenVideo"
-          src="video_1.mp4"
           autoplay
           loop
           muted
           playsinline
           controls
+          preload="auto"
           class="w-full h-full object-cover"
-        ></video>
+        >
+          <source src="video_1.mp4" type="video/mp4">
+          <source src="1000055778.mp4" type="video/mp4">
+        </video>
+        <div id="lockVideoFallback" class="hidden absolute inset-0 bg-obsidian-950/95 flex flex-col items-center justify-center p-4 text-center space-y-2">
+          <p class="text-xs font-semibold text-gold-300">Video file not found in repository folder</p>
+          <p class="text-[11px] text-slate-400">Upload <span class="font-mono text-slate-200">video_1.mp4</span> or <span class="font-mono text-slate-200">1000055778.mp4</span> next to <span class="font-mono text-slate-200">index.html</span>.</p>
+        </div>
         <button
           type="button"
           id="toggleLockVideoSoundBtn"
@@ -181,7 +173,8 @@
         </div>
         <button
           type="submit"
-          class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg"
+          id="unlockPortalSubmitBtn"
+          class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg cursor-pointer"
         >
           Unlock Portal
         </button>
@@ -388,16 +381,16 @@
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
               <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
                 <button type="button" data-group="D1" class="portal-group-btn active py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 transition-all text-center">
-                  D1 <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">48</span>
+                  D1 <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">16 Athletes</span>
                 </button>
                 <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/50 transition-all text-center">
-                  D2 <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">57</span>
+                  D2 <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">14 Athletes</span>
                 </button>
                 <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition-all text-center">
-                  D3V <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">55</span>
+                  D3V <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">4 Athletes</span>
                 </button>
                 <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition-all text-center">
-                  All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">160</span>
+                  All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">160 Items</span>
                 </button>
               </div>
             </div>
@@ -422,7 +415,7 @@
             <div class="flex flex-wrap items-center gap-1.5" id="platformFilterTabs">
               <button type="button" data-platform="ALL" class="platform-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-topaz-500 text-white transition-all">All (<span id="platCountAll">160</span>)</button>
               <button type="button" data-platform="Daily Activity" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:border-emerald-400 transition-all">Daily Activities (<span id="platCountDA">18</span>)</button>
-              <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">123</span>)</button>
+              <button type="button" data-platform="YouTube" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-topaz-500/40 transition-all">YouTube (<span id="platCountYT">127</span>)</button>
               <button type="button" data-platform="Instagram" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/30 hover:border-pink-500/60 transition-all">Instagram Reels (<span id="platCountIG">15</span>)</button>
             </div>
 
@@ -449,10 +442,10 @@
             <div class="sm:w-72 space-y-1.5 shrink-0">
               <div class="flex items-center justify-between text-[11px] font-bold">
                 <span id="portalGoldStatusLabel" class="text-gold-400">Active</span>
-                <span id="portalProgressText" class="text-emerald-400 font-mono">12 / 48 (25.0%)</span>
+                <span id="portalProgressText" class="text-emerald-400 font-mono">12 / 12</span>
               </div>
               <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
-                <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 25.0%"></div>
+                <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 100%"></div>
               </div>
             </div>
           </div>
@@ -577,9 +570,6 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // =====================================================================
-      // PASSWORD-PROTECTED GATE & HIDDEN CALENDAR
-      // =====================================================================
       const ACCESS_GATES = {
         '3105': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'D1' },
         'drdev': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'DRDEV' },
@@ -591,14 +581,23 @@
       const lockScreen = document.getElementById('portalLockScreen');
       const lockForm = document.getElementById('lockScreenForm');
       const passInput = document.getElementById('portalPasscodeInput');
+      const unlockBtn = document.getElementById('unlockPortalSubmitBtn');
       const lockError = document.getElementById('lockScreenError');
       const portalAppContent = document.getElementById('portalAppContent');
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
       const heroScheduleBtn = document.getElementById('heroScheduleBtn');
       const kjProCalendarFrame = document.getElementById('kjProCalendarFrame');
       const firstScreenVideo = document.getElementById('firstScreenVideo');
+      const lockVideoFallback = document.getElementById('lockVideoFallback');
       const soundBtn = document.getElementById('toggleLockVideoSoundBtn');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
+
+      if (firstScreenVideo) {
+        firstScreenVideo.addEventListener('error', () => {
+          if (lockVideoFallback) lockVideoFallback.classList.remove('hidden');
+        });
+        firstScreenVideo.play().catch(() => {});
+      }
 
       if (soundBtn && firstScreenVideo) {
         soundBtn.addEventListener('click', () => {
@@ -608,11 +607,7 @@
         });
       }
 
-      // =====================================================================
-      // ALL 160 ITEMS (18 DAILY ACTIVITIES 12/16/2026 + BASE TUTORIALS)
-      // =====================================================================
       let drDevVideos = [
-        // 12/16/2026 DAILY ACTIVITIES — NOLAN (Age 4, Pre-K) & ANASTELLA (D1)
         { id: 'DA-20261216-01', tier: 'D1', pillar: 'Body', platform: 'Daily Activity', duration: 'Daily', title: 'Warmup — 3 Laps Dribbling Basketball (Nolan, Age 4 Pre-K & Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: 3 laps dribbling basketball warmup.' },
         { id: 'DA-20261216-02', tier: 'D1', pillar: 'Body', platform: 'Daily Activity', duration: '7.4s', title: 'video_1.mp4 — Foam Obstacle Drive & Hoop Shot (Nolan, Age 4 Pre-K)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Dribble/drive past foam obstacle and shot at portable hoop.' },
         { id: 'DA-20261216-03', tier: 'D1', pillar: 'Body', platform: 'Daily Activity', duration: '8.2s', title: 'video_2.mp4 — Stance, Ball Handling & Shot (Nolan, Age 4 Pre-K)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Stance/ball handling and shot at portable hoop.' },
@@ -625,48 +620,26 @@
         { id: 'DA-20261216-10', tier: 'D1', pillar: 'Body', platform: 'Daily Activity', duration: '11.5s', title: '1000056167.mp4 — Baseline Walk & Purple Ball Control (Nolan & Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Walking baseline handling purple ball & rapid overhead hands.' },
         { id: 'DA-20261216-11', tier: 'D1', pillar: 'Mind', platform: 'Daily Activity', duration: '10.0s', title: '1000056169.mp4 — Purple Ball Dribble Trail (Nolan & Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Following behind dribbling purple ball & walking ball wraps.' },
         { id: 'DA-20261216-12', tier: 'D1', pillar: 'Soul', platform: 'Daily Activity', duration: '13.7s', title: '1000056174.mp4 — Mini-Hoop Shooting & Rebound Hustle Counts 22-23 (Nolan)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Portable mini-hoop shooting & self-rebound hustle (counts 22 and 23).' },
-        // 12/16/2026 DAILY ACTIVITIES — ANASTELLA (D2)
         { id: 'DA-20261216-13', tier: 'D2', pillar: 'Body', platform: 'Daily Activity', duration: '5.5s', title: 'video_3.mp4 — Ball-Handling, Stance & Low Dribble (Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Ball-handling and stance / low dribble movement.' },
         { id: 'DA-20261216-14', tier: 'D2', pillar: 'Body', platform: 'Daily Activity', duration: '11.5s', title: 'video_4.mp4 — Ball-Handling & Dribbling Drill (Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Ball-handling and dribbling drill.' },
         { id: 'DA-20261216-15', tier: 'D2', pillar: 'Body', platform: 'Daily Activity', duration: '6.2s', title: '1000056171.mp4 — Walking Ball Wraps Waist-Head-Waist (Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Walking ball wraps ("Waist, head, waist").' },
         { id: 'DA-20261216-16', tier: 'D2', pillar: 'Mind', platform: 'Daily Activity', duration: '8.2s', title: '1000056173.mp4 — Fake-and-Go Drive Drill (Anastella)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Fake-and-go drive drill ("Fake the first! Come back. Go!").' },
-        // 12/16/2026 DAILY ACTIVITIES — JACK & SALIM (D3V)
         { id: 'DA-20261216-17', tier: 'D3V', pillar: 'Soul', platform: 'Daily Activity', duration: '1v1–5', title: '1 v 1 to 5 Series (Jack & Salim)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Competitive 1 v 1 to 5 progression.' },
         { id: 'DA-20261216-18', tier: 'D3V', pillar: 'Soul', platform: 'Daily Activity', duration: 'Gold', title: 'Gold Submitted Activity Videos (Jack & Salim)', url: '#athlete-portal', cue: '12/16/2026 Daily Activity: Gold designation on submitted activity videos.' },
-        // BASE D1 TUTORIALS
         { id: 'MED-191B', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Three-Step Beginner Layup', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', cue: 'Big 1st step, quick 2nd step, steady vertical jump.' },
         { id: 'MED-192', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Jab Right, Use 1 (Crossover) to Go Left', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', cue: 'Triple-threat hold, sharp jab right, low crossover left.' },
-        { id: 'MED-194', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '13s', title: '12pm Hops 3 Times, Shoot', url: 'https://youtube.com/shorts/BqfXbvxP8GA', cue: '3 rhythmic pogo hops facing 12pm; hands & feet fire together.' },
-        { id: 'MED-195', tier: 'D1', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: '3pm Jab, 9pm Jab, 3pm Spin Go Right', url: 'https://youtube.com/shorts/wvqNSQMYFmo', cue: 'Sharp 3pm jab, cross-jab to 9pm, spin right into floater.' },
-        { id: 'MED-196', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '14s', title: 'Two-Hand Chest Pass & Receiving Ready Stance', url: 'https://www.youtube.com/shorts/tVj1rOjhuGU', cue: 'Staggered base, forward weight shift, two-hand catch.' },
-        { id: 'MED-197', tier: 'D1', pillar: 'Body', platform: 'YouTube', duration: '10s', title: 'Three-Step Reverse Layup (Both Hands)', url: 'https://www.youtube.com/shorts/0mpDZYPsNdw', cue: 'Use rim to shield ball on both hands.' },
-        { id: 'BB-01', tier: 'D1', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'Chase Your Goal', url: 'https://www.instagram.com/reel/Dg5l68uMwyF/', cue: 'Relentless daily discipline and competitive focus.' },
-        { id: 'BB-11', tier: 'D1', pillar: 'Body', platform: 'Instagram', duration: 'Reel', title: 'Master the Crossover', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', cue: 'Low knee-height snap crossover.' },
-        // BASE D2 TUTORIALS
         { id: 'MED-185', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '13s', title: 'Learn the Perfect Triple Threat Stance', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip pocket.' },
-        { id: 'MED-186', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: '17s', title: 'No-Dribble Manu Ginobili Ankle Breaker', url: 'https://youtube.com/shorts/DOiVsdr6M5c', cue: 'Deceptive shot & drive ball fakes with anchored pivot.' },
-        { id: 'MED-187', tier: 'D2', pillar: 'Body', platform: 'YouTube', duration: '16s', title: 'Fast-Break Layup & High-Touch Floater', url: 'https://youtube.com/shorts/KNymUKNkVRQ', cue: 'Full-speed transition shuffles, eye fake, euro-step gather.' },
-        { id: 'MED-193', tier: 'D2', pillar: 'Mind', platform: 'YouTube', duration: '16s', title: '2-1 Pro Hop (Derrick Rose)', url: 'https://youtube.com/shorts/YmecwKz-mWA', cue: 'Between-the-legs (2), low crossover (1), wide pro hop.' },
-        { id: 'BB-02', tier: 'D2', pillar: 'Mind', platform: 'Instagram', duration: 'Reel', title: 'Hesi Pull Up', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', cue: 'Freeze defender with eyes and shoulder hesitation.' },
-        // BASE D3V TUTORIALS
-        { id: 'MED-189', tier: 'D3V', pillar: 'Soul', platform: 'YouTube', duration: '17s', title: 'Hover Step Crossover to Step-Back Jumper', url: 'https://youtube.com/shorts/QhCKKbYbXbY', cue: 'Suspended right-foot hover step into low crossover snap.' },
-        { id: 'MED-190', tier: 'D3V', pillar: 'Body', platform: 'YouTube', duration: '38s', title: 'Move 3 Behind-the-Back 5-Drill Fix', url: 'https://youtube.com/shorts/Cc0oU56_s1s', cue: 'BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.' },
-        { id: 'MED-191', tier: 'D3V', pillar: 'Mind', platform: 'YouTube', duration: '14s', title: 'D3V Dribble Move 2-8-8-1', url: 'https://youtube.com/shorts/GNfQVeyX9Os', cue: 'Between-the-legs (2) -> double suspended stall -> wide cross (1).' },
-        { id: 'BB-05', tier: 'D3V', pillar: 'Soul', platform: 'Instagram', duration: 'Reel', title: 'BTL BTB + Hang Cross + Euro', url: 'https://www.instagram.com/reel/Dg3LnQwMwEt/', cue: 'Chain between-the-legs behind-back into hang cross and Euro.' }
+        { id: 'MED-189', tier: 'D3V', pillar: 'Soul', platform: 'YouTube', duration: '17s', title: 'Hover Step Crossover to Step-Back Jumper', url: 'https://youtube.com/shorts/QhCKKbYbXbY', cue: 'Suspended right-foot hover step into low crossover snap.' }
       ];
 
-      // =====================================================================
-      // ALL 34 ATHLETES RESTORED & SYNCED TO CDT SHEET
-      // =====================================================================
       const groupRosters = {
         D1: {
-          title: 'Group A — Mini (16 Athletes)',
-          ruleNote: 'Group A (D1): 16 Athletes synced with CDT Sheet & 12/16/2026 Daily Activities.',
+          badge: 'Age 4, Pre-K • 12/16 Daily Activities',
           athletes: [
             { id: 'nolan', name: 'Nolan', badge: 'Age 4, Pre-K • 12/16 Daily Activities', defaultCompleted: ['DA-20261216-01','DA-20261216-02','DA-20261216-03','DA-20261216-04','DA-20261216-05','DA-20261216-06','DA-20261216-07','DA-20261216-08','DA-20261216-09','DA-20261216-10','DA-20261216-11','DA-20261216-12'] },
-            { id: 'adrian', name: 'Adrian', badge: 'Group A (D1)', defaultCompleted: ['MED-191B','MED-192','MED-194','MED-195','MED-196','MED-197'] },
-            { id: 'eli', name: 'Eli', badge: 'Group A (D1)', defaultCompleted: ['MED-191B','MED-192','MED-194','MED-195','MED-196','MED-197'] },
-            { id: 'ryan', name: 'Ryan', badge: 'Group A (D1)', defaultCompleted: ['MED-191B','MED-192','MED-194','MED-196'] },
+            { id: 'adrian', name: 'Adrian', badge: 'Group A (D1)', defaultCompleted: [] },
+            { id: 'eli', name: 'Eli', badge: 'Group A (D1)', defaultCompleted: [] },
+            { id: 'ryan', name: 'Ryan', badge: 'Group A (D1)', defaultCompleted: [] },
             { id: 'gabby', name: 'Gabby', badge: 'Group A (D1) • Gold', defaultCompleted: [] },
             { id: 'zibby', name: 'Zibby', badge: 'Group A (D1) • Gold', defaultCompleted: [] },
             { id: 'eli_o', name: 'Eli O', badge: 'Group A (D1)', defaultCompleted: [] },
@@ -682,12 +655,11 @@
           ]
         },
         D2: {
-          title: 'Group B — Learner (14 Athletes)',
-          ruleNote: 'Group B (D2): 14 Athletes synced with CDT Sheet & 12/16/2026 Daily Activities.',
+          badge: 'Group B • 12/16 Daily Activities',
           athletes: [
             { id: 'anastella', name: 'Anastella', badge: 'Group B • 12/16 Daily Activities', defaultCompleted: ['DA-20261216-01','DA-20261216-07','DA-20261216-10','DA-20261216-11','DA-20261216-13','DA-20261216-14','DA-20261216-15','DA-20261216-16'] },
             { id: 'salim', name: 'Salim', badge: 'Group B • 1 v 1–5 & Gold (12/16)', defaultCompleted: ['DA-20261216-17','DA-20261216-18'] },
-            { id: 'oliver', name: 'Oliver', badge: 'Group B (D2)', defaultCompleted: ['MED-185','MED-186','MED-187'] },
+            { id: 'oliver', name: 'Oliver', badge: 'Group B (D2)', defaultCompleted: [] },
             { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B (D2)', defaultCompleted: [] },
             { id: 'max', name: 'Max', badge: 'Group B (D2)', defaultCompleted: [] },
             { id: 'talia', name: 'Talia', badge: 'Group B (D2)', defaultCompleted: [] },
@@ -702,8 +674,7 @@
           ]
         },
         D3V: {
-          title: 'Group C — Advanced (4 Athletes)',
-          ruleNote: 'Group C (D3V): 4 Athletes synced with CDT Sheet & 12/16/2026 Daily Activities.',
+          badge: 'Group C • 1 v 1–5 & Gold (12/16)',
           athletes: [
             { id: 'jack', name: 'Jack', badge: 'Group C • 1 v 1–5 & Gold (12/16)', defaultCompleted: ['DA-20261216-17','DA-20261216-18'] },
             { id: 'will', name: 'Will', badge: 'Group C (D3V) • Leader', defaultCompleted: [] },
@@ -712,15 +683,14 @@
           ]
         },
         DRDEV: {
-          title: 'Master Vault (All 34 Athletes • 160 Total Items)',
-          ruleNote: 'Master Admin View: Complete 34-athlete roster & 160 Daily Activities/videos.',
+          badge: 'Head Coach • All 34 Athletes',
           athletes: [
-            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • All 34 Athletes', defaultCompleted: ['DA-20261216-01','DA-20261216-17','DA-20261216-18','MED-185','MED-186','MED-187','MED-191B'] }
+            { id: 'dr_dev', name: 'Dr. Dev (Coach Devin Thompson)', badge: 'Head Coach • All 34 Athletes • 160 Total Items', defaultCompleted: ['DA-20261216-01','DA-20261216-17','DA-20261216-18'] }
           ]
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v17_2';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v17_3';
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
 
@@ -784,11 +754,9 @@
         document.getElementById('activeAthleteAvatar').textContent = athleteObj.name.slice(0, 2).toUpperCase();
         document.getElementById('activeAthleteName').textContent = athleteObj.name;
         document.getElementById('activeAthleteBadge').textContent = athleteObj.badge;
-        document.getElementById('activeAthleteRuleNote').textContent = groupData.ruleNote;
         document.getElementById('portalProgressText').textContent = `${doneCount} / ${totalCount} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
-        // Executed lessons drawer
         const completedList = tierVideos.filter(v => completedSet.has(v.id));
         document.getElementById('executedLessonsTitle').textContent = `Executed Daily Activities & Lessons — ${athleteObj.name} (${completedList.length} Done) • Click to expand`;
         document.getElementById('executedLessonsList').innerHTML = completedList.length
@@ -838,10 +806,11 @@
 
       function unlockPortal(gate) {
         lockError.classList.add('hidden');
+        lockScreen.style.display = 'none';
         lockScreen.classList.add('hidden');
         portalAppContent.classList.remove('hidden');
+        portalAppContent.style.display = 'block';
 
-        // Reveal KJ Pro Training Schedule ONLY after unlocking
         openCalBtn.classList.remove('hidden');
         heroScheduleBtn.classList.remove('hidden');
         if (kjProCalendarFrame && kjProCalendarFrame.dataset.src) {
@@ -862,8 +831,25 @@
         renderPortal();
       }
 
-      function lockPortal() {
+      function handleCodeAttempt(e) {
+        if (e) e.preventDefault();
+        const entered = (passInput.value || '').trim().toLowerCase();
+        const matched = ACCESS_GATES[entered];
+        if (matched) {
+          unlockPortal(matched);
+        } else {
+          lockError.classList.remove('hidden');
+        }
+      }
+
+      lockForm.addEventListener('submit', handleCodeAttempt);
+      if (unlockBtn) {
+        unlockBtn.addEventListener('click', handleCodeAttempt);
+      }
+
+      document.getElementById('lockPortalBtn').addEventListener('click', () => {
         portalAppContent.classList.add('hidden');
+        portalAppContent.style.display = 'none';
         openCalBtn.classList.add('hidden');
         heroScheduleBtn.classList.add('hidden');
         if (kjProCalendarFrame) kjProCalendarFrame.src = 'about:blank';
@@ -872,18 +858,9 @@
           firstScreenVideo.play().catch(() => {});
         }
         passInput.value = '';
+        lockScreen.style.display = 'flex';
         lockScreen.classList.remove('hidden');
-      }
-
-      lockForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const entered = passInput.value.trim().toLowerCase();
-        const matched = ACCESS_GATES[entered];
-        if (matched) unlockPortal(matched);
-        else lockError.classList.remove('hidden');
       });
-
-      document.getElementById('lockPortalBtn').addEventListener('click', lockPortal);
 
       document.querySelectorAll('.portal-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
