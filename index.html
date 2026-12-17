@@ -303,7 +303,7 @@
           Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
         </h1>
 
-        <!-- Expandable Hero Details (Collapsed by default — click Expand button) -->
+        <!-- Expandable Hero Details with "More" Option Inside Expand -->
         <details id="heroDetailsBox" class="max-w-xl mx-auto bg-obsidian-900/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
           <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
             <span>System Overview, Grading &amp; Security</span>
@@ -312,24 +312,39 @@
               <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </span>
           </summary>
-          <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+          <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
             <p>
               YouTube &amp; Instagram checklist and Daily Activities synced across all 34 athletes. Grade pendings Gold, Silver, or Bronze.
             </p>
-            <div class="grid sm:grid-cols-3 gap-2 pt-1">
+            <div class="grid sm:grid-cols-3 gap-2">
               <div class="bg-obsidian-950/90 border border-gold-500/25 rounded-xl p-2.5">
                 <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading</div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Rate pending items Gold, Silver, or Bronze per athlete.</p>
               </div>
               <div class="bg-obsidian-950/90 border border-emerald-500/25 rounded-xl p-2.5">
                 <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
-                <p class="text-[11px] text-slate-400 mt-0.5">Version history and session logs preserved in CDT sheet.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Version tabs and session logs preserved in CDT sheet.</p>
               </div>
               <div class="bg-obsidian-950/90 border border-slate-700 rounded-xl p-2.5">
                 <div class="font-display font-bold uppercase text-white text-xs">🔒 Secure</div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Passcode-gated portal entry and protected schedule access.</p>
               </div>
             </div>
+
+            <!-- "More" Option Inside Expand to Keep Going -->
+            <details class="bg-obsidian-950/80 border border-slate-800 rounded-xl overflow-hidden">
+              <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
+                <span>More — Archive &amp; Security Details</span>
+                <span class="inline-flex items-center gap-1 text-gold-300">
+                  <span>More</span>
+                  <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </summary>
+              <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-400 leading-relaxed">
+                <p><strong class="text-slate-200">Archive Continuity:</strong> Historical session days, version snapshots, and athlete tabs remain archived in the CDT sheet without erasing prior records.</p>
+                <p><strong class="text-slate-200">Security Controls:</strong> Access codes are never displayed on screen, and the training schedule stays locked until the schedule password is verified.</p>
+              </div>
+            </details>
           </div>
         </details>
 
@@ -342,25 +357,42 @@
           </button>
         </div>
 
-        <!-- Coach Credentials (Starts Collapsed) -->
-        <details class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left">
+        <!-- Coach Credentials (Starts Collapsed + "More" Inside to Keep Going) -->
+        <details id="coachCredentialsBox" class="max-w-xl mx-auto bg-obsidian-900/70 border border-slate-800/90 rounded-2xl text-left overflow-hidden">
           <summary class="px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white">
             <span>Coach Credentials &amp; Certifications — Click to expand</span>
             <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 grid sm:grid-cols-3 gap-2.5 text-xs">
-            <div class="bg-obsidian-950/80 rounded-xl p-3">
-              <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
-              <div class="text-slate-400 mt-0.5">Saint Peter's Forward • 54.5% FG</div>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 space-y-3 text-xs">
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <div class="bg-obsidian-950/80 rounded-xl p-3">
+                <div class="text-gold-400 font-display font-bold uppercase">Nike Kobe &amp; China</div>
+                <div class="text-slate-400 mt-0.5">Nike Power Factory (Shenyang) &amp; Banyan All-Stars</div>
+              </div>
+              <div class="bg-obsidian-950/80 rounded-xl p-3">
+                <div class="text-gold-300 font-display font-bold uppercase">NCAA D-I &amp; Pro</div>
+                <div class="text-slate-400 mt-0.5">Saint Peter's Capt (54.5% FG) • 2015 Champ • 2020 MVP</div>
+              </div>
+              <div class="bg-obsidian-950/80 rounded-xl p-3">
+                <div class="text-emerald-400 font-display font-bold uppercase">3DEV &amp; Safety</div>
+                <div class="text-slate-400 mt-0.5">3DEV / KJ Pro Founder • CPR/AED &amp; Praesidium</div>
+              </div>
             </div>
-            <div class="bg-obsidian-950/80 rounded-xl p-3">
-              <div class="text-gold-300 font-display font-bold uppercase">Pro Champ &amp; MVP</div>
-              <div class="text-slate-400 mt-0.5">2015 Liga MB Champ • 2020 MVP</div>
-            </div>
-            <div class="bg-obsidian-950/80 rounded-xl p-3">
-              <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
-              <div class="text-slate-400 mt-0.5">Red Cross CPR/AED &amp; Praesidium</div>
-            </div>
+
+            <details class="bg-obsidian-950/80 border border-slate-800 rounded-xl overflow-hidden">
+              <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-300 hover:text-gold-200">
+                <span>More Credentials — International, Brand &amp; Collegiate</span>
+                <span class="inline-flex items-center gap-1 text-emerald-400">
+                  <span>More</span>
+                  <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </summary>
+              <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
+                <p><strong class="text-gold-300">Nike Kobe Camp &amp; China Pro:</strong> Led Nike Power Factory clinics in Shenyang, China and competed in the Asian Pro Series with Banyan All-Stars in Heilongjiang Province under coach J.D. Walsh.</p>
+                <p><strong class="text-gold-300">Global &amp; Commercial Highlights:</strong> Co-starred with Jason Kidd in Nike's "My Game is Made Outside - Part 2," featured with Converse &amp; K1X, toured with the Harlem Globetrotters ("Mr. Biz"), and played in Sweden (Norrköping Dolphins), Italy (Treviso Summer League), and El Salvador (Santa Tecla BC 2015 Liga MB Champion &amp; 2020 Season MVP).</p>
+                <p><strong class="text-emerald-300">Collegiate &amp; Coaching Credentials:</strong> Former Saint Peter's University NCAA Division I captain (57 games, 9.3 PPG, 6.6 RPG, 54.5% FG, led MAAC in FG%, blocks, steals &amp; rebounds; 2003 ESPN College Slam Dunk Contest selection), Monroe College NJCAA Regional XVII champion, Team KJ Project Swish &amp; 3DEV founder, Harlem MagicMasters mentor/sales manager, and American Red Cross CPR/AED + Praesidium certified.</p>
+              </div>
+            </details>
           </div>
         </details>
       </section>
@@ -726,7 +758,7 @@
         ]
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_v31';
+      const STORAGE_KEY = '3dev_grades_gsb_v32';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
