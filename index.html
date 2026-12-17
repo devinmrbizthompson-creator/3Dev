@@ -344,7 +344,7 @@
         <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
       </details>
 
-      <!-- 1. DAILY ACTIVITIES & CDT DAY COMPARISON (Starts Collapsed) -->
+      <!-- 1. DAILY ACTIVITIES & GROUP GOALS (Streamlined — Starts Collapsed) -->
       <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
@@ -360,8 +360,8 @@
         </summary>
 
         <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-4">
-          <div class="grid lg:grid-cols-12 gap-3.5 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
-            <div class="lg:col-span-4 space-y-1.5">
+          <div class="grid sm:grid-cols-2 gap-3.5 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
+            <div class="space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
               <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
                 <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
@@ -379,47 +379,16 @@
               </div>
             </div>
 
-            <div class="lg:col-span-3 space-y-1.5">
+            <div class="space-y-1.5">
               <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">16</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
-
-            <div class="lg:col-span-2 space-y-1.5">
-              <label for="cdtDaySelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">3. CDT Day</label>
-              <select id="cdtDaySelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer">
-                <option value="ALL">All Days</option>
-                <option value="12/16/2026">12/16/2026</option>
-                <option value="12/15/2026">12/15/2026</option>
-                <option value="12/13/2026">12/13/2026</option>
-                <option value="12/12/2026">12/12/2026</option>
-                <option value="12/05/2026">12/05/2026</option>
-                <option value="11/21/2026">11/21/2026</option>
-                <option value="11/18/2026">11/18/2026</option>
-                <option value="11/17/2026">11/17/2026</option>
-                <option value="11/14/2026">11/14/2026</option>
-                <option value="11/13/2026">11/13/2026</option>
-                <option value="11/11/2026">11/11/2026</option>
-              </select>
-            </div>
-
-            <div class="lg:col-span-3 space-y-1.5">
-              <label for="portalSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">4. Search</label>
-              <input type="text" id="portalSearchInput" placeholder="Filter drills..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
-            </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-            <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
-              <button type="button" data-status="ALL" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950">All</button>
-              <button type="button" data-status="DONE" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35">Gold Done</button>
-              <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700">Pending</button>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5" id="pillarFilterTabs">
-              <button type="button" data-pillar="ALL" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950">All</button>
-              <button type="button" data-pillar="Body" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Body</button>
-              <button type="button" data-pillar="Mind" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Mind</button>
-              <button type="button" data-pillar="Soul" class="pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700">Soul</button>
-            </div>
+          <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="statusFilterTabs">
+            <button type="button" data-status="ALL" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950">All</button>
+            <button type="button" data-status="DONE" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35">Gold Done</button>
+            <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700">Pending</button>
           </div>
 
           <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -441,26 +410,6 @@
             </div>
           </div>
 
-          <details class="bg-obsidian-950/80 border border-gold-500/30 rounded-2xl">
-            <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-400 hover:text-gold-300">
-              <span>+ Log New Activity (Auto-Deduplicates &amp; Propagates to Whole Group)</span>
-              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <form id="addActivityForm" class="px-4 pb-4 pt-3 border-t border-slate-800/80 grid sm:grid-cols-12 gap-2.5">
-              <input id="newActTitle" type="text" required placeholder="Activity name" class="sm:col-span-5 bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-              <input id="newActCue" type="text" placeholder="Short cue" class="sm:col-span-3 bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-              <select id="newActPillar" class="sm:col-span-2 bg-obsidian-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
-                <option value="Body">Body</option>
-                <option value="Mind">Mind</option>
-                <option value="Soul">Soul</option>
-              </select>
-              <button type="submit" class="sm:col-span-2 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
-                Add &amp; Gold
-              </button>
-            </form>
-          </details>
-
-          <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
           <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </details>
@@ -713,28 +662,17 @@
         DRDEV: [{ id: 'dr_dev', name: 'Dr. Dev (All Groups)', badge: 'Master Coach View' }]
       };
 
-      const ACTIVITIES_KEY = '3dev_cdt_group_activities_v22';
+      const ACTIVITIES_KEY = '3dev_cdt_group_activities_v23';
       let activities = [];
       try {
         const stored = JSON.parse(localStorage.getItem(ACTIVITIES_KEY) || 'null');
         activities = Array.isArray(stored) && stored.length ? stored : DEFAULT_ACTIVITIES;
       } catch (e) { activities = DEFAULT_ACTIVITIES; }
       function saveActivities() { localStorage.setItem(ACTIVITIES_KEY, JSON.stringify(activities)); }
-      function norm(str) { return (str || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
-      let currentGroup = 'D1', currentAthleteId = 'adrian', currentDay = 'ALL', currentStatus = 'ALL', currentPillar = 'ALL', searchQuery = '';
+      let currentGroup = 'D1', currentAthleteId = 'adrian', currentStatus = 'ALL';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
-      const dayDropdown = document.getElementById('cdtDaySelectDropdown');
-      const portalSearchInput = document.getElementById('portalSearchInput');
       const checklistGrid = document.getElementById('portalChecklistGrid');
-      const toastEl = document.getElementById('portalToast');
-
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.remove('hidden');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3500);
-      }
 
       function updateGroupCounters() {
         const d1 = activities.filter(a => a.group === 'D1').length;
@@ -751,8 +689,7 @@
       }
 
       function getGroupActivities(groupKey) {
-        const base = groupKey === 'DRDEV' ? activities : activities.filter(a => a.group === groupKey);
-        return currentDay === 'ALL' ? base : base.filter(a => a.day === currentDay);
+        return groupKey === 'DRDEV' ? activities : activities.filter(a => a.group === groupKey);
       }
 
       function populateAthleteDropdown(groupKey) {
@@ -782,24 +719,19 @@
 
         document.getElementById('activeAthleteAvatar').textContent = ath.name.slice(0, 2).toUpperCase();
         document.getElementById('activeAthleteName').textContent = ath.name;
-        document.getElementById('activeAthleteBadge').textContent = `${ath.badge} • ${currentDay === 'ALL' ? 'All CDT Days' : currentDay}`;
+        document.getElementById('activeAthleteBadge').textContent = ath.badge;
         document.getElementById('portalProgressText').textContent = `${doneCount} / ${total} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
         let visible = groupActs;
         if (currentStatus === 'DONE') visible = visible.filter(a => (a.goldBy || []).includes(ath.id));
         else if (currentStatus === 'PENDING') visible = visible.filter(a => !(a.goldBy || []).includes(ath.id));
-        if (currentPillar !== 'ALL') visible = visible.filter(a => a.pillar === currentPillar);
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase();
-          visible = visible.filter(a => a.title.toLowerCase().includes(q) || (a.cue || '').toLowerCase().includes(q) || (a.day || '').toLowerCase().includes(q));
-        }
 
         checklistGrid.innerHTML = visible.length ? visible.map(a => {
           const isGold = currentGroup === 'DRDEV' || (a.goldBy || []).includes(ath.id);
           return `
             <div class="${isGold ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-obsidian-950/85 border-slate-800'} border rounded-xl p-4 flex items-center justify-between gap-3 transition-all">
-              <div class="min-w-0 space-y-1">
+              <div class="min-w-0 flex-1 space-y-1">
                 <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-tight truncate">${a.title}</h4>
                 <p class="text-xs text-slate-400 truncate">${a.cue || ''}</p>
                 <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider">
@@ -825,29 +757,6 @@
           });
         });
       }
-
-      document.getElementById('addActivityForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const targetGroup = currentGroup === 'DRDEV' ? 'D1' : currentGroup;
-        const title = document.getElementById('newActTitle').value.trim();
-        const cue = document.getElementById('newActCue').value.trim() || 'Complete drill to Gold standard.';
-        const pillar = document.getElementById('newActPillar').value;
-        const dayStamp = currentDay === 'ALL' ? '12/16/2026' : currentDay;
-        if (!title) return;
-        const existing = activities.find(a => a.group === targetGroup && norm(a.title) === norm(title));
-        const originatorId = currentGroup === 'DRDEV' ? groupRosters[targetGroup][0].id : currentAthleteId;
-        if (existing) {
-          if (!existing.goldBy.includes(originatorId)) existing.goldBy.push(originatorId);
-          showToast(`Already in ${targetGroup} — updated to ★ Gold for originator.`);
-        } else {
-          activities.unshift({ id: `${targetGroup}-${Date.now()}`, group: targetGroup, day: dayStamp, pillar, title, cue, goldBy: [originatorId] });
-          showToast(`Added to ${targetGroup} (${dayStamp})! ★ Gold for originator, Pending for everyone else.`);
-        }
-        saveActivities();
-        document.getElementById('newActTitle').value = '';
-        document.getElementById('newActCue').value = '';
-        populateAthleteDropdown(currentGroup); renderPortal();
-      });
 
       function unlockPortal(gate) {
         lockError.classList.add('hidden');
@@ -890,14 +799,7 @@
         btn.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950';
         currentStatus = btn.dataset.status; renderPortal();
       }));
-      document.querySelectorAll('.pillar-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.pillar-filter-btn').forEach(b => b.className = 'pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700');
-        btn.className = 'pillar-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-gold-500 text-obsidian-950';
-        currentPillar = btn.dataset.pillar; renderPortal();
-      }));
       athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
-      dayDropdown.addEventListener('change', (e) => { currentDay = e.target.value; populateAthleteDropdown(currentGroup); renderPortal(); });
-      portalSearchInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderPortal(); });
 
       const qrEl = document.getElementById('qrcode');
       if (qrEl && window.QRCode) new QRCode(qrEl, { text: 'https://devinmrbizthompson-creator.github.io/3Dev/', width: 150, height: 150 });
