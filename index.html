@@ -228,7 +228,7 @@
 
         <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
           <a href="#three-fold-system" class="hidden text-gold-400 hover:text-gold-300 transition-colors">3-Fold System</a>
-          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalItems">143</span>)</a>
+          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalItems">0</span>)</a>
           <a href="#drills" class="hidden hover:text-white transition-colors">Drills</a>
           <a href="#rankings" class="hidden hover:text-white transition-colors">Rankings</a>
           <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
@@ -304,12 +304,12 @@
         </h1>
 
         <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
-          Complete YouTube &amp; Instagram tutorial library synced with CDT session records across all 34 athletes.
+          All YouTube tutorials, Instagram Reels, and CDT Daily Activities unified across 34 athletes. Any completed item becomes a group goal.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
           <a href="#athlete-portal" onclick="document.getElementById('athlete-portal').open = true;" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-            Open Video Checklist (<span id="heroTotalItems">143</span>)
+            Open Unified Checklist (<span id="heroTotalItems">0</span>)
           </a>
           <button type="button" id="heroScheduleBtn" class="hidden bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all cursor-pointer">
             Schedule 🔒
@@ -344,13 +344,13 @@
         <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
       </details>
 
-      <!-- 1. YOUTUBE & INSTAGRAM VIDEO CHECKLIST (Starts Collapsed) -->
+      <!-- 1. UNIFIED YOUTUBE, INSTAGRAM & CDT DAILY ACTIVITIES CHECKLIST (Starts Collapsed) -->
       <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
-            <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">123 YouTube • 15 Instagram Reels • Daily Activities</span>
+            <span id="portalHeaderEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">34 Athletes • 138 Videos + 59 CDT Daily Activities</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-              YouTube &amp; Instagram <span class="gold-gradient-text">Checklist</span>
+              Daily Activities &amp; <span class="gold-gradient-text">Video Checklist</span>
             </h2>
           </div>
           <div class="flex items-center gap-2 text-xs text-slate-400">
@@ -365,31 +365,34 @@
             <div class="space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
               <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
-                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center">
-                  A <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">40</span>
+                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
+                  A <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">0</span>
                 </button>
-                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
-                  B <span id="tabCountD2" class="block text-[10px] font-normal text-obsidian-950">54</span>
+                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center">
+                  B <span id="tabCountD2" class="block text-[10px] font-normal text-gold-400">0</span>
                 </button>
                 <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 text-center">
-                  C <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">49</span>
+                  C <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">0</span>
                 </button>
                 <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 text-center">
-                  All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">143</span>
+                  All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">0</span>
                 </button>
               </div>
             </div>
 
             <div class="space-y-1.5">
-              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">14</span>)</label>
+              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">16</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
           </div>
 
-          <!-- Source Checklist Tabs: All, YouTube, Instagram, Signature 0-10 & Add-Ons -->
+          <!-- Source Tabs: All, YouTube, Instagram, Daily Activities (CDT) -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="sourceFilterTabs">
             <button type="button" data-source="ALL" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">
               All (<span id="countAllSrc">0</span>)
+            </button>
+            <button type="button" data-source="Daily" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer">
+              Daily Activities (<span id="countDailySrc">0</span>)
             </button>
             <button type="button" data-source="YouTube" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">
               YouTube (<span id="countYtSrc">0</span>)
@@ -397,28 +400,25 @@
             <button type="button" data-source="Instagram" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">
               Instagram (<span id="countIgSrc">0</span>)
             </button>
-            <button type="button" data-source="Signature" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer">
-              Signature 0–10 &amp; Add-Ons (<span id="countSigSrc">0</span>)
-            </button>
           </div>
 
-          <!-- Status Filter Row -->
+          <!-- Status Tabs -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="statusFilterTabs">
             <button type="button" data-status="ALL" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">All</button>
-            <button type="button" data-status="DONE" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 cursor-pointer">Gold Done</button>
+            <button type="button" data-status="DONE" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 cursor-pointer">★ Gold Done</button>
             <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
           </div>
 
           <!-- Athlete Progress Card -->
           <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <span id="activeAthleteAvatar" class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 font-display font-bold text-base flex items-center justify-center shrink-0">OL</span>
+              <span id="activeAthleteAvatar" class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 font-display font-bold text-base flex items-center justify-center shrink-0">AD</span>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase leading-none">Oliver</h3>
-                  <span id="activeAthleteBadge" class="text-[11px] text-slate-400">Group B • D2</span>
+                  <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase leading-none">Adrian</h3>
+                  <span id="activeAthleteBadge" class="text-[11px] text-slate-400">Group A • D1</span>
                 </div>
-                <p id="activeAthleteSubnote" class="text-[11px] text-slate-400 mt-0.5">Tap Watch / Watch Reel to open the video or mark Gold when completed.</p>
+                <p id="activeAthleteSubnote" class="text-[11px] text-slate-400 mt-0.5">Originators show ★ Gold; everyone else in the group shows Pending.</p>
               </div>
             </div>
 
@@ -433,7 +433,7 @@
             </div>
           </div>
 
-          <!-- Add to Group Checklist Input -->
+          <!-- Add to Group Checklist Form -->
           <form id="addChecklistItemForm" class="bg-obsidian-950/80 border border-gold-500/30 rounded-2xl p-3.5 space-y-2.5">
             <input
               id="newChecklistTitle"
@@ -465,8 +465,6 @@
           </details>
 
           <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
-
-          <!-- Video & Activity Checklist Grid -->
           <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
         </div>
       </details>
@@ -538,7 +536,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const ACCESS_GATES = {
-        '3105': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'D2' },
+        '3105': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'D1' },
         'drdev': { scope: 'ALL', label: 'Master Access • All 34 Athletes', defaultGroup: 'DRDEV' },
         'groupa': { scope: 'D1', label: 'Group A Access (16 Athletes)', defaultGroup: 'D1' },
         'gb': { scope: 'D2', label: 'Group B Access (14 Athletes)', defaultGroup: 'D2' },
@@ -614,167 +612,129 @@
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
       // =====================================================================
-      // ALL 138 BASE YOUTUBE & INSTAGRAM TUTORIALS + SIGNATURE & 12/16 CDT
+      // MERGED MASTER POOL:
+      // 1) All 59 Deduplicated CDT Daily Activities (originator = Gold, peers = Pending)
+      // 2) All YouTube Shorts & Instagram Reels with Watch / Watch Reel buttons
       // =====================================================================
       const DEFAULT_ITEMS = [
-        // --- D1 (Group A — 37 Base Videos + 3 Signature/CDT = 40 Items) ---
-        { id: 'MED-191B', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Three-Step Beginner Layup', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', goldBy: ['adrian', 'eli', 'ryan'] },
-        { id: 'MED-192', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Jab Right, Use 1 (Crossover) to Go Left', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', goldBy: ['adrian', 'eli', 'ryan'] },
-        { id: 'MED-194', group: 'D1', source: 'YouTube', pillar: 'Body', title: '12pm Hops 3 Times, Shoot', cue: '3 rhythmic pogo hops facing 12pm; legs drop the ball while hands & feet fire together.', url: 'https://youtube.com/shorts/BqfXbvxP8GA', goldBy: ['adrian', 'eli', 'ryan'] },
-        { id: 'MED-195', group: 'D1', source: 'YouTube', pillar: 'Mind', title: '3pm Jab, 9pm Jab, 3pm Spin Go Right', cue: 'Sharp 3pm jab, cross-jab to 9pm, spin back to 3pm right into high-arc floater.', url: 'https://youtube.com/shorts/wvqNSQMYFmo', goldBy: ['adrian', 'eli'] },
-        { id: 'MED-196', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Two-Hand Chest Pass & Receiving Ready Stance', cue: 'Staggered front/back base, forward weight shift & arm extension, two-hand catch.', url: 'https://www.youtube.com/shorts/tVj1rOjhuGU', goldBy: ['adrian', 'eli', 'ryan'] },
-        { id: 'MED-197', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Three-Step Reverse Layup (Both Hands)', cue: 'Big gather step, quick 2nd step, takeoff using rim to shield ball on both hands.', url: 'https://www.youtube.com/shorts/0mpDZYPsNdw', goldBy: ['adrian', 'eli'] },
-        { id: 'MED-198', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Stationary Anywhere Handle Circuit (3 → 1 → 2 → 3)', cue: 'Planted feet behind-the-back (3), crossover (1), between-the-legs (2) without traveling.', url: 'https://www.youtube.com/shorts/3ZTZXg20q3g', goldBy: [] },
-        { id: 'MED-204', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Room Stationary One-Hand & Two-Hand Low Crossover', cue: 'Low wide stance, fingertip V-crossover (1) and two-hand crossover in tight space.', url: 'https://www.youtube.com/shorts/BdSj69nx-bU', goldBy: [] },
-        { id: 'MED-205', group: 'D1', source: 'YouTube', pillar: 'Mind', title: 'Pre-Dribble Quick-Step & First-Step Blow-By', cue: 'Quick release step before dribbling, reading defender weight shift on step one.', url: 'https://www.youtube.com/shorts/nVLzyVZb18c', goldBy: [] },
-        { id: 'MED-206', group: 'D1', source: 'YouTube', pillar: 'Soul', title: 'Proactive Steal Anticipation & Transition Contact Layup', cue: 'Anticipate passing lane for steal, push transition, absorb contact at rim.', url: 'https://www.youtube.com/shorts/Bo3MW1VdO6w', goldBy: [] },
-        { id: 'MED-207', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Three-Step High-Gather Takeoff Footwork', cue: 'Big 1st stride for distance, quick 2nd gather step for vertical takeoff extension.', url: 'https://www.youtube.com/shorts/lxzsMGnpygY', goldBy: [] },
-        { id: 'MED-208', group: 'D1', source: 'YouTube', pillar: 'Mind', title: 'Two-Motion Contested Pull-Up / Step-Back Jumper', cue: 'Set feet under contest, plant & step back to open airspace, clean two-motion shot.', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', goldBy: [] },
-        { id: 'MED-209', group: 'D1', source: 'YouTube', pillar: 'Mind', title: 'Low Ball-Graze Drive Fake, Pause & Pull-Up Jumper', cue: 'Low drive fake with shoulder shake, hesitation pause, sudden vertical pull-up.', url: 'https://www.youtube.com/shorts/Se46onrDDaE', goldBy: [] },
-        { id: 'MED-227', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Unexpected Behind-the-Back Shot', cue: 'Behind-the-back ball wrap into quick release and clean rim finish.', url: 'https://www.youtube.com/shorts/bxUV2j7Q11k', goldBy: [] },
-        { id: 'MED-228', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Correct and Incorrect Shooting Form', cue: 'Align shooting elbow under the ball, keep guide hand quiet, and hold follow-through.', url: 'https://www.youtube.com/shorts/xTLpBg14318', goldBy: [] },
-        { id: 'MED-229', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Lazy or Genius? The Bed Shooting Drill', cue: 'Isolate wrist snap, vertical backspin rotation, and clean finger-tip release.', url: 'https://www.youtube.com/shorts/6WlwmP-OBy0', goldBy: [] },
-        { id: 'MED-245', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Can’t Shoot Three-Pointer, What to Do?', cue: 'Load knees and hips together, bring ball cleanly through shot pocket, transfer ground force upward.', url: 'https://www.youtube.com/shorts/-W6KZrEztWA', goldBy: [] },
-        { id: 'MED-246', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Solo Rhythm & Swish Repetition', cue: 'Maintain consistent catch-and-shoot rhythm and balanced landing on solo reps.', url: 'https://www.youtube.com/shorts/1-zzX2W7G78', goldBy: [] },
-        { id: 'MED-247', group: 'D1', source: 'YouTube', pillar: 'Mind', title: 'Step Back & Connect Four Offensive Moves', cue: 'Link step-back spacing into jumper, behind-the-back, between-the-legs, and crossover options.', url: 'https://www.youtube.com/shorts/AX8J9mAOWpY', goldBy: [] },
-        { id: 'MED-248', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'What Is a Perfect Shooting Form?', cue: 'Proper off-hand placement, high release point, relaxed wrist snap, and tight backspin.', url: 'https://www.youtube.com/shorts/Uh0Gbe7P6mk', goldBy: [] },
-        { id: 'MED-249', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'How to Master the Behind-the-Back Wrap', cue: 'Fake opposite direction, wrap ball tightly behind hips to create lane, finish layup.', url: 'https://www.youtube.com/shorts/xD-POmDzyvk', goldBy: [] },
-        { id: 'MED-250', group: 'D1', source: 'YouTube', pillar: 'Soul', title: 'Playing Alone: Solo Rebound Hustle & Reset', cue: 'Sprint after misses, secure rebound at peak, reset footwork immediately into next rep.', url: 'https://www.youtube.com/shorts/HskHOLT6V3Q', goldBy: [] },
-        { id: 'MED-270', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'What Beginners Should Learn First to Advance', cue: 'Push speed dribble forward from chest with eyes up and athletic forward torso lean.', url: 'https://www.youtube.com/shorts/9F6l_3ZZ0Jw', goldBy: [] },
-        { id: 'MED-271', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Left-Hand Shooting Alignment & Follow-Through', cue: 'Square weak-hand base, lock elbow alignment, and follow through straight to target.', url: 'https://www.youtube.com/shorts/GOF8Und8Jas', goldBy: [] },
-        { id: 'MED-272', group: 'D1', source: 'YouTube', pillar: 'Soul', title: 'Unimaginable Long-Range Shooting Practice', cue: 'Hold follow-through with composure and patience on high-arc long-range set shots.', url: 'https://www.youtube.com/shorts/7ft__xnb3v8', goldBy: [] },
-        { id: 'MED-273', group: 'D1', source: 'YouTube', pillar: 'Soul', title: 'Three-Point Shot Composure Under Pressure', cue: 'Stay composed through release and follow-through under closeout pressure.', url: 'https://www.youtube.com/shorts/XdVbsWDjKeQ', goldBy: [] },
-        { id: 'KB-01', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Lateral Behind-the-Back Dribble', cue: 'Wide lateral slide paired with tight behind-the-back wrap to shift defender angle.', url: 'https://www.youtube.com/shorts/lDCY5-Ng6Vw', goldBy: [] },
-        { id: 'KB-02', group: 'D1', source: 'YouTube', pillar: 'Mind', title: 'Hesitation Drive (Pocket Dribble)', cue: 'Float ball into hip pocket while reading defender stance before exploding downhill.', url: 'https://www.youtube.com/shorts/J-43AAYPoOQ', goldBy: [] },
-        { id: 'KB-04', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'No-Dribble Launch Step', cue: 'Explosive first-step launch from triple threat without wasting a preparatory dribble.', url: 'https://www.youtube.com/shorts/Ei9KFJVCXGg', goldBy: [] },
-        { id: 'KB-12', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Deep Three-Point Shooting Mechanics', cue: 'Synchronize lower-body dip with early ball rise for effortless deep range.', url: 'https://www.youtube.com/shorts/BqfXbvxP8GA', goldBy: [] },
-        { id: 'BB-01', group: 'D1', source: 'Instagram', pillar: 'Soul', title: 'Chase Your Goal', cue: 'Relentless daily discipline, mental resilience, and competitive focus.', url: 'https://www.instagram.com/reel/Dg5l68uMwyF/', goldBy: [] },
-        { id: 'BB-03', group: 'D1', source: 'Instagram', pillar: 'Body', title: 'Ball Buddy 1-on-1 Dribble / Attack', cue: 'Tight ball control under live 1-on-1 pressure with protected off-arm.', url: 'https://www.instagram.com/reel/Dg3hoD3MpJz/', goldBy: [] },
-        { id: 'BB-04', group: 'D1', source: 'Instagram', pillar: 'Body', title: 'Pound Jab / Cross Jab / BTL Jab / BTB Jab', cue: 'Pair sharp footwork jabs with all four core dribble changes (1, 2, 3).', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', goldBy: [] },
-        { id: 'BB-09', group: 'D1', source: 'Instagram', pillar: 'Soul', title: 'Keep Showing Up', cue: 'Consistency over intensity—stacking quality reps day after day.', url: 'https://www.instagram.com/reel/Dg1NfasMHxZ/', goldBy: [] },
-        { id: 'BB-11', group: 'D1', source: 'Instagram', pillar: 'Body', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', goldBy: [] },
-        { id: 'BB-15', group: 'D1', source: 'Instagram', pillar: 'Mind', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', goldBy: [] },
-        { id: 'MOVE-00', group: 'D1', source: 'Signature', pillar: 'Body', title: 'Move 0 — Pound Dribble & Stance Control', cue: '50 heavy wrist-snap pounds R & L with 100% stance control.', goldBy: ['gabby', 'zibby'] },
-        { id: 'MOVE-01', group: 'D1', source: 'Signature', pillar: 'Body', title: 'Move 1 — Front Crossover', cue: 'Low, sharp front crossover below knee.', goldBy: ['gabby', 'zibby'] },
-        { id: 'CDT-A-1216', group: 'D1', source: 'Signature', pillar: 'Body', title: 'Warmup — 3 Laps & Mini-Hoop Hustle', cue: 'Daily dribble warmup & self-rebound hustle (Nolan 12/16).', goldBy: ['nolan'] },
+        // --- GROUP A (D1): 39 CDT DAILY ACTIVITIES ---
+        { id: 'A-01', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', goldBy: ['nolan'] },
+        { id: 'A-02', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', goldBy: ['nolan'] },
+        { id: 'A-03', group: 'D1', source: 'Daily', pillar: 'Soul', title: 'Mini-Hoop Volume & Rebound Hustle', cue: 'Quick shot reset & rebound hustle.', goldBy: ['nolan'] },
+        { id: 'A-04', group: 'D1', source: 'Daily', pillar: 'Mind', title: 'Hoop Shot & Court Dribble', cue: 'Shot attempt into full-court dribble.', goldBy: ['nolan'] },
+        { id: 'A-05', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Baseline Walk & Purple Ball Control', cue: 'Walking handle & hand activation.', goldBy: ['nolan'] },
+        { id: 'A-06', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Dribble Back & Forth', cue: 'Low stance advancing & retreating.', goldBy: ['kit_kat'] },
+        { id: 'A-07', group: 'D1', source: 'Daily', pillar: 'Body', title: "0's in Ladder", cue: 'Circular footwork through ladder.', goldBy: ['kit_kat'] },
+        { id: 'A-08', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Ladder Footwork Circuit', cue: 'Linear & lateral agility ladder.', goldBy: ['kit_kat'] },
+        { id: 'A-09', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Pass & Slide', cue: 'Chest/bounce pass into lateral slide.', goldBy: ['kit_kat'] },
+        { id: 'A-10', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Bounce Over Cone', cue: 'Low-to-high pound over cone.', goldBy: ['kit_kat'] },
+        { id: 'A-11', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Head, Waist, Legs (Ball Wraps)', cue: 'Rapid fingertip wraps.', goldBy: ['kit_kat'] },
+        { id: 'A-12', group: 'D1', source: 'Daily', pillar: 'Body', title: '12-Spot Perimeter Shooting', cue: 'TTD base & clean release.', goldBy: ['adrian'] },
+        { id: 'A-13', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Brunson Pro Hops & Shield Finishes', cue: 'Two-foot deceleration & shield finish.', goldBy: ['adrian'] },
+        { id: 'A-14', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Soccer Agility & Footwork Ladders', cue: 'High-cadence foot turnover.', goldBy: ['adrian'] },
+        { id: 'A-15', group: 'D1', source: 'Daily', pillar: 'Mind', title: 'Dynamic Soccer Ball Control & First Touch', cue: 'Cushioned inside/outside reception.', goldBy: ['adrian'] },
+        { id: 'A-16', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Dual-Sport Multi-Directional Deceleration', cue: 'Sharp braking plant & recovery.', goldBy: ['adrian'] },
+        { id: 'A-17', group: 'D1', source: 'Daily', pillar: 'Soul', title: 'Live Dual-Sport Competitive Circuit', cue: 'High-motor basketball + soccer.', goldBy: ['adrian'] },
+        { id: 'A-18', group: 'D1', source: 'Daily', pillar: 'Body', title: "12 o'clock Strong & Weak Finishing (Make 20)", cue: 'Downhill attack both hands.', goldBy: ['adrian'] },
+        { id: 'A-19', group: 'D1', source: 'Daily', pillar: 'Body', title: "Go Right Top 3 o'clock", cue: 'Deceleration & two-foot hop gather.', goldBy: ['adrian'] },
+        { id: 'A-20', group: 'D1', source: 'Daily', pillar: 'Body', title: "Go Left Top 9 o'clock", cue: 'Weak-side perimeter hop gather.', goldBy: ['adrian'] },
+        { id: 'A-21', group: 'D1', source: 'Daily', pillar: 'Mind', title: 'Test Dribbling 0, 1, 2, 3', cue: 'Pound, cross, between legs, behind back.', goldBy: ['adrian'] },
+        { id: 'A-22', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Ladder Pound Cross', cue: 'Agility footwork + synced cross.', goldBy: ['adrian'] },
+        { id: 'A-23', group: 'D1', source: 'Daily', pillar: 'Soul', title: 'Combo Attack (Make 10)', cue: 'Multi-move drive finish.', goldBy: ['adrian'] },
+        { id: 'A-24', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Standing Long Jump Baseline Test', cue: 'Explosive horizontal jump.', goldBy: ['adrian'] },
+        { id: 'A-25', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Stair Drop Jumps (3x10)', cue: 'Soft landing focus.', goldBy: ['adrian'] },
+        { id: 'A-26', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Low Quick Side Hops (3x20)', cue: 'Rhythmic lateral contacts.', goldBy: ['adrian'] },
+        { id: 'A-27', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Kneeling Fall Push-Ups (3x8)', cue: 'Controlled descent & push.', goldBy: ['adrian'] },
+        { id: 'A-28', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Light Backpack Split Squats (3x8/leg)', cue: 'Rear foot elevated, 2s descent.', goldBy: ['adrian'] },
+        { id: 'A-29', group: 'D1', source: 'Daily', pillar: 'Mind', title: 'Soccer Skills Development', cue: 'Footwork, ball control & first touch.', goldBy: ['adrian'] },
+        { id: 'A-30', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Move 0 — Pound Dribble & Stance', cue: 'Heavy wrist-snap pounds R & L.', goldBy: ['gabby', 'zibby'] },
+        { id: 'A-31', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Move 1 — Front Crossover', cue: 'Low snap crossover below knee.', goldBy: ['gabby', 'zibby'] },
+        { id: 'A-32', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Three-Step Beginner Layup', cue: 'Big 1st step, quick 2nd, vertical takeoff.', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'A-33', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Jab Right, Crossover Left', cue: 'Triple threat jab into low crossover.', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'A-34', group: 'D1', source: 'Daily', pillar: 'Body', title: '12pm Hops & Form Shoot', cue: '3 pogo hops into unified release.', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'A-35', group: 'D1', source: 'Daily', pillar: 'Mind', title: '3pm/9pm Jab & Spin Right', cue: 'Read jab angles into clean spin.', goldBy: ['adrian', 'eli'] },
+        { id: 'A-36', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Reverse Layup (Both Hands)', cue: 'Shield ball under rim on takeoff.', goldBy: ['adrian', 'eli'] },
+        { id: 'A-37', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Cone Tap & Go LTU Shooting', cue: 'Tap cone into balanced L-T-U stroke.', goldBy: ['nolan', 'eliana', 'liana'] },
+        { id: 'A-38', group: 'D1', source: 'Daily', pillar: 'Soul', title: '3 Laps Track Sprint', cue: 'Full effort conditioning sprint.', goldBy: ['nolan'] },
+        { id: 'A-39', group: 'D1', source: 'Daily', pillar: 'Soul', title: 'Take 50 Volume Challenge', cue: 'Complete 50 shot reps with hustle.', goldBy: ['nolan'] },
 
-        // --- D2 (Group B — 52 Base Videos + 2 Signature/CDT = 54 Items) ---
-        { id: 'MED-185', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', goldBy: ['oliver'] },
-        { id: 'MED-186', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.', url: 'https://youtube.com/shorts/DOiVsdr6M5c', goldBy: ['oliver'] },
-        { id: 'MED-187', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Fast-Break Layup & High-Touch Floater Gather', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.', url: 'https://youtube.com/shorts/KNymUKNkVRQ', goldBy: ['oliver'] },
-        { id: 'MED-188', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Speed-to-Bounce Vertical Pull-Up Jumper (Stop Fading)', cue: 'Convert forward sprint momentum into vertical brake and straight-up jumper.', url: 'https://youtube.com/shorts/6jvMvzIC23c', goldBy: [] },
-        { id: 'MED-193', group: 'D2', source: 'YouTube', pillar: 'Mind', title: '2-1 Pro Hop (Derrick Rose Crossover + Jump-Stop Floater)', cue: 'Between-the-legs (2), low no-slowdown crossover (1), wide pro hop & floater.', url: 'https://youtube.com/shorts/YmecwKz-mWA', goldBy: [] },
-        { id: 'MED-199', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Anthony Edwards Step-Back, Between-Legs & Up-and-Under', cue: 'Step-back, low between-the-legs (2), 2nd step-back, shot fake & legal step-through.', url: 'https://www.youtube.com/shorts/XvpWTg9haXM', goldBy: [] },
-        { id: 'MED-200', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Jump-Step Opposite to Between-Legs (2) & Stop BTB (3)', cue: 'Jump-step opposite to shift hips, explosive between-the-legs (2) & stop BTB (3).', url: 'https://www.youtube.com/shorts/8LQOmOcNEJM', goldBy: [] },
-        { id: 'MED-201', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Two-Dribble Retreat & Pull-Back vs. Taller Defenders', cue: 'Retreat dribble to draw big out, read eyes/hips, pull-back crossover into finish.', url: 'https://www.youtube.com/shorts/0sW-O-AwHuM', goldBy: [] },
-        { id: 'MED-210', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Half-Turn Hesitation Dribble & Pace Acceleration', cue: 'Half-turn shoulder/head fake to mislead defense, drop hips & explode downhill.', url: 'https://www.youtube.com/shorts/IhDaxZQ1zGw', goldBy: [] },
-        { id: 'MED-211', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Dribble-Down Probe Step to Crossover Pull-Back Jumper', cue: 'Wide dribble-down probe step, quick crossover (1), pull-back behind arc & shoot.', url: 'https://www.youtube.com/shorts/4QflZUe0w3s', goldBy: [] },
-        { id: 'MED-212', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Wide Turnaround Step & Airborne Gap Split Finish', cue: 'Absorb contact, plant wide turnaround step, glide airborne through defensive gap.', url: 'https://www.youtube.com/shorts/wh1I4KnhUsM', goldBy: [] },
-        { id: 'MED-213', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Curry Double Step-Back Three-Pointer', cue: 'Plant left foot for 1st step-back, gather into 2nd step-back, deep three release.', url: 'https://www.youtube.com/shorts/Iy36i0vSQo4', goldBy: [] },
-        { id: 'MED-214', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Giannis 3-Point Line Euro-Step & Wide Crossover Blow-By', cue: 'Gather near arc, wide euro-step crossover past defender into long-stride finish.', url: 'https://www.youtube.com/shorts/lDqol8mpOoE', goldBy: [] },
-        { id: 'MED-215', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Up-and-Down Pivot Step-Through & Shot-Fake Jumper', cue: 'Dribble into pivot, upward shot fake to lift defender, step-through mid-range jumper.', url: 'https://www.youtube.com/shorts/Feuk7lP0JT8', goldBy: [] },
-        { id: 'MED-216', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Cross-Leg Dribble into Large Leaping Stride Jumper', cue: 'Low between-the-legs dribble (2) into large leaping gather stride for contested shot.', url: 'https://www.youtube.com/shorts/bzAwDvd8MtE', goldBy: [] },
-        { id: 'MED-217', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Long-Stride Pivot Turnaround Mid-Range Jump Shot', cue: 'Long stride for separation, compact turnaround push-off, balanced mid-range shot.', url: 'https://www.youtube.com/shorts/4jo4j4hA6_A', goldBy: [] },
-        { id: 'MED-230', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Master Drop-Step & Hip Rotation', cue: 'Drop hips low and snap hip rotation to seal defender and explode past.', url: 'https://www.youtube.com/shorts/rFvuKA6NYrU', goldBy: [] },
-        { id: 'MED-231', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Practical, Cool & Fun Lateral Step Back', cue: 'Push laterally off inside foot to create clean perimeter space and square shoulders.', url: 'https://www.youtube.com/shorts/zSeS5nGwls8', goldBy: [] },
-        { id: 'MED-232', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Iverson-Style Crossover & Drive Finish', cue: 'Sell wide shoulder/head fake before snapping low crossover across body into drive.', url: 'https://www.youtube.com/shorts/h7GN9PgBplk', goldBy: [] },
-        { id: 'MED-233', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Is This Multi-Step Layup Legal?', cue: 'Time gather step cleanly with dribble termination into legal two-step finish.', url: 'https://www.youtube.com/shorts/TVPNkiV6Jgk', goldBy: [] },
-        { id: 'MED-234', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Footwork Keeping Defender Half a Beat Behind', cue: 'Sync micro-hesitation footwork and shoulder fakes to keep defender off balance.', url: 'https://www.youtube.com/shorts/tBorPigGa3c', goldBy: [] },
-        { id: 'MED-235', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Curry-Style Step-Back Three-Pointer', cue: 'Hard downhill threat into sudden step-back gather behind three-point arc.', url: 'https://www.youtube.com/shorts/v7GTQpdknkc', goldBy: [] },
-        { id: 'MED-236', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'This Hip Swivel Variation Is UNGUARDABLE', cue: 'Snap hip swivel freeze into behind-the-back counter to blow by defender.', url: 'https://www.youtube.com/shorts/ZUY1vTvxyYI', goldBy: [] },
-        { id: 'MED-237', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Drop Step Hesi — Carry or Elite Handles?', cue: 'Keep hand on side/top of ball during drop-step hesitation before crossing over.', url: 'https://www.youtube.com/shorts/4tNz_-5f6Io', goldBy: [] },
-        { id: 'MED-251', group: 'D2', source: 'YouTube', pillar: 'Soul', title: 'Mid-Air Pull-Back vs. Trailing Block', cue: 'Tuck and pull ball back mid-air to evade trailing shot-blocker before soft glass finish.', url: 'https://www.youtube.com/shorts/jtespYFz2Qo', goldBy: [] },
-        { id: 'MED-252', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Floater Layup: Good or Travel?', cue: 'Control gather step timing into high-arc paint floater without extra pivot drag.', url: 'https://www.youtube.com/shorts/SKHEcaOZukc', goldBy: [] },
-        { id: 'MED-253', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Foot-Lift Fake & Handle Shift', cue: 'Pair quick foot-lift jab with low between-the-legs/crossover shift to freeze defender.', url: 'https://www.youtube.com/shorts/1HL3WS1mS-k', goldBy: [] },
-        { id: 'MED-254', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Between-the-Legs Gather & Crossover', cue: 'Probe step into crossover and between-the-legs gather fake before two-step layup.', url: 'https://www.youtube.com/shorts/mzJI_YJkXv0', goldBy: [] },
-        { id: 'MED-255', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'How to Shake Someone Off', cue: 'Chain drive fake, between-the-legs crossover, rhythm-breaking stop, and step-back jumper.', url: 'https://www.youtube.com/shorts/77LAlzlAVmQ', goldBy: [] },
-        { id: 'MED-256', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Curry Double Step-Back Behind-the-Back Three', cue: 'Quick-stop behind-the-back wrap into double step-back separation behind arc.', url: 'https://www.youtube.com/shorts/-5GUVCong7Y', goldBy: [] },
-        { id: 'MED-257', group: 'D2', source: 'YouTube', pillar: 'Mind', title: '2-Point or 3-Point Shot Line Awareness', cue: 'Check foot placement behind three-point line before rising into pull-up shot.', url: 'https://www.youtube.com/shorts/Y8Ql6Qn-oRg', goldBy: [] },
-        { id: 'MED-258', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Blurry Crossover Without Slowing Down', cue: 'Keep crossover low below knees at full speed into wide jump-step pull-up jumper.', url: 'https://www.youtube.com/shorts/CiLXi2m7XiQ', goldBy: [] },
-        { id: 'MED-259', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Legal or Not? Step-Back Footwork Call', cue: 'Anchor pivot foot cleanly during step-back gather to avoid traveling violation.', url: 'https://www.youtube.com/shorts/iizbZOgflgU', goldBy: [] },
-        { id: 'MED-260', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Take One Dribble & Shoot Without Fear of Block', cue: 'Fake drive, take one hard dribble into big-step stop and step-back jumper.', url: 'https://www.youtube.com/shorts/I1wNVugQ2_E', goldBy: [] },
-        { id: 'MED-268', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Kobe Teaches You The Probing Step', cue: 'Anchor pivot foot, sell head-fake probe step right, and explode past defender.', url: 'https://www.youtube.com/shorts/4KpklU7-TLQ', goldBy: [] },
-        { id: 'MED-274', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'How to Effectively Change Direction', cue: 'Abrupt stop-and-pivot into wide back-dribble crossover for instant shooting space.', url: 'https://www.youtube.com/shorts/bsx0h-gQNFE', goldBy: [] },
-        { id: 'MED-275', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Low-Center Drop Work Footwork & Separation', cue: 'Drop center of gravity, lift-and-back outer foot with eye deception into jumper.', url: 'https://www.youtube.com/shorts/Jf1CJOUBSsc', goldBy: [] },
-        { id: 'MED-276', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Double Between-the-Legs Jab & Pull-Up', cue: 'Double between-the-legs fake, drive-through jab step, and quick vertical pull-up.', url: 'https://www.youtube.com/shorts/fiMi6eR1FRk', goldBy: [] },
-        { id: 'MED-277', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Behind-the-Back Layup Weapon', cue: 'Burst behind-the-back dribble into cross-step hold and three-step layup finish.', url: 'https://www.youtube.com/shorts/m7Boi8NPsnU', goldBy: [] },
-        { id: 'MED-278', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'What to Do After Stopping the Ball (Pivot Counter)', cue: 'Wide misleading stride on dead ball, reverse pivot lifting ball, quick diagonal layup.', url: 'https://www.youtube.com/shorts/JJv-IjdMKJU', goldBy: [] },
-        { id: 'MED-279', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Step-Back Jumper After Between-the-Legs', cue: 'Quick-stop between-the-legs pullback into front crossover and lateral jump-step shot.', url: 'https://www.youtube.com/shorts/D3lqB6tAbQk', goldBy: [] },
-        { id: 'MED-280', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Why Isn’t This Step Back a Traveling Violation?', cue: 'Time live-dribble gather step so two-step step-back separation remains 100% legal.', url: 'https://www.youtube.com/shorts/EYmop58t7Ic', goldBy: [] },
-        { id: 'MED-281', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Eurostep Floater for Smaller Players', cue: 'Quick two-step Euro-step sidestep into high-arc floater over tall rim protectors.', url: 'https://www.youtube.com/shorts/GVe75aqER4s', goldBy: [] },
-        { id: 'MED-282', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Create MASSIVE Space with a Wide Crossover', cue: 'Wide lunge fake into behind-the-back crossover and big leap-step downhill burst.', url: 'https://www.youtube.com/shorts/MKtPX0OUVzw', goldBy: [] },
-        { id: 'KB-03', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Derrick Rose No-Slowdown Crossover + Floater', cue: 'Full-speed low crossover without decelerating into high-arc paint floater.', url: 'https://www.youtube.com/shorts/YmecwKz-mWA', goldBy: [] },
-        { id: 'KB-05', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Triple-Threat Jab Steps & Spin', cue: 'Read defender balance on jab steps before spinning back into open lane.', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', goldBy: [] },
-        { id: 'KB-06', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Fast-Break Layup & Floater', cue: 'Transition stride control into soft glass layup or early help-defender floater.', url: 'https://www.youtube.com/shorts/KNymUKNkVRQ', goldBy: [] },
-        { id: 'KB-08', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Jump-Step (Hop Step) Blow-By + Floater', cue: 'Explosive two-foot hop-step landing on balance into soft paint floater.', url: 'https://www.youtube.com/shorts/Wxyuz_alro0', goldBy: [] },
-        { id: 'BB-02', group: 'D2', source: 'Instagram', pillar: 'Mind', title: 'Hesi Pull Up', cue: 'Freeze defender with eyes and shoulder hesitation before rising into balanced pull-up.', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', goldBy: [] },
-        { id: 'BB-06', group: 'D2', source: 'Instagram', pillar: 'Soul', title: 'Blow By / Create Space / Protect the Ball / Finish Strong', cue: 'Four-part attacking sequence: first-step blow-by, space creation, ball security, strong finish.', url: 'https://www.instagram.com/reel/Dg2E-HnMY8T/', goldBy: [] },
-        { id: 'BB-07', group: 'D2', source: 'Instagram', pillar: 'Mind', title: '1-on-1 Defender Footwork / Jab Read', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', goldBy: [] },
-        { id: 'BB-14', group: 'D2', source: 'Instagram', pillar: 'Body', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', goldBy: [] },
-        { id: 'SIG-02-10', group: 'D2', source: 'Signature', pillar: 'Mind', title: 'Signature Moves 2–10 Chain', cue: 'Between-the-legs through push-pull progression.', goldBy: [] },
-        { id: 'CDT-B-1216', group: 'D2', source: 'Signature', pillar: 'Soul', title: '12/16 Wraps, Drive & 1 v 1 to 5', cue: 'Anastella wraps/fake-and-go & Salim 1 v 1–5 Gold.', goldBy: ['anastella', 'salim'] },
+        // --- GROUP A (D1): YOUTUBE & INSTAGRAM ---
+        { id: 'MED-191B', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Three-Step Beginner Layup', cue: 'Big 1st step, quick 2nd, vertical takeoff.', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'MED-192', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Jab Right, Use 1 (Crossover) Left', cue: 'Triple-threat hold, jab right, cross left.', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'MED-194', group: 'D1', source: 'YouTube', pillar: 'Body', title: '12pm Hops 3 Times, Shoot', cue: '3 pogo hops facing 12pm; release together.', url: 'https://youtube.com/shorts/BqfXbvxP8GA', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'MED-195', group: 'D1', source: 'YouTube', pillar: 'Mind', title: '3pm Jab, 9pm Jab, Spin Right', cue: 'Sharp jab read into high-arc floater.', url: 'https://youtube.com/shorts/wvqNSQMYFmo', goldBy: ['adrian', 'eli'] },
+        { id: 'MED-196', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Two-Hand Chest Pass & Catch', cue: 'Staggered base & two-hand catch.', url: 'https://www.youtube.com/shorts/tVj1rOjhuGU', goldBy: ['adrian', 'eli', 'ryan'] },
+        { id: 'MED-197', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Three-Step Reverse Layup', cue: 'Shield ball under rim on both hands.', url: 'https://www.youtube.com/shorts/0mpDZYPsNdw', goldBy: ['adrian', 'eli'] },
+        { id: 'MED-198', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Stationary Handle Circuit (3-1-2-3)', cue: 'Behind-back, cross, between-legs.', url: 'https://www.youtube.com/shorts/3ZTZXg20q3g', goldBy: [] },
+        { id: 'MED-204', group: 'D1', source: 'YouTube', pillar: 'Body', title: 'Room Stationary Low Crossover', cue: 'Tight-space V-crossover control.', url: 'https://www.youtube.com/shorts/BdSj69nx-bU', goldBy: [] },
+        { id: 'MED-205', group: 'D1', source: 'YouTube', pillar: 'Mind', title: 'Pre-Dribble Quick-Step Blow-By', cue: 'Read defender weight on step one.', url: 'https://www.youtube.com/shorts/nVLzyVZb18c', goldBy: [] },
+        { id: 'MED-206', group: 'D1', source: 'YouTube', pillar: 'Soul', title: 'Steal Anticipation & Contact Layup', cue: 'Anticipate lane & finish through contact.', url: 'https://www.youtube.com/shorts/Bo3MW1VdO6w', goldBy: [] },
+        { id: 'BB-01', group: 'D1', source: 'Instagram', pillar: 'Soul', title: 'Chase Your Goal', cue: 'Daily discipline & competitive focus.', url: 'https://www.instagram.com/reel/Dg5l68uMwyF/', goldBy: [] },
+        { id: 'BB-03', group: 'D1', source: 'Instagram', pillar: 'Body', title: 'Ball Buddy 1-on-1 Attack', cue: 'Protected off-arm under live pressure.', url: 'https://www.instagram.com/reel/Dg3hoD3MpJz/', goldBy: [] },
+        { id: 'BB-04', group: 'D1', source: 'Instagram', pillar: 'Body', title: 'Pound / Cross / BTL / BTB Jab', cue: 'Sharp jabs paired with core moves.', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', goldBy: [] },
+        { id: 'BB-09', group: 'D1', source: 'Instagram', pillar: 'Soul', title: 'Keep Showing Up', cue: 'Consistency over intensity daily.', url: 'https://www.instagram.com/reel/Dg1NfasMHxZ/', goldBy: [] },
+        { id: 'BB-11', group: 'D1', source: 'Instagram', pillar: 'Body', title: 'Master the Crossover', cue: 'Low snap cross with eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', goldBy: [] },
+        { id: 'BB-15', group: 'D1', source: 'Instagram', pillar: 'Mind', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears into explosive bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', goldBy: [] },
 
-        // --- D3V (Group C — 46 Base Videos + 3 Signature/CDT = 49 Items) ---
-        { id: 'MED-189', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Hover Step Crossover to Step-Back Jumper', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', goldBy: [] },
-        { id: 'MED-190', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.', url: 'https://youtube.com/shorts/Cc0oU56_s1s', goldBy: [] },
-        { id: 'MED-191', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).', url: 'https://youtube.com/shorts/GNfQVeyX9Os', goldBy: [] },
-        { id: 'MED-202', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Paint Spin Shot-Fake, Stride-Across Feint & Jumper', cue: 'Left-foot paint spin + shot fake, stride-across ball pull feint, reverse pivot jumper.', url: 'https://www.youtube.com/shorts/31tTkomIGbE', goldBy: [] },
-        { id: 'MED-203', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Legal Two-Foot Jump-Stop & Single-Pivot Rotation Counter', cue: 'Two-foot jump-stop gather + multi-step legal rotation around anchored pivot foot.', url: 'https://www.youtube.com/shorts/6eQwibpDu2A', goldBy: [] },
-        { id: 'MED-218', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Dead-Ball Shoulder Squeeze & Dirk One-Leg Fadeaway', cue: 'Dead-ball composure: subtle shoulder squeeze to create space into one-leg fadeaway.', url: 'https://www.youtube.com/shorts/_iAimZcs6zY', goldBy: [] },
-        { id: 'MED-219', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Opposite-Direction Between-the-Legs (2) Split-Lunge', cue: 'Opposite dribble quick-stop into low between-the-legs (2) split lunge & rim blow-by.', url: 'https://www.youtube.com/shorts/Ppn-GlZWQy0', goldBy: [] },
-        { id: 'MED-220', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Paint Reverse-Pivot Spin Around Ball & Protected Layup', cue: 'Step-back direction change in paint, spin around ball on anchored pivot, shielded finish.', url: 'https://www.youtube.com/shorts/fX9H_L4vXKo', goldBy: [] },
-        { id: 'MED-221', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Double-Spin Counter & Fadeaway Jump Shot', cue: '1st turnaround spin + head fake to read defense, immediate counter-spin fadeaway.', url: 'https://www.youtube.com/shorts/wGQ5QUmnLmE', goldBy: [] },
-        { id: 'MED-222', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Opposite-Dribble Step-Back Turnaround Fadeaway Jumper', cue: 'Opposite dribble, right-foot step-back, sweep left foot through turnaround fadeaway.', url: 'https://www.youtube.com/shorts/IjoDVgG7WPQ', goldBy: [] },
-        { id: 'MED-223', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Behind-the-Back (3) Quick-Stop to Step-Back Three', cue: 'Full-speed drive into sudden BTB (3) quick-stop brake, step-back behind arc & shoot.', url: 'https://www.youtube.com/shorts/fkDdceBlLQg', goldBy: [] },
-        { id: 'MED-224', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Kyrie Irving Double-Pump Airborne Reverse Finger Roll', cue: 'Lift ball high at takeoff, mid-air double-pump evasion around blocker, soft finger roll.', url: 'https://www.youtube.com/shorts/4pDBBq1Mr3Q', goldBy: [] },
-        { id: 'MED-225', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Curry Wide-Step-Back Three-Pointer', cue: 'Load right foot toward left, explode into extra-wide step-back separation behind arc.', url: 'https://www.youtube.com/shorts/j_s2iBjYrPA', goldBy: [] },
-        { id: 'MED-226', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Forward-Momentum Pump-Fake & Turnaround Jumper', cue: 'Drive-stop pump fake, tight pivot turnaround, balanced jump shot going forward.', url: 'https://www.youtube.com/shorts/-44_Aez5tZ0', goldBy: [] },
-        { id: 'MED-238', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Kobe-Style Spin Jump-Shot', cue: 'Low spin counter into balanced two-motion fadeaway jump shot.', url: 'https://www.youtube.com/shorts/x-mm7Y8gYuM', goldBy: [] },
-        { id: 'MED-239', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Kevin Durant-Style Drag Step Spin', cue: 'Wide drag-step separation into tight spin counter and rim finish.', url: 'https://www.youtube.com/shorts/CDlOeQMjhyg', goldBy: [] },
-        { id: 'MED-240', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Ultimate Kobe DreamShake Tutorial', cue: 'Multi-fake shoulder/head pivot sequence into up-and-under two-foot finish.', url: 'https://www.youtube.com/shorts/SJ3FKQFGI8U', goldBy: [] },
-        { id: 'MED-241', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'Move Looks Illegal But Refs Say It’s CLEAN', cue: 'Drive-stop-spin counter and hesitation shake executed with legal gather timing.', url: 'https://www.youtube.com/shorts/UUOX4aa3Hn8', goldBy: [] },
-        { id: 'MED-242', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'How Do You Stop Shaq-Style Bully Ball?', cue: 'Absorb post contact, seal defender hip, and spin into high-percentage paint finish.', url: 'https://www.youtube.com/shorts/9SGp3C0VBho', goldBy: [] },
-        { id: 'MED-243', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Travel, Foul, or Pure Genius? Flip Layup', cue: 'Control footwork gather into creative mid-air flip layup finish.', url: 'https://www.youtube.com/shorts/hxB7aIL2CDY', goldBy: [] },
-        { id: 'MED-244', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'No Vertical? The No-Jump Fadeaway Guide', cue: 'Create contact spin into step-back separation and high-release fadeaway.', url: 'https://www.youtube.com/shorts/iGLjpcvOOeo', goldBy: [] },
-        { id: 'MED-261', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Learn This Spin, Pass Smoothly & Finish', cue: 'Push-and-spin direction change into leap step/pivot and two-hand rim finish.', url: 'https://www.youtube.com/shorts/VTEdF5Oxixk', goldBy: [] },
-        { id: 'MED-262', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Multi-Step Aerial Rotation & Rim Finish', cue: 'Coordinate multi-step gather into mid-air body rotation and rim finish.', url: 'https://www.youtube.com/shorts/EBGHRZoblx0', goldBy: [] },
-        { id: 'MED-263', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Triple-Gather Double-Pump Rim Finish', cue: 'Running gather into double-pump mid-air adjustment and rim finish.', url: 'https://www.youtube.com/shorts/6z2cMY7SxVA', goldBy: [] },
-        { id: 'MED-264', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Drag Step Crossover & Pull-Up Jumper', cue: 'Wide drag step and pocket dribble into crossover step and balanced pull-up.', url: 'https://www.youtube.com/shorts/_sdwErp9Xjs', goldBy: [] },
-        { id: 'MED-265', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Classic Streetball Hesitation Shake-Off', cue: 'Hesitation fake into low cross/shake-off sequence and pull-up finish.', url: 'https://www.youtube.com/shorts/vqQVykn-Weg', goldBy: [] },
-        { id: 'MED-266', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Spin, Behind-Back & Pull Step-Back Fadeaway', cue: 'Chain spin back, behind-the-back dribble, and big step-back fadeaway jumper.', url: 'https://www.youtube.com/shorts/iR9VbFf2yIY', goldBy: [] },
-        { id: 'MED-267', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Low-Pocket Release & Rhythm Follow-Through', cue: 'Maintain upward kinetic flow and clean wrist follow-through from low pocket.', url: 'https://www.youtube.com/shorts/n-WLb36qRF0', goldBy: [] },
-        { id: 'MED-269', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Change Hands on the Fly Mid-Air Layup', cue: 'Launch high and switch ball cleanly across hands mid-air to finish opposite side.', url: 'https://www.youtube.com/shorts/JOoUIxf0YVQ', goldBy: [] },
-        { id: 'MED-283', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'The Ceiling Move for Dribbling Past Defenders', cue: 'Behind-leg drag dribble into left-to-right push crossover and wide push-off finish.', url: 'https://www.youtube.com/shorts/25jPYYVJ-t4', goldBy: [] },
-        { id: 'MED-284', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Double-Clutch Airborne Reverse Layup', cue: 'High-hangtime mid-air body control and double-clutch reverse rim finish.', url: 'https://www.youtube.com/shorts/E5dCOSxFLYM', goldBy: [] },
-        { id: 'MED-285', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Is This Eurostep Dunk Legal?', cue: 'Giannis-style wide Euro-step gather into airborne finish through help defense.', url: 'https://www.youtube.com/shorts/LWOJWz8_exo', goldBy: [] },
-        { id: 'MED-286', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Kobe Head-Fake Double-Spin Fadeaway Jumper', cue: 'Quick-stop hold, head-fake spin, second counter-spin, and two-foot fadeaway.', url: 'https://www.youtube.com/shorts/CfSsatgePks', goldBy: [] },
-        { id: 'MED-287', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'Steal-Attempt Pull-Back to Wide Spin Layup', cue: 'Protect ball on sudden steal reach into wide spin move and finger-roll layup.', url: 'https://www.youtube.com/shorts/1gAuTU6hHGU', goldBy: [] },
-        { id: 'MED-288', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Dribble, Wide Spin & Step-Through Layup', cue: 'Right-drive jab fake into wide spin, up-and-under shot fake, and step-through layup.', url: 'https://www.youtube.com/shorts/QE13jtujcTo', goldBy: [] },
-        { id: 'MED-289', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Catch-Spin, Shot-Fake Crossover & Fadeaway', cue: 'Catch-and-spin left, shot fake, live crossover, head probe left, and right spin fadeaway.', url: 'https://www.youtube.com/shorts/og1wYRX0X8A', goldBy: [] },
-        { id: 'MED-290', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Behind-Back Pullback, Jump Tween & Spin Three', cue: 'Behind-the-back pullback, forward-jump between-the-legs, and spin fadeaway three.', url: 'https://www.youtube.com/shorts/wlvkfvaVEdU', goldBy: [] },
-        { id: 'KB-07', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Giannis 3-Point Line Euro Step', cue: 'Long-stride gather from perimeter arc into wide Euro-step finish around help.', url: 'https://www.youtube.com/shorts/lDqol8mpOoE', goldBy: [] },
-        { id: 'KB-09', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Kyrie Irving Same-Foot Pivot Spin', cue: 'Tight same-foot pivot spin off defender contact into soft glass finish.', url: 'https://www.youtube.com/shorts/-Cb81NSMpB0', goldBy: [] },
-        { id: 'KB-10', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'Shooting When Tightly Guarded', cue: 'Create micro-separation with footwork and high release against tight closeouts.', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', goldBy: [] },
-        { id: 'KB-11', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Kobe Bryant Up-and-Under (Soma Step)', cue: 'Sell upward shot fake on anchored pivot, step through cleanly for uncontested finish.', url: 'https://www.youtube.com/shorts/NotwhAkckH0', goldBy: [] },
-        { id: 'BB-05', group: 'D3V', source: 'Instagram', pillar: 'Soul', title: 'BTL BTB + Hang Cross + Euro', cue: 'Chain between-the-legs behind-back into hang crossover and wide Euro finish.', url: 'https://www.instagram.com/reel/Dg3LnQwMwEt/', goldBy: [] },
-        { id: 'BB-08', group: 'D3V', source: 'Instagram', pillar: 'Mind', title: 'BTL Retreat + Hesi + Push Cross', cue: 'Retreat between-the-legs to reset spacing, freeze with hesi, attack with push cross.', url: 'https://www.instagram.com/reel/Dg1PilyM0rt/', goldBy: [] },
-        { id: 'BB-10', group: 'D3V', source: 'Instagram', pillar: 'Body', title: 'Pump-Step Through Right', cue: 'Balanced pump fake into legal right-side step-through finish.', url: 'https://www.instagram.com/reel/Dg08IDwMZ59/', goldBy: [] },
-        { id: 'BB-12', group: 'D3V', source: 'Instagram', pillar: 'Soul', title: 'The Dream Shake (Gather & Pump Fake)', cue: 'Shimmy shoulder fake on gather into deceptive pump fake and pivot finish.', url: 'https://www.instagram.com/reel/DgzYYfWM1Ei/', goldBy: [] },
-        { id: 'BB-13', group: 'D3V', source: 'Instagram', pillar: 'Body', title: 'BTL Cross + Swivel Step Cross', cue: 'Combine low between-the-legs cross with hip-swivel step crossover.', url: 'https://www.instagram.com/reel/DgzKaUzx9IU/', goldBy: [] },
-        { id: 'SIG-C-010', group: 'D3V', source: 'Signature', pillar: 'Body', title: 'Signature 0–10 & Bone Training', cue: 'Full 0–10 combo & conditioning battery.', goldBy: [] },
-        { id: 'CDT-C-1216', group: 'D3V', source: 'Signature', pillar: 'Soul', title: '12/16 1 v 1 to 5 & Gold Video', cue: 'Jack 12/16 Gold submission & 1 v 1–5.', goldBy: ['jack'] },
-        { id: 'SHAOLIN-C', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'Rooted Stances & Silent Landing', cue: 'Rooster Test, 6 Rooted Stances & Silent Landing progression.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', goldBy: ['will'] }
+        // --- GROUP B (D2): 12 CDT DAILY ACTIVITIES ---
+        { id: 'B-01', group: 'D2', source: 'Daily', pillar: 'Body', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', goldBy: ['anastella'] },
+        { id: 'B-02', group: 'D2', source: 'Daily', pillar: 'Body', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', goldBy: ['anastella'] },
+        { id: 'B-03', group: 'D2', source: 'Daily', pillar: 'Mind', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', goldBy: ['anastella'] },
+        { id: 'B-04', group: 'D2', source: 'Daily', pillar: 'Body', title: 'Low Dribble & Stance', cue: 'Low athletic base ball-handling.', goldBy: ['anastella'] },
+        { id: 'B-05', group: 'D2', source: 'Daily', pillar: 'Soul', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', goldBy: ['salim'] },
+        { id: 'B-06', group: 'D2', source: 'Daily', pillar: 'Soul', title: 'Activity Video Submission', cue: 'Gold-standard video proof.', goldBy: ['salim'] },
+        { id: 'B-07', group: 'D2', source: 'Daily', pillar: 'Body', title: 'Triple Threat Stance', cue: 'Balanced base, knees bent, hip pocket.', goldBy: ['oliver'] },
+        { id: 'B-08', group: 'D2', source: 'Daily', pillar: 'Mind', title: 'No-Dribble Ball Fakes', cue: 'Pivot anchored shot & drive fakes.', goldBy: ['oliver'] },
+        { id: 'B-09', group: 'D2', source: 'Daily', pillar: 'Body', title: 'Fast-Break Euro Floater', cue: 'Transition gather into soft floater.', goldBy: ['oliver'] },
+        { id: 'B-10', group: 'D2', source: 'Daily', pillar: 'Body', title: '12-Spot Shooting Circuit', cue: 'Form consistency across all 12 spots.', goldBy: ['schmuel', 'issac'] },
+        { id: 'B-11', group: 'D2', source: 'Daily', pillar: 'Body', title: 'Multi-Spot Layups (1,3,5,7,9)', cue: 'Finish angles off both blocks.', goldBy: ['anastella', 'salim', 'james'] },
+        { id: 'B-12', group: 'D2', source: 'Daily', pillar: 'Mind', title: 'On-Ball Defensive Containment', cue: 'Slide stance & closeout discipline.', goldBy: ['issac', 'marc', 'ben'] },
+
+        // --- GROUP B (D2): YOUTUBE & INSTAGRAM ---
+        { id: 'MED-185', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Triple Threat Stance in 30s', cue: 'Balanced 6 o’clock base & hip pocket.', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', goldBy: ['oliver'] },
+        { id: 'MED-186', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'No-Dribble Ginobili Ball Fake', cue: 'Anchored pivot fakes without dribbling.', url: 'https://youtube.com/shorts/DOiVsdr6M5c', goldBy: ['oliver'] },
+        { id: 'MED-187', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Fast-Break Layup & Floater', cue: 'Transition shuffles into soft floater.', url: 'https://youtube.com/shorts/KNymUKNkVRQ', goldBy: ['oliver'] },
+        { id: 'MED-188', group: 'D2', source: 'YouTube', pillar: 'Body', title: 'Speed-to-Bounce Vertical Pull-Up', cue: 'Convert sprint into vertical jumper.', url: 'https://youtube.com/shorts/6jvMvzIC23c', goldBy: [] },
+        { id: 'MED-193', group: 'D2', source: 'YouTube', pillar: 'Mind', title: '2-1 Pro Hop & Floater', cue: 'Between-legs, low cross & pro hop.', url: 'https://youtube.com/shorts/YmecwKz-mWA', goldBy: [] },
+        { id: 'MED-199', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Anthony Edwards Step-Back Counter', cue: 'Step-back, BTL & legal step-through.', url: 'https://www.youtube.com/shorts/XvpWTg9haXM', goldBy: [] },
+        { id: 'MED-200', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Jump-Step Opposite to BTL & BTB', cue: 'Shift hips into stop BTB.', url: 'https://www.youtube.com/shorts/8LQOmOcNEJM', goldBy: [] },
+        { id: 'MED-201', group: 'D2', source: 'YouTube', pillar: 'Mind', title: 'Two-Dribble Retreat & Pull-Back', cue: 'Draw big out into pull-back cross.', url: 'https://www.youtube.com/shorts/0sW-O-AwHuM', goldBy: [] },
+        { id: 'BB-02', group: 'D2', source: 'Instagram', pillar: 'Mind', title: 'Hesi Pull Up', cue: 'Freeze defender with eyes & hesitation.', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', goldBy: [] },
+        { id: 'BB-06', group: 'D2', source: 'Instagram', pillar: 'Soul', title: 'Blow By & Finish Strong', cue: 'First-step blow-by & strong finish.', url: 'https://www.instagram.com/reel/Dg2E-HnMY8T/', goldBy: [] },
+        { id: 'BB-07', group: 'D2', source: 'Instagram', pillar: 'Mind', title: '1-on-1 Defender Footwork', cue: 'Mirror hips & stay disciplined on jabs.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', goldBy: [] },
+        { id: 'BB-14', group: 'D2', source: 'Instagram', pillar: 'Body', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch & cross.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', goldBy: [] },
+
+        // --- GROUP C (D3V): 8 CDT DAILY ACTIVITIES ---
+        { id: 'C-01', group: 'D3V', source: 'Daily', pillar: 'Soul', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', goldBy: ['jack'] },
+        { id: 'C-02', group: 'D3V', source: 'Daily', pillar: 'Soul', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', goldBy: ['jack'] },
+        { id: 'C-03', group: 'D3V', source: 'Daily', pillar: 'Soul', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', goldBy: ['will'] },
+        { id: 'C-04', group: 'D3V', source: 'Daily', pillar: 'Body', title: 'Behind-the-Back 5-Drill Fix', cue: 'BTB taps, 1-to-3 cycle & cone attack.', goldBy: ['will'] },
+        { id: 'C-05', group: 'D3V', source: 'Daily', pillar: 'Mind', title: 'Dribble Move 2-8-8-1', cue: 'Between-legs into suspended stall cross.', goldBy: ['will', 'beatrice'] },
+        { id: 'C-06', group: 'D3V', source: 'Daily', pillar: 'Body', title: '0–10 Signature Move Chain', cue: 'Link moves 0–10 with zero bobble.', goldBy: ['will', 'beatrice'] },
+        { id: 'C-07', group: 'D3V', source: 'Daily', pillar: 'Soul', title: '12-Spot Clutch Conditioning', cue: 'Game-speed perimeter make targets.', goldBy: ['mac'] },
+        { id: 'C-08', group: 'D3V', source: 'Daily', pillar: 'Mind', title: 'Rooted Stances & Silent Landing', cue: '6 rooted stances & soft landing control.', goldBy: ['will'] },
+
+        // --- GROUP C (D3V): YOUTUBE & INSTAGRAM ---
+        { id: 'MED-189', group: 'D3V', source: 'YouTube', pillar: 'Soul', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', goldBy: ['will'] },
+        { id: 'MED-190', group: 'D3V', source: 'YouTube', pillar: 'Body', title: 'Move 3 BTB 5-Drill Fix', cue: '5-drill 1-min BTB progression.', url: 'https://youtube.com/shorts/Cc0oU56_s1s', goldBy: ['will'] },
+        { id: 'MED-191', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'Dribble Move 2-8-8-1', cue: 'Double suspended stall into cross.', url: 'https://youtube.com/shorts/GNfQVeyX9Os', goldBy: ['will', 'beatrice'] },
+        { id: 'SHAOLIN-C', group: 'D3V', source: 'YouTube', pillar: 'Mind', title: 'Rooted Stances & Silent Landing', cue: 'Rooster Test & 6 Rooted Stances.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', goldBy: ['will'] },
+        { id: 'BB-05', group: 'D3V', source: 'Instagram', pillar: 'Soul', title: 'BTL BTB + Hang Cross + Euro', cue: 'Chain combo into wide Euro finish.', url: 'https://www.instagram.com/reel/Dg3LnQwMwEt/', goldBy: [] },
+        { id: 'BB-08', group: 'D3V', source: 'Instagram', pillar: 'Mind', title: 'BTL Retreat + Hesi + Push Cross', cue: 'Retreat, freeze & push-cross attack.', url: 'https://www.instagram.com/reel/Dg1PilyM0rt/', goldBy: [] },
+        { id: 'BB-10', group: 'D3V', source: 'Instagram', pillar: 'Body', title: 'Pump-Step Through Right', cue: 'Balanced pump fake & step-through.', url: 'https://www.instagram.com/reel/Dg08IDwMZ59/', goldBy: [] },
+        { id: 'BB-12', group: 'D3V', source: 'Instagram', pillar: 'Soul', title: 'The Dream Shake', cue: 'Shimmy shoulder fake & pivot finish.', url: 'https://www.instagram.com/reel/DgzYYfWM1Ei/', goldBy: [] },
+        { id: 'BB-13', group: 'D3V', source: 'Instagram', pillar: 'Body', title: 'BTL Cross + Swivel Step Cross', cue: 'Low BTL cross with hip swivel.', url: 'https://www.instagram.com/reel/DgzKaUzx9IU/', goldBy: [] }
       ];
 
       const groupRosters = {
         D1: [
           { id: 'adrian', name: 'Adrian', badge: 'Group A • D1' },
+          { id: 'nolan', name: 'Nolan', badge: 'Group A • Age 4, Pre-K' },
+          { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • D1' },
           { id: 'eli', name: 'Eli', badge: 'Group A • D1' },
           { id: 'ryan', name: 'Ryan', badge: 'Group A • D1' },
-          { id: 'nolan', name: 'Nolan', badge: 'Group A • Age 4, Pre-K' },
           { id: 'gabby', name: 'Gabby', badge: 'Group A • Gold' },
           { id: 'zibby', name: 'Zibby', badge: 'Group A • Gold' },
-          { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • D1' },
           { id: 'eli_o', name: 'Eli O', badge: 'Group A • D1' },
           { id: 'leo', name: 'Leo', badge: 'Group A • D1' },
           { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • D1' },
@@ -810,7 +770,7 @@
         DRDEV: [{ id: 'dr_dev', name: 'Dr. Dev (All Groups)', badge: 'Master Coach View' }]
       };
 
-      const STORAGE_KEY = '3dev_yt_ig_full_v25';
+      const STORAGE_KEY = '3dev_unified_daily_yt_ig_v27';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -819,7 +779,7 @@
       function saveItems() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
       function norm(str) { return (str || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
-      let currentGroup = 'D2', currentAthleteId = 'oliver', currentSource = 'ALL', currentStatus = 'ALL';
+      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'ALL', currentStatus = 'ALL';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
       const toastEl = document.getElementById('portalToast');
@@ -836,15 +796,10 @@
       }
 
       function updateCounters(groupItems) {
-        const allCount = groupItems.length;
-        const ytCount = groupItems.filter(x => x.source === 'YouTube').length;
-        const igCount = groupItems.filter(x => x.source === 'Instagram').length;
-        const sigCount = groupItems.filter(x => x.source === 'Signature').length;
-
-        document.getElementById('countAllSrc').textContent = allCount;
-        document.getElementById('countYtSrc').textContent = ytCount;
-        document.getElementById('countIgSrc').textContent = igCount;
-        document.getElementById('countSigSrc').textContent = sigCount;
+        document.getElementById('countAllSrc').textContent = groupItems.length;
+        document.getElementById('countDailySrc').textContent = groupItems.filter(x => x.source === 'Daily').length;
+        document.getElementById('countYtSrc').textContent = groupItems.filter(x => x.source === 'YouTube').length;
+        document.getElementById('countIgSrc').textContent = groupItems.filter(x => x.source === 'Instagram').length;
 
         document.getElementById('tabCountD1').textContent = items.filter(x => x.group === 'D1').length;
         document.getElementById('tabCountD2').textContent = items.filter(x => x.group === 'D2').length;
@@ -863,7 +818,7 @@
           const opt = document.createElement('option');
           opt.value = ath.id;
           const done = groupKey === 'DRDEV' ? groupItems.length : groupItems.filter(x => (x.goldBy || []).includes(ath.id)).length;
-          opt.textContent = `${ath.name} (${done}/${groupItems.length})`;
+          opt.textContent = `${ath.name} (${done}/${groupItems.length} Gold)`;
           athleteDropdown.appendChild(opt);
         });
         currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
@@ -908,7 +863,7 @@
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
                   <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${x.id}</span>
-                  <span class="${isIG ? 'text-pink-300' : isYT ? 'text-gold-300' : 'text-emerald-300'}">${isIG ? 'IG Reel' : x.source}</span>
+                  <span class="${isIG ? 'text-pink-300' : isYT ? 'text-gold-300' : 'text-emerald-300'}">${isIG ? 'IG Reel' : x.source === 'Daily' ? 'Daily Activity' : x.source}</span>
                 </div>
                 <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${x.title}</h4>
                 <p class="text-xs text-slate-400 leading-relaxed">${x.cue || ''}</p>
@@ -919,7 +874,7 @@
                        <svg class="w-3.5 h-3.5 ${isIG ? 'text-pink-400' : 'text-gold-400'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                        <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
                      </a>`
-                  : `<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${x.pillar}</span>`}
+                  : `<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">${x.pillar}</span>`}
                 <button type="button" data-iid="${x.id}" class="toggle-item px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${isGold ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-400/50'}">
                   ${isGold ? '★ Gold' : 'Pending'}
                 </button>
@@ -944,9 +899,9 @@
         const titleInput = document.getElementById('newChecklistTitle');
         const title = titleInput.value.trim();
         if (!title) return;
-        const targetGroup = currentGroup === 'DRDEV' ? 'D2' : currentGroup;
+        const targetGroup = currentGroup === 'DRDEV' ? 'D1' : currentGroup;
         const originatorId = currentGroup === 'DRDEV' ? groupRosters[targetGroup][0].id : currentAthleteId;
-        const sourceType = currentSource === 'YouTube' || currentSource === 'Instagram' ? currentSource : 'Signature';
+        const sourceType = currentSource === 'YouTube' || currentSource === 'Instagram' ? currentSource : 'Daily';
 
         const existing = items.find(x => x.group === targetGroup && norm(x.title) === norm(title));
         if (existing) {
@@ -959,10 +914,10 @@
             source: sourceType,
             pillar: 'Body',
             title,
-            cue: 'Group checklist goal added.',
+            cue: 'Group goal added — Pending for peers.',
             goldBy: [originatorId]
           });
-          showToast(`Added to group checklist! ★ Gold for originator, Pending for everyone else.`);
+          showToast(`Added to ${targetGroup}! ★ Gold for originator, Pending for everyone else.`);
         }
         saveItems();
         titleInput.value = '';
@@ -1010,7 +965,7 @@
 
       document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
         document.querySelectorAll('.source-filter-btn').forEach(b => {
-          b.className = b.dataset.source === 'Signature'
+          b.className = b.dataset.source === 'Daily'
             ? 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer'
             : 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer';
         });
