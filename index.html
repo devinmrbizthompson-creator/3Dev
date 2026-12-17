@@ -92,6 +92,12 @@
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.14);
     }
 
+    .star-power-jk-card {
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.18), rgba(16, 185, 129, 0.10), rgba(11, 13, 18, 0.95));
+      border: 1px solid rgba(253, 224, 71, 0.6);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
+    }
+
     details > summary {
       list-style: none;
       cursor: pointer;
@@ -368,13 +374,28 @@
           </button>
         </div>
 
-        <!-- Coach Credentials (Spotlighted Highlights + Red/White/Blue Globetrotters + "More" Inside) -->
+        <!-- Coach Credentials (Star Power Jason Kidd Commercial + China + R/W/B Globetrotters + "More" Inside) -->
         <details id="coachCredentialsBox" class="max-w-2xl mx-auto bg-obsidian-900/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
           <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
-            <span>★ Coach Credentials, China &amp; Globetrotters — Click to expand</span>
+            <span>★ Coach Credentials, Jason Kidd Ad, China &amp; Globetrotters — Click to expand</span>
             <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 space-y-3 text-xs">
+
+            <!-- Star Power: Jason Kidd Nike Commercial -->
+            <div class="star-power-jk-card rounded-xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-gold-400 text-obsidian-950 font-mono font-bold text-[10px] uppercase">★★★ Star Power • Nike Commercial</span>
+                <span class="text-[10px] font-bold uppercase text-gold-300">Jason Kidd Co-Star</span>
+              </div>
+              <div class="text-gold-300 font-display font-bold text-base sm:text-lg uppercase tracking-wide">
+                Jason Kidd Commercial — "My Game is Made Outside"
+              </div>
+              <p class="text-[11px] text-slate-100 leading-relaxed">
+                Featured commercial co-star alongside NBA Champion &amp; Hall of Famer <strong>Jason Kidd</strong> in Nike's national television spot (<em>"My game is made outside - Part 2"</em>).
+              </p>
+            </div>
+
             <div class="grid sm:grid-cols-2 gap-2.5">
               <!-- Spotlighted China / Nike Power Factory Card -->
               <div class="china-spotlight-card rounded-xl p-3.5 space-y-1">
@@ -398,7 +419,7 @@
                   <span class="text-red-400">Harlem</span> <span class="text-white">Globetrotters</span> <span class="text-blue-400">"Mr. Biz"</span>
                 </div>
                 <p class="text-[11px] text-slate-200 leading-relaxed">
-                  Starred on international &amp; U.S. exhibition tours ("Mr. Biz") and co-starred alongside <strong>Jason Kidd</strong> in Nike's national TV campaign.
+                  Starred on international &amp; U.S. exhibition tours ("Mr. Biz") with high-flying dunks, crowd showmanship, and youth mentorship.
                 </p>
               </div>
             </div>
@@ -429,8 +450,8 @@
                 </span>
               </summary>
               <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
+                <p><strong class="text-gold-300">Jason Kidd Commercial &amp; Brand Campaigns:</strong> Co-starred alongside NBA Hall of Famer Jason Kidd in Nike's national campaign ("My game is made outside - Part 2"), plus Converse showcase work and K1X apparel features.</p>
                 <p><strong class="text-gold-300">China &amp; Global Pro Run:</strong> Led Nike Power Factory clinics in Shenyang, China; played for Banyan All-Stars in Heilongjiang Province; logged a 32-point, 24-rebound game with Norrköping Dolphins in Sweden; averaged a double-double in Treviso Summer League (Italy); and won the 2015 Liga MB title &amp; 2020 Season MVP in El Salvador.</p>
-                <p><strong class="text-white">Brand &amp; Exhibition:</strong> Co-starred with Jason Kidd in Nike's "My Game is Made Outside - Part 2," featured with Converse &amp; K1X, and performed on world tours with the Harlem Globetrotters.</p>
                 <p><strong class="text-emerald-300">Coaching &amp; Safety:</strong> Founder of 3DEV Development &amp; Team KJ Project Swish, Harlem MagicMasters mentor/sales manager across NYCDOE schools, varsity coach &amp; camp manager, and certified in American Red Cross First Aid/CPR/AED and Praesidium youth safety.</p>
               </div>
             </details>
@@ -799,7 +820,7 @@
         ]
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_v33';
+      const STORAGE_KEY = '3dev_grades_gsb_v34';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
