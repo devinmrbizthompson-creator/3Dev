@@ -359,12 +359,12 @@
           </summary>
           <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
             <p>
-              Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 34 athletes. Grade every pending item Gold, Silver, or Bronze.
+              Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 34 athletes. Grade every pending item Gold (3 pts), Silver (2 pts), or Bronze (1 pt).
             </p>
             <div class="grid sm:grid-cols-3 gap-2">
               <div class="bg-obsidian-950/90 border border-gold-500/25 rounded-xl p-2.5">
                 <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading</div>
-                <p class="text-[11px] text-slate-400 mt-0.5">Rate pending items Gold, Silver, or Bronze per athlete.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Gold = 3 pts • Silver = 2 pts • Bronze = 1 pt.</p>
               </div>
               <div class="bg-obsidian-950/90 border border-emerald-500/25 rounded-xl p-2.5">
                 <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
@@ -482,7 +482,7 @@
         <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
       </details>
 
-      <!-- 1. DAILY ACTIVITIES & FULL YOUTUBE / INSTAGRAM CHECKLIST WITH GOLD / SILVER / BRONZE GRADING -->
+      <!-- 1. DAILY ACTIVITIES & FULL YOUTUBE / INSTAGRAM CHECKLIST (SECTION 3 MATRIX + SCORING LEGEND) -->
       <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
@@ -545,6 +545,9 @@
                   <span id="activeAthleteBadge" class="text-[11px] text-slate-400">Group A • D1</span>
                 </div>
                 <p id="activeAthleteGradeBreakdown" class="text-[11px] text-gold-300 mt-0.5">Gold: 0 • Silver: 0 • Bronze: 0</p>
+                <p id="scoringLegendBar" class="text-[10px] text-slate-400 mt-1">
+                  Scoring Legend: <span class="text-gold-300 font-semibold">Gold = 3 pts</span> • <span class="text-slate-200 font-semibold">Silver = 2 pts</span> • <span class="text-amber-400 font-semibold">Bronze = 1 pt</span> • <span id="activePointsEarned" class="text-emerald-400 font-mono font-bold">0 / 0 pts</span>
+                </p>
               </div>
             </div>
 
@@ -639,6 +642,8 @@
 
       const SCHEDULE_UNLOCK_KEY = 'KJPRO';
       const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/OY41MRNmUdw?autoplay=1&mute=1&loop=1&playlist=OY41MRNmUdw&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
+
+      const GRADE_POINTS = { Gold: 3, Silver: 2, Bronze: 1 };
 
       const lockScreen = document.getElementById('portalLockScreen');
       const lockForm = document.getElementById('lockScreenForm');
@@ -744,8 +749,8 @@
         { id: 'A-27', group: 'D1', source: 'Daily', title: 'Kneeling Fall Push-Ups (3x8)', cue: 'Controlled descent & push.', grades: { adrian: 'Gold' } },
         { id: 'A-28', group: 'D1', source: 'Daily', title: 'Light Backpack Split Squats (3x8/leg)', cue: 'Rear foot elevated, 2s descent.', grades: { adrian: 'Gold' } },
         { id: 'A-29', group: 'D1', source: 'Daily', title: 'Soccer Skills Development', cue: 'Footwork, ball control & first touch.', grades: { adrian: 'Gold' } },
-        { id: 'A-30', group: 'D1', source: 'Daily', title: 'Move 0 — Pound Dribble & Stance', cue: 'Heavy wrist-snap pounds R & L.', grades: { gabby: 'Gold', zibby: 'Gold' } },
-        { id: 'A-31', group: 'D1', source: 'Daily', title: 'Move 1 — Front Crossover', cue: 'Low snap crossover below knee.', grades: { gabby: 'Gold', zibby: 'Gold' } },
+        { id: 'A-30', group: 'D1', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: { gabby: 'Gold', zibby: 'Gold' } },
+        { id: 'A-31', group: 'D1', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: { gabby: 'Gold', zibby: 'Gold' } },
         { id: 'A-32', group: 'D1', source: 'Daily', title: 'Three-Step Beginner Layup', cue: 'Big 1st step, quick 2nd, vertical takeoff.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
         { id: 'A-33', group: 'D1', source: 'Daily', title: 'Jab Right, Crossover Left', cue: 'Triple threat jab into low crossover.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
         { id: 'A-34', group: 'D1', source: 'Daily', title: '12pm Hops & Form Shoot', cue: '3 pogo hops into unified release.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
@@ -755,7 +760,7 @@
         { id: 'A-38', group: 'D1', source: 'Daily', title: '3 Laps Track Sprint', cue: 'Full effort conditioning sprint.', grades: { nolan: 'Gold' } },
         { id: 'A-39', group: 'D1', source: 'Daily', title: 'Take 50 Volume Challenge', cue: 'Complete 50 shot reps with hustle.', grades: { nolan: 'Gold' } },
 
-        // --- GROUP A (D1): ALL 30 YOUTUBE VIDEOS ---
+        // --- GROUP A (D1): YOUTUBE VIDEOS ---
         { id: 'MED-191B', group: 'D1', source: 'YouTube', title: 'Three-Step Beginner Layup', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
         { id: 'MED-192', group: 'D1', source: 'YouTube', title: 'Jab Right, Use 1 (Crossover) to Go Left', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
         { id: 'MED-194', group: 'D1', source: 'YouTube', title: '12pm Hops 3 Times, Shoot', cue: '3 rhythmic pogo hops facing 12pm; legs drop the ball while hands & feet fire together.', url: 'https://youtube.com/shorts/BqfXbvxP8GA', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
@@ -787,7 +792,7 @@
         { id: 'KB-04', group: 'D1', source: 'YouTube', title: 'No-Dribble Launch Step', cue: 'Explosive first-step launch from triple threat without wasting a preparatory dribble.', url: 'https://www.youtube.com/shorts/Ei9KFJVCXGg', grades: {} },
         { id: 'KB-12', group: 'D1', source: 'YouTube', title: 'Deep Three-Point Shooting Mechanics', cue: 'Synchronize lower-body dip with early ball rise for effortless deep range.', url: 'https://www.youtube.com/shorts/BqfXbvxP8GA', grades: {} },
 
-        // --- GROUP A (D1): 6 INSTAGRAM REELS ---
+        // --- GROUP A (D1): INSTAGRAM REELS ---
         { id: 'BB-01', group: 'D1', source: 'Instagram', title: 'Chase Your Goal', cue: 'Relentless daily discipline, mental resilience, and competitive focus.', url: 'https://www.instagram.com/reel/Dg5l68uMwyF/', grades: {} },
         { id: 'BB-03', group: 'D1', source: 'Instagram', title: 'Ball Buddy 1-on-1 Dribble / Attack', cue: 'Tight ball control under live 1-on-1 pressure with protected off-arm.', url: 'https://www.instagram.com/reel/Dg3hoD3MpJz/', grades: {} },
         { id: 'BB-04', group: 'D1', source: 'Instagram', title: 'Pound Jab / Cross Jab / BTL Jab / BTB Jab', cue: 'Pair sharp footwork jabs with all four core dribble changes (1, 2, 3).', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', grades: {} },
@@ -795,7 +800,7 @@
         { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
         { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
 
-        // --- GROUP B (D2): 12 CDT DAILY ACTIVITIES ---
+        // --- GROUP B (D2): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 & BONE TRAINING (BT-B1..B5) ---
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
         { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
@@ -808,8 +813,20 @@
         { id: 'B-10', group: 'D2', source: 'Daily', title: '12-Spot Shooting Circuit', cue: 'Form consistency across all 12 spots.', grades: { schmuel: 'Gold', issac: 'Gold' } },
         { id: 'B-11', group: 'D2', source: 'Daily', title: 'Multi-Spot Layups (1,3,5,7,9)', cue: 'Finish angles off both blocks.', grades: { anastella: 'Gold', salim: 'Gold', james: 'Gold' } },
         { id: 'B-12', group: 'D2', source: 'Daily', title: 'On-Ball Defensive Containment', cue: 'Slide stance & closeout discipline.', grades: { issac: 'Gold', marc: 'Gold', ben: 'Gold' } },
+        { id: 'MOVE-00-B', group: 'D2', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
+        { id: 'MOVE-01-B', group: 'D2', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: {} },
+        { id: 'MOVE-02-B', group: 'D2', source: 'Daily', title: '2: Between the Legs Dribble (Body / Ice)', cue: 'Low scissor-stance shift moving defender hips.', grades: {} },
+        { id: 'MOVE-03-B', group: 'D2', source: 'Daily', title: '3: Behind the Back Dribble (Body / Ice)', cue: 'Tight protective wrap below hips in low squat.', grades: {} },
+        { id: 'MOVE-04-B', group: 'D2', source: 'Daily', title: '4: Wrap Dribble (Body / Ice)', cue: 'Wide anatomical wrap around hips clearing defender.', grades: {} },
+        { id: 'MOVE-05-B', group: 'D2', source: 'Daily', title: '5: In & Out Dribble (Mind / Water)', cue: 'Deceptive ball-fake outward shift snapping inside.', grades: {} },
+        { id: 'MOVE-06-B', group: 'D2', source: 'Daily', title: '6: Spin Move (Soul / Gas)', cue: 'Controlled low-gravity pivot spin into elevated rim finish.', grades: {} },
+        { id: 'MOVE-07-B', group: 'D2', source: 'Daily', title: '7: Bended Knee (Mind / Water)', cue: 'Low knee-bend deceleration & suspension creating airspace.', grades: {} },
+        { id: 'MOVE-08-B', group: 'D2', source: 'Daily', title: '8: Snatch (Soul / Gas)', cue: 'Sharp snatch-back / snap pull braking from downhill sprint.', grades: {} },
+        { id: 'MOVE-09-B', group: 'D2', source: 'Daily', title: '9: Spin & Drop (Soul / Gas)', cue: 'Spin combined with drop-step counter dismantling rim help.', grades: {} },
+        { id: 'MOVE-10-B', group: 'D2', source: 'Daily', title: '10: Push-Pull (Mind / Water)', cue: 'Dynamic push-pull yo-yo pace modulation manipulating defense.', grades: {} },
+        { id: 'BT-B1-B5', group: 'D2', source: 'Daily', title: 'Group B Bone Training Battery (BT-B1..B5) (Body / Ice)', cue: 'Long Jump, Drop Jumps, Side Hops, Fall Push-Ups & Backpack Squats.', grades: {} },
 
-        // --- GROUP B (D2): ALL 48 YOUTUBE VIDEOS ---
+        // --- GROUP B (D2): YOUTUBE VIDEOS + BONE TRAINING MASTER VIDEO ---
         { id: 'MED-185', group: 'D2', source: 'YouTube', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', grades: { oliver: 'Gold' } },
         { id: 'MED-186', group: 'D2', source: 'YouTube', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.', url: 'https://youtube.com/shorts/DOiVsdr6M5c', grades: { oliver: 'Gold' } },
         { id: 'MED-187', group: 'D2', source: 'YouTube', title: 'Fast-Break Layup & High-Touch Floater Gather', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.', url: 'https://youtube.com/shorts/KNymUKNkVRQ', grades: { oliver: 'Gold' } },
@@ -858,14 +875,15 @@
         { id: 'KB-05', group: 'D2', source: 'YouTube', title: 'Triple-Threat Jab Steps & Spin', cue: 'Read defender balance on jab steps before spinning back into open lane.', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', grades: {} },
         { id: 'KB-06', group: 'D2', source: 'YouTube', title: 'Fast-Break Layup & Floater', cue: 'Transition stride control into soft glass layup or early help-defender floater.', url: 'https://www.youtube.com/shorts/KNymUKNkVRQ', grades: {} },
         { id: 'KB-08', group: 'D2', source: 'YouTube', title: 'Jump-Step (Hop Step) Blow-By + Floater', cue: 'Explosive two-foot hop-step landing on balance into soft paint floater.', url: 'https://www.youtube.com/shorts/Wxyuz_alro0', grades: {} },
+        { id: 'BT-MASTER-B', group: 'D2', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', grades: {} },
 
-        // --- GROUP B (D2): 4 INSTAGRAM REELS ---
+        // --- GROUP B (D2): INSTAGRAM REELS ---
         { id: 'BB-02', group: 'D2', source: 'Instagram', title: 'Hesi Pull Up', cue: 'Freeze defender with eyes and shoulder hesitation before rising into balanced pull-up.', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', grades: {} },
         { id: 'BB-06', group: 'D2', source: 'Instagram', title: 'Blow By / Create Space / Protect the Ball / Finish Strong', cue: 'Four-part attacking sequence: first-step blow-by, space creation, ball security, strong finish.', url: 'https://www.instagram.com/reel/Dg2E-HnMY8T/', grades: {} },
         { id: 'BB-07', group: 'D2', source: 'Instagram', title: '1-on-1 Defender Footwork / Jab Read', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', grades: {} },
         { id: 'BB-14', group: 'D2', source: 'Instagram', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', grades: {} },
 
-        // --- GROUP C (D3V): 8 CDT DAILY ACTIVITIES ---
+        // --- GROUP C (D3V): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 & APEX BATTERY (BT-C1..C5) ---
         { id: 'C-01', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { jack: 'Gold' } },
         { id: 'C-02', group: 'D3V', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', grades: { jack: 'Gold' } },
         { id: 'C-03', group: 'D3V', source: 'Daily', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', grades: { will: 'Gold' } },
@@ -874,8 +892,20 @@
         { id: 'C-06', group: 'D3V', source: 'Daily', title: '0–10 Signature Move Chain', cue: 'Link moves 0–10 with zero bobble.', grades: { will: 'Gold', beatrice: 'Gold' } },
         { id: 'C-07', group: 'D3V', source: 'Daily', title: '12-Spot Clutch Conditioning', cue: 'Game-speed perimeter make targets.', grades: { mac: 'Gold' } },
         { id: 'C-08', group: 'D3V', source: 'Daily', title: 'Rooted Stances & Silent Landing', cue: '6 rooted stances & soft landing control.', grades: { will: 'Gold' } },
+        { id: 'MOVE-00-C', group: 'D3V', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
+        { id: 'MOVE-01-C', group: 'D3V', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: {} },
+        { id: 'MOVE-02-C', group: 'D3V', source: 'Daily', title: '2: Between the Legs Dribble (Body / Ice)', cue: 'Low scissor-stance shift moving defender hips.', grades: {} },
+        { id: 'MOVE-03-C', group: 'D3V', source: 'Daily', title: '3: Behind the Back Dribble (Body / Ice)', cue: 'Tight protective wrap below hips in low squat.', grades: {} },
+        { id: 'MOVE-04-C', group: 'D3V', source: 'Daily', title: '4: Wrap Dribble (Body / Ice)', cue: 'Wide anatomical wrap around hips clearing defender.', grades: {} },
+        { id: 'MOVE-05-C', group: 'D3V', source: 'Daily', title: '5: In & Out Dribble (Mind / Water)', cue: 'Deceptive ball-fake outward shift snapping inside.', grades: {} },
+        { id: 'MOVE-06-C', group: 'D3V', source: 'Daily', title: '6: Spin Move (Soul / Gas)', cue: 'Controlled low-gravity pivot spin into elevated rim finish.', grades: {} },
+        { id: 'MOVE-07-C', group: 'D3V', source: 'Daily', title: '7: Bended Knee (Mind / Water)', cue: 'Low knee-bend deceleration & suspension creating airspace.', grades: {} },
+        { id: 'MOVE-08-C', group: 'D3V', source: 'Daily', title: '8: Snatch (Soul / Gas)', cue: 'Sharp snatch-back / snap pull braking from downhill sprint.', grades: {} },
+        { id: 'MOVE-09-C', group: 'D3V', source: 'Daily', title: '9: Spin & Drop (Soul / Gas)', cue: 'Spin combined with drop-step counter dismantling rim help.', grades: {} },
+        { id: 'MOVE-10-C', group: 'D3V', source: 'Daily', title: '10: Push-Pull (Mind / Water)', cue: 'Dynamic push-pull yo-yo pace modulation manipulating defense.', grades: {} },
+        { id: 'BT-C1-C5', group: 'D3V', source: 'Daily', title: 'Group C Bone Training Apex Battery (BT-C1..C5) (Body / Ice)', cue: 'Apex lower-body & bone resilience battery.', grades: {} },
 
-        // --- GROUP C (D3V): ALL 42 YOUTUBE VIDEOS ---
+        // --- GROUP C (D3V): YOUTUBE VIDEOS + BONE TRAINING MASTER VIDEO ---
         { id: 'MED-189', group: 'D3V', source: 'YouTube', title: 'Hover Step Cross to Step-Back Jumper', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', grades: { will: 'Gold' } },
         { id: 'MED-190', group: 'D3V', source: 'YouTube', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.', url: 'https://youtube.com/shorts/Cc0oU56_s1s', grades: { will: 'Gold' } },
         { id: 'MED-191', group: 'D3V', source: 'YouTube', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).', url: 'https://youtube.com/shorts/GNfQVeyX9Os', grades: { will: 'Gold', beatrice: 'Gold' } },
@@ -917,14 +947,33 @@
         { id: 'KB-09', group: 'D3V', source: 'YouTube', title: 'Kyrie Irving Same-Foot Pivot Spin', cue: 'Tight same-foot pivot spin off defender contact into soft glass finish.', url: 'https://www.youtube.com/shorts/-Cb81NSMpB0', grades: {} },
         { id: 'KB-10', group: 'D3V', source: 'YouTube', title: 'Shooting When Tightly Guarded', cue: 'Create micro-separation with footwork and high release against tight closeouts.', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', grades: {} },
         { id: 'KB-11', group: 'D3V', source: 'YouTube', title: 'Kobe Bryant Up-and-Under (Soma Step)', cue: 'Sell upward shot fake on anchored pivot, step through cleanly for uncontested finish.', url: 'https://www.youtube.com/shorts/NotwhAkckH0', grades: {} },
-        { id: 'SHAOLIN-C', group: 'D3V', source: 'YouTube', title: 'Rooted Stances & Silent Landing', cue: 'Rooster Test, 6 Rooted Stances & Silent Landing progression.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', grades: { will: 'Gold' } },
+        { id: 'BT-MASTER-C', group: 'D3V', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', grades: {} },
 
-        // --- GROUP C (D3V): 5 INSTAGRAM REELS ---
-        { id: 'BB-05', group: 'D3V', source: 'Instagram', title: 'BTL BTB + Hang Cross + Euro', cue: 'Chain between-the-legs behind-back into hang crossover and wide Euro finish.', url: 'https://www.instagram.com/reel/Dg3LnQwMwEt/', grades: {} },
-        { id: 'BB-08', group: 'D3V', source: 'Instagram', title: 'BTL Retreat + Hesi + Push Cross', cue: 'Retreat between-the-legs to reset spacing, freeze with hesi, attack with push cross.', url: 'https://www.instagram.com/reel/Dg1PilyM0rt/', grades: {} },
-        { id: 'BB-10', group: 'D3V', source: 'Instagram', title: 'Pump-Step Through Right', cue: 'Balanced pump fake into legal right-side step-through finish.', url: 'https://www.instagram.com/reel/Dg08IDwMZ59/', grades: {} },
-        { id: 'BB-12', group: 'D3V', source: 'Instagram', title: 'The Dream Shake (Gather & Pump Fake)', cue: 'Shimmy shoulder fake on gather into deceptive pump fake and pivot finish.', url: 'https://www.instagram.com/reel/DgzYYfWM1Ei/', grades: {} },
-        { id: 'BB-13', group: 'D3V', source: 'Instagram', title: 'BTL Cross + Swivel Step Cross', cue: 'Combine low between-the-legs cross with hip-swivel step crossover.', url: 'https://www.instagram.com/reel/DgzKaUzx9IU/', grades: {} }
+        // --- GROUP C (D3V): ALL 24 GROUP C INSTAGRAM REELS (GC-IG-01..24) (Soul / Gas) ---
+        { id: 'GC-IG-01', group: 'D3V', source: 'Instagram', title: 'GC-IG-01 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg8evkBPwHP/?bqrl=Y2U2bTI5ZTF3YTZt', grades: {} },
+        { id: 'GC-IG-02', group: 'D3V', source: 'Instagram', title: 'GC-IG-02 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg7hn5SvV7Y/?dmpr=MWRrYzR5eGU2ZHNp', grades: {} },
+        { id: 'GC-IG-03', group: 'D3V', source: 'Instagram', title: 'GC-IG-03 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg47j_5x3FJ/?cnvx=MWY3cHNnMTQ5NWV6cQ==', grades: {} },
+        { id: 'GC-IG-04', group: 'D3V', source: 'Instagram', title: 'GC-IG-04 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg2ihrnxytU/?evlk=MWx5anp6ZWF4NWVxaA==', grades: {} },
+        { id: 'GC-IG-05', group: 'D3V', source: 'Instagram', title: 'GC-IG-05 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg0Fep9NcXP/?knvt=YmUycm03ZmJxYXJj', grades: {} },
+        { id: 'GC-IG-06', group: 'D3V', source: 'Instagram', title: 'GC-IG-06 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgxwGfNvG9T/?jplx=MWJ5dXd0bWEwaW1lag==', grades: {} },
+        { id: 'GC-IG-07', group: 'D3V', source: 'Instagram', title: 'GC-IG-07 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgvK7_Avmaw/?cnvx=eDBxNzQzand5M2Fq', grades: {} },
+        { id: 'GC-IG-08', group: 'D3V', source: 'Instagram', title: 'GC-IG-08 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgtIDHShlY1/?evlk=MXNsM2lseXM5MzM4cQ==', grades: {} },
+        { id: 'GC-IG-09', group: 'D3V', source: 'Instagram', title: 'GC-IG-09 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgqRGR-TdKd/?fqnt=MTFjdnJmaTlmNnliag==', grades: {} },
+        { id: 'GC-IG-10', group: 'D3V', source: 'Instagram', title: 'GC-IG-10 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dgk_XtlvLk6/?gwpx=bnhsNjAxeGZ5bDZl', grades: {} },
+        { id: 'GC-IG-11', group: 'D3V', source: 'Instagram', title: 'GC-IG-11 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dghue9gPm0K/?fqnt=endxNGtpajVvc3I4', grades: {} },
+        { id: 'GC-IG-12', group: 'D3V', source: 'Instagram', title: 'GC-IG-12 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgfVnPaP16m/?bqrl=ZWd0Z3o2Mjh2aTQz', grades: {} },
+        { id: 'GC-IG-13', group: 'D3V', source: 'Instagram', title: 'GC-IG-13 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgczoguxpC1/?jplx=MTRuNWNkbmFoZTFrZg==', grades: {} },
+        { id: 'GC-IG-14', group: 'D3V', source: 'Instagram', title: 'GC-IG-14 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgaIlwgxtEL/?gwpx=MWVicHJ2dGhmYXJjOA==', grades: {} },
+        { id: 'GC-IG-15', group: 'D3V', source: 'Instagram', title: 'GC-IG-15 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgYbWnjhU5T/?cnvx=aXNqam1yODJmMjBu', grades: {} },
+        { id: 'GC-IG-16', group: 'D3V', source: 'Instagram', title: 'GC-IG-16 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgS6jCqP-mI/?gwpx=YmwxbWhpZnppeWVy', grades: {} },
+        { id: 'GC-IG-17', group: 'D3V', source: 'Instagram', title: 'GC-IG-17 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgQP_8Rvr8d/?lqvp=MXdwZXAxcjVscTJyMA==', grades: {} },
+        { id: 'GC-IG-18', group: 'D3V', source: 'Instagram', title: 'GC-IG-18 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgVwZ2Sv6M6/?avpt=aWRhY25qMGVoaGtm', grades: {} },
+        { id: 'GC-IG-19', group: 'D3V', source: 'Instagram', title: 'GC-IG-19 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgN6uWiPyo8/?gwpx=YWowb2pnYm80ZWY5', grades: {} },
+        { id: 'GC-IG-20', group: 'D3V', source: 'Instagram', title: 'GC-IG-20 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgIW4F1PlyA/?gwpx=MWN1MDA3cm8zeDlzdg==', grades: {} },
+        { id: 'GC-IG-21', group: 'D3V', source: 'Instagram', title: 'GC-IG-21 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgGTCqTPWun/?gwpx=eXZwbXhhaXh4dHJo', grades: {} },
+        { id: 'GC-IG-22', group: 'D3V', source: 'Instagram', title: 'GC-IG-22 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Df-d4gsPQ-b/?lqvp=MW9teXQ3emNsdDloeg==', grades: {} },
+        { id: 'GC-IG-23', group: 'D3V', source: 'Instagram', title: 'GC-IG-23 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/coach.dev.thompson/', grades: {} },
+        { id: 'GC-IG-24', group: 'D3V', source: 'Instagram', title: 'GC-IG-24 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/coach.dev.thompson/', grades: {} }
       ];
 
       const groupRosters = {
@@ -976,7 +1025,7 @@
         Instagram: 'Instagram'
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_root_v38';
+      const STORAGE_KEY = '3dev_v16_sec3_v39';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -1035,16 +1084,17 @@
         const rootItems = getRootSourceItems(currentGroup, currentSource);
         updateCounters(groupItems);
 
-        let goldCount = 0, silverCount = 0, bronzeCount = 0;
+        let goldCount = 0, silverCount = 0, bronzeCount = 0, earnedPts = 0;
         rootItems.forEach(x => {
           const g = getAthleteGrade(x, ath.id);
-          if (g === 'Gold') goldCount++;
-          else if (g === 'Silver') silverCount++;
-          else if (g === 'Bronze') bronzeCount++;
+          if (g === 'Gold') { goldCount++; earnedPts += GRADE_POINTS.Gold; }
+          else if (g === 'Silver') { silverCount++; earnedPts += GRADE_POINTS.Silver; }
+          else if (g === 'Bronze') { bronzeCount++; earnedPts += GRADE_POINTS.Bronze; }
         });
 
         const gradedCount = goldCount + silverCount + bronzeCount;
         const total = rootItems.length;
+        const maxPts = total * GRADE_POINTS.Gold;
         const remaining = Math.max(0, total - gradedCount);
         const pct = total > 0 ? ((gradedCount / total) * 100).toFixed(1) : '0.0';
         const srcLabel = SOURCE_LABELS[currentSource] || currentSource;
@@ -1053,6 +1103,7 @@
         document.getElementById('activeAthleteName').textContent = ath.name;
         document.getElementById('activeAthleteBadge').textContent = `${ath.badge} • ${srcLabel}`;
         document.getElementById('activeAthleteGradeBreakdown').textContent = `★ Gold: ${goldCount} • 🥈 Silver: ${silverCount} • 🥉 Bronze: ${bronzeCount}`;
+        document.getElementById('activePointsEarned').textContent = `${earnedPts} / ${maxPts} pts`;
         document.getElementById('portalRemainingLabel').textContent = `${remaining} Remaining (${srcLabel})`;
         document.getElementById('portalProgressText').textContent = `${gradedCount} / ${total} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
@@ -1093,19 +1144,19 @@
                        </a>`
                     : `<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Group Goal</span>`}
                   <span class="text-xs font-bold ${grade === 'Gold' ? 'text-gold-400' : grade === 'Silver' ? 'text-slate-200' : grade === 'Bronze' ? 'text-amber-500' : 'text-slate-500'}">
-                    ${grade ? `★ ${grade}` : 'Pending'}
+                    ${grade ? `★ ${grade} (${GRADE_POINTS[grade]}p)` : 'Pending'}
                   </span>
                 </div>
 
                 <div class="grid grid-cols-3 gap-1.5" data-iid="${x.id}">
                   <button type="button" data-grade="Gold" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:bg-gold-500/15'}">
-                    Gold
+                    Gold (3p)
                   </button>
                   <button type="button" data-grade="Silver" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${grade === 'Silver' ? 'bg-slate-200 text-obsidian-950' : 'bg-obsidian-900 text-slate-300 border border-slate-600/50 hover:bg-slate-700/30'}">
-                    Silver
+                    Silver (2p)
                   </button>
                   <button type="button" data-grade="Bronze" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${grade === 'Bronze' ? 'bg-amber-600 text-white' : 'bg-obsidian-900 text-amber-400 border border-amber-700/40 hover:bg-amber-700/20'}">
-                    Bronze
+                    Bronze (1p)
                   </button>
                 </div>
               </div>
