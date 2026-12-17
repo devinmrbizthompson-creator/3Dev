@@ -303,9 +303,35 @@
           Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
         </h1>
 
-        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
-          YouTube &amp; Instagram checklist and Daily Activities synced across all 34 athletes. Grade pendings Gold, Silver, or Bronze.
-        </p>
+        <!-- Expandable Hero Details (Collapsed by default — click Expand button) -->
+        <details id="heroDetailsBox" class="max-w-xl mx-auto bg-obsidian-900/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
+          <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
+            <span>System Overview, Grading &amp; Security</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
+              <span>Expand</span>
+              <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+            <p>
+              YouTube &amp; Instagram checklist and Daily Activities synced across all 34 athletes. Grade pendings Gold, Silver, or Bronze.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-2 pt-1">
+              <div class="bg-obsidian-950/90 border border-gold-500/25 rounded-xl p-2.5">
+                <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading</div>
+                <p class="text-[11px] text-slate-400 mt-0.5">Rate pending items Gold, Silver, or Bronze per athlete.</p>
+              </div>
+              <div class="bg-obsidian-950/90 border border-emerald-500/25 rounded-xl p-2.5">
+                <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
+                <p class="text-[11px] text-slate-400 mt-0.5">Version history and session logs preserved in CDT sheet.</p>
+              </div>
+              <div class="bg-obsidian-950/90 border border-slate-700 rounded-xl p-2.5">
+                <div class="font-display font-bold uppercase text-white text-xs">🔒 Secure</div>
+                <p class="text-[11px] text-slate-400 mt-0.5">Passcode-gated portal entry and protected schedule access.</p>
+              </div>
+            </div>
+          </div>
+        </details>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
           <a href="#athlete-portal" onclick="document.getElementById('athlete-portal').open = true;" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
@@ -569,7 +595,6 @@
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
       const DEFAULT_ITEMS = [
-        // --- GROUP A (D1) ---
         { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
         { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
         { id: 'A-03', group: 'D1', source: 'Daily', title: 'Mini-Hoop Volume & Rebound Hustle', cue: 'Quick shot reset & rebound hustle.', grades: { nolan: 'Gold' } },
@@ -625,8 +650,6 @@
         { id: 'BB-09', group: 'D1', source: 'Instagram', title: 'Keep Showing Up', cue: 'Consistency over intensity daily.', url: 'https://www.instagram.com/reel/Dg1NfasMHxZ/', grades: {} },
         { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low snap cross with eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
         { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears into explosive bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
-
-        // --- GROUP B (D2) ---
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
         { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
@@ -645,8 +668,6 @@
         { id: 'MED-188', group: 'D2', source: 'YouTube', title: 'Speed-to-Bounce Vertical Pull-Up', cue: 'Convert sprint into vertical jumper.', url: 'https://youtube.com/shorts/6jvMvzIC23c', grades: {} },
         { id: 'BB-02', group: 'D2', source: 'Instagram', title: 'Hesi Pull Up', cue: 'Freeze defender with eyes & hesitation.', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', grades: {} },
         { id: 'BB-06', group: 'D2', source: 'Instagram', title: 'Blow By & Finish Strong', cue: 'First-step blow-by & strong finish.', url: 'https://www.instagram.com/reel/Dg2E-HnMY8T/', grades: {} },
-
-        // --- GROUP C (D3V) ---
         { id: 'C-01', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { jack: 'Gold' } },
         { id: 'C-02', group: 'D3V', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', grades: { jack: 'Gold' } },
         { id: 'C-03', group: 'D3V', source: 'Daily', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', grades: { will: 'Gold' } },
@@ -705,7 +726,7 @@
         ]
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_v30';
+      const STORAGE_KEY = '3dev_grades_gsb_v31';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
