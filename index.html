@@ -642,6 +642,7 @@
 
       const SCHEDULE_UNLOCK_KEY = 'KJPRO';
       const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/OY41MRNmUdw?autoplay=1&mute=1&loop=1&playlist=OY41MRNmUdw&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
+      const BONE_VIDEO_URL = 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0';
 
       const GRADE_POINTS = { Gold: 3, Silver: 2, Bronze: 1 };
 
@@ -719,7 +720,7 @@
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
       const DEFAULT_ITEMS = [
-        // --- GROUP A (D1): 39 CDT DAILY ACTIVITIES ---
+        // --- GROUP A (D1): 39 DAILY ACTIVITIES ---
         { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
         { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
         { id: 'A-03', group: 'D1', source: 'Daily', title: 'Mini-Hoop Volume & Rebound Hustle', cue: 'Quick shot reset & rebound hustle.', grades: { nolan: 'Gold' } },
@@ -800,13 +801,14 @@
         { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
         { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
 
-        // --- GROUP B (D2): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 & BONE TRAINING (BT-B1..B5) ---
+        // --- GROUP B (D2): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 & DA-20261216-22 ---
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
         { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
         { id: 'B-04', group: 'D2', source: 'Daily', title: 'Low Dribble & Stance', cue: 'Low athletic base ball-handling.', grades: { anastella: 'Gold' } },
         { id: 'B-05', group: 'D2', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { salim: 'Gold' } },
         { id: 'B-06', group: 'D2', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard video proof.', grades: { salim: 'Gold' } },
+        { id: 'DA-20261216-22', group: 'D2', source: 'Daily', title: '1 v 1 to 5 & Submitted Videos (2026-12-16)', cue: 'Daily Activity (1 v 1 to 5) & Submitted Activity Videos (Gold).', grades: { salim: 'Gold' } },
         { id: 'B-07', group: 'D2', source: 'Daily', title: 'Triple Threat Stance', cue: 'Balanced base, knees bent, hip pocket.', grades: { oliver: 'Gold' } },
         { id: 'B-08', group: 'D2', source: 'Daily', title: 'No-Dribble Ball Fakes', cue: 'Pivot anchored shot & drive fakes.', grades: { oliver: 'Gold' } },
         { id: 'B-09', group: 'D2', source: 'Daily', title: 'Fast-Break Euro Floater', cue: 'Transition gather into soft floater.', grades: { oliver: 'Gold' } },
@@ -824,9 +826,8 @@
         { id: 'MOVE-08-B', group: 'D2', source: 'Daily', title: '8: Snatch (Soul / Gas)', cue: 'Sharp snatch-back / snap pull braking from downhill sprint.', grades: {} },
         { id: 'MOVE-09-B', group: 'D2', source: 'Daily', title: '9: Spin & Drop (Soul / Gas)', cue: 'Spin combined with drop-step counter dismantling rim help.', grades: {} },
         { id: 'MOVE-10-B', group: 'D2', source: 'Daily', title: '10: Push-Pull (Mind / Water)', cue: 'Dynamic push-pull yo-yo pace modulation manipulating defense.', grades: {} },
-        { id: 'BT-B1-B5', group: 'D2', source: 'Daily', title: 'Group B Bone Training Battery (BT-B1..B5) (Body / Ice)', cue: 'Long Jump, Drop Jumps, Side Hops, Fall Push-Ups & Backpack Squats.', grades: {} },
 
-        // --- GROUP B (D2): YOUTUBE VIDEOS + BONE TRAINING MASTER VIDEO ---
+        // --- GROUP B (D2): YOUTUBE VIDEOS + WATCHABLE BONE VIDEOS & BATTERY ---
         { id: 'MED-185', group: 'D2', source: 'YouTube', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', grades: { oliver: 'Gold' } },
         { id: 'MED-186', group: 'D2', source: 'YouTube', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.', url: 'https://youtube.com/shorts/DOiVsdr6M5c', grades: { oliver: 'Gold' } },
         { id: 'MED-187', group: 'D2', source: 'YouTube', title: 'Fast-Break Layup & High-Touch Floater Gather', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.', url: 'https://youtube.com/shorts/KNymUKNkVRQ', grades: { oliver: 'Gold' } },
@@ -875,7 +876,9 @@
         { id: 'KB-05', group: 'D2', source: 'YouTube', title: 'Triple-Threat Jab Steps & Spin', cue: 'Read defender balance on jab steps before spinning back into open lane.', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', grades: {} },
         { id: 'KB-06', group: 'D2', source: 'YouTube', title: 'Fast-Break Layup & Floater', cue: 'Transition stride control into soft glass layup or early help-defender floater.', url: 'https://www.youtube.com/shorts/KNymUKNkVRQ', grades: {} },
         { id: 'KB-08', group: 'D2', source: 'YouTube', title: 'Jump-Step (Hop Step) Blow-By + Floater', cue: 'Explosive two-foot hop-step landing on balance into soft paint floater.', url: 'https://www.youtube.com/shorts/Wxyuz_alro0', grades: {} },
-        { id: 'BT-MASTER-B', group: 'D2', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', grades: {} },
+        { id: 'BT-YT-01-B', group: 'D2', source: 'YouTube', title: 'Bone Training Will Make Your Body Way Stronger (Green Gains)', cue: 'Bone density, osteogenic loading & dynamic landing mechanics.', url: BONE_VIDEO_URL, grades: {} },
+        { id: 'BT-B1-B5', group: 'D2', source: 'YouTube', title: 'Group B Bone Training Battery (BT-B1..B5) (Body / Ice)', cue: 'Long Jump, Drop Jumps, Side Hops, Fall Push-Ups & Backpack Squats.', url: BONE_VIDEO_URL, grades: {} },
+        { id: 'BT-MASTER-B', group: 'D2', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: BONE_VIDEO_URL, grades: {} },
 
         // --- GROUP B (D2): INSTAGRAM REELS ---
         { id: 'BB-02', group: 'D2', source: 'Instagram', title: 'Hesi Pull Up', cue: 'Freeze defender with eyes and shoulder hesitation before rising into balanced pull-up.', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', grades: {} },
@@ -883,7 +886,7 @@
         { id: 'BB-07', group: 'D2', source: 'Instagram', title: '1-on-1 Defender Footwork / Jab Read', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', grades: {} },
         { id: 'BB-14', group: 'D2', source: 'Instagram', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', grades: {} },
 
-        // --- GROUP C (D3V): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 & APEX BATTERY (BT-C1..C5) ---
+        // --- GROUP C (D3V): DAILY ACTIVITIES + SECTION 3 MOVES 0-10 ---
         { id: 'C-01', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { jack: 'Gold' } },
         { id: 'C-02', group: 'D3V', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', grades: { jack: 'Gold' } },
         { id: 'C-03', group: 'D3V', source: 'Daily', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', grades: { will: 'Gold' } },
@@ -903,9 +906,8 @@
         { id: 'MOVE-08-C', group: 'D3V', source: 'Daily', title: '8: Snatch (Soul / Gas)', cue: 'Sharp snatch-back / snap pull braking from downhill sprint.', grades: {} },
         { id: 'MOVE-09-C', group: 'D3V', source: 'Daily', title: '9: Spin & Drop (Soul / Gas)', cue: 'Spin combined with drop-step counter dismantling rim help.', grades: {} },
         { id: 'MOVE-10-C', group: 'D3V', source: 'Daily', title: '10: Push-Pull (Mind / Water)', cue: 'Dynamic push-pull yo-yo pace modulation manipulating defense.', grades: {} },
-        { id: 'BT-C1-C5', group: 'D3V', source: 'Daily', title: 'Group C Bone Training Apex Battery (BT-C1..C5) (Body / Ice)', cue: 'Apex lower-body & bone resilience battery.', grades: {} },
 
-        // --- GROUP C (D3V): YOUTUBE VIDEOS + BONE TRAINING MASTER VIDEO ---
+        // --- GROUP C (D3V): YOUTUBE VIDEOS + WATCHABLE BONE VIDEOS & APEX BATTERY ---
         { id: 'MED-189', group: 'D3V', source: 'YouTube', title: 'Hover Step Cross to Step-Back Jumper', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', grades: { will: 'Gold' } },
         { id: 'MED-190', group: 'D3V', source: 'YouTube', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.', url: 'https://youtube.com/shorts/Cc0oU56_s1s', grades: { will: 'Gold' } },
         { id: 'MED-191', group: 'D3V', source: 'YouTube', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).', url: 'https://youtube.com/shorts/GNfQVeyX9Os', grades: { will: 'Gold', beatrice: 'Gold' } },
@@ -947,7 +949,9 @@
         { id: 'KB-09', group: 'D3V', source: 'YouTube', title: 'Kyrie Irving Same-Foot Pivot Spin', cue: 'Tight same-foot pivot spin off defender contact into soft glass finish.', url: 'https://www.youtube.com/shorts/-Cb81NSMpB0', grades: {} },
         { id: 'KB-10', group: 'D3V', source: 'YouTube', title: 'Shooting When Tightly Guarded', cue: 'Create micro-separation with footwork and high release against tight closeouts.', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', grades: {} },
         { id: 'KB-11', group: 'D3V', source: 'YouTube', title: 'Kobe Bryant Up-and-Under (Soma Step)', cue: 'Sell upward shot fake on anchored pivot, step through cleanly for uncontested finish.', url: 'https://www.youtube.com/shorts/NotwhAkckH0', grades: {} },
-        { id: 'BT-MASTER-C', group: 'D3V', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n', grades: {} },
+        { id: 'BT-YT-01-C', group: 'D3V', source: 'YouTube', title: 'Bone Training Will Make Your Body Way Stronger (Green Gains)', cue: 'Bone density, osteogenic loading & dynamic landing mechanics.', url: BONE_VIDEO_URL, grades: {} },
+        { id: 'BT-C1-C5', group: 'D3V', source: 'YouTube', title: 'Group C Bone Training Apex Battery (BT-C1..C5) (Body / Ice)', cue: 'Apex lower-body & bone resilience battery.', url: BONE_VIDEO_URL, grades: {} },
+        { id: 'BT-MASTER-C', group: 'D3V', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: BONE_VIDEO_URL, grades: {} },
 
         // --- GROUP C (D3V): ALL 24 GROUP C INSTAGRAM REELS (GC-IG-01..24) (Soul / Gas) ---
         { id: 'GC-IG-01', group: 'D3V', source: 'Instagram', title: 'GC-IG-01 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg8evkBPwHP/?bqrl=Y2U2bTI5ZTF3YTZt', grades: {} },
@@ -972,8 +976,8 @@
         { id: 'GC-IG-20', group: 'D3V', source: 'Instagram', title: 'GC-IG-20 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgIW4F1PlyA/?gwpx=MWN1MDA3cm8zeDlzdg==', grades: {} },
         { id: 'GC-IG-21', group: 'D3V', source: 'Instagram', title: 'GC-IG-21 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgGTCqTPWun/?gwpx=eXZwbXhhaXh4dHJo', grades: {} },
         { id: 'GC-IG-22', group: 'D3V', source: 'Instagram', title: 'GC-IG-22 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Df-d4gsPQ-b/?lqvp=MW9teXQ3emNsdDloeg==', grades: {} },
-        { id: 'GC-IG-23', group: 'D3V', source: 'Instagram', title: 'GC-IG-23 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/coach.dev.thompson/', grades: {} },
-        { id: 'GC-IG-24', group: 'D3V', source: 'Instagram', title: 'GC-IG-24 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/coach.dev.thompson/', grades: {} }
+        { id: 'GC-IG-23', group: 'D3V', source: 'Instagram', title: 'GC-IG-23 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgARUM8P5Ef/?lqvp=b2xuN3IycWRuNmt2', grades: {} },
+        { id: 'GC-IG-24', group: 'D3V', source: 'Instagram', title: 'GC-IG-24 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgD7P6ev1_F/?hvrq=NWoyaXZnaDVpc2V5', grades: {} }
       ];
 
       const groupRosters = {
@@ -1025,7 +1029,7 @@
         Instagram: 'Instagram'
       };
 
-      const STORAGE_KEY = '3dev_v16_sec3_v39';
+      const STORAGE_KEY = '3dev_v17_yt_bone_v41';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
