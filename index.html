@@ -971,7 +971,13 @@
         ]
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_shiny_v36';
+      const SOURCE_LABELS = {
+        Daily: 'Daily Activities',
+        YouTube: 'YouTube',
+        Instagram: 'Instagram'
+      };
+
+      const STORAGE_KEY = '3dev_grades_gsb_root_v37';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -991,6 +997,10 @@
         return items.filter(x => x.group === groupKey);
       }
 
+      function getRootSourceItems(groupKey, sourceKey) {
+        return items.filter(x => x.group === groupKey && x.source === sourceKey);
+      }
+
       function updateCounters(groupItems) {
         document.getElementById('countDailySrc').textContent = groupItems.filter(x => x.source === 'Daily').length;
         document.getElementById('countYtSrc').textContent = groupItems.filter(x => x.source === 'YouTube').length;
@@ -1004,14 +1014,14 @@
 
       function populateAthleteDropdown(groupKey) {
         const roster = groupRosters[groupKey] || groupRosters.D1;
-        const groupItems = getGroupItems(groupKey);
+        const rootItems = getRootSourceItems(groupKey, currentSource);
         document.getElementById('athleteCountInGroup').textContent = roster.length;
         athleteDropdown.innerHTML = '';
         roster.forEach(ath => {
           const opt = document.createElement('option');
           opt.value = ath.id;
-          const graded = groupItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
-          opt.textContent = `${ath.name} (${graded}/${groupItems.length} Graded)`;
+          const graded = rootItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
+          opt.textContent = `${ath.name} (${graded}/${rootItems.length} ${SOURCE_LABELS[currentSource]})`;
           athleteDropdown.appendChild(opt);
         });
         currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
@@ -1023,10 +1033,11 @@
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
         const groupItems = getGroupItems(currentGroup);
+        const rootItems = getRootSourceItems(currentGroup, currentSource);
         updateCounters(groupItems);
 
         let goldCount = 0, silverCount = 0, bronzeCount = 0;
-        groupItems.forEach(x => {
+        rootItems.forEach(x => {
           const g = getAthleteGrade(x, ath.id);
           if (g === 'Gold') goldCount++;
           else if (g === 'Silver') silverCount++;
@@ -1034,19 +1045,20 @@
         });
 
         const gradedCount = goldCount + silverCount + bronzeCount;
-        const total = groupItems.length;
+        const total = rootItems.length;
         const remaining = Math.max(0, total - gradedCount);
         const pct = total > 0 ? ((gradedCount / total) * 100).toFixed(1) : '0.0';
+        const srcLabel = SOURCE_LABELS[currentSource] || currentSource;
 
         document.getElementById('activeAthleteAvatar').textContent = ath.name.slice(0, 2).toUpperCase();
         document.getElementById('activeAthleteName').textContent = ath.name;
-        document.getElementById('activeAthleteBadge').textContent = ath.badge;
+        document.getElementById('activeAthleteBadge').textContent = `${ath.badge} • ${srcLabel}`;
         document.getElementById('activeAthleteGradeBreakdown').textContent = `★ Gold: ${goldCount} • 🥈 Silver: ${silverCount} • 🥉 Bronze: ${bronzeCount}`;
-        document.getElementById('portalRemainingLabel').textContent = `${remaining} Remaining`;
+        document.getElementById('portalRemainingLabel').textContent = `${remaining} Remaining (${srcLabel})`;
         document.getElementById('portalProgressText').textContent = `${gradedCount} / ${total} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
-        let visible = groupItems.filter(x => x.source === currentSource);
+        let visible = rootItems;
         if (currentStatus === 'GRADED') visible = visible.filter(x => !!getAthleteGrade(x, ath.id));
         else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
 
@@ -1170,6 +1182,7 @@
         });
         btn.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
         currentSource = btn.dataset.source;
+        populateAthleteDropdown(currentGroup);
         renderPortal();
       }));
 
