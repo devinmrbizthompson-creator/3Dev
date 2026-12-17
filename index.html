@@ -482,7 +482,7 @@
         <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
       </details>
 
-      <!-- 1. DAILY ACTIVITIES & FULL YOUTUBE / INSTAGRAM CHECKLIST (DAILY ACTIVE FIRST WITH WATCHABLE JR. NBA VIDEO FOR ALL GROUPS) -->
+      <!-- 1. DAILY ACTIVITIES & FULL YOUTUBE / INSTAGRAM CHECKLIST -->
       <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
@@ -721,7 +721,7 @@
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
       const DEFAULT_ITEMS = [
-        // --- GROUP A (D1): DAILY ACTIVITIES (INCLUDING PENDING WATCHABLE JR. NBA SKILLS CHALLENGE) ---
+        // --- GROUP A (D1): DAILY ACTIVITIES (GOLD ASSIGNED STRICTLY TO REGISTERING ATHLETE) ---
         { id: 'JR-SC-A', group: 'D1', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
         { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
@@ -762,6 +762,10 @@
         { id: 'A-37', group: 'D1', source: 'Daily', title: 'Cone Tap & Go LTU Shooting', cue: 'Tap cone into balanced L-T-U stroke.', grades: { nolan: 'Gold', eliana: 'Gold', liana: 'Gold' } },
         { id: 'A-38', group: 'D1', source: 'Daily', title: '3 Laps Track Sprint', cue: 'Full effort conditioning sprint.', grades: { nolan: 'Gold' } },
         { id: 'A-39', group: 'D1', source: 'Daily', title: 'Take 50 Volume Challenge', cue: 'Complete 50 shot reps with hustle.', grades: { nolan: 'Gold' } },
+        { id: 'A-40', group: 'D1', source: 'Daily', title: 'Left & Right Hand 20 Track Dribble & Wall Target Passing', cue: '20 left-hand track dribbles, 20 right-hand dribbles, 10 wall target passes.', grades: { nolan: 'Gold' } },
+        { id: 'A-41', group: 'D1', source: 'Daily', title: 'STANCE Time Attack 3', cue: '3 timed 30-second sets of defensive slides, footwork & agility.', grades: { nolan: 'Gold' } },
+        { id: 'A-42', group: 'D1', source: 'Daily', title: 'Take 20 Perimeter Shots (LTU Mechanics)', cue: '20 balanced perimeter shots using L-T-U form.', grades: { nolan: 'Gold' } },
+        { id: 'A-43', group: 'D1', source: 'Daily', title: 'Track Dribble & Wall Target Mastery (2026-12-16)', cue: 'Logged 2026-12-16 CDT Daily Activity completion.', grades: { nolan: 'Gold' } },
 
         // --- GROUP A (D1): YOUTUBE VIDEOS ---
         { id: 'MED-191B', group: 'D1', source: 'YouTube', title: 'Three-Step Beginner Layup', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
@@ -803,7 +807,7 @@
         { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
         { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
 
-        // --- GROUP B (D2): DAILY ACTIVITIES (INCLUDING PENDING WATCHABLE JR. NBA SKILLS CHALLENGE) ---
+        // --- GROUP B (D2): DAILY ACTIVITIES (GOLD ASSIGNED STRICTLY TO REGISTERING ATHLETE) ---
         { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
@@ -818,6 +822,9 @@
         { id: 'B-10', group: 'D2', source: 'Daily', title: '12-Spot Shooting Circuit', cue: 'Form consistency across all 12 spots.', grades: { schmuel: 'Gold', issac: 'Gold' } },
         { id: 'B-11', group: 'D2', source: 'Daily', title: 'Multi-Spot Layups (1,3,5,7,9)', cue: 'Finish angles off both blocks.', grades: { anastella: 'Gold', salim: 'Gold', james: 'Gold' } },
         { id: 'B-12', group: 'D2', source: 'Daily', title: 'On-Ball Defensive Containment', cue: 'Slide stance & closeout discipline.', grades: { issac: 'Gold', marc: 'Gold', ben: 'Gold' } },
+        { id: 'B-13', group: 'D2', source: 'Daily', title: 'Daily Session Review & Form Check (2026-12-16)', cue: 'Anastella 2026-12-16 CDT Daily Activity completion.', grades: { anastella: 'Gold' } },
+        { id: 'B-14', group: 'D2', source: 'Daily', title: 'Bilateral Finishing & Ball-Security Set (2026-12-16)', cue: 'Anastella 2026-12-16 CDT Daily Activity completion.', grades: { anastella: 'Gold' } },
+        { id: 'B-15', group: 'D2', source: 'Daily', title: 'Full-Court Transition & Reset (2026-12-16)', cue: 'Anastella 2026-12-16 CDT Daily Activity completion.', grades: { anastella: 'Gold' } },
         { id: 'MOVE-00-B', group: 'D2', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
         { id: 'MOVE-01-B', group: 'D2', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: {} },
         { id: 'MOVE-02-B', group: 'D2', source: 'Daily', title: '2: Between the Legs Dribble (Body / Ice)', cue: 'Low scissor-stance shift moving defender hips.', grades: {} },
@@ -889,10 +896,11 @@
         { id: 'BB-07', group: 'D2', source: 'Instagram', title: '1-on-1 Defender Footwork / Jab Read', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', grades: {} },
         { id: 'BB-14', group: 'D2', source: 'Instagram', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', grades: {} },
 
-        // --- GROUP C (D3V): DAILY ACTIVITIES (INCLUDING PENDING WATCHABLE JR. NBA SKILLS CHALLENGE) ---
+        // --- GROUP C (D3V): DAILY ACTIVITIES (GOLD ASSIGNED STRICTLY TO REGISTERING ATHLETE) ---
         { id: 'JR-SC-C', group: 'D3V', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'C-01', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { jack: 'Gold' } },
         { id: 'C-02', group: 'D3V', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', grades: { jack: 'Gold' } },
+        { id: 'DA-20261216-21', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 & Submitted Videos (2026-12-16)', cue: 'Jack 2026-12-16 CDT Daily Activity completion (Gold).', grades: { jack: 'Gold' } },
         { id: 'C-03', group: 'D3V', source: 'Daily', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', grades: { will: 'Gold' } },
         { id: 'C-04', group: 'D3V', source: 'Daily', title: 'Behind-the-Back 5-Drill Fix', cue: 'BTB taps, 1-to-3 cycle & cone attack.', grades: { will: 'Gold' } },
         { id: 'C-05', group: 'D3V', source: 'Daily', title: 'Dribble Move 2-8-8-1', cue: 'Between-legs into suspended stall cross.', grades: { will: 'Gold', beatrice: 'Gold' } },
@@ -1033,7 +1041,7 @@
         Instagram: 'Instagram'
       };
 
-      const STORAGE_KEY = '3dev_v17_eli_sync_v45';
+      const STORAGE_KEY = '3dev_v18_master_sync_v46';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
