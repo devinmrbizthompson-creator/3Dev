@@ -365,11 +365,11 @@
             <div class="space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
               <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
-                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
+                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center">
                   A <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">0</span>
                 </button>
-                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center">
-                  B <span id="tabCountD2" class="block text-[10px] font-normal text-gold-400">0</span>
+                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
+                  B <span id="tabCountD2" class="block text-[10px] font-normal text-obsidian-950">0</span>
                 </button>
                 <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 text-center">
                   C <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">0</span>
@@ -381,12 +381,12 @@
             </div>
 
             <div class="space-y-1.5">
-              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">16</span>)</label>
+              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">14</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
           </div>
 
-          <!-- Source Tabs: All, YouTube, Instagram, Daily Activities (CDT) -->
+          <!-- Source Tabs: All, Daily Activities, YouTube, Instagram -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="sourceFilterTabs">
             <button type="button" data-source="ALL" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">
               All (<span id="countAllSrc">0</span>)
@@ -412,11 +412,11 @@
           <!-- Athlete Progress Card -->
           <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <span id="activeAthleteAvatar" class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 font-display font-bold text-base flex items-center justify-center shrink-0">AD</span>
+              <span id="activeAthleteAvatar" class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 font-display font-bold text-base flex items-center justify-center shrink-0">OL</span>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase leading-none">Adrian</h3>
-                  <span id="activeAthleteBadge" class="text-[11px] text-slate-400">Group A • D1</span>
+                  <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase leading-none">Oliver</h3>
+                  <span id="activeAthleteBadge" class="text-[11px] text-slate-400">Group B • D2</span>
                 </div>
                 <p id="activeAthleteSubnote" class="text-[11px] text-slate-400 mt-0.5">Originators show ★ Gold; everyone else in the group shows Pending.</p>
               </div>
@@ -433,38 +433,7 @@
             </div>
           </div>
 
-          <!-- Add to Group Checklist Form -->
-          <form id="addChecklistItemForm" class="bg-obsidian-950/80 border border-gold-500/30 rounded-2xl p-3.5 space-y-2.5">
-            <input
-              id="newChecklistTitle"
-              type="text"
-              required
-              placeholder="Add a new checklist item for all members in this group..."
-              class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none"
-            />
-            <button
-              type="submit"
-              class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-xs sm:text-sm py-2.5 rounded-xl transition-all cursor-pointer"
-            >
-              + Add to Group Checklist
-            </button>
-          </form>
-
-          <!-- Newly Executed & Tracked Items Drawer (Starts Collapsed) -->
-          <details id="executedItemsDrawer" class="bg-obsidian-950/80 border border-emerald-500/30 rounded-2xl">
-            <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span id="executedItemsTitle">Newly Executed &amp; Tracked Items (0 Completed)</span>
-              </div>
-              <svg class="w-4 h-4 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="px-4 pb-4 pt-2 border-t border-slate-800/80">
-              <div id="executedItemsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
-            </div>
-          </details>
-
-          <div id="portalToast" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-xs text-emerald-200 font-medium"></div>
+          <!-- Video & Activity Checklist Grid -->
           <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
         </div>
       </details>
@@ -611,11 +580,6 @@
       document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
-      // =====================================================================
-      // MERGED MASTER POOL:
-      // 1) All 59 Deduplicated CDT Daily Activities (originator = Gold, peers = Pending)
-      // 2) All YouTube Shorts & Instagram Reels with Watch / Watch Reel buttons
-      // =====================================================================
       const DEFAULT_ITEMS = [
         // --- GROUP A (D1): 39 CDT DAILY ACTIVITIES ---
         { id: 'A-01', group: 'D1', source: 'Daily', pillar: 'Body', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', goldBy: ['nolan'] },
@@ -770,26 +734,17 @@
         DRDEV: [{ id: 'dr_dev', name: 'Dr. Dev (All Groups)', badge: 'Master Coach View' }]
       };
 
-      const STORAGE_KEY = '3dev_unified_daily_yt_ig_v27';
+      const STORAGE_KEY = '3dev_unified_v28';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         items = Array.isArray(stored) && stored.length >= DEFAULT_ITEMS.length ? stored : DEFAULT_ITEMS;
       } catch (e) { items = DEFAULT_ITEMS; }
       function saveItems() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-      function norm(str) { return (str || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
       let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'ALL', currentStatus = 'ALL';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
-      const toastEl = document.getElementById('portalToast');
-
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.remove('hidden');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3500);
-      }
 
       function getGroupItems(groupKey) {
         return groupKey === 'DRDEV' ? items : items.filter(x => x.group === groupKey);
@@ -843,12 +798,6 @@
         document.getElementById('portalProgressText').textContent = `${doneCount} / ${total} (${pct}%)`;
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
-        const completedItems = groupItems.filter(x => currentGroup === 'DRDEV' || (x.goldBy || []).includes(ath.id));
-        document.getElementById('executedItemsTitle').textContent = `Newly Executed & Tracked Items — ${ath.name} (${completedItems.length} Completed)`;
-        document.getElementById('executedItemsList').innerHTML = completedItems.length
-          ? completedItems.map(x => `<div class="bg-obsidian-900 border border-emerald-500/25 rounded-lg px-3 py-2 text-xs text-white font-medium truncate">${x.title}</div>`).join('')
-          : `<div class="text-xs text-slate-500 col-span-full">No completed items yet.</div>`;
-
         let visible = groupItems;
         if (currentSource !== 'ALL') visible = visible.filter(x => x.source === currentSource);
         if (currentStatus === 'DONE') visible = visible.filter(x => (x.goldBy || []).includes(ath.id));
@@ -893,37 +842,6 @@
           });
         });
       }
-
-      document.getElementById('addChecklistItemForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const titleInput = document.getElementById('newChecklistTitle');
-        const title = titleInput.value.trim();
-        if (!title) return;
-        const targetGroup = currentGroup === 'DRDEV' ? 'D1' : currentGroup;
-        const originatorId = currentGroup === 'DRDEV' ? groupRosters[targetGroup][0].id : currentAthleteId;
-        const sourceType = currentSource === 'YouTube' || currentSource === 'Instagram' ? currentSource : 'Daily';
-
-        const existing = items.find(x => x.group === targetGroup && norm(x.title) === norm(title));
-        if (existing) {
-          if (!existing.goldBy.includes(originatorId)) existing.goldBy.push(originatorId);
-          showToast(`Already in group checklist — marked ★ Gold for originator.`);
-        } else {
-          items.unshift({
-            id: `${targetGroup}-${Date.now()}`,
-            group: targetGroup,
-            source: sourceType,
-            pillar: 'Body',
-            title,
-            cue: 'Group goal added — Pending for peers.',
-            goldBy: [originatorId]
-          });
-          showToast(`Added to ${targetGroup}! ★ Gold for originator, Pending for everyone else.`);
-        }
-        saveItems();
-        titleInput.value = '';
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      });
 
       function unlockPortal(gate) {
         lockError.classList.add('hidden');
