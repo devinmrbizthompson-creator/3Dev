@@ -48,14 +48,41 @@
       background-color: #06070A;
       color: #F8FAFC;
       overflow-x: hidden;
+      transition: background 0.6s ease;
     }
 
-    .court-grid-bg {
+    /* Shiny Metallic Group Background Themes */
+    body.bg-group-bronze {
+      background-color: #090604;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 75%),
-        linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
+        radial-gradient(ellipse at 50% 0%, rgba(217, 119, 6, 0.34) 0%, rgba(180, 83, 9, 0.16) 38%, rgba(120, 53, 15, 0.08) 65%, transparent 85%),
+        radial-gradient(circle at 82% 22%, rgba(251, 146, 60, 0.16) 0%, transparent 45%),
+        linear-gradient(125deg, rgba(245, 158, 11, 0.08) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(146, 64, 14, 0.09) 100%),
+        linear-gradient(to right, rgba(217, 119, 6, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 119, 6, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    body.bg-group-silver {
+      background-color: #06080C;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(226, 232, 240, 0.28) 0%, rgba(148, 163, 184, 0.15) 38%, rgba(71, 85, 105, 0.08) 65%, transparent 85%),
+        radial-gradient(circle at 18% 20%, rgba(248, 250, 252, 0.16) 0%, transparent 45%),
+        linear-gradient(125deg, rgba(203, 213, 225, 0.09) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(100, 116, 139, 0.08) 100%),
+        linear-gradient(to right, rgba(203, 213, 225, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    body.bg-group-gold {
+      background-color: #090803;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(253, 224, 71, 0.34) 0%, rgba(212, 175, 55, 0.18) 38%, rgba(161, 98, 7, 0.09) 65%, transparent 85%),
+        radial-gradient(circle at 80% 18%, rgba(254, 240, 138, 0.18) 0%, transparent 45%),
+        linear-gradient(125deg, rgba(250, 204, 21, 0.10) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(180, 142, 30, 0.10) 100%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
 
     .gold-gradient-text {
@@ -119,12 +146,12 @@
     }
   </style>
 </head>
-<body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
+<body class="bg-group-bronze antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
   <!-- ===================================================================== -->
   <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + HIDDEN SCHEDULE)    -->
   <!-- ===================================================================== -->
-  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 court-grid-bg flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
+  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
     <div class="w-full max-w-md bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
 
       <div class="flex flex-col items-center text-center space-y-1.5">
@@ -632,6 +659,17 @@
       const firstScreenVideo = document.getElementById('firstScreenVideo');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
 
+      const GROUP_BG_CLASSES = {
+        D1: 'bg-group-bronze',
+        D2: 'bg-group-silver',
+        D3V: 'bg-group-gold'
+      };
+
+      function applyGroupBackground(groupKey) {
+        document.body.classList.remove('bg-group-bronze', 'bg-group-silver', 'bg-group-gold');
+        document.body.classList.add(GROUP_BG_CLASSES[groupKey] || 'bg-group-bronze');
+      }
+
       let scheduleUnlocked = false;
       function syncScheduleLockUI() {
         scheduleBtnLabel.textContent = scheduleUnlocked ? 'Schedule' : 'Schedule 🔒';
@@ -839,7 +877,7 @@
         { id: 'C-08', group: 'D3V', source: 'Daily', title: 'Rooted Stances & Silent Landing', cue: '6 rooted stances & soft landing control.', grades: { will: 'Gold' } },
 
         // --- GROUP C (D3V): ALL 42 YOUTUBE VIDEOS ---
-        { id: 'MED-189', group: 'D3V', source: 'YouTube', title: 'Hover Step Crossover to Step-Back Jumper', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', grades: { will: 'Gold' } },
+        { id: 'MED-189', group: 'D3V', source: 'YouTube', title: 'Hover Step Cross to Step-Back Jumper', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', grades: { will: 'Gold' } },
         { id: 'MED-190', group: 'D3V', source: 'YouTube', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.', url: 'https://youtube.com/shorts/Cc0oU56_s1s', grades: { will: 'Gold' } },
         { id: 'MED-191', group: 'D3V', source: 'YouTube', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).', url: 'https://youtube.com/shorts/GNfQVeyX9Os', grades: { will: 'Gold', beatrice: 'Gold' } },
         { id: 'MED-202', group: 'D3V', source: 'YouTube', title: 'Paint Spin Shot-Fake, Stride-Across Feint & Jumper', cue: 'Left-foot paint spin + shot fake, stride-across ball pull feint, reverse pivot jumper.', url: 'https://www.youtube.com/shorts/31tTkomIGbE', grades: {} },
@@ -933,7 +971,7 @@
         ]
       };
 
-      const STORAGE_KEY = '3dev_grades_gsb_full_v35';
+      const STORAGE_KEY = '3dev_grades_gsb_shiny_v36';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -981,6 +1019,7 @@
       }
 
       function renderPortal() {
+        applyGroupBackground(currentGroup);
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
         const groupItems = getGroupItems(currentGroup);
@@ -1090,6 +1129,7 @@
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         activeRoleBadge.textContent = `★ ${gate.label}`;
         currentGroup = gate.defaultGroup === 'DRDEV' ? 'D1' : gate.defaultGroup;
+        applyGroupBackground(currentGroup);
         document.querySelectorAll('.portal-group-btn').forEach(btn => {
           btn.style.display = (gate.scope === 'ALL' || btn.dataset.group === gate.scope) ? '' : 'none';
           btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
@@ -1116,7 +1156,10 @@
       document.querySelectorAll('.portal-group-btn').forEach(btn => btn.addEventListener('click', () => {
         document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer');
         btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
-        currentGroup = btn.dataset.group; populateAthleteDropdown(currentGroup); renderPortal();
+        currentGroup = btn.dataset.group;
+        applyGroupBackground(currentGroup);
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
       }));
 
       document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
