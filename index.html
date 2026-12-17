@@ -365,15 +365,6 @@
           </div>
         </details>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <a href="#athlete-portal" onclick="document.getElementById('athlete-portal').open = true;" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-            Open Checklist (<span id="heroTotalItems">0</span>)
-          </a>
-          <button type="button" id="heroScheduleBtn" class="hidden bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all cursor-pointer">
-            Schedule 🔒
-          </button>
-        </div>
-
         <!-- Coach Credentials (Star Power Jason Kidd Commercial + China + R/W/B Globetrotters + "More" Inside) -->
         <details id="coachCredentialsBox" class="max-w-2xl mx-auto bg-obsidian-900/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
           <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
@@ -631,7 +622,6 @@
       const portalAppContent = document.getElementById('portalAppContent');
 
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
-      const heroScheduleBtn = document.getElementById('heroScheduleBtn');
       const scheduleBtnLabel = document.getElementById('scheduleBtnLabel');
       const calendarModal = document.getElementById('calendarModal');
       const kjProCalendarFrame = document.getElementById('kjProCalendarFrame');
@@ -645,7 +635,6 @@
       let scheduleUnlocked = false;
       function syncScheduleLockUI() {
         scheduleBtnLabel.textContent = scheduleUnlocked ? 'Schedule' : 'Schedule 🔒';
-        heroScheduleBtn.textContent = scheduleUnlocked ? 'View Schedule' : 'Schedule 🔒';
         if (!scheduleUnlocked) kjProCalendarFrame.src = 'about:blank';
       }
       function openScheduleGate() {
@@ -683,7 +672,6 @@
       document.getElementById('closeScheduleGateBtn').addEventListener('click', closeScheduleGate);
       document.getElementById('cancelScheduleGateBtn').addEventListener('click', closeScheduleGate);
       openCalBtn.addEventListener('click', openScheduleGate);
-      heroScheduleBtn.addEventListener('click', openScheduleGate);
       document.getElementById('relockScheduleBtn').addEventListener('click', () => { scheduleUnlocked = false; syncScheduleLockUI(); calendarModal.classList.add('hidden'); });
       document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
@@ -849,7 +837,6 @@
         document.getElementById('tabCountD2').textContent = items.filter(x => x.group === 'D2').length;
         document.getElementById('tabCountD3V').textContent = items.filter(x => x.group === 'D3V').length;
         document.getElementById('navTotalItems').textContent = items.length;
-        document.getElementById('heroTotalItems').textContent = items.length;
       }
 
       function populateAthleteDropdown(groupKey) {
@@ -973,7 +960,7 @@
         lockError.classList.add('hidden');
         lockScreen.style.display = 'none'; lockScreen.classList.add('hidden');
         portalAppContent.classList.remove('hidden'); portalAppContent.style.display = 'block';
-        openCalBtn.classList.remove('hidden'); heroScheduleBtn.classList.remove('hidden');
+        openCalBtn.classList.remove('hidden');
         syncScheduleLockUI();
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         activeRoleBadge.textContent = `★ ${gate.label}`;
@@ -996,7 +983,7 @@
       document.getElementById('lockPortalBtn').addEventListener('click', () => {
         scheduleUnlocked = false; syncScheduleLockUI(); closeScheduleGate(); calendarModal.classList.add('hidden');
         portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none';
-        openCalBtn.classList.add('hidden'); heroScheduleBtn.classList.add('hidden');
+        openCalBtn.classList.add('hidden');
         if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
         passInput.value = ''; lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
       });
