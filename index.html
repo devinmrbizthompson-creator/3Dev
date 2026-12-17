@@ -104,7 +104,7 @@
 <body class="court-grid-bg antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
   <!-- ===================================================================== -->
-  <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + HIDDEN CALENDAR)     -->
+  <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + HIDDEN SCHEDULE)    -->
   <!-- ===================================================================== -->
   <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 court-grid-bg flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
     <div class="w-full max-w-md bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
@@ -171,6 +171,56 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- SCHEDULE PASSWORD GATE MODAL (UNLOCKS ONLY WITH SCHEDULE PASSWORD)    -->
+  <!-- ===================================================================== -->
+  <div id="schedulePasswordModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-obsidian-900 gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Protected Option</span>
+          <h3 class="font-display font-bold text-xl text-white uppercase leading-tight">Schedule Locked</h3>
+        </div>
+        <button type="button" id="closeScheduleGateBtn" class="p-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close Schedule Password Prompt">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Enter the schedule password to unlock KJ Pro Training Schedule.
+      </p>
+
+      <form id="schedulePasswordForm" class="space-y-3" autocomplete="off">
+        <input
+          type="password"
+          id="schedulePasswordInput"
+          placeholder="Schedule Password"
+          required
+          class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none"
+        />
+        <div id="schedulePasswordError" class="hidden text-center text-xs text-rose-400 font-semibold">
+          Incorrect password. Schedule stays locked.
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="submit"
+            id="submitSchedulePasswordBtn"
+            class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-xs sm:text-sm py-2.5 rounded-xl transition-all cursor-pointer"
+          >
+            Unlock Schedule
+          </button>
+          <button
+            type="button"
+            id="cancelScheduleGateBtn"
+            class="px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs sm:text-sm transition-all cursor-pointer"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- AUTHENTICATED PORTAL WRAPPER (HIDDEN UNTIL UNLOCKED)                  -->
   <!-- ===================================================================== -->
   <div id="portalAppContent" class="hidden">
@@ -202,13 +252,13 @@
         </nav>
 
         <div class="flex items-center gap-2">
-          <!-- Calendar Button (Invisible/Hidden until unlocked) -->
-          <button type="button" id="openCalendarWidgetBtn" class="hidden inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all" title="Open Schedule View">
+          <!-- Schedule Button (Hidden until portal unlocked; stays password-locked until password entered) -->
+          <button type="button" id="openCalendarWidgetBtn" class="hidden inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all cursor-pointer" title="Schedule (Password Protected)">
             <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span>Schedule</span>
+            <span id="scheduleBtnLabel">Schedule 🔒</span>
           </button>
 
-          <button type="button" id="lockPortalBtn" class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs px-3 py-2 rounded-xl transition-all" title="Lock Portal">
+          <button type="button" id="lockPortalBtn" class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer" title="Lock Portal">
             <span>Lock</span>
           </button>
 
@@ -219,7 +269,7 @@
       </div>
     </header>
 
-    <!-- KJ Pro Calendar Modal (Invisible/Hidden until unlocked & opened) -->
+    <!-- KJ Pro Calendar Modal (Opens ONLY after Schedule password succeeds) -->
     <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
       <div class="bg-obsidian-900 gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
@@ -230,9 +280,14 @@
               <p class="text-[11px] text-slate-400 mt-1">Schedule View • Auto-adjusts to your local time zone</p>
             </div>
           </div>
-          <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close Schedule">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="relockScheduleBtn" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 border border-gold-500/30 text-xs font-semibold transition-colors cursor-pointer">
+              Lock Schedule
+            </button>
+            <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Close Schedule">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
@@ -248,7 +303,7 @@
         </div>
 
         <div class="flex items-center justify-end pt-3 shrink-0">
-          <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors">
+          <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors cursor-pointer">
             Close Schedule
           </button>
         </div>
@@ -275,8 +330,8 @@
           <a href="#athlete-portal" onclick="document.getElementById('athlete-portal').open = true;" class="bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
             Open Daily Activities (<span id="heroTotalCount">160</span>)
           </a>
-          <button type="button" id="heroScheduleBtn" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="hidden bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all">
-            View Schedule
+          <button type="button" id="heroScheduleBtn" onclick="document.getElementById('openCalendarWidgetBtn').click()" class="hidden bg-obsidian-900 hover:bg-obsidian-800 text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-all cursor-pointer">
+            Schedule 🔒
           </button>
         </div>
 
@@ -564,6 +619,7 @@
         'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
       };
 
+      const SCHEDULE_UNLOCK_KEY = 'KJPRO';
       const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/OY41MRNmUdw?autoplay=1&mute=1&loop=1&playlist=OY41MRNmUdw&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
 
       const lockScreen = document.getElementById('portalLockScreen');
@@ -572,13 +628,97 @@
       const unlockBtn = document.getElementById('unlockPortalSubmitBtn');
       const lockError = document.getElementById('lockScreenError');
       const portalAppContent = document.getElementById('portalAppContent');
+
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
       const heroScheduleBtn = document.getElementById('heroScheduleBtn');
+      const scheduleBtnLabel = document.getElementById('scheduleBtnLabel');
+      const calendarModal = document.getElementById('calendarModal');
       const kjProCalendarFrame = document.getElementById('kjProCalendarFrame');
+      const schedulePasswordModal = document.getElementById('schedulePasswordModal');
+      const schedulePasswordForm = document.getElementById('schedulePasswordForm');
+      const schedulePasswordInput = document.getElementById('schedulePasswordInput');
+      const schedulePasswordError = document.getElementById('schedulePasswordError');
+
       const firstScreenVideo = document.getElementById('firstScreenVideo');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
 
-      // Clean, untagged activity list (less is more)
+      let scheduleUnlocked = false;
+
+      function syncScheduleLockUI() {
+        if (scheduleUnlocked) {
+          if (scheduleBtnLabel) scheduleBtnLabel.textContent = 'Schedule';
+          if (heroScheduleBtn) heroScheduleBtn.textContent = 'View Schedule';
+        } else {
+          if (scheduleBtnLabel) scheduleBtnLabel.textContent = 'Schedule 🔒';
+          if (heroScheduleBtn) heroScheduleBtn.textContent = 'Schedule 🔒';
+          if (kjProCalendarFrame) kjProCalendarFrame.src = 'about:blank';
+        }
+      }
+
+      function openScheduleGate() {
+        if (scheduleUnlocked) {
+          if (kjProCalendarFrame && kjProCalendarFrame.dataset.src && kjProCalendarFrame.src === 'about:blank') {
+            kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
+          }
+          calendarModal.classList.remove('hidden');
+          return;
+        }
+        schedulePasswordError.classList.add('hidden');
+        schedulePasswordInput.value = '';
+        schedulePasswordModal.classList.remove('hidden');
+        setTimeout(() => schedulePasswordInput.focus(), 50);
+      }
+
+      function closeScheduleGate() {
+        schedulePasswordModal.classList.add('hidden');
+        schedulePasswordError.classList.add('hidden');
+        schedulePasswordInput.value = '';
+      }
+
+      function handleScheduleUnlockSubmit(e) {
+        if (e) e.preventDefault();
+        const enteredCode = (schedulePasswordInput.value || '').trim().toUpperCase();
+        if (enteredCode === SCHEDULE_UNLOCK_KEY) {
+          scheduleUnlocked = true;
+          syncScheduleLockUI();
+          closeScheduleGate();
+          if (kjProCalendarFrame && kjProCalendarFrame.dataset.src) {
+            kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
+          }
+          calendarModal.classList.remove('hidden');
+        } else {
+          scheduleUnlocked = false;
+          syncScheduleLockUI();
+          schedulePasswordError.classList.remove('hidden');
+        }
+      }
+
+      schedulePasswordForm.addEventListener('submit', handleScheduleUnlockSubmit);
+      document.getElementById('submitSchedulePasswordBtn').addEventListener('click', handleScheduleUnlockSubmit);
+      document.getElementById('closeScheduleGateBtn').addEventListener('click', closeScheduleGate);
+      document.getElementById('cancelScheduleGateBtn').addEventListener('click', closeScheduleGate);
+      schedulePasswordModal.addEventListener('click', (e) => {
+        if (e.target === schedulePasswordModal) closeScheduleGate();
+      });
+
+      openCalBtn.addEventListener('click', openScheduleGate);
+      if (heroScheduleBtn) {
+        heroScheduleBtn.removeAttribute('onclick');
+        heroScheduleBtn.addEventListener('click', openScheduleGate);
+      }
+
+      document.getElementById('relockScheduleBtn').addEventListener('click', () => {
+        scheduleUnlocked = false;
+        syncScheduleLockUI();
+        calendarModal.classList.add('hidden');
+      });
+
+      document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
+      document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
+      calendarModal.addEventListener('click', (e) => {
+        if (e.target === calendarModal) calendarModal.classList.add('hidden');
+      });
+
       let drDevVideos = [
         { id: 'DA-01', tier: 'D1', pillar: 'Body', platform: 'Daily Activity', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.' },
         { id: 'DA-02', tier: 'D1', pillar: 'Body', platform: 'Daily Activity', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into portable hoop shot.' },
@@ -658,7 +798,7 @@
         }
       };
 
-      const STORAGE_KEY = '3dev_athlete_video_checklist_v17_5';
+      const STORAGE_KEY = '3dev_athlete_video_checklist_v17_6';
       let savedProgressState = {};
       try { savedProgressState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
 
@@ -742,7 +882,6 @@
           visible = visible.filter(v => v.title.toLowerCase().includes(q) || v.cue.toLowerCase().includes(q));
         }
 
-        // Clean, less-is-more card format
         checklistGrid.innerHTML = visible.map(v => {
           const done = completedSet.has(v.id);
           return `
@@ -780,11 +919,11 @@
         portalAppContent.classList.remove('hidden');
         portalAppContent.style.display = 'block';
 
+        // Schedule button appears in header/hero, but remains password-locked until SCHEDULE_UNLOCK_KEY is entered
         openCalBtn.classList.remove('hidden');
         heroScheduleBtn.classList.remove('hidden');
-        if (kjProCalendarFrame && kjProCalendarFrame.dataset.src) {
-          kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
-        }
+        syncScheduleLockUI();
+
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
 
         activeRoleBadge.textContent = `★ ${gate.label}`;
@@ -815,11 +954,14 @@
       if (unlockBtn) unlockBtn.addEventListener('click', handleCodeAttempt);
 
       document.getElementById('lockPortalBtn').addEventListener('click', () => {
+        scheduleUnlocked = false;
+        syncScheduleLockUI();
+        closeScheduleGate();
+        calendarModal.classList.add('hidden');
         portalAppContent.classList.add('hidden');
         portalAppContent.style.display = 'none';
         openCalBtn.classList.add('hidden');
         heroScheduleBtn.classList.add('hidden');
-        if (kjProCalendarFrame) kjProCalendarFrame.src = 'about:blank';
         if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
         passInput.value = '';
         lockScreen.style.display = 'flex';
@@ -862,12 +1004,6 @@
 
       athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
       portalSearchInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderPortal(); });
-
-      const calendarModal = document.getElementById('calendarModal');
-      openCalBtn.addEventListener('click', () => calendarModal.classList.remove('hidden'));
-      document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
-      document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
-      calendarModal.addEventListener('click', (e) => { if (e.target === calendarModal) calendarModal.classList.add('hidden'); });
 
       const qrEl = document.getElementById('qrcode');
       if (qrEl && window.QRCode) {
