@@ -149,10 +149,10 @@
 <body class="bg-group-bronze antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
   <!-- ===================================================================== -->
-  <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + HIDDEN SCHEDULE)    -->
+  <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + SYSTEM + CREDENTIALS)-->
   <!-- ===================================================================== -->
-  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
-    <div class="w-full max-w-md bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-xl bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
 
       <div class="flex flex-col items-center text-center space-y-1.5">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-[2px]">
@@ -169,7 +169,7 @@
       </div>
 
       <!-- First Screen Video (YouTube Short Embed: OY41MRNmUdw) -->
-      <div class="relative w-full aspect-[9/16] max-h-[380px] mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-lg">
+      <div class="relative w-full max-w-[260px] aspect-[9/16] max-h-[380px] mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-lg">
         <iframe
           id="firstScreenVideo"
           src="https://www.youtube.com/embed/OY41MRNmUdw?autoplay=1&mute=1&loop=1&playlist=OY41MRNmUdw&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1"
@@ -180,6 +180,129 @@
           allowfullscreen>
         </iframe>
       </div>
+
+      <!-- MOVED: System Overview, Grading & Security -->
+      <details id="heroDetailsBox" class="w-full bg-obsidian-950/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
+          <span>System Overview, Grading &amp; Security</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
+            <span>Expand</span>
+            <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </summary>
+        <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
+          <p>
+            Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 41 athletes (15 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-2">
+            <div class="bg-obsidian-900/90 border border-gold-500/25 rounded-xl p-2.5">
+              <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Originator = Gold (3 pts). Silver/Bronze → Gold on website.</p>
+            </div>
+            <div class="bg-obsidian-900/90 border border-emerald-500/25 rounded-xl p-2.5">
+              <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Version tabs and session logs preserved in CDT sheet.</p>
+            </div>
+            <div class="bg-obsidian-900/90 border border-slate-700 rounded-xl p-2.5">
+              <div class="font-display font-bold uppercase text-white text-xs">🔒 Secure</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Passcode-gated portal entry and protected schedule access.</p>
+            </div>
+          </div>
+
+          <details class="bg-obsidian-900/80 border border-slate-800 rounded-xl overflow-hidden">
+            <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
+              <span>More — Archive &amp; Security Details</span>
+              <span class="inline-flex items-center gap-1 text-gold-300">
+                <span>More</span>
+                <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-400 leading-relaxed">
+              <p><strong class="text-slate-200">Archive Continuity:</strong> Historical session days, version snapshots, and athlete tabs remain archived in the CDT sheet without erasing prior records.</p>
+              <p><strong class="text-slate-200">Security Controls:</strong> Access codes are never displayed on screen, and the training schedule stays locked until the schedule password is verified.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- MOVED: Coach Credentials -->
+      <details id="coachCredentialsBox" class="w-full bg-obsidian-950/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
+          <span>Coach Credentials — Click to expand</span>
+          <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 space-y-3 text-xs">
+
+          <div class="star-power-jk-card rounded-xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-gold-400 text-obsidian-950 font-mono font-bold text-[10px] uppercase">★★★ Star Power • Nike Commercial</span>
+              <span class="text-[10px] font-bold uppercase text-gold-300">Jason Kidd Co-Star</span>
+            </div>
+            <div class="text-gold-300 font-display font-bold text-base sm:text-lg uppercase tracking-wide">
+              Jason Kidd Commercial — "My Game is Made Outside"
+            </div>
+            <p class="text-[11px] text-slate-100 leading-relaxed">
+              Featured commercial co-star alongside NBA Champion &amp; Hall of Famer <strong>Jason Kidd</strong> in Nike's national television spot (<em>"My game is made outside - Part 2"</em>).
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="china-spotlight-card rounded-xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-gold-500 text-obsidian-950 font-mono font-bold text-[10px] uppercase">Spotlight • China</span>
+                <span class="text-[10px] font-bold uppercase text-gold-300">2004–2006</span>
+              </div>
+              <div class="text-gold-300 font-display font-bold text-base uppercase">Nike Power Factory &amp; China Pro</div>
+              <p class="text-[11px] text-slate-200 leading-relaxed">
+                Headlined <strong>Nike Power Factory</strong> training camps in <strong>Shenyang, China</strong> and competed in the Asian Pro Series with <strong>Banyan All-Stars</strong> (Heilongjiang Province).
+              </p>
+            </div>
+
+            <div class="globetrotter-rwb-card rounded-xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-white text-slate-950 font-mono font-bold text-[10px] uppercase border border-red-500">★ R • W • B</span>
+                <span class="text-[10px] font-bold uppercase text-white">World Tour</span>
+              </div>
+              <div class="font-display font-bold text-base uppercase tracking-wide">
+                <span class="text-red-400">Harlem</span> <span class="text-white">Globetrotters</span> <span class="text-blue-400">"Mr. Biz"</span>
+              </div>
+              <p class="text-[11px] text-slate-200 leading-relaxed">
+                Starred on international &amp; U.S. exhibition tours ("Mr. Biz") with high-flying dunks, crowd showmanship, and youth mentorship.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2">
+            <div class="bg-obsidian-900/90 border border-gold-500/30 rounded-xl p-2.5">
+              <div class="text-gold-400 font-display font-bold uppercase text-xs">★ NCAA D-I Captain</div>
+              <p class="text-[11px] text-slate-300 mt-0.5">Saint Peter's • <strong>54.5% FG</strong>, MAAC leader in FG%/blks/stls/rebs &amp; 2003 ESPN Dunk Contest.</p>
+            </div>
+            <div class="bg-obsidian-900/90 border border-gold-500/30 rounded-xl p-2.5">
+              <div class="text-gold-300 font-display font-bold uppercase text-xs">★ Pro Champ &amp; MVP</div>
+              <p class="text-[11px] text-slate-300 mt-0.5"><strong>2015 Liga MB Champ</strong> (Santa Tecla BC), <strong>2020 Season MVP</strong> &amp; Monroe Regional XVII Champ.</p>
+            </div>
+            <div class="bg-obsidian-900/90 border border-emerald-500/35 rounded-xl p-2.5">
+              <div class="text-emerald-400 font-display font-bold uppercase text-xs">★ 3DEV &amp; Safety</div>
+              <p class="text-[11px] text-slate-300 mt-0.5">3DEV / KJ Project Swish founder, Harlem MagicMasters &amp; Red Cross CPR/AED + Praesidium.</p>
+            </div>
+          </div>
+
+          <details class="bg-obsidian-900/85 border border-slate-800 rounded-xl overflow-hidden">
+            <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-300 hover:text-gold-200">
+              <span>More — Full Playing CV &amp; Coaching Credentials</span>
+              <span class="inline-flex items-center gap-1 text-emerald-400">
+                <span>More</span>
+                <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </span>
+            </summary>
+            <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
+              <p><strong class="text-gold-300">Jason Kidd Commercial &amp; Brand Campaigns:</strong> Co-starred alongside NBA Hall of Famer Jason Kidd in Nike's national campaign ("My game is made outside - Part 2"), plus Converse showcase work and K1X apparel features.</p>
+              <p><strong class="text-gold-300">China &amp; Global Pro Run:</strong> Led Nike Power Factory clinics in Shenyang, China; played for Banyan All-Stars in Heilongjiang Province; logged a 32-point, 24-rebound game with Norrköping Dolphins in Sweden; averaged a double-double in Treviso Summer League (Italy); and won the 2015 Liga MB title &amp; 2020 Season MVP in El Salvador.</p>
+              <p><strong class="text-emerald-300">Coaching &amp; Safety:</strong> Founder of 3DEV Development &amp; Team KJ Project Swish, Harlem MagicMasters mentor/sales manager across NYCDOE schools, varsity coach &amp; camp manager, and certified in American Red Cross First Aid/CPR/AED and Praesidium youth safety.</p>
+            </div>
+          </details>
+        </div>
+      </details>
 
       <!-- Passcode Gate Form (Zero Passcodes Displayed in UI) -->
       <form id="lockScreenForm" class="space-y-3" autocomplete="off">
@@ -347,129 +470,6 @@
         <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
           Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
         </h1>
-
-        <!-- Expandable Hero Details -->
-        <details id="heroDetailsBox" class="max-w-xl mx-auto bg-obsidian-900/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
-          <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
-            <span>System Overview, Grading &amp; Security</span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
-              <span>Expand</span>
-              <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </span>
-          </summary>
-          <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
-            <p>
-              Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 41 athletes (15 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
-            </p>
-            <div class="grid sm:grid-cols-3 gap-2">
-              <div class="bg-obsidian-950/90 border border-gold-500/25 rounded-xl p-2.5">
-                <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading</div>
-                <p class="text-[11px] text-slate-400 mt-0.5">Originator = Gold (3 pts). Silver/Bronze → Gold on website.</p>
-              </div>
-              <div class="bg-obsidian-950/90 border border-emerald-500/25 rounded-xl p-2.5">
-                <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
-                <p class="text-[11px] text-slate-400 mt-0.5">Version tabs and session logs preserved in CDT sheet.</p>
-              </div>
-              <div class="bg-obsidian-950/90 border border-slate-700 rounded-xl p-2.5">
-                <div class="font-display font-bold uppercase text-white text-xs">🔒 Secure</div>
-                <p class="text-[11px] text-slate-400 mt-0.5">Passcode-gated portal entry and protected schedule access.</p>
-              </div>
-            </div>
-
-            <details class="bg-obsidian-950/80 border border-slate-800 rounded-xl overflow-hidden">
-              <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
-                <span>More — Archive &amp; Security Details</span>
-                <span class="inline-flex items-center gap-1 text-gold-300">
-                  <span>More</span>
-                  <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </span>
-              </summary>
-              <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-400 leading-relaxed">
-                <p><strong class="text-slate-200">Archive Continuity:</strong> Historical session days, version snapshots, and athlete tabs remain archived in the CDT sheet without erasing prior records.</p>
-                <p><strong class="text-slate-200">Security Controls:</strong> Access codes are never displayed on screen, and the training schedule stays locked until the schedule password is verified.</p>
-              </div>
-            </details>
-          </div>
-        </details>
-
-        <!-- Coach Credentials -->
-        <details id="coachCredentialsBox" class="max-w-2xl mx-auto bg-obsidian-900/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
-          <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
-            <span>Coach Credentials — Click to expand</span>
-            <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 space-y-3 text-xs">
-
-            <div class="star-power-jk-card rounded-xl p-3.5 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded bg-gold-400 text-obsidian-950 font-mono font-bold text-[10px] uppercase">★★★ Star Power • Nike Commercial</span>
-                <span class="text-[10px] font-bold uppercase text-gold-300">Jason Kidd Co-Star</span>
-              </div>
-              <div class="text-gold-300 font-display font-bold text-base sm:text-lg uppercase tracking-wide">
-                Jason Kidd Commercial — "My Game is Made Outside"
-              </div>
-              <p class="text-[11px] text-slate-100 leading-relaxed">
-                Featured commercial co-star alongside NBA Champion &amp; Hall of Famer <strong>Jason Kidd</strong> in Nike's national television spot (<em>"My game is made outside - Part 2"</em>).
-              </p>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-2.5">
-              <div class="china-spotlight-card rounded-xl p-3.5 space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded bg-gold-500 text-obsidian-950 font-mono font-bold text-[10px] uppercase">Spotlight • China</span>
-                  <span class="text-[10px] font-bold uppercase text-gold-300">2004–2006</span>
-                </div>
-                <div class="text-gold-300 font-display font-bold text-base uppercase">Nike Power Factory &amp; China Pro</div>
-                <p class="text-[11px] text-slate-200 leading-relaxed">
-                  Headlined <strong>Nike Power Factory</strong> training camps in <strong>Shenyang, China</strong> and competed in the Asian Pro Series with <strong>Banyan All-Stars</strong> (Heilongjiang Province).
-                </p>
-              </div>
-
-              <div class="globetrotter-rwb-card rounded-xl p-3.5 space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded bg-white text-slate-950 font-mono font-bold text-[10px] uppercase border border-red-500">★ R • W • B</span>
-                  <span class="text-[10px] font-bold uppercase text-white">World Tour</span>
-                </div>
-                <div class="font-display font-bold text-base uppercase tracking-wide">
-                  <span class="text-red-400">Harlem</span> <span class="text-white">Globetrotters</span> <span class="text-blue-400">"Mr. Biz"</span>
-                </div>
-                <p class="text-[11px] text-slate-200 leading-relaxed">
-                  Starred on international &amp; U.S. exhibition tours ("Mr. Biz") with high-flying dunks, crowd showmanship, and youth mentorship.
-                </p>
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-3 gap-2">
-              <div class="bg-obsidian-950/90 border border-gold-500/30 rounded-xl p-2.5">
-                <div class="text-gold-400 font-display font-bold uppercase text-xs">★ NCAA D-I Captain</div>
-                <p class="text-[11px] text-slate-300 mt-0.5">Saint Peter's • <strong>54.5% FG</strong>, MAAC leader in FG%/blks/stls/rebs &amp; 2003 ESPN Dunk Contest.</p>
-              </div>
-              <div class="bg-obsidian-950/90 border border-gold-500/30 rounded-xl p-2.5">
-                <div class="text-gold-300 font-display font-bold uppercase text-xs">★ Pro Champ &amp; MVP</div>
-                <p class="text-[11px] text-slate-300 mt-0.5"><strong>2015 Liga MB Champ</strong> (Santa Tecla BC), <strong>2020 Season MVP</strong> &amp; Monroe Regional XVII Champ.</p>
-              </div>
-              <div class="bg-obsidian-950/90 border border-emerald-500/35 rounded-xl p-2.5">
-                <div class="text-emerald-400 font-display font-bold uppercase text-xs">★ 3DEV &amp; Safety</div>
-                <p class="text-[11px] text-slate-300 mt-0.5">3DEV / KJ Project Swish founder, Harlem MagicMasters &amp; Red Cross CPR/AED + Praesidium.</p>
-              </div>
-            </div>
-
-            <details class="bg-obsidian-950/85 border border-slate-800 rounded-xl overflow-hidden">
-              <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-300 hover:text-gold-200">
-                <span>More — Full Playing CV &amp; Coaching Credentials</span>
-                <span class="inline-flex items-center gap-1 text-emerald-400">
-                  <span>More</span>
-                  <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </span>
-              </summary>
-              <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
-                <p><strong class="text-gold-300">Jason Kidd Commercial &amp; Brand Campaigns:</strong> Co-starred alongside NBA Hall of Famer Jason Kidd in Nike's national campaign ("My game is made outside - Part 2"), plus Converse showcase work and K1X apparel features.</p>
-                <p><strong class="text-gold-300">China &amp; Global Pro Run:</strong> Led Nike Power Factory clinics in Shenyang, China; played for Banyan All-Stars in Heilongjiang Province; logged a 32-point, 24-rebound game with Norrköping Dolphins in Sweden; averaged a double-double in Treviso Summer League (Italy); and won the 2015 Liga MB title &amp; 2020 Season MVP in El Salvador.</p>
-                <p><strong class="text-emerald-300">Coaching &amp; Safety:</strong> Founder of 3DEV Development &amp; Team KJ Project Swish, Harlem MagicMasters mentor/sales manager across NYCDOE schools, varsity coach &amp; camp manager, and certified in American Red Cross First Aid/CPR/AED and Praesidium youth safety.</p>
-              </div>
-            </details>
-          </div>
-        </details>
       </section>
 
       <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (Hidden) -->
