@@ -721,7 +721,7 @@
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
 
       const DEFAULT_ITEMS = [
-        // --- GROUP A (D1): CORE DAILY ACTIVITIES (109 TOTAL) ---
+        // --- GROUP A (D1): CORE DAILY ACTIVITIES ---
         { id: 'JR-SC-A', group: 'D1', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
         { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
@@ -766,6 +766,15 @@
         { id: 'A-41', group: 'D1', source: 'Daily', title: 'STANCE Time Attack 3', cue: '3 timed 30-second sets of defensive slides, footwork & agility.', grades: { nolan: 'Gold' } },
         { id: 'A-42', group: 'D1', source: 'Daily', title: 'Take 20 Perimeter Shots (LTU Mechanics)', cue: '20 balanced perimeter shots using L-T-U form.', grades: { nolan: 'Gold' } },
         { id: 'A-43', group: 'D1', source: 'Daily', title: 'Track Dribble & Wall Target Mastery', cue: 'Logged 2026-12-16 CDT Daily Activity completion.', grades: { nolan: 'Gold' } },
+
+        // --- GROUP A (D1): ZOE 12/18/2026 GOLD VIDEO SESSION (7 CLIPS) ---
+        { id: 'ZOE-1218-01', group: 'D1', source: 'Daily', title: 'Low Stance / Squat Cone Progression & Ball-Control Reset (1000056345.mp4 • 4.2s)', cue: 'Originator: Zoe • Physical • Low-stance drops and ball-control resets along the blue center line.', grades: { zoe: 'Gold' } },
+        { id: 'ZOE-1218-02', group: 'D1', source: 'Daily', title: 'Controlled Line Travel & Deep Squat / Stance Hold (1000056346.mp4 • 2.8s)', cue: 'Originator: Zoe • Mental • Controlled line travel into a deep squat/stance hold.', grades: { zoe: 'Gold' } },
+        { id: 'ZOE-1218-03', group: 'D1', source: 'Daily', title: 'Cone-Start Pickup/Toss, Deep Squat Deceleration & Line Dribble Continuation (1000056348.mp4 • 7.6s)', cue: 'Originator: Zoe • Tactical • Cone-start pickup/toss, deep squat deceleration, and forward line dribbling down the court.', grades: { zoe: 'Gold' } },
+        { id: 'ZOE-1218-04', group: 'D1', source: 'Daily', title: 'Mini-Hoop Shot & Immediate Rebound Hustle (1000056350.mp4 • 10.8s)', cue: 'Originator: Zoe • Physical • Ball pickup near bin, foam block movement, mini-hoop shot + immediate rebound chase instead of ball-watching.', grades: { zoe: 'Gold' } },
+        { id: 'ZOE-1218-05', group: 'D1', source: 'Daily', title: 'Paint Setup & Rapid Mini-Hoop Rebound Put-Back Volume (1000056352.mp4 • 14.2s)', cue: 'Originator: Zoe • Tactical • Paint setup and repeated close-range shots off portable mini-hoop with live rebound resets.', grades: { zoe: 'Gold' } },
+        { id: 'ZOE-1218-06', group: 'D1', source: 'Daily', title: 'C Pop: Orange Cone Reset-to-Jump-Shot Rhythm (1000056354.mp4 • 17.7s)', cue: 'Originator: Zoe • Mental • Orange cone setup, two-handed jump shot at mini-hoop, immediate rebound chase, reset to cone, second live shot.', grades: { zoe: 'Gold' } },
+        { id: 'ZOE-1218-07', group: 'D1', source: 'Daily', title: 'Agility Ladder, Blue Block Two-Foot Jump & Sprint Finish (1000056358.mp4 • 16.3s)', cue: 'Originator: Zoe • Physical • Agility ladder along center line, two-foot jump over blue foam block, full sprint through remaining rungs to finish mat.', grades: { zoe: 'Gold' } },
 
         // --- GROUP A (D1): INDIVIDUAL PENDING ITEMS (NOLAN) ---
         { id: 'DA-20261216-01', group: 'D1', source: 'Daily', title: 'Nolan Drill 1 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
@@ -1202,7 +1211,7 @@
         Instagram: 'Instagram'
       };
 
-      const STORAGE_KEY = '3dev_v26_clean_activity_titles_v54';
+      const STORAGE_KEY = '3dev_v27_zoe_1218_gold_v55';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
