@@ -359,7 +359,7 @@
           </summary>
           <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
             <p>
-              Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 37 athletes (15 Group A • 18 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
+              Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 41 athletes (15 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
             </p>
             <div class="grid sm:grid-cols-3 gap-2">
               <div class="bg-obsidian-950/90 border border-gold-500/25 rounded-xl p-2.5">
@@ -628,10 +628,10 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const ACCESS_GATES = {
-        '3105': { scope: 'ALL', label: 'Master Access • All 37 Athletes', defaultGroup: 'D1' },
-        'drdev': { scope: 'ALL', label: 'Master Access • All 37 Athletes', defaultGroup: 'D1' },
+        '3105': { scope: 'ALL', label: 'Master Access • All 41 Athletes', defaultGroup: 'D1' },
+        'drdev': { scope: 'ALL', label: 'Master Access • All 41 Athletes', defaultGroup: 'D1' },
         'groupa': { scope: 'D1', label: 'Group A Access (15 Athletes)', defaultGroup: 'D1' },
-        'gb': { scope: 'D2', label: 'Group B Access (18 Athletes)', defaultGroup: 'D2' },
+        'gb': { scope: 'D2', label: 'Group B Access (22 Athletes)', defaultGroup: 'D2' },
         'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
       };
 
@@ -877,7 +877,7 @@
         { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
         { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
 
-        // --- GROUP B (D2): CORE DAILY ACTIVITIES (73 TOTAL) ---
+        // --- GROUP B (D2): CORE DAILY ACTIVITIES (81 TOTAL) ---
         { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
@@ -946,6 +946,16 @@
         { id: 'MSD-B-35', group: 'D2', source: 'Daily', title: 'Blue Stool Obstacle Attack & Paint Finish B2 (12/17 V4)', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
         { id: 'MSD-B-36', group: 'D2', source: 'Daily', title: 'Blue Stool Jump-Stop Over Obstacle Pull-Up B2 (12/17 V5)', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
         { id: 'MSD-B-37', group: 'D2', source: 'Daily', title: 'Transition Dribble-Into-Pull-Up Jumper B2 (12/17 V6)', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+
+        // --- GROUP B (D2): TUESDAY GROUP LESSON ORIGINATORS (DEAN, ERWIN, LEO T, CALEB T, ISSAC, MAX — 12/15/2026) ---
+        { id: 'MSD-B-38', group: 'D2', source: 'Daily', title: 'Rapid Follow-Up ("Knockout" Style) Shooting & Rebound Hustle (12/15 V1)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Balance off wing/top cones, fast rebound chase & put-back recovery • Physical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-39', group: 'D2', source: 'Daily', title: 'Live 3v3 Scrimmage & Loose-Ball Recovery (12/15 V2)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Dive/secure loose balls, outlet immediately ("Find somebody!") & attack downhill • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-40', group: 'D2', source: 'Daily', title: 'Point-Guard Entry, Drive & Fast-Break Finish ("1 Zip") (12/15 V3)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Clean PG entry pass, 3-step downhill drive & rim finish • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-41', group: 'D2', source: 'Daily', title: 'Half-Court 3v3 Game — Defensive Positioning & Rebounding (12/15 V5)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Stay back on shooters, contest ball-side, box out & secure paint rebounds • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-42', group: 'D2', source: 'Daily', title: 'Transition Pass-Ahead & Cutting Layup Finish (12/15 V6)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Push middle in transition, hit cutter in stride for bank/layup finish • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-43', group: 'D2', source: 'Daily', title: 'On-Ball Pressure, Sideline Containment & Ball Protection (3v3) (12/15 V7)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Strong pivot base under tight closeouts & traps, protect outlet pass along sideline • Mental.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-44', group: 'D2', source: 'Daily', title: 'Baseline Drive & Defensive Rotation Recovery (12/15 V8)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Explode downhill along baseline/wall; react & recover on help defense • Physical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-45', group: 'D2', source: 'Daily', title: 'Check-Ball Spacing, Matchup & Defensive Stance Reset (12/15 V9)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Clean check-ball top spacing, communicate matchups & lock into low stance • Mental.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
 
         // Moves 0–10 Group B
         { id: 'MOVE-00-B', group: 'D2', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
@@ -1172,7 +1182,11 @@
           { id: 'veer', name: 'Veer', badge: 'Group B • D2' },
           { id: 'becca', name: 'Becca', badge: 'Group B • 4th Grade' },
           { id: 'eden', name: 'Eden', badge: 'Group B • 6th Grade' },
-          { id: 'frida', name: 'Frida', badge: 'Group B • 5th Grade' }
+          { id: 'frida', name: 'Frida', badge: 'Group B • 5th Grade' },
+          { id: 'dean', name: 'Dean', badge: 'Group B • D2' },
+          { id: 'erwin', name: 'Erwin', badge: 'Group B • D2' },
+          { id: 'leo_t', name: 'Leo T', badge: 'Group B • D2' },
+          { id: 'caleb_t', name: 'Caleb T', badge: 'Group B • D2' }
         ],
         D3V: [
           { id: 'jack', name: 'Jack', badge: 'Group C • D3V' },
@@ -1188,7 +1202,7 @@
         Instagram: 'Instagram'
       };
 
-      const STORAGE_KEY = '3dev_v24_becca_eden_frida_d2_v52';
+      const STORAGE_KEY = '3dev_v25_dean_erwin_leot_calebt_d2_v53';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
