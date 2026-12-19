@@ -151,8 +151,21 @@
   <!-- ===================================================================== -->
   <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + SYSTEM + CREDENTIALS)-->
   <!-- ===================================================================== -->
-  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto">
-    <div class="w-full max-w-xl bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto scroll-smooth">
+    <div id="lockPageTop" class="w-full max-w-xl bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+
+      <!-- Top Bar with Small Message Jump Button -->
+      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry</span>
+        <a
+          href="#lockMessageCoachDev"
+          id="jumpToLockMessageBtn"
+          class="inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors"
+        >
+          <span>Message</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
 
       <div class="flex flex-col items-center text-center space-y-1.5">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-[2px]">
@@ -181,7 +194,7 @@
         </iframe>
       </div>
 
-      <!-- MOVED: System Overview, Grading & Security -->
+      <!-- System Overview, Grading & Security -->
       <details id="heroDetailsBox" class="w-full bg-obsidian-950/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
         <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
           <span>System Overview, Grading &amp; Security</span>
@@ -225,7 +238,7 @@
         </div>
       </details>
 
-      <!-- MOVED: Coach Credentials -->
+      <!-- Coach Credentials -->
       <details id="coachCredentialsBox" class="w-full bg-obsidian-950/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
         <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
           <span>Coach Credentials — Click to expand</span>
@@ -335,6 +348,29 @@
         <span>•</span>
         <span>Protected Access</span>
       </div>
+
+      <!-- BOTTOM OF LOCK PAGE: Collapsed Message Coach Dev -->
+      <details id="lockMessageCoachDev" class="w-full bg-obsidian-950/80 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-bold text-gold-300 hover:text-gold-200">
+          <span>Message Coach Dev &amp; QR Share</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
+            <span>Expand</span>
+            <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </summary>
+        <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 grid sm:grid-cols-12 gap-4 items-start">
+          <form id="lockCoachInquiryForm" class="sm:col-span-7 space-y-2.5">
+            <input type="text" id="lockParentName" required placeholder="Your Name *" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+            <textarea id="lockVisitorMessage" rows="3" required placeholder="Message for Coach Dev..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></textarea>
+            <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">Send to Coach Dev</button>
+            <p id="lockInquiryStatus" class="hidden text-[11px] text-emerald-400 font-semibold"></p>
+          </form>
+          <div class="sm:col-span-5 bg-white p-3 rounded-xl text-center">
+            <div id="lockQrcode" class="flex justify-center items-center min-h-[120px]"></div>
+          </div>
+        </div>
+      </details>
+
     </div>
   </div>
 
@@ -664,6 +700,34 @@
       const schedulePasswordError = document.getElementById('schedulePasswordError');
       const firstScreenVideo = document.getElementById('firstScreenVideo');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
+
+      const jumpToLockMessageBtn = document.getElementById('jumpToLockMessageBtn');
+      const lockMessageCoachDev = document.getElementById('lockMessageCoachDev');
+      if (jumpToLockMessageBtn && lockMessageCoachDev) {
+        jumpToLockMessageBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          lockMessageCoachDev.open = true;
+          lockMessageCoachDev.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        });
+      }
+
+      const lockInquiryForm = document.getElementById('lockCoachInquiryForm');
+      if (lockInquiryForm) {
+        lockInquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('lockParentName').value || '').trim();
+          const msg = (document.getElementById('lockVisitorMessage').value || '').trim();
+          const status = document.getElementById('lockInquiryStatus');
+          if (!name || !msg) return;
+          const subject = encodeURIComponent(`3DEV Inquiry from ${name}`);
+          const body = encodeURIComponent(`${msg}\n\n— ${name}`);
+          window.location.href = `mailto:DevinMrBizThompson@gmail.com?subject=${subject}&body=${body}`;
+          if (status) {
+            status.textContent = 'Opening your mail client to send to Coach Dev.';
+            status.classList.remove('hidden');
+          }
+        });
+      }
 
       const GROUP_BG_CLASSES = {
         D1: 'bg-group-bronze',
@@ -1427,8 +1491,11 @@
 
       athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
 
+      const qrUrl = 'https://devinmrbizthompson-creator.github.io/3Dev/';
       const qrEl = document.getElementById('qrcode');
-      if (qrEl && window.QRCode) new QRCode(qrEl, { text: 'https://devinmrbizthompson-creator.github.io/3Dev/', width: 150, height: 150 });
+      if (qrEl && window.QRCode) new QRCode(qrEl, { text: qrUrl, width: 150, height: 150 });
+      const lockQrEl = document.getElementById('lockQrcode');
+      if (lockQrEl && window.QRCode) new QRCode(lockQrEl, { text: qrUrl, width: 120, height: 120 });
     });
   </script>
 </body>
