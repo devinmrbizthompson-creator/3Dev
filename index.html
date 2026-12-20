@@ -4,18 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3DEV Development — Coach Devin "Mr. Biz" Thompson</title>
-
-  <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -26,1477 +19,630 @@
           },
           colors: {
             obsidian: {
-              950: '#06070A',
-              900: '#0B0D12',
-              850: '#11141C',
-              800: '#181C26',
+              800: '#161b26',
+              850: '#11151e',
+              900: '#0b0e14',
+              950: '#06080c',
             },
             gold: {
-              300: '#FDE047',
-              400: '#FACC15',
-              500: '#D4AF37',
-              600: '#B48E1E',
-            }
-          }
-        }
-      }
-    }
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            topaz: {
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+            },
+          },
+        },
+      },
+    };
   </script>
-
   <style>
     body {
-      background-color: #06070A;
-      color: #F8FAFC;
-      overflow-x: hidden;
-      transition: background 0.6s ease;
+      background-color: #06080c;
+      color: #f8fafc;
     }
-
-    /* Shiny Metallic Group Background Themes */
-    body.bg-group-bronze {
-      background-color: #090604;
-      background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(217, 119, 6, 0.34) 0%, rgba(180, 83, 9, 0.16) 38%, rgba(120, 53, 15, 0.08) 65%, transparent 85%),
-        radial-gradient(circle at 82% 22%, rgba(251, 146, 60, 0.16) 0%, transparent 45%),
-        linear-gradient(125deg, rgba(245, 158, 11, 0.08) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(146, 64, 14, 0.09) 100%),
-        linear-gradient(to right, rgba(217, 119, 6, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(217, 119, 6, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-    }
-
-    body.bg-group-silver {
-      background-color: #06080C;
-      background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(226, 232, 240, 0.28) 0%, rgba(148, 163, 184, 0.15) 38%, rgba(71, 85, 105, 0.08) 65%, transparent 85%),
-        radial-gradient(circle at 18% 20%, rgba(248, 250, 252, 0.16) 0%, transparent 45%),
-        linear-gradient(125deg, rgba(203, 213, 225, 0.09) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(100, 116, 139, 0.08) 100%),
-        linear-gradient(to right, rgba(203, 213, 225, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(203, 213, 225, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-    }
-
-    body.bg-group-gold {
-      background-color: #090803;
-      background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(253, 224, 71, 0.34) 0%, rgba(212, 175, 55, 0.18) 38%, rgba(161, 98, 7, 0.09) 65%, transparent 85%),
-        radial-gradient(circle at 80% 18%, rgba(254, 240, 138, 0.18) 0%, transparent 45%),
-        linear-gradient(125deg, rgba(250, 204, 21, 0.10) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(180, 142, 30, 0.10) 100%),
-        linear-gradient(to right, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-    }
-
     .gold-gradient-text {
-      background: linear-gradient(135deg, #FDE047 0%, #D4AF37 50%, #F59E0B 100%);
+      background: linear-gradient(135deg, #fde047 0%, #eab308 50%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    .gold-border {
-      position: relative;
+    .topaz-gold-border {
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      box-shadow: 0 0 28px rgba(14, 165, 233, 0.08);
     }
-    .gold-border::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(250, 204, 21, 0.18), rgba(212, 175, 55, 0.12));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    .globetrotter-rwb-card {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(255, 255, 255, 0.05), rgba(37, 99, 235, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 3px 0 0 #EF4444, inset -3px 0 0 #2563EB;
-    }
-
-    .china-spotlight-card {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(11, 13, 18, 0.92));
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.14);
-    }
-
-    .star-power-jk-card {
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.18), rgba(16, 185, 129, 0.10), rgba(11, 13, 18, 0.95));
-      border: 1px solid rgba(253, 224, 71, 0.6);
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
-    }
-
     details > summary {
       list-style: none;
       cursor: pointer;
-      user-select: none;
     }
     details > summary::-webkit-details-marker {
       display: none;
     }
-    details .chevron-icon {
-      transition: transform 0.2s ease;
-    }
     details[open] > summary .chevron-icon {
       transform: rotate(180deg);
     }
-
-    #qrcode img, #qrcode canvas {
-      margin: 0 auto;
-      border-radius: 0.5rem;
+    .chevron-icon {
+      transition: transform 0.2s ease;
     }
   </style>
 </head>
-<body class="bg-group-bronze antialiased selection:bg-gold-500 selection:text-obsidian-950">
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-  <!-- ===================================================================== -->
-  <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + SYSTEM + CREDENTIALS)-->
-  <!-- ===================================================================== -->
-  <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto scroll-smooth">
-    <div id="lockPageTop" class="w-full max-w-xl bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+  <!-- =========================================================
+       LOCK PAGE (PORTAL GATE + COLLAPSED TOP MESSAGE JUMP + BOTTOM CONTACT)
+       ========================================================= -->
+  <section id="lockScreen" class="min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 max-w-4xl mx-auto">
+    <!-- Top Bar with Collapsed Message Button -->
+    <header class="flex items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-obsidian-900 via-gold-500/20 to-topaz-500/30 border border-gold-400/50 flex items-center justify-center font-display font-bold text-lg text-gold-400 shadow-lg">
+          3D
+        </div>
+        <div>
+          <div class="font-display font-bold uppercase tracking-wider text-base sm:text-lg text-white">3DEV Development</div>
+          <div class="text-[11px] uppercase tracking-widest text-topaz-400 font-semibold">Water • Ice • Gas • 3Fold System</div>
+        </div>
+      </div>
 
-      <!-- Top Bar with Small Message Jump Button -->
-      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry</span>
-        <a
-          href="#lockMessageCoachDev"
-          id="jumpToLockMessageBtn"
-          class="inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors"
-        >
+      <!-- Collapsed Top Message Jump Button -->
+      <details class="relative">
+        <summary class="bg-obsidian-900 hover:bg-obsidian-800 border border-slate-700 text-xs font-semibold text-gold-300 px-3.5 py-2 rounded-xl flex items-center gap-1.5">
           <span>Message</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-
-      <div class="flex flex-col items-center text-center space-y-1.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-[2px]">
-          <div class="w-full h-full bg-obsidian-950 rounded-[14px] flex items-center justify-center">
-            <span class="font-display font-bold text-lg tracking-tight gold-gradient-text">3DEV</span>
-          </div>
-        </div>
-        <h1 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide leading-none">
-          3DEV <span class="gold-gradient-text">Portal</span>
-        </h1>
-        <p class="text-xs text-slate-400">
-          Coach Devin "Mr. Biz" Thompson • Enter access code to unlock
-        </p>
-      </div>
-
-      <!-- First Screen Video (YouTube Short Embed: 54gu57OBXqk) -->
-      <div class="relative w-full max-w-[260px] aspect-[9/16] max-h-[380px] mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-lg">
-        <iframe
-          id="firstScreenVideo"
-          src="https://www.youtube.com/embed/54gu57OBXqk?autoplay=1&mute=1&loop=1&playlist=54gu57OBXqk&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1"
-          title="Welcome to 3DEV — Coach Devin Thompson"
-          class="w-full h-full border-0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-      </div>
-
-      <!-- System Overview, Grading & Security -->
-      <details id="heroDetailsBox" class="w-full bg-obsidian-950/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
-        <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
-          <span>System Overview, Grading &amp; Security</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
-            <span>Expand</span>
-            <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </span>
+          <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
-          <p>
-            Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 41 athletes (15 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
-          </p>
-          <div class="grid sm:grid-cols-3 gap-2">
-            <div class="bg-obsidian-900/90 border border-gold-500/25 rounded-xl p-2.5">
-              <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Originator = Gold (3 pts). Silver/Bronze → Gold on website.</p>
-            </div>
-            <div class="bg-obsidian-900/90 border border-emerald-500/25 rounded-xl p-2.5">
-              <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Version tabs and session logs preserved in CDT sheet.</p>
-            </div>
-            <div class="bg-obsidian-900/90 border border-slate-700 rounded-xl p-2.5">
-              <div class="font-display font-bold uppercase text-white text-xs">🔒 Secure</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Passcode-gated portal entry and protected schedule access.</p>
-            </div>
-          </div>
-
-          <details class="bg-obsidian-900/80 border border-slate-800 rounded-xl overflow-hidden">
-            <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">
-              <span>More — Archive &amp; Security Details</span>
-              <span class="inline-flex items-center gap-1 text-gold-300">
-                <span>More</span>
-                <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-400 leading-relaxed">
-              <p><strong class="text-slate-200">Archive Continuity:</strong> Historical session days, version snapshots, and athlete tabs remain archived in the CDT sheet without erasing prior records.</p>
-              <p><strong class="text-slate-200">Security Controls:</strong> Access codes are never displayed on screen, and the training schedule stays locked until the schedule password is verified.</p>
-            </div>
-          </details>
-        </div>
-      </details>
-
-      <!-- Coach Credentials -->
-      <details id="coachCredentialsBox" class="w-full bg-obsidian-950/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
-        <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
-          <span>Coach Credentials — Click to expand</span>
-          <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </summary>
-        <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 space-y-3 text-xs">
-
-          <div class="star-power-jk-card rounded-xl p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded bg-gold-400 text-obsidian-950 font-mono font-bold text-[10px] uppercase">★★★ Star Power • Nike Commercial</span>
-              <span class="text-[10px] font-bold uppercase text-gold-300">Jason Kidd Co-Star</span>
-            </div>
-            <div class="text-gold-300 font-display font-bold text-base sm:text-lg uppercase tracking-wide">
-              Jason Kidd Commercial — "My Game is Made Outside"
-            </div>
-            <p class="text-[11px] text-slate-100 leading-relaxed">
-              Featured commercial co-star alongside NBA Champion &amp; Hall of Famer <strong>Jason Kidd</strong> in Nike's national television spot (<em>"My game is made outside - Part 2"</em>).
-            </p>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-2.5">
-            <div class="china-spotlight-card rounded-xl p-3.5 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded bg-gold-500 text-obsidian-950 font-mono font-bold text-[10px] uppercase">Spotlight • China</span>
-                <span class="text-[10px] font-bold uppercase text-gold-300">2004–2006</span>
-              </div>
-              <div class="text-gold-300 font-display font-bold text-base uppercase">Nike Power Factory &amp; China Pro</div>
-              <p class="text-[11px] text-slate-200 leading-relaxed">
-                Headlined <strong>Nike Power Factory</strong> training camps in <strong>Shenyang, China</strong> and competed in the Asian Pro Series with <strong>Banyan All-Stars</strong> (Heilongjiang Province).
-              </p>
-            </div>
-
-            <div class="globetrotter-rwb-card rounded-xl p-3.5 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded bg-white text-slate-950 font-mono font-bold text-[10px] uppercase border border-red-500">★ R • W • B</span>
-                <span class="text-[10px] font-bold uppercase text-white">World Tour</span>
-              </div>
-              <div class="font-display font-bold text-base uppercase tracking-wide">
-                <span class="text-red-400">Harlem</span> <span class="text-white">Globetrotters</span> <span class="text-blue-400">"Mr. Biz"</span>
-              </div>
-              <p class="text-[11px] text-slate-200 leading-relaxed">
-                Starred on international &amp; U.S. exhibition tours ("Mr. Biz") with high-flying dunks, crowd showmanship, and youth mentorship.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-3 gap-2">
-            <div class="bg-obsidian-900/90 border border-gold-500/30 rounded-xl p-2.5">
-              <div class="text-gold-400 font-display font-bold uppercase text-xs">★ NCAA D-I Captain</div>
-              <p class="text-[11px] text-slate-300 mt-0.5">Saint Peter's • <strong>54.5% FG</strong>, MAAC leader in FG%/blks/stls/rebs &amp; 2003 ESPN Dunk Contest.</p>
-            </div>
-            <div class="bg-obsidian-900/90 border border-gold-500/30 rounded-xl p-2.5">
-              <div class="text-gold-300 font-display font-bold uppercase text-xs">★ Pro Champ &amp; MVP</div>
-              <p class="text-[11px] text-slate-300 mt-0.5"><strong>2015 Liga MB Champ</strong> (Santa Tecla BC), <strong>2020 Season MVP</strong> &amp; Monroe Regional XVII Champ.</p>
-            </div>
-            <div class="bg-obsidian-900/90 border border-emerald-500/35 rounded-xl p-2.5">
-              <div class="text-emerald-400 font-display font-bold uppercase text-xs">★ 3DEV &amp; Safety</div>
-              <p class="text-[11px] text-slate-300 mt-0.5">3DEV / KJ Project Swish founder, Harlem MagicMasters &amp; Red Cross CPR/AED + Praesidium.</p>
-            </div>
-          </div>
-
-          <details class="bg-obsidian-900/85 border border-slate-800 rounded-xl overflow-hidden">
-            <summary class="px-3.5 py-2.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-300 hover:text-gold-200">
-              <span>More — Full Playing CV &amp; Coaching Credentials</span>
-              <span class="inline-flex items-center gap-1 text-emerald-400">
-                <span>More</span>
-                <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </summary>
-            <div class="px-3.5 pb-3 pt-2 border-t border-slate-800/80 space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
-              <p><strong class="text-gold-300">Jason Kidd Commercial &amp; Brand Campaigns:</strong> Co-starred alongside NBA Hall of Famer Jason Kidd in Nike's national campaign ("My game is made outside - Part 2"), plus Converse showcase work and K1X apparel features.</p>
-              <p><strong class="text-gold-300">China &amp; Global Pro Run:</strong> Led Nike Power Factory clinics in Shenyang, China; played for Banyan All-Stars in Heilongjiang Province; logged a 32-point, 24-rebound game with Norrköping Dolphins in Sweden; averaged a double-double in Treviso Summer League (Italy); and won the 2015 Liga MB title &amp; 2020 Season MVP in El Salvador.</p>
-              <p><strong class="text-emerald-300">Coaching &amp; Safety:</strong> Founder of 3DEV Development &amp; Team KJ Project Swish, Harlem MagicMasters mentor/sales manager across NYCDOE schools, varsity coach &amp; camp manager, and certified in American Red Cross First Aid/CPR/AED and Praesidium youth safety.</p>
-            </div>
-          </details>
-        </div>
-      </details>
-
-      <!-- Passcode Gate Form (Zero Passcodes Displayed in UI) -->
-      <form id="lockScreenForm" class="space-y-3" autocomplete="off">
-        <div>
-          <label for="portalPasscodeInput" class="sr-only">Access Code</label>
-          <input
-            type="password"
-            id="portalPasscodeInput"
-            placeholder="Enter Access Code"
-            required
-            class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none transition-colors"
-          />
-        </div>
-        <div id="lockScreenError" class="hidden text-center text-xs text-rose-400 font-semibold">
-          Invalid access code. Please try again.
-        </div>
-        <button
-          type="submit"
-          id="unlockPortalSubmitBtn"
-          class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg cursor-pointer"
-        >
-          Unlock Portal
-        </button>
-      </form>
-
-      <div class="flex items-center justify-center gap-3 text-[11px] text-slate-500">
-        <a href="https://youtube.com/shorts/54gu57OBXqk?is=lBpnvL8mfSp50hcy" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">
-          Open Intro Video ↗
-        </a>
-        <span>•</span>
-        <span>Protected Access</span>
-      </div>
-
-      <!-- BOTTOM OF LOCK PAGE: Collapsed Message Coach Dev -->
-      <details id="lockMessageCoachDev" class="w-full bg-obsidian-950/80 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
-        <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-bold text-gold-300 hover:text-gold-200">
-          <span>Message Coach Dev &amp; QR Share</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
-            <span>Expand</span>
-            <svg class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </span>
-        </summary>
-        <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 grid sm:grid-cols-12 gap-4 items-start">
-          <form id="lockCoachInquiryForm" class="sm:col-span-7 space-y-2.5">
-            <input type="text" id="lockParentName" required placeholder="Your Name *" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
-            <textarea id="lockVisitorMessage" rows="3" required placeholder="Message for Coach Dev..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></textarea>
-            <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">Send to Coach Dev</button>
-            <p id="lockInquiryStatus" class="hidden text-[11px] text-emerald-400 font-semibold"></p>
-          </form>
-          <div class="sm:col-span-5 bg-white p-3 rounded-xl text-center">
-            <div id="lockQrcode" class="flex justify-center items-center min-h-[120px]"></div>
-          </div>
-        </div>
-      </details>
-
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- SCHEDULE PASSWORD GATE MODAL (UNLOCKS ONLY WITH KJPRO)                -->
-  <!-- ===================================================================== -->
-  <div id="schedulePasswordModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-obsidian-900 gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Protected Option</span>
-          <h3 class="font-display font-bold text-xl text-white uppercase leading-tight">Schedule Locked</h3>
-        </div>
-        <button type="button" id="closeScheduleGateBtn" class="p-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p class="text-xs text-slate-400">Enter the schedule password to unlock KJ Pro Training Schedule.</p>
-      <form id="schedulePasswordForm" class="space-y-3" autocomplete="off">
-        <input
-          type="password"
-          id="schedulePasswordInput"
-          placeholder="Schedule Password"
-          required
-          class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none"
-        />
-        <div id="schedulePasswordError" class="hidden text-center text-xs text-rose-400 font-semibold">
-          Incorrect password. Schedule stays locked.
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="submit" id="submitSchedulePasswordBtn" class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-xs sm:text-sm py-2.5 rounded-xl transition-all cursor-pointer">
-            Unlock Schedule
-          </button>
-          <button type="button" id="cancelScheduleGateBtn" class="px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs sm:text-sm transition-all cursor-pointer">
-            Cancel
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- AUTHENTICATED PORTAL WRAPPER (HIDDEN UNTIL UNLOCKED)                  -->
-  <!-- ===================================================================== -->
-  <div id="portalAppContent" class="hidden">
-
-    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <a href="#" class="flex items-center gap-3 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-[1.5px]">
-            <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
-              <span class="font-display font-bold text-base tracking-tight gold-gradient-text">3DEV</span>
-            </div>
-          </div>
-          <div class="font-display font-bold text-lg tracking-wide text-white leading-none">
-            3DEV <span class="text-gold-400">BASKETBALL</span>
-          </div>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <a href="#three-fold-system" class="hidden text-gold-400 hover:text-gold-300 transition-colors">3-Fold System</a>
-          <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalItems">0</span>)</a>
-          <a href="#drills" class="hidden hover:text-white transition-colors">Drills</a>
-          <a href="#rankings" class="hidden hover:text-white transition-colors">Rankings</a>
-          <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
-          <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-2">
-          <button type="button" id="openCalendarWidgetBtn" class="hidden inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all cursor-pointer" title="Schedule (Password Protected)">
-            <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span id="scheduleBtnLabel">Schedule 🔒</span>
-          </button>
-
-          <button type="button" id="lockPortalBtn" class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer" title="Lock Portal">
-            <span>Lock</span>
-          </button>
-
-          <a href="#contact-section" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
-            <span>Message</span>
+        <div class="absolute right-0 mt-2 w-52 bg-obsidian-900 border border-gold-500/40 rounded-xl p-3 shadow-2xl z-30 space-y-2">
+          <p class="text-[11px] text-slate-300">Need an active group passcode or private session info?</p>
+          <a href="#lock-message-coach" class="block w-full text-center bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs py-2 px-3 rounded-lg transition-colors">
+            Jump to Message Coach Dev
           </a>
         </div>
-      </div>
+      </details>
     </header>
 
-    <!-- KJ Pro Calendar Modal -->
-    <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
-      <div class="bg-obsidian-900 gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
-          <div class="flex items-center gap-2.5">
-            <span class="text-lg">📅</span>
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-none">KJ Pro Training Schedule</h3>
-              <p class="text-[11px] text-slate-400 mt-1">Schedule View • Auto-adjusts to your local time zone</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="relockScheduleBtn" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 border border-gold-500/30 text-xs font-semibold transition-colors cursor-pointer">
-              Lock Schedule
-            </button>
-            <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Close Schedule">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
+    <!-- Center Hero Video + Passcode Unlock Box -->
+    <div class="my-auto py-8 space-y-6 text-center">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-bold uppercase tracking-widest text-gold-300">
+          Coach Devin "Mr. Biz" Thompson
+        </span>
+        <h1 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white">
+          Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
+        </h1>
+      </div>
+
+      <!-- Opening YouTube Short Preview -->
+      <div class="max-w-xs mx-auto bg-obsidian-900/90 topaz-gold-border rounded-2xl p-3 space-y-2">
+        <div class="aspect-[9/16] w-full rounded-xl overflow-hidden bg-obsidian-950 border border-slate-800">
           <iframe
-            id="kjProCalendarFrame"
-            data-src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0"
-            src="about:blank"
-            style="border: 0"
             class="w-full h-full"
+            src="https://www.youtube.com/embed/OY41MRNmUdw?rel=0"
+            title="3DEV Development Training Preview"
             frameborder="0"
-            scrolling="yes">
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
           </iframe>
         </div>
-        <div class="flex items-center justify-end pt-3 shrink-0">
-          <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors cursor-pointer">
-            Close Schedule
-          </button>
+        <a href="https://youtube.com/shorts/OY41MRNmUdw?is=LwM7B3mSSoe5OXGk" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-semibold text-topaz-400 hover:text-topaz-300 underline">
+          Watch Opening Short on YouTube
+        </a>
+      </div>
+
+      <!-- Passcode Unlock Card -->
+      <div class="w-full max-w-sm mx-auto bg-obsidian-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3.5 shadow-2xl">
+        <div class="flex items-center justify-center gap-2 text-gold-400">
+          <span class="font-display font-bold uppercase text-sm tracking-wider text-white">Enter Portal Access Code</span>
         </div>
+        <form id="siteUnlockForm" class="space-y-2.5">
+          <input
+            type="password"
+            id="sitePasscodeInput"
+            autocomplete="off"
+            placeholder="Enter access code"
+            class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white text-center tracking-wider outline-none"
+            required
+          />
+          <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors cursor-pointer">
+            Unlock Training Portal
+          </button>
+        </form>
+        <p id="siteGateError" class="hidden text-xs text-rose-400 font-medium">
+          Invalid access code. Please contact Coach Dev below for your active passcode.
+        </p>
       </div>
     </div>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
-
-      <!-- Streamlined Hero Section -->
-      <section class="py-8 sm:py-12 text-center max-w-3xl mx-auto space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
-          <span id="activeRoleBadge">★ Coach Devin "Mr. Biz" Thompson</span>
+    <!-- Bottom Message Coach Dev Section on Lock Page -->
+    <footer id="lock-message-coach" class="pt-6 border-t border-slate-800/80">
+      <div class="max-w-lg mx-auto bg-obsidian-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold uppercase text-base text-gold-400">Message Coach Dev</h2>
+          <span class="text-[11px] text-slate-400">KJ Project Swish • 3DEV</span>
         </div>
-
-        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
-          Train Smarter. <span class="gold-gradient-text">Play Complete.</span>
-        </h1>
-      </section>
-
-      <!-- 0. 3-FOLD DEVELOPMENT SYSTEM (Hidden) -->
-      <details id="three-fold-system" class="hidden bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
-        <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
-      </details>
-
-      <!-- 1. DAILY ACTIVITIES & COMPLETE YOUTUBE / INSTAGRAM CHECKLIST -->
-      <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
-        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-          <div>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">
-              Daily Activities &amp; <span class="gold-gradient-text">Video Checklist</span>
-            </h2>
+        <form id="lockContactForm" class="space-y-2.5">
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <input type="text" id="lockSenderName" placeholder="Athlete / Parent Name" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-gold-400" required />
+            <input type="text" id="lockSenderGroup" placeholder="Group (Mini / Learner / Advanced)" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-gold-400" />
           </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>Click to expand</span>
-            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </summary>
-
-        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-4">
-          <div class="grid sm:grid-cols-2 gap-3.5 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
-            <div class="space-y-1.5">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
-              <div class="grid grid-cols-3 gap-1.5" id="portalGroupTabs">
-                <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer">
-                  A <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">0</span>
-                </button>
-                <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer">
-                  B <span id="tabCountD2" class="block text-[10px] font-normal text-gold-400">0</span>
-                </button>
-                <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 text-center cursor-pointer">
-                  C <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">0</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">15</span>)</label>
-              <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="sourceFilterTabs">
-            <button type="button" data-source="Daily" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">
-              Daily Activities (<span id="countDailySrc">0</span>)
-            </button>
-            <button type="button" data-source="YouTube" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">
-              YouTube (<span id="countYtSrc">0</span>)
-            </button>
-            <button type="button" data-source="Instagram" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">
-              Instagram (<span id="countIgSrc">0</span>)
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="statusFilterTabs">
-            <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Graded</button>
-            <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
-          </div>
-
-          <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-              <span id="activeAthleteAvatar" class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 font-display font-bold text-base flex items-center justify-center shrink-0">AD</span>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="activeAthleteName" class="font-display font-bold text-lg text-white uppercase leading-none">Adrian</h3>
-                  <span id="activeAthleteBadge" class="text-[11px] text-slate-400">Group A • D1</span>
-                </div>
-                <p id="activeAthleteGradeBreakdown" class="text-[11px] text-gold-300 mt-0.5">★ Gold: 0 • Silver/Bronze → Gold on Website</p>
-                <p id="scoringLegendBar" class="text-[10px] text-slate-400 mt-1">
-                  Website Rule: <span class="text-gold-300 font-semibold">Originator = Gold • Silver/Bronze → Gold (3 pts)</span> • Rest of Group = Pending • <span id="activePointsEarned" class="text-emerald-400 font-mono font-bold">0 / 0 pts</span>
-                </p>
-              </div>
-            </div>
-
-            <div class="sm:w-72 space-y-1.5 shrink-0">
-              <div class="flex items-center justify-between text-[11px] font-bold">
-                <span id="portalRemainingLabel" class="text-gold-400">0 Remaining</span>
-                <span id="portalProgressText" class="text-emerald-400 font-mono">0 / 0 (0.0%)</span>
-              </div>
-              <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
-                <div id="portalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div id="portalChecklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-        </div>
-      </details>
-
-      <!-- 2. SIGNATURE DRILLS & 3. RANKINGS (Hidden) -->
-      <details id="drills" class="hidden"><summary>Signature Drills</summary></details>
-      <details id="rankings" class="hidden"><summary>Rankings</summary></details>
-
-      <!-- 4. HIGHLIGHTS & TESTIMONIALS (Starts Collapsed) -->
-      <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage &amp; Parent Reviews</span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-              Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
-            </h2>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>Click to expand</span>
-            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </summary>
-        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid sm:grid-cols-2 gap-4 text-xs text-slate-300">
-          <div class="bg-obsidian-950/80 border border-slate-800 rounded-xl p-4">"Nolan shot for ages on this crazy ~7 basket hoop. And started pulling out passing the ball through his legs" — Nolan's Parent</div>
-          <div class="bg-obsidian-950/80 border border-slate-800 rounded-xl p-4">"Btw: Anthony made his school team. I think he’s on varsity this year 🎉🎊" — Anthony's Parent</div>
-        </div>
-      </details>
-
-      <!-- 5. CONTACT & QR CODE (Starts Collapsed) -->
-      <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Inquiries &amp; Campaign QR</span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-              Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
-            </h2>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>Click to expand</span>
-            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </summary>
-        <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid lg:grid-cols-12 gap-6 items-start">
-          <form id="coachInquiryForm" class="lg:col-span-7 space-y-3">
-            <input type="text" id="parentName" required placeholder="Your Name *" class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-            <textarea id="visitorMessage" rows="3" required placeholder="Message for Coach Dev..." class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea>
-            <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-5 py-3 rounded-xl">Send to Coach Dev</button>
-          </form>
-          <div class="lg:col-span-5 bg-white p-4 rounded-xl text-center">
-            <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
-          </div>
-        </div>
-      </details>
-
-    </main>
-
-    <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <div><strong class="text-slate-300">3DEV Development</strong> • Coach Devin "Mr. Biz" Thompson</div>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="https://www.instagram.com/coach.dev.thompson/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a>
-          <a href="https://www.facebook.com/Coach.Dev.Thompson" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a>
-          <a href="mailto:DevinMrBizThompson@gmail.com" class="hover:text-white transition-colors">DevinMrBizThompson@gmail.com</a>
-        </div>
+          <textarea id="lockSenderMsg" rows="2" placeholder="Request passcode or ask Coach Dev about sessions..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-gold-400" required></textarea>
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs py-2.5 px-4 rounded-xl transition-colors">
+            Send Direct Message to Coach Dev
+          </button>
+        </form>
       </div>
     </footer>
-  </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN UNLOCKED COACHING PORTAL (ALL SECTIONS COLLAPSED ON LOAD)
+       ========================================================= -->
+  <main id="coachingView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+
+    <!-- Top Portal Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-obsidian-900/90 border border-slate-800 rounded-2xl px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-400/50 flex items-center justify-center font-display font-bold text-gold-400">3D</div>
+        <div>
+          <div class="font-display font-bold uppercase text-sm sm:text-base text-white">3DEV Portal v27</div>
+          <div id="portalAccessScopeText" class="text-[11px] text-topaz-400 font-semibold">Full Roster Access (41 Athletes)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="resetProgressBtn" class="bg-obsidian-950 hover:bg-obsidian-800 border border-slate-700 text-slate-300 text-xs font-semibold px-3 py-2 rounded-xl">
+          Reset Local Edits
+        </button>
+        <button type="button" id="switchPasscodeBtn" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold px-3.5 py-2 rounded-xl">
+          Lock Portal
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. COLLAPSED SECTION: UNIFIED ATHLETE CHECKLIST & CURRICULUM -->
+    <details id="athlete-portal" class="bg-obsidian-900/90 topaz-gold-border rounded-2xl shadow-xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">41 Athletes • 400 Unified Checklist Items • Gold Normalization Active</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white uppercase mt-0.5">
+            Athlete <span class="gold-gradient-text">Unified Curriculum &amp; Activity Checklist</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+
+      <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 space-y-5">
+        <!-- Group Tabs, Athlete Selector & Search -->
+        <div class="grid lg:grid-cols-12 gap-4 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
+          <div class="lg:col-span-5 space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Select Group</label>
+            <div class="grid grid-cols-4 gap-1.5" id="portalGroupTabs">
+              <button type="button" data-group="D1" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center">
+                Mini <span id="tabCountD1" class="block text-[10px] font-normal opacity-90">15</span>
+              </button>
+              <button type="button" data-group="D2" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 text-center">
+                Learner <span id="tabCountD2" class="block text-[10px] font-normal text-topaz-400">22</span>
+              </button>
+              <button type="button" data-group="D3V" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 text-center">
+                Advanced <span id="tabCountD3V" class="block text-[10px] font-normal text-amber-400">4</span>
+              </button>
+              <button type="button" data-group="DRDEV" class="portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 text-center">
+                All <span id="tabCountAll" class="block text-[10px] font-normal text-emerald-400">41</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-1.5">
+            <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete Name</label>
+            <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
+          </div>
+
+          <div class="lg:col-span-3 space-y-1.5">
+            <label for="portalSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Filter Drills</label>
+            <input type="text" id="portalSearchInput" placeholder="Search drill, pillar, media..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-topaz-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <!-- Athlete Summary Metrics -->
+        <div id="athleteSummaryBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- Checklist Items Container -->
+        <div id="checklistItemsContainer" class="space-y-2.5"></div>
+      </div>
+    </details>
+
+    <!-- 2. COLLAPSED SECTION: 3FOLD PRACTICE SYSTEM (WATER, ICE, GAS) -->
+    <details class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-topaz-400">3Fold Practice Architecture</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white uppercase mt-0.5">Water • Ice • Gas Pillars &amp; Tier Progression</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+      <div class="px-5 sm:px-7 pb-6 pt-4 border-t border-slate-800/80 grid md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-obsidian-950/90 border border-topaz-500/30 rounded-xl p-4 space-y-1.5">
+          <div class="font-display font-bold uppercase text-base text-topaz-400">Water (Physical / Flow)</div>
+          <p class="text-slate-300 leading-relaxed">Footwork balance, agility ladder transitions, low dribble control, and fluid rim finishing mechanics.</p>
+        </div>
+        <div class="bg-obsidian-950/90 border border-gold-500/30 rounded-xl p-4 space-y-1.5">
+          <div class="font-display font-bold uppercase text-base text-gold-400">Ice (Mental / Composure)</div>
+          <p class="text-slate-300 leading-relaxed">Eyes-up court awareness, pass timing in stride, poise under closeout pressure, and shot-pocket discipline.</p>
+        </div>
+        <div class="bg-obsidian-950/90 border border-emerald-500/30 rounded-xl p-4 space-y-1.5">
+          <div class="font-display font-bold uppercase text-base text-emerald-400">Gas (Tactical / Acceleration)</div>
+          <p class="text-slate-300 leading-relaxed">Explosive change-of-direction bursts, slalom defender reads, baseline curls, and decisive downhill attacks.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 3. COLLAPSED SECTION: 0–10 MORTAL KOMBAT DRIBBLE COMBO & MEDIA REELS -->
+    <details class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Ball-Handling &amp; Film Library</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white uppercase mt-0.5">0–10 Dribble Sequence &amp; Synced Training Shorts</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+      <div class="px-5 sm:px-7 pb-6 pt-4 border-t border-slate-800/80 space-y-4 text-xs">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3"><span class="text-gold-400 font-bold">0–3:</span> Pound • Crossover • Between the Legs • Behind the Back</div>
+          <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3"><span class="text-gold-400 font-bold">4–7:</span> Behind Wrap • In &amp; Out • Spin Move • Bended Knee / Under Foot</div>
+          <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3"><span class="text-gold-400 font-bold">8–10:</span> Snatch • Spin &amp; Drop • Push Pull</div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="https://youtube.com/shorts/OY41MRNmUdw?is=LwM7B3mSSoe5OXGk" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 hover:border-gold-400 border border-slate-700 px-3.5 py-2 rounded-xl text-gold-300 font-semibold">YouTube Opening Short</a>
+          <a href="https://www.instagram.com/reel/DgS6jCqP-mI/?knvt=YmwxbWhpZnppeWVy" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 hover:border-topaz-400 border border-slate-700 px-3.5 py-2 rounded-xl text-topaz-300 font-semibold">Instagram Drill Reel 1</a>
+          <a href="https://www.instagram.com/nextplayaiiq?hvrq=Z3pxODZ6NG1lamxh" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 hover:border-topaz-400 border border-slate-700 px-3.5 py-2 rounded-xl text-topaz-300 font-semibold">NextPlay AI IQ Profile</a>
+          <a href="https://www.instagram.com/reel/DgtIDHShlY1/?evlk=MXNsM2lseXM5MzM4cQ==" target="_blank" rel="noopener noreferrer" class="bg-obsidian-950 hover:border-topaz-400 border border-slate-700 px-3.5 py-2 rounded-xl text-topaz-300 font-semibold">Instagram Drill Reel 2</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- 4. COLLAPSED SECTION: KJ PRO SCHEDULE GATE -->
+    <details class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-purple-400">KJ Pro Training Schedule</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white uppercase mt-0.5">Session Calendar &amp; Court Locations</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+      <div class="px-5 sm:px-7 pb-6 pt-4 border-t border-slate-800/80 space-y-4">
+        <form id="scheduleUnlockForm" class="flex flex-wrap items-center gap-2.5 max-w-md">
+          <input type="password" id="scheduleCodeInput" placeholder="Enter Schedule Code (KJPRO)" class="flex-1 bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-gold-400" />
+          <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-4 py-2 rounded-xl">Unlock Schedule</button>
+        </form>
+        <div id="scheduleContentBox" class="hidden bg-obsidian-950 border border-purple-500/30 rounded-xl p-4 text-xs space-y-2">
+          <div class="font-bold text-purple-300 uppercase">Marlene Meyerson JCC Manhattan — Group Sessions</div>
+          <p class="text-slate-300">Group A (Mini), Group B (Learner), and Group C (Advanced) weekly skill blocks active. Contact Coach Dev for private slot availability.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 5. COLLAPSED SECTION: COACH CREDENTIALS & CONTACT -->
+    <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+      <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Credentials &amp; Direct Contact</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white uppercase mt-0.5">Coach Dev Bio &amp; Safety Certifications</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">Expand</span>
+          <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </summary>
+      <div class="px-5 sm:px-7 pb-6 pt-4 border-t border-slate-800/80 grid sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-obsidian-950 rounded-xl p-3.5 border border-slate-800">
+          <div class="text-gold-400 font-display font-bold uppercase">NCAA Division I</div>
+          <div class="text-slate-400 mt-1">Saint Peter's Forward • 54.5% FG</div>
+        </div>
+        <div class="bg-obsidian-950 rounded-xl p-3.5 border border-slate-800">
+          <div class="text-topaz-400 font-display font-bold uppercase">Pro Champ &amp; MVP</div>
+          <div class="text-slate-400 mt-1">2015 Liga MB Champ • 2020 MVP</div>
+        </div>
+        <div class="bg-obsidian-950 rounded-xl p-3.5 border border-slate-800">
+          <div class="text-emerald-400 font-display font-bold uppercase">Safety Certified</div>
+          <div class="text-slate-400 mt-1">Red Cross Adult &amp; Pediatric CPR/AED • Praesidium</div>
+        </div>
+      </div>
+    </details>
+
+  </main>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const ACCESS_GATES = {
-        '3105': { scope: 'ALL', label: 'Master Access • All 41 Athletes', defaultGroup: 'D1' },
-        'drdev': { scope: 'ALL', label: 'Master Access • All 41 Athletes', defaultGroup: 'D1' },
-        'groupa': { scope: 'D1', label: 'Group A Access (15 Athletes)', defaultGroup: 'D1' },
-        'gb': { scope: 'D2', label: 'Group B Access (22 Athletes)', defaultGroup: 'D2' },
-        'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
-      };
+    const STORAGE_KEY = '3dev_v27_clean_activity_titles_v55';
+    const SCHEDULE_UNLOCK_KEY = 'KJPRO';
 
-      const SCHEDULE_UNLOCK_KEY = 'KJPRO';
-      const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/54gu57OBXqk?autoplay=1&mute=1&loop=1&playlist=54gu57OBXqk&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
-      const BONE_VIDEO_URL = 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0';
-      const BONE_MASTER_VIDEO_URL = 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n';
-      const JRNBA_SKILLS_CHALLENGE_URL = 'https://youtu.be/3arDYyc3E6E?si=NyZf7o0__H6oRHii';
+    // Website Normalization Rule: Silver / Bronze normalized to Gold on website
+    function toWebsiteGrade(rawGrade) {
+      if (!rawGrade) return 'Pending';
+      return 'Gold';
+    }
 
-      const GRADE_POINTS = { Gold: 3, Silver: 3, Bronze: 3 };
-      function toWebsiteGrade(rawGrade) {
-        if (!rawGrade) return null;
-        return 'Gold';
-      }
+    const ROSTER = {
+      D1: [
+        'Leo', 'Eli O', 'Eliana', 'Liana', 'Levi', 'Gabriel Coll', 'Aiden', 'Noah',
+        'Maya', 'Zoe', 'Lucas', 'Julian', 'Sofia', 'Liam', 'Aria'
+      ],
+      D2: [
+        'Adrian', 'Eli', 'Becca', 'Eden', 'Frida', 'Dean', 'Erwin', 'Leo T',
+        'Caleb T', 'Issac', 'Max', 'Devany', 'Clyde', 'Talia', 'Anastella',
+        'Isaac', 'Schmuel', 'Anthony', 'Ryan', 'Salim', 'Mateo', 'Chloe'
+      ],
+      D3V: [
+        'Will', 'Beatrice', 'Mac', 'Jack'
+      ]
+    };
 
-      const lockScreen = document.getElementById('portalLockScreen');
-      const lockForm = document.getElementById('lockScreenForm');
-      const passInput = document.getElementById('portalPasscodeInput');
-      const unlockBtn = document.getElementById('unlockPortalSubmitBtn');
-      const lockError = document.getElementById('lockScreenError');
-      const portalAppContent = document.getElementById('portalAppContent');
+    const CURRICULUM = {
+      D1: [
+        { id: 'd1_1', title: 'Wall Overhead Self-Toss & Shooting Form Catch', pillar: 'Physical', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_2', title: 'Agility Ladder Footwork to Cone-Top Pickup & Mini-Hoop Finish', pillar: 'Physical', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_3', title: 'Cone-Top Catch, Pivot & Mini-Hoop Set Shot', pillar: 'Physical', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_4', title: 'Attack the Lane & Two-Hand Overhead Floater / Finish', pillar: 'Physical', goldAthletes: ['Leo'] },
+        { id: 'd1_5', title: 'Blue Foam-Block Defender Navigate & Pull-Up Shot', pillar: 'Tactical', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_6', title: 'Open-Court Bounce Pass & Catch-in-Stride Drill', pillar: 'Mental', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_7', title: 'Baseline Cone Curl & Catch-and-Shoot Follow-Through', pillar: 'Tactical', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_8', title: 'Sideline Dribble Relay & Speed Turnaround', pillar: 'Physical', goldAthletes: ['Leo', 'Eli O'] },
+        { id: 'd1_9', title: 'Wing Jab-Step, Shot-Pocket Load & Rim Finish', pillar: 'Physical', goldAthletes: ['Leo'] },
+        { id: 'd1_10', title: '0–10 Stationary & Moving Dribble Sequence', pillar: 'Physical', goldAthletes: ['Leo', 'Eli O', 'Eliana', 'Liana'] },
+        { id: 'd1_11', title: '8-Position Clock Spot Form Shooting', pillar: 'Mental', goldAthletes: ['Eliana', 'Liana'] }
+      ],
+      D2: [
+        { id: 'd2_1', title: 'Stationary Crossover & Low Dribble Control', pillar: 'Physical', goldAthletes: ['Adrian', 'Eli'] },
+        { id: 'd2_2', title: 'Perimeter Change-of-Direction & Dribble Pull-Up', pillar: 'Physical', goldAthletes: ['Adrian', 'Eli'] },
+        { id: 'd2_3', title: 'Foam-Block & Cone Slalom Dribble into Jump Shot', pillar: 'Tactical', goldAthletes: ['Eli'] },
+        { id: 'd2_4', title: 'Rapid Follow-Up Shooting & Rebound Hustle', pillar: 'Physical', goldAthletes: ['Caleb T', 'Leo T', 'Max'] },
+        { id: 'd2_5', title: 'Live 3v3 Scrimmage & Loose-Ball Recovery', pillar: 'Tactical', goldAthletes: ['Caleb T', 'Dean', 'Erwin'] },
+        { id: 'd2_6', title: 'Point-Guard Entry, Drive & Fast-Break Finish', pillar: 'Tactical', goldAthletes: ['Caleb T', 'Becca', 'Eden', 'Frida'] },
+        { id: 'd2_7', title: 'Transition Pass-Ahead & Cutting Layup Finish', pillar: 'Tactical', goldAthletes: ['Caleb T', 'Issac'] },
+        { id: 'd2_8', title: 'On-Ball Pressure, Sideline Containment & Ball Protection', pillar: 'Mental', goldAthletes: ['Caleb T', 'Adrian', 'Eli'] }
+      ],
+      D3V: [
+        { id: 'd3_1', title: 'Full-Speed 0–10 Combo Counter into Off-Dribble Three', pillar: 'Tactical', goldAthletes: ['Will', 'Beatrice', 'Mac', 'Jack'] },
+        { id: 'd3_2', title: '8-Position Clock Spot Game-Speed Catch & Shoot', pillar: 'Mental', goldAthletes: ['Will', 'Beatrice', 'Mac', 'Jack'] },
+        { id: 'd3_3', title: 'Ball-Screen Read, Reject & Weak-Side Skip Pass', pillar: 'Tactical', goldAthletes: ['Will', 'Beatrice', 'Mac', 'Jack'] }
+      ]
+    };
 
-      const openCalBtn = document.getElementById('openCalendarWidgetBtn');
-      const scheduleBtnLabel = document.getElementById('scheduleBtnLabel');
-      const calendarModal = document.getElementById('calendarModal');
-      const kjProCalendarFrame = document.getElementById('kjProCalendarFrame');
-      const schedulePasswordModal = document.getElementById('schedulePasswordModal');
-      const schedulePasswordForm = document.getElementById('schedulePasswordForm');
-      const schedulePasswordInput = document.getElementById('schedulePasswordInput');
-      const schedulePasswordError = document.getElementById('schedulePasswordError');
-      const firstScreenVideo = document.getElementById('firstScreenVideo');
-      const activeRoleBadge = document.getElementById('activeRoleBadge');
+    let state = {
+      scope: 'DRDEV',
+      activeGroup: 'D1',
+      activeAthlete: 'Leo',
+      overrides: {}
+    };
 
-      const jumpToLockMessageBtn = document.getElementById('jumpToLockMessageBtn');
-      const lockMessageCoachDev = document.getElementById('lockMessageCoachDev');
-      if (jumpToLockMessageBtn && lockMessageCoachDev) {
-        jumpToLockMessageBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          lockMessageCoachDev.open = true;
-          lockMessageCoachDev.scrollIntoView({ behavior: 'smooth', block: 'end' });
-        });
-      }
-
-      const lockInquiryForm = document.getElementById('lockCoachInquiryForm');
-      if (lockInquiryForm) {
-        lockInquiryForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = (document.getElementById('lockParentName').value || '').trim();
-          const msg = (document.getElementById('lockVisitorMessage').value || '').trim();
-          const status = document.getElementById('lockInquiryStatus');
-          if (!name || !msg) return;
-          const subject = encodeURIComponent(`3DEV Inquiry from ${name}`);
-          const body = encodeURIComponent(`${msg}\n\n— ${name}`);
-          window.location.href = `mailto:DevinMrBizThompson@gmail.com?subject=${subject}&body=${body}`;
-          if (status) {
-            status.textContent = 'Opening your mail client to send to Coach Dev.';
-            status.classList.remove('hidden');
-          }
-        });
-      }
-
-      const GROUP_BG_CLASSES = {
-        D1: 'bg-group-bronze',
-        D2: 'bg-group-silver',
-        D3V: 'bg-group-gold'
-      };
-
-      function applyGroupBackground(groupKey) {
-        document.body.classList.remove('bg-group-bronze', 'bg-group-silver', 'bg-group-gold');
-        document.body.classList.add(GROUP_BG_CLASSES[groupKey] || 'bg-group-bronze');
-      }
-
-      let scheduleUnlocked = false;
-      function syncScheduleLockUI() {
-        scheduleBtnLabel.textContent = scheduleUnlocked ? 'Schedule' : 'Schedule 🔒';
-        if (!scheduleUnlocked) kjProCalendarFrame.src = 'about:blank';
-      }
-      function openScheduleGate() {
-        if (scheduleUnlocked) {
-          if (kjProCalendarFrame.dataset.src && kjProCalendarFrame.src === 'about:blank') kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
-          calendarModal.classList.remove('hidden');
-          return;
-        }
-        schedulePasswordError.classList.add('hidden');
-        schedulePasswordInput.value = '';
-        schedulePasswordModal.classList.remove('hidden');
-        setTimeout(() => schedulePasswordInput.focus(), 50);
-      }
-      function closeScheduleGate() {
-        schedulePasswordModal.classList.add('hidden');
-        schedulePasswordError.classList.add('hidden');
-        schedulePasswordInput.value = '';
-      }
-      function handleScheduleUnlockSubmit(e) {
-        if (e) e.preventDefault();
-        if ((schedulePasswordInput.value || '').trim().toUpperCase() === SCHEDULE_UNLOCK_KEY) {
-          scheduleUnlocked = true;
-          syncScheduleLockUI();
-          closeScheduleGate();
-          kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
-          calendarModal.classList.remove('hidden');
-        } else {
-          scheduleUnlocked = false;
-          syncScheduleLockUI();
-          schedulePasswordError.classList.remove('hidden');
-        }
-      }
-      schedulePasswordForm.addEventListener('submit', handleScheduleUnlockSubmit);
-      document.getElementById('submitSchedulePasswordBtn').addEventListener('click', handleScheduleUnlockSubmit);
-      document.getElementById('closeScheduleGateBtn').addEventListener('click', closeScheduleGate);
-      document.getElementById('cancelScheduleGateBtn').addEventListener('click', closeScheduleGate);
-      openCalBtn.addEventListener('click', openScheduleGate);
-      document.getElementById('relockScheduleBtn').addEventListener('click', () => { scheduleUnlocked = false; syncScheduleLockUI(); calendarModal.classList.add('hidden'); });
-      document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
-      document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
-
-      const DEFAULT_ITEMS = [
-        // --- GROUP A (D1): CORE DAILY ACTIVITIES ---
-        { id: 'JR-SC-A', group: 'D1', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
-        { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
-        { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
-        { id: 'A-03', group: 'D1', source: 'Daily', title: 'Mini-Hoop Volume & Rebound Hustle', cue: 'Quick shot reset & rebound hustle.', grades: { nolan: 'Gold' } },
-        { id: 'A-04', group: 'D1', source: 'Daily', title: 'Hoop Shot & Court Dribble', cue: 'Shot attempt into full-court dribble.', grades: { nolan: 'Gold' } },
-        { id: 'A-05', group: 'D1', source: 'Daily', title: 'Baseline Walk & Purple Ball Control', cue: 'Walking handle & hand activation.', grades: { nolan: 'Gold' } },
-        { id: 'A-06', group: 'D1', source: 'Daily', title: 'Dribble Back & Forth', cue: 'Low stance advancing & retreating.', grades: { kit_kat: 'Gold', eliana: 'Gold' } },
-        { id: 'A-07', group: 'D1', source: 'Daily', title: "0's in Ladder", cue: 'Circular footwork through ladder.', grades: { kit_kat: 'Gold', eliana: 'Gold' } },
-        { id: 'A-08', group: 'D1', source: 'Daily', title: 'Ladder Footwork Circuit', cue: 'Linear & lateral agility ladder.', grades: { kit_kat: 'Gold', eliana: 'Gold' } },
-        { id: 'A-09', group: 'D1', source: 'Daily', title: 'Pass & Slide', cue: 'Chest/bounce pass into lateral slide.', grades: { kit_kat: 'Gold', eliana: 'Gold' } },
-        { id: 'A-10', group: 'D1', source: 'Daily', title: 'Bounce Over Cone', cue: 'Low-to-high pound over cone.', grades: { kit_kat: 'Gold', eliana: 'Gold' } },
-        { id: 'A-11', group: 'D1', source: 'Daily', title: 'Head, Waist, Legs (Ball Wraps)', cue: 'Rapid fingertip wraps.', grades: { kit_kat: 'Gold', eliana: 'Gold' } },
-        { id: 'A-12', group: 'D1', source: 'Daily', title: '12-Spot Perimeter Shooting', cue: 'TTD base & clean release.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-13', group: 'D1', source: 'Daily', title: 'Brunson Pro Hops & Shield Finishes', cue: 'Two-foot deceleration & shield finish.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-14', group: 'D1', source: 'Daily', title: 'Soccer Agility & Footwork Ladders', cue: 'High-cadence foot turnover.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-15', group: 'D1', source: 'Daily', title: 'Dynamic Soccer Ball Control & First Touch', cue: 'Cushioned inside/outside reception.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-16', group: 'D1', source: 'Daily', title: 'Dual-Sport Multi-Directional Deceleration', cue: 'Sharp braking plant & recovery.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-17', group: 'D1', source: 'Daily', title: 'Live Dual-Sport Competitive Circuit', cue: 'High-motor basketball + soccer.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-18', group: 'D1', source: 'Daily', title: "12 o'clock Strong & Weak Finishing (Make 20)", cue: 'Downhill attack both hands.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-19', group: 'D1', source: 'Daily', title: "Go Right Top 3 o'clock", cue: 'Deceleration & two-foot hop gather.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-20', group: 'D1', source: 'Daily', title: "Go Left Top 9 o'clock", cue: 'Weak-side perimeter hop gather.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-21', group: 'D1', source: 'Daily', title: 'Test Dribbling 0, 1, 2, 3', cue: 'Pound, cross, between legs, behind back.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-22', group: 'D1', source: 'Daily', title: 'Ladder Pound Cross', cue: 'Agility footwork + synced cross.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-23', group: 'D1', source: 'Daily', title: 'Combo Attack (Make 10)', cue: 'Multi-move drive finish.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-24', group: 'D1', source: 'Daily', title: 'Standing Long Jump Baseline Test', cue: 'Explosive horizontal jump.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-25', group: 'D1', source: 'Daily', title: 'Stair Drop Jumps (3x10)', cue: 'Soft landing focus.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-26', group: 'D1', source: 'Daily', title: 'Low Quick Side Hops (3x20)', cue: 'Rhythmic lateral contacts.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-27', group: 'D1', source: 'Daily', title: 'Kneeling Fall Push-Ups (3x8)', cue: 'Controlled descent & push.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-28', group: 'D1', source: 'Daily', title: 'Light Backpack Split Squats (3x8/leg)', cue: 'Rear foot elevated, 2s descent.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-29', group: 'D1', source: 'Daily', title: 'Soccer Skills Development', cue: 'Footwork, ball control & first touch.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-30', group: 'D1', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: { gabby: 'Gold', zibby: 'Gold' } },
-        { id: 'A-31', group: 'D1', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: { gabby: 'Gold', zibby: 'Gold' } },
-        { id: 'A-32', group: 'D1', source: 'Daily', title: 'Three-Step Beginner Layup', cue: 'Big 1st step, quick 2nd, vertical takeoff.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'A-33', group: 'D1', source: 'Daily', title: 'Jab Right, Crossover Left', cue: 'Triple threat jab into low crossover.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'A-34', group: 'D1', source: 'Daily', title: '12pm Hops & Form Shoot', cue: '3 pogo hops into unified release.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'A-35', group: 'D1', source: 'Daily', title: '3pm/9pm Jab & Spin Right', cue: 'Read jab angles into clean spin.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-36', group: 'D1', source: 'Daily', title: 'Reverse Layup (Both Hands)', cue: 'Shield ball under rim on takeoff.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'A-37', group: 'D1', source: 'Daily', title: 'Cone Tap & Go LTU Shooting', cue: 'Tap cone into balanced L-T-U stroke.', grades: { nolan: 'Gold', eliana: 'Gold', liana: 'Gold' } },
-        { id: 'A-38', group: 'D1', source: 'Daily', title: '3 Laps Track Sprint', cue: 'Full effort conditioning sprint.', grades: { nolan: 'Gold' } },
-        { id: 'A-39', group: 'D1', source: 'Daily', title: 'Take 50 Volume Challenge', cue: 'Complete 50 shot reps with hustle.', grades: { nolan: 'Gold' } },
-        { id: 'A-40', group: 'D1', source: 'Daily', title: 'Left & Right Hand 20 Track Dribble & Wall Target Passing', cue: '20 left-hand track dribbles, 20 right-hand dribbles, 10 wall target passes.', grades: { nolan: 'Gold' } },
-        { id: 'A-41', group: 'D1', source: 'Daily', title: 'STANCE Time Attack 3', cue: '3 timed 30-second sets of defensive slides, footwork & agility.', grades: { nolan: 'Gold' } },
-        { id: 'A-42', group: 'D1', source: 'Daily', title: 'Take 20 Perimeter Shots (LTU Mechanics)', cue: '20 balanced perimeter shots using L-T-U form.', grades: { nolan: 'Gold' } },
-        { id: 'A-43', group: 'D1', source: 'Daily', title: 'Track Dribble & Wall Target Mastery', cue: 'Logged 2026-12-16 CDT Daily Activity completion.', grades: { nolan: 'Gold' } },
-
-        // --- GROUP A (D1): ZOE 12/18/2026 GOLD VIDEO SESSION (7 CLIPS) ---
-        { id: 'ZOE-1218-01', group: 'D1', source: 'Daily', title: 'Low Stance / Squat Cone Progression & Ball-Control Reset (1000056345.mp4 • 4.2s)', cue: 'Originator: Zoe • Physical • Low-stance drops and ball-control resets along the blue center line.', grades: { zoe: 'Gold' } },
-        { id: 'ZOE-1218-02', group: 'D1', source: 'Daily', title: 'Controlled Line Travel & Deep Squat / Stance Hold (1000056346.mp4 • 2.8s)', cue: 'Originator: Zoe • Mental • Controlled line travel into a deep squat/stance hold.', grades: { zoe: 'Gold' } },
-        { id: 'ZOE-1218-03', group: 'D1', source: 'Daily', title: 'Cone-Start Pickup/Toss, Deep Squat Deceleration & Line Dribble Continuation (1000056348.mp4 • 7.6s)', cue: 'Originator: Zoe • Tactical • Cone-start pickup/toss, deep squat deceleration, and forward line dribbling down the court.', grades: { zoe: 'Gold' } },
-        { id: 'ZOE-1218-04', group: 'D1', source: 'Daily', title: 'Mini-Hoop Shot & Immediate Rebound Hustle (1000056350.mp4 • 10.8s)', cue: 'Originator: Zoe • Physical • Ball pickup near bin, foam block movement, mini-hoop shot + immediate rebound chase instead of ball-watching.', grades: { zoe: 'Gold' } },
-        { id: 'ZOE-1218-05', group: 'D1', source: 'Daily', title: 'Paint Setup & Rapid Mini-Hoop Rebound Put-Back Volume (1000056352.mp4 • 14.2s)', cue: 'Originator: Zoe • Tactical • Paint setup and repeated close-range shots off portable mini-hoop with live rebound resets.', grades: { zoe: 'Gold' } },
-        { id: 'ZOE-1218-06', group: 'D1', source: 'Daily', title: 'C Pop: Orange Cone Reset-to-Jump-Shot Rhythm (1000056354.mp4 • 17.7s)', cue: 'Originator: Zoe • Mental • Orange cone setup, two-handed jump shot at mini-hoop, immediate rebound chase, reset to cone, second live shot.', grades: { zoe: 'Gold' } },
-        { id: 'ZOE-1218-07', group: 'D1', source: 'Daily', title: 'Agility Ladder, Blue Block Two-Foot Jump & Sprint Finish (1000056358.mp4 • 16.3s)', cue: 'Originator: Zoe • Physical • Agility ladder along center line, two-foot jump over blue foam block, full sprint through remaining rungs to finish mat.', grades: { zoe: 'Gold' } },
-
-        // --- GROUP A (D1): INDIVIDUAL PENDING ITEMS (NOLAN) ---
-        { id: 'DA-20261216-01', group: 'D1', source: 'Daily', title: 'Nolan Drill 1 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-02', group: 'D1', source: 'Daily', title: 'Nolan Drill 2 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-03', group: 'D1', source: 'Daily', title: 'Nolan Drill 3 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-04', group: 'D1', source: 'Daily', title: 'Nolan Drill 4 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-05', group: 'D1', source: 'Daily', title: 'Nolan Drill 5 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-06', group: 'D1', source: 'Daily', title: 'Nolan Drill 6 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-07', group: 'D1', source: 'Daily', title: 'Nolan Drill 7 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-08', group: 'D1', source: 'Daily', title: 'Nolan Drill 8 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-09', group: 'D1', source: 'Daily', title: 'Nolan Drill 9 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-10', group: 'D1', source: 'Daily', title: 'Nolan Drill 10 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-11', group: 'D1', source: 'Daily', title: 'Nolan Drill 11 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-12', group: 'D1', source: 'Daily', title: 'Nolan Drill 12 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-
-        // --- GROUP A (D1): MSD ORIGINATOR & NON-DUPLICATED ACTIVITIES ---
-        { id: 'MSD-A-01', group: 'D1', source: 'Daily', title: 'Offense & Defense Slide', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-02', group: 'D1', source: 'Daily', title: 'Progressive Stepback Form Shooting', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-03', group: 'D1', source: 'Daily', title: 'Reading Paranoia After LTU', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-04', group: 'D1', source: 'Daily', title: 'Attack, Protect Pound 2-Step Layup', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-05', group: 'D1', source: 'Daily', title: 'Balloon Slide', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-06', group: 'D1', source: 'Daily', title: '6, 9, 12 Fake 3 / Make 3', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-07', group: 'D1', source: 'Daily', title: 'Transition 6, 3 & Go Right', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-08', group: 'D1', source: 'Daily', title: 'Side Lunges Heavy', cue: 'Originator: Teddy • Gold for originator, Pending for group.', grades: { teddy: 'Gold' } },
-        { id: 'MSD-A-09', group: 'D1', source: 'Daily', title: 'Cone Dribbling & Slalom Control', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-10', group: 'D1', source: 'Daily', title: 'Ladder Series — Bunny Hop 3x & Frog Hop 3x', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-11', group: 'D1', source: 'Daily', title: '50 Dribbles R & L Bilateral Pound Series', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-12', group: 'D1', source: 'Daily', title: 'Take 50 (Height 1, 2, 3) Portable Hoop Shooting', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-13', group: 'D1', source: 'Daily', title: 'Sit & Shoot Take 30 Form Isolation', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-14', group: 'D1', source: 'Daily', title: 'Take 20 / 30 over Bar Progression', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-15', group: 'D1', source: 'Daily', title: 'Rabbit Hop 3x, Split & Hop & Frog Hop', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-16', group: 'D1', source: 'Daily', title: '5-Finger Dribbling & Med Ball Rolls/Dribbling', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-17', group: 'D1', source: 'Daily', title: 'Low Stance / Squat Cone Progression — Marker Pickups', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-18', group: 'D1', source: 'Daily', title: 'Agility Ladder Dribble & Squat Bounce-Catch', cue: 'Originator: Zoe • Gold for originator, Pending for group.', grades: { zoe: 'Gold' } },
-        { id: 'MSD-A-19', group: 'D1', source: 'Daily', title: 'Heel-to-Toe, Tightrope, Jog & Sprint Laps', cue: 'Originators: Eliana & Liana • Gold for originators, Pending for group.', grades: { eliana: 'Gold', liana: 'Gold' } },
-        { id: 'MSD-A-20', group: 'D1', source: 'Daily', title: 'Bounce Passing & Spot Shooting (Spots 1 & 2)', cue: 'Originators: Eliana & Liana • Gold for originators, Pending for group.', grades: { eliana: 'Gold', liana: 'Gold' } },
-        { id: 'MSD-A-21', group: 'D1', source: 'Daily', title: '2v1 Competitive Advantage & Team Synergy', cue: 'Originators: Eliana & Liana • Gold for originators, Pending for group.', grades: { eliana: 'Gold', liana: 'Gold' } },
-        { id: 'MSD-A-22', group: 'D1', source: 'Daily', title: 'Clock Pivots & LTU Form Breakdown', cue: 'Originator: Liana • Gold for originator, Pending for group.', grades: { liana: 'Gold' } },
-        { id: 'MSD-A-23', group: 'D1', source: 'Daily', title: 'Lower/Upper Kinetic Activation & Jump Mechanics', cue: 'Originator: Nolan • Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
-        { id: 'MSD-A-24', group: 'D1', source: 'Daily', title: 'Weighted Med Ball LTU & Empty Bin Mini-Hoop', cue: 'Originator: Nolan • Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
-        { id: 'MSD-A-25', group: 'D1', source: 'Daily', title: 'Mini-Hoop 10-Make (9/10) & Gold Spot Shooting', cue: 'Originator: Nolan • Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
-        { id: 'MSD-A-26', group: 'D1', source: 'Daily', title: 'Cone-Top Balance Pickup & Wall-Squat Dribble', cue: 'Originator: Nolan • Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
-        { id: 'MSD-A-27', group: 'D1', source: 'Daily', title: '0-to-Half 1v1, Tap & Go & Swiper No Swiping', cue: 'Originators: Ryan & Leo • Gold for originators, Pending for group.', grades: { ryan: 'Gold', leo: 'Gold' } },
-        { id: 'MSD-A-28', group: 'D1', source: 'Daily', title: 'FT Line Set Shot, Jab Rip-Through & Live 1v1', cue: 'Originator: Ryan • Gold for originator, Pending for group.', grades: { ryan: 'Gold' } },
-        { id: 'MSD-A-29', group: 'D1', source: 'Daily', title: 'Stance Line 4 & Lines 1, 2, 5', cue: 'Originator: Leo • Gold for originator, Pending for group.', grades: { leo: 'Gold' } },
-        { id: 'MSD-A-30', group: 'D1', source: 'Daily', title: 'LTU Shooting Mechanics, Walking 2s/8s & Passes', cue: 'Originator: Levi • Gold for originator, Pending for group.', grades: { levi: 'Gold' } },
-        { id: 'MSD-A-31', group: 'D1', source: 'Daily', title: '12 Spot Shooting, Stance Lines 2/5 & Agility Ladder', cue: 'Originator: Levi • Gold for originator, Pending for group.', grades: { levi: 'Gold' } },
-        { id: 'MSD-A-32', group: 'D1', source: 'Daily', title: 'Size 6/7 Spot Shooting, Med Ball Make 10 & Full Court', cue: 'Originator: Gabriel Coll • Gold for originator, Pending for group.', grades: { gabriel_coll: 'Gold' } },
-        { id: 'MSD-A-33', group: 'D1', source: 'Daily', title: 'Take 10 Cone Weave Shooting — Heights 1–4', cue: 'Originator: Eli O • Gold for originator, Pending for group.', grades: { eli_o: 'Gold' } },
-        { id: 'MSD-A-34', group: 'D1', source: 'Daily', title: 'Blue Path, Hop Over R/L, Pop-Up Slalom & Take 50', cue: 'Originator: Eli O • Gold for originator, Pending for group.', grades: { eli_o: 'Gold' } },
-        { id: 'MSD-A-35', group: 'D1', source: 'Daily', title: 'Take 50 Group & MED-162..169 Stance/1v1 Series', cue: 'Originators: Gabby & Zibby • Gold for originators, Pending for group.', grades: { gabby: 'Gold', zibby: 'Gold' } },
-        { id: 'MSD-A-36', group: 'D1', source: 'Daily', title: 'Shooting (1st to 3)', cue: 'Originator: Ryan • Gold for originator, Pending for group.', grades: { ryan: 'Gold' } },
-        { id: 'MSD-A-37', group: 'D1', source: 'Daily', title: 'Ladder Dribbling', cue: 'Originator: Ryan • Gold for originator, Pending for group.', grades: { ryan: 'Gold' } },
-        { id: 'MSD-A-38', group: 'D1', source: 'Daily', title: '3 1v1', cue: 'Originator: Ryan • Gold for originator, Pending for group.', grades: { ryan: 'Gold' } },
-        { id: 'MSD-A-39', group: 'D1', source: 'Daily', title: 'Defense & Pointing (L ARM for Defense)', cue: 'Originator: Ryan • Gold for originator, Pending for group.', grades: { ryan: 'Gold' } },
-        { id: 'MSD-A-40', group: 'D1', source: 'Daily', title: 'Empty the Bin', cue: 'Originator: Ryan • Gold for originator, Pending for group.', grades: { ryan: 'Gold' } },
-        { id: 'MSD-A-41', group: 'D1', source: 'Daily', title: 'D1 Session Progression (6 Drills)', cue: 'Originators: Adrian & Eli • Gold for originators, Pending for group.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'MSD-A-42', group: 'D1', source: 'Daily', title: 'D1 Session Progression (7 Drills)', cue: 'Originators: Adrian & Eli • Gold for originators, Pending for group.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'MSD-A-43', group: 'D1', source: 'Daily', title: 'D1 Finishing & Ball Control Set', cue: 'Originators: Adrian & Eli • Gold for originators, Pending for group.', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'MSD-A-44', group: 'D1', source: 'Daily', title: 'Shooting Game & Raise It Up Arc Progression', cue: 'Originator: Levi • Gold for originator, Pending for group.', grades: { levi: 'Gold' } },
-        { id: 'MSD-A-45', group: 'D1', source: 'Daily', title: '9.5 Spot 1, Spot 3 & 2nd/1st Grade Spot/Line Circuits', cue: 'Originator: Levi • Gold for originator, Pending for group.', grades: { levi: 'Gold' } },
-        { id: 'MSD-A-46', group: 'D1', source: 'Daily', title: 'Pound/Pocket Handle, Ladder & Med Ball Stance Holds', cue: 'Originator: Eli O • Gold for originator, Pending for group.', grades: { eli_o: 'Gold' } },
-        { id: 'MSD-A-47', group: 'D1', source: 'Daily', title: '5-Spot Shooting, Floater Finishes & Full-Court Dribble', cue: 'Originator: Eli O • Gold for originator, Pending for group.', grades: { eli_o: 'Gold' } },
-        { id: 'MSD-A-48', group: 'D1', source: 'Daily', title: 'Blocks 1–6 Full Session Circuit', cue: 'Originators: Gabby & Zibby • Gold for originators, Pending for group.', grades: { gabby: 'Gold', zibby: 'Gold' } },
-        { id: 'MSD-A-49', group: 'D1', source: 'Daily', title: 'Move 0 & Move 1 Dribble Set', cue: 'Originators: Gabby & Zibby • Gold for originators, Pending for group.', grades: { gabby: 'Gold', zibby: 'Gold' } },
-        { id: 'DA-01', group: 'D1', source: 'Daily', title: 'Angle 1: The Front Foot — The Chair Drill (DA-01)', cue: 'DrDev 12/14 defensive angle drill (Pending for group).', grades: {} },
-        { id: 'DA-02', group: 'D1', source: 'Daily', title: 'Angle 2: The Hip — The Corner Turn (DA-02)', cue: 'DrDev 12/14 defensive angle drill (Pending for group).', grades: {} },
-        { id: 'DA-03', group: 'D1', source: 'Daily', title: 'Angle 3: The Chest — The Lane Step (DA-03)', cue: 'DrDev 12/14 defensive angle drill (Pending for group).', grades: {} },
-        { id: 'DA-04', group: 'D1', source: 'Daily', title: 'Bonus / 4th Angle: Help Defense — Paint Peek & Help Read (DA-04)', cue: 'DrDev 12/14 defensive angle drill (Pending for group).', grades: {} },
-
-        // --- GROUP A (D1): ALL 31 YOUTUBE VIDEOS ---
-        { id: 'MED-191B', group: 'D1', source: 'YouTube', title: 'Three-Step Beginner Layup', cue: 'Big 1st step for distance, quick 2nd step for acceleration, steady vertical jump.', url: 'https://youtube.com/shorts/oGQ6hBEN-9k', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'MED-192', group: 'D1', source: 'YouTube', title: 'Jab Right, Use 1 (Crossover) to Go Left', cue: 'Triple-threat hold, sharp 3 o’clock jab right, low crossover rip (1) to attack left.', url: 'https://youtube.com/shorts/Ei9KFJVCXGg', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'MED-194', group: 'D1', source: 'YouTube', title: '12pm Hops 3 Times, Shoot', cue: '3 rhythmic pogo hops facing 12pm; legs drop the ball while hands & feet fire together.', url: 'https://youtube.com/shorts/BqfXbvxP8GA', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'MED-195', group: 'D1', source: 'YouTube', title: '3pm Jab, 9pm Jab, 3pm Spin Go Right', cue: 'Sharp 3pm jab, cross-jab to 9pm, spin back to 3pm right into high-arc floater.', url: 'https://youtube.com/shorts/wvqNSQMYFmo', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'MED-196', group: 'D1', source: 'YouTube', title: 'Two-Hand Chest Pass & Receiving Ready Stance', cue: 'Staggered front/back base, forward weight shift & arm extension, two-hand catch.', url: 'https://www.youtube.com/shorts/tVj1rOjhuGU', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'MED-197', group: 'D1', source: 'YouTube', title: 'Three-Step Reverse Layup (Both Hands)', cue: 'Big gather step, quick 2nd step, takeoff using rim to shield ball on both hands.', url: 'https://www.youtube.com/shorts/0mpDZYPsNdw', grades: { adrian: 'Gold', eli: 'Gold' } },
-        { id: 'MED-198', group: 'D1', source: 'YouTube', title: 'Stationary Anywhere Handle Circuit (3 → 1 → 2 → 3)', cue: 'Planted feet behind-the-back (3), crossover (1), between-the-legs (2) without traveling.', url: 'https://www.youtube.com/shorts/3ZTZXg20q3g', grades: {} },
-        { id: 'MED-204', group: 'D1', source: 'YouTube', title: 'Room Stationary One-Hand & Two-Hand Low Crossover', cue: 'Low wide stance, fingertip V-crossover (1) and two-hand crossover in tight space.', url: 'https://www.youtube.com/shorts/BdSj69nx-bU', grades: {} },
-        { id: 'MED-205', group: 'D1', source: 'YouTube', title: 'Pre-Dribble Quick-Step & First-Step Blow-By', cue: 'Quick release step before dribbling, reading defender weight shift on step one.', url: 'https://www.youtube.com/shorts/nVLzyVZb18c', grades: {} },
-        { id: 'MED-206', group: 'D1', source: 'YouTube', title: 'Proactive Steal Anticipation & Transition Contact Layup', cue: 'Anticipate passing lane for steal, push transition, absorb contact at rim.', url: 'https://www.youtube.com/shorts/Bo3MW1VdO6w', grades: {} },
-        { id: 'MED-207', group: 'D1', source: 'YouTube', title: 'Three-Step High-Gather Takeoff Footwork', cue: 'Big 1st stride for distance, quick 2nd gather step for vertical takeoff extension.', url: 'https://www.youtube.com/shorts/lxzsMGnpygY', grades: {} },
-        { id: 'MED-208', group: 'D1', source: 'YouTube', title: 'Two-Motion Contested Pull-Up / Step-Back Jumper', cue: 'Set feet under contest, plant & step back to open airspace, clean two-motion shot.', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', grades: {} },
-        { id: 'MED-209', group: 'D1', source: 'YouTube', title: 'Low Ball-Graze Drive Fake, Pause & Pull-Up Jumper', cue: 'Low drive fake with shoulder shake, hesitation pause, sudden vertical pull-up.', url: 'https://www.youtube.com/shorts/Se46onrDDaE', grades: {} },
-        { id: 'MED-227', group: 'D1', source: 'YouTube', title: 'Unexpected Behind-the-Back Shot', cue: 'Behind-the-back ball wrap into quick release and clean rim finish.', url: 'https://www.youtube.com/shorts/bxUV2j7Q11k', grades: {} },
-        { id: 'MED-228', group: 'D1', source: 'YouTube', title: 'Correct and Incorrect Shooting Form', cue: 'Align shooting elbow under the ball, keep guide hand quiet, and hold follow-through.', url: 'https://www.youtube.com/shorts/xTLpBg14318', grades: {} },
-        { id: 'MED-229', group: 'D1', source: 'YouTube', title: 'Lazy or Genius? The Bed Shooting Drill', cue: 'Isolate wrist snap, vertical backspin rotation, and clean finger-tip release.', url: 'https://www.youtube.com/shorts/6WlwmP-OBy0', grades: {} },
-        { id: 'MED-245', group: 'D1', source: 'YouTube', title: 'Can’t Shoot Three-Pointer, What to Do?', cue: 'Load knees and hips together, bring ball cleanly through shot pocket, transfer ground force upward.', url: 'https://www.youtube.com/shorts/-W6KZrEztWA', grades: {} },
-        { id: 'MED-246', group: 'D1', source: 'YouTube', title: 'Solo Rhythm & Swish Repetition', cue: 'Maintain consistent catch-and-shoot rhythm and balanced landing on solo reps.', url: 'https://www.youtube.com/shorts/1-zzX2W7G78', grades: {} },
-        { id: 'MED-247', group: 'D1', source: 'YouTube', title: 'Step Back & Connect Four Offensive Moves', cue: 'Link step-back spacing into jumper, behind-the-back, between-the-legs, and crossover options.', url: 'https://www.youtube.com/shorts/AX8J9mAOWpY', grades: {} },
-        { id: 'MED-248', group: 'D1', source: 'YouTube', title: 'What Is a Perfect Shooting Form?', cue: 'Proper off-hand placement, high release point, relaxed wrist snap, and tight backspin.', url: 'https://www.youtube.com/shorts/Uh0Gbe7P6mk', grades: {} },
-        { id: 'MED-249', group: 'D1', source: 'YouTube', title: 'How to Master the Behind-the-Back Wrap', cue: 'Fake opposite direction, wrap ball tightly behind hips to create lane, finish layup.', url: 'https://www.youtube.com/shorts/xD-POmDzyvk', grades: {} },
-        { id: 'MED-250', group: 'D1', source: 'YouTube', title: 'Playing Alone: Solo Rebound Hustle & Reset', cue: 'Sprint after misses, secure rebound at peak, reset footwork immediately into next rep.', url: 'https://www.youtube.com/shorts/HskHOLT6V3Q', grades: {} },
-        { id: 'MED-270', group: 'D1', source: 'YouTube', title: 'What Beginners Should Learn First to Advance', cue: 'Push speed dribble forward from chest with eyes up and athletic forward torso lean.', url: 'https://www.youtube.com/shorts/9F6l_3ZZ0Jw', grades: {} },
-        { id: 'MED-271', group: 'D1', source: 'YouTube', title: 'Left-Hand Shooting Alignment & Follow-Through', cue: 'Square weak-hand base, lock elbow alignment, and follow through straight to target.', url: 'https://www.youtube.com/shorts/GOF8Und8Jas', grades: {} },
-        { id: 'MED-272', group: 'D1', source: 'YouTube', title: 'Unimaginable Long-Range Shooting Practice', cue: 'Hold follow-through with composure and patience on high-arc long-range set shots.', url: 'https://www.youtube.com/shorts/7ft__xnb3v8', grades: {} },
-        { id: 'MED-273', group: 'D1', source: 'YouTube', title: 'Three-Point Shot Composure Under Pressure', cue: 'Stay composed through release and follow-through under closeout pressure.', url: 'https://www.youtube.com/shorts/XdVbsWDjKeQ', grades: {} },
-        { id: 'MED-297', group: 'D1', source: 'YouTube', title: 'Basketball Shooting Basics: Why the Elbow is Key to Your Shot (SeeMikeDunn)', cue: 'Group A elbow alignment foundation (Pending for group).', url: 'https://www.youtube.com/shorts/CY4fsAOoLj0', grades: {} },
-        { id: 'KB-01', group: 'D1', source: 'YouTube', title: 'Lateral Behind-the-Back Dribble', cue: 'Wide lateral slide paired with tight behind-the-back wrap to shift defender angle.', url: 'https://www.youtube.com/shorts/lDCY5-Ng6Vw', grades: {} },
-        { id: 'KB-02', group: 'D1', source: 'YouTube', title: 'Hesitation Drive (Pocket Dribble)', cue: 'Float ball into hip pocket while reading defender stance before exploding downhill.', url: 'https://www.youtube.com/shorts/J-43AAYPoOQ', grades: {} },
-        { id: 'KB-04', group: 'D1', source: 'YouTube', title: 'No-Dribble Launch Step', cue: 'Explosive first-step launch from triple threat without wasting a preparatory dribble.', url: 'https://www.youtube.com/shorts/Ei9KFJVCXGg', grades: {} },
-        { id: 'KB-12', group: 'D1', source: 'YouTube', title: 'Deep Three-Point Shooting Mechanics', cue: 'Synchronize lower-body dip with early ball rise for effortless deep range.', url: 'https://www.youtube.com/shorts/BqfXbvxP8GA', grades: {} },
-
-        // --- GROUP A (D1): ALL 6 INSTAGRAM REELS ---
-        { id: 'BB-01', group: 'D1', source: 'Instagram', title: 'Chase Your Goal', cue: 'Relentless daily discipline, mental resilience, and competitive focus.', url: 'https://www.instagram.com/reel/Dg5l68uMwyF/', grades: {} },
-        { id: 'BB-03', group: 'D1', source: 'Instagram', title: 'Ball Buddy 1-on-1 Dribble / Attack', cue: 'Tight ball control under live 1-on-1 pressure with protected off-arm.', url: 'https://www.instagram.com/reel/Dg3hoD3MpJz/', grades: {} },
-        { id: 'BB-04', group: 'D1', source: 'Instagram', title: 'Pound Jab / Cross Jab / BTL Jab / BTB Jab', cue: 'Pair sharp footwork jabs with all four core dribble changes (1, 2, 3).', url: 'https://www.instagram.com/reel/Dg3OkbxsnZB/', grades: {} },
-        { id: 'BB-09', group: 'D1', source: 'Instagram', title: 'Keep Showing Up', cue: 'Consistency over intensity—stacking quality reps day after day.', url: 'https://www.instagram.com/reel/Dg1NfasMHxZ/', grades: {} },
-        { id: 'BB-11', group: 'D1', source: 'Instagram', title: 'Master the Crossover', cue: 'Low knee-height snap crossover with full shoulder-and-eye deception.', url: 'https://www.instagram.com/reel/Dg0iQFts2P7/', grades: {} },
-        { id: 'BB-15', group: 'D1', source: 'Instagram', title: 'Control / Pace / Combo / Speed', cue: 'Shift gears cleanly from slow control into explosive combo bursts.', url: 'https://www.instagram.com/reel/DgwROaosJLP/', grades: {} },
-
-        // --- GROUP B (D2): CORE DAILY ACTIVITIES (81 TOTAL) ---
-        { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
-        { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
-        { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
-        { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
-        { id: 'B-04', group: 'D2', source: 'Daily', title: 'Low Dribble & Stance', cue: 'Low athletic base ball-handling.', grades: { anastella: 'Gold' } },
-        { id: 'B-05', group: 'D2', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { salim: 'Gold' } },
-        { id: 'B-06', group: 'D2', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard video proof.', grades: { salim: 'Gold' } },
-        { id: 'DA-20261216-22', group: 'D2', source: 'Daily', title: '1 v 1 to 5 & Submitted Videos', cue: 'Originator: Salim • Gold for originator, Pending for group.', grades: { salim: 'Gold' } },
-        { id: 'B-07', group: 'D2', source: 'Daily', title: 'Triple Threat Stance', cue: 'Balanced base, knees bent, hip pocket.', grades: { oliver: 'Gold' } },
-        { id: 'B-08', group: 'D2', source: 'Daily', title: 'No-Dribble Ball Fakes', cue: 'Pivot anchored shot & drive fakes.', grades: { oliver: 'Gold' } },
-        { id: 'B-09', group: 'D2', source: 'Daily', title: 'Fast-Break Euro Floater', cue: 'Transition gather into soft floater.', grades: { oliver: 'Gold' } },
-        { id: 'B-10', group: 'D2', source: 'Daily', title: '12-Spot Shooting Circuit', cue: 'Form consistency across all 12 spots.', grades: { schmuel: 'Gold', issac: 'Gold' } },
-        { id: 'B-11', group: 'D2', source: 'Daily', title: 'Multi-Spot Layups (1,3,5,7,9)', cue: 'Finish angles off both blocks.', grades: { anastella: 'Gold', salim: 'Gold', james: 'Gold' } },
-        { id: 'B-12', group: 'D2', source: 'Daily', title: 'On-Ball Defensive Containment', cue: 'Slide stance & closeout discipline.', grades: { issac: 'Gold', marc: 'Gold', ben: 'Gold' } },
-        { id: 'B-13', group: 'D2', source: 'Daily', title: 'Daily Session Review & Form Check', cue: 'Anastella 2026-12-16 CDT Daily Activity completion.', grades: { anastella: 'Gold' } },
-        { id: 'B-14', group: 'D2', source: 'Daily', title: 'Bilateral Finishing & Ball-Security Set', cue: 'Anastella 2026-12-16 CDT Daily Activity completion.', grades: { anastella: 'Gold' } },
-        { id: 'B-15', group: 'D2', source: 'Daily', title: 'Full-Court Transition & Reset', cue: 'Anastella 2026-12-16 CDT Daily Activity completion.', grades: { anastella: 'Gold' } },
-
-        // --- GROUP B (D2): INDIVIDUAL PENDING ITEMS (ANASTELLA) ---
-        { id: 'DA-20261216-13', group: 'D2', source: 'Daily', title: 'Anastella Drill 1 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-14', group: 'D2', source: 'Daily', title: 'Anastella Drill 2 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-15', group: 'D2', source: 'Daily', title: 'Anastella Drill 3 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-16', group: 'D2', source: 'Daily', title: 'Anastella Drill 4 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-17', group: 'D2', source: 'Daily', title: 'Anastella Drill 5 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-18', group: 'D2', source: 'Daily', title: 'Anastella Drill 6 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-19', group: 'D2', source: 'Daily', title: 'Anastella Drill 7 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-        { id: 'DA-20261216-20', group: 'D2', source: 'Daily', title: 'Anastella Drill 8 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
-
-        // --- GROUP B (D2): MSD ORIGINATOR & NON-DUPLICATED ACTIVITIES ---
-        { id: 'MSD-B-01', group: 'D2', source: 'Daily', title: '3-Speed Med Ball, LTU Knees Over & Hop 2 Shooting', cue: 'Originator: Talia • Gold for originator, Pending for group.', grades: { talia: 'Gold' } },
-        { id: 'MSD-B-02', group: 'D2', source: 'Daily', title: '4 Sprints, 12-Spot, 0 Attack 2-Step & Clock Mastery', cue: 'Originator: Talia • Gold for originator, Pending for group.', grades: { talia: 'Gold' } },
-        { id: 'MSD-B-03', group: 'D2', source: 'Daily', title: 'Dribble Off Screen, DHO, Make 50 & Misdirection Cones', cue: 'Originator: Max • Gold for originator, Pending for group.', grades: { max: 'Gold' } },
-        { id: 'MSD-B-04', group: 'D2', source: 'Daily', title: 'Ball Handling Complex, Timed D&D & Suicides', cue: 'Originator: Max • Gold for originator, Pending for group.', grades: { max: 'Gold' } },
-        { id: 'MSD-B-05', group: 'D2', source: 'Daily', title: 'Animated 2106 Combo Series (2 -> 1 -> 0 -> 6)', cue: 'Originator: Max • Gold for originator, Pending for group.', grades: { max: 'Gold' } },
-        { id: 'MSD-B-06', group: 'D2', source: 'Daily', title: 'Stance R/L/Stance, Top of Key & FT Pull-Up', cue: 'Originator: Anastella • Gold for originator, Pending for group.', grades: { anastella: 'Gold' } },
-        { id: 'MSD-B-07', group: 'D2', source: 'Daily', title: 'Ladder Out & In, Box Jump Ladder/Bench & 6-to-3 Shot', cue: 'Originator: Schmuel • Gold for originator, Pending for group.', grades: { schmuel: 'Gold' } },
-        { id: 'MSD-B-08', group: 'D2', source: 'Daily', title: 'Super 21, Heavy Basketball LTU & Defensive Sliding', cue: 'Originator: Anthony • Gold for originator, Pending for group.', grades: { anthony: 'Gold' } },
-        { id: 'MSD-B-09', group: 'D2', source: 'Daily', title: 'Make 50, Pro Modeling (Kobe/Kyrie/SGA) & 1v1 Contest', cue: 'Originator: Phord • Gold for originator, Pending for group.', grades: { phord: 'Gold' } },
-        { id: 'MSD-B-10', group: 'D2', source: 'Daily', title: 'Med Ball Suicide, Take 10 Tap & Go & Learn 6/Protect', cue: 'Originator: Ben • Gold for originator, Pending for group.', grades: { ben: 'Gold' } },
-        { id: 'MSD-B-11', group: 'D2', source: 'Daily', title: 'FT Set-Shot & Live 1v1 Loose-Ball / Top-of-Key', cue: 'Originators: Ben & Marc • Gold for originators, Pending for group.', grades: { ben: 'Gold', marc: 'Gold' } },
-        { id: 'MSD-B-12', group: 'D2', source: 'Daily', title: '2v1 Containment, 8ft/10ft Stance R/L & Drop-Back', cue: 'Originator: Issac • Gold for originator, Pending for group.', grades: { issac: 'Gold' } },
-        { id: 'MSD-B-13', group: 'D2', source: 'Daily', title: 'Three-Cone Weave, Live 1v1 "12-6" & Jab Blow-By', cue: 'Originator: Clyde • Gold for originator, Pending for group.', grades: { clyde: 'Gold' } },
-        { id: 'MSD-B-14', group: 'D2', source: 'Daily', title: 'Catch & Shoot, Orange Post, Waterline & Film Lab', cue: 'Originator: Devany ("Dev2") • Gold for originator, Pending for group.', grades: { devany: 'Gold' } },
-        { id: 'MSD-B-15', group: 'D2', source: 'Daily', title: 'MED-185..217 Mastery Benchmark Progression', cue: 'Originator: Devany ("Dev2") • Gold for originator, Pending for group.', grades: { devany: 'Gold' } },
-        { id: 'MSD-B-16', group: 'D2', source: 'Daily', title: 'Set-Point Form & Pocket-to-Release Cone Spot Shots', cue: 'Originator: Oliver • Gold for originator, Pending for group.', grades: { oliver: 'Gold' } },
-        { id: 'MSD-B-17', group: 'D2', source: 'Daily', title: 'Shoot Out FT & Hop Over 1, 3', cue: 'Originator: Anastella • Gold for originator, Pending for group.', grades: { anastella: 'Gold' } },
-        { id: 'MSD-B-18', group: 'D2', source: 'Daily', title: '12 Spots, Take 50, 1v1 R/L Attack & Hot Spots', cue: 'Originator: Anastella • Gold for originator, Pending for group.', grades: { anastella: 'Gold' } },
-        { id: 'MSD-B-19', group: 'D2', source: 'Daily', title: 'Team Tryouts Preparation — Live Scenarios & Transition', cue: 'Originator: Anastella • Gold for originator, Pending for group.', grades: { anastella: 'Gold' } },
-        { id: 'MSD-B-20', group: 'D2', source: 'Daily', title: 'Layups (1,3,5,7,9), Shoot Out FT & Hop Over 1, 3', cue: 'Originator: Salim (Group B) • Gold for originator, Pending for group.', grades: { salim: 'Gold' } },
-        { id: 'MSD-B-21', group: 'D2', source: 'Daily', title: 'Hot Spot Shot/Layup, Take 20 Make 10 & Stance Slides', cue: 'Originator: Issac • Gold for originator, Pending for group.', grades: { issac: 'Gold' } },
-        { id: 'MSD-B-22', group: 'D2', source: 'Daily', title: 'LTU TTD Form Shot & Take 20 Perimeter Volume', cue: 'Originator: Issac • Gold for originator, Pending for group.', grades: { issac: 'Gold' } },
-        { id: 'MSD-B-23', group: 'D2', source: 'Daily', title: '12-Spot LTU, Screen Navigation & Brunson Pro Hop', cue: 'Originator: Veer • Gold for originator, Pending for group.', grades: { veer: 'Gold' } },
-        { id: 'MSD-B-24', group: 'D2', source: 'Daily', title: 'Form/3-Size Ball, Level 2 Handle & Live 1v1', cue: 'Originator: Veer • Gold for originator, Pending for group.', grades: { veer: 'Gold' } },
-        { id: 'MSD-B-25', group: 'D2', source: 'Daily', title: 'LTU Reinforce, Suicide, 2 FTs & 1-2 Step Gather', cue: 'Originator: Veer • Gold for originator, Pending for group.', grades: { veer: 'Gold' } },
-        { id: 'MSD-B-26', group: 'D2', source: 'Daily', title: 'Cone Line Speed Dribble, Weave, Paint Shot & Pull-Up', cue: 'Originator: Veer • Gold for originator, Pending for group.', grades: { veer: 'Gold' } },
-
-        // --- GROUP B (D2): GROUP LESSON ORIGINATORS (BECCA, EDEN, FRIDA) ---
-        { id: 'MSD-B-27', group: 'D2', source: 'Daily', title: 'Close-Range & Spot Shooting Rotation', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-28', group: 'D2', source: 'Daily', title: 'Partner Passing & Receiving Progression', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-29', group: 'D2', source: 'Daily', title: 'Overhead Set-Shot & Rebound Hustle', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-30', group: 'D2', source: 'Daily', title: 'Stationary Wide-Base Low Pound Dribble', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-31', group: 'D2', source: 'Daily', title: 'Sideline Speed Dribble Warm-Up Laps', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-32', group: 'D2', source: 'Daily', title: 'Layup & Close-Range Shooting Rotation', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-33', group: 'D2', source: 'Daily', title: 'Agility Ladder Lateral Slide & Low Dribble', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-34', group: 'D2', source: 'Daily', title: 'Agility Ladder Deep-Squat Control Dribble', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-35', group: 'D2', source: 'Daily', title: 'Blue Stool Obstacle Attack & Paint Finish', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-36', group: 'D2', source: 'Daily', title: 'Blue Stool Jump-Stop Over Obstacle Pull-Up', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-37', group: 'D2', source: 'Daily', title: 'Transition Dribble-Into-Pull-Up Jumper', cue: 'Originators: Becca, Eden & Frida • Gold for originators, Pending for group.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-
-        // --- GROUP B (D2): TUESDAY GROUP LESSON ORIGINATORS (DEAN, ERWIN, LEO T, CALEB T, ISSAC, MAX) ---
-        { id: 'MSD-B-38', group: 'D2', source: 'Daily', title: 'Rapid Follow-Up ("Knockout" Style) Shooting & Rebound Hustle', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Balance off wing/top cones, fast rebound chase & put-back recovery • Physical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-39', group: 'D2', source: 'Daily', title: 'Live 3v3 Scrimmage & Loose-Ball Recovery', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Dive/secure loose balls, outlet immediately ("Find somebody!") & attack downhill • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-40', group: 'D2', source: 'Daily', title: 'Point-Guard Entry, Drive & Fast-Break Finish ("1 Zip")', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Clean PG entry pass, 3-step downhill drive & rim finish • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-41', group: 'D2', source: 'Daily', title: 'Half-Court 3v3 Game — Defensive Positioning & Rebounding', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Stay back on shooters, contest ball-side, box out & secure paint rebounds • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-42', group: 'D2', source: 'Daily', title: 'Transition Pass-Ahead & Cutting Layup Finish', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Push middle in transition, hit cutter in stride for bank/layup finish • Tactical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-43', group: 'D2', source: 'Daily', title: 'On-Ball Pressure, Sideline Containment & Ball Protection (3v3)', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Strong pivot base under tight closeouts & traps, protect outlet pass along sideline • Mental.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-44', group: 'D2', source: 'Daily', title: 'Baseline Drive & Defensive Rotation Recovery', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Explode downhill along baseline/wall; react & recover on help defense • Physical.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-45', group: 'D2', source: 'Daily', title: 'Check-Ball Spacing, Matchup & Defensive Stance Reset', cue: 'Originators: Dean, Erwin, Leo T, Caleb T, Issac & Max • Clean check-ball top spacing, communicate matchups & lock into low stance • Mental.', grades: { dean: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-
-        // Moves 0–10 Group B
-        { id: 'MOVE-00-B', group: 'D2', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
-        { id: 'MOVE-01-B', group: 'D2', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: {} },
-        { id: 'MOVE-02-B', group: 'D2', source: 'Daily', title: '2: Between the Legs Dribble (Body / Ice)', cue: 'Low scissor-stance shift moving defender hips.', grades: {} },
-        { id: 'MOVE-03-B', group: 'D2', source: 'Daily', title: '3: Behind the Back Dribble (Body / Ice)', cue: 'Tight protective wrap below hips in low squat.', grades: {} },
-        { id: 'MOVE-04-B', group: 'D2', source: 'Daily', title: '4: Wrap Dribble (Body / Ice)', cue: 'Wide anatomical wrap around hips clearing defender.', grades: {} },
-        { id: 'MOVE-05-B', group: 'D2', source: 'Daily', title: '5: In & Out Dribble (Mind / Water)', cue: 'Deceptive ball-fake outward shift snapping inside.', grades: {} },
-        { id: 'MOVE-06-B', group: 'D2', source: 'Daily', title: '6: Spin Move (Soul / Gas)', cue: 'Controlled low-gravity pivot spin into elevated rim finish.', grades: {} },
-        { id: 'MOVE-07-B', group: 'D2', source: 'Daily', title: '7: Bended Knee (Mind / Water)', cue: 'Low knee-bend deceleration & suspension creating airspace.', grades: {} },
-        { id: 'MOVE-08-B', group: 'D2', source: 'Daily', title: '8: Snatch (Soul / Gas)', cue: 'Sharp snatch-back / snap pull braking from downhill sprint.', grades: {} },
-        { id: 'MOVE-09-B', group: 'D2', source: 'Daily', title: '9: Spin & Drop (Soul / Gas)', cue: 'Spin combined with drop-step counter dismantling rim help.', grades: {} },
-        { id: 'MOVE-10-B', group: 'D2', source: 'Daily', title: '10: Push-Pull (Mind / Water)', cue: 'Dynamic push-pull yo-yo pace modulation manipulating defense.', grades: {} },
-
-        // --- GROUP B (D2): ALL 52 YOUTUBE VIDEOS (INCLUDING BONE TRAINING BOTH LINKS + MED-298) ---
-        { id: 'MED-185', group: 'D2', source: 'YouTube', title: 'Learn the Perfect Triple Threat Stance in 30 Seconds', cue: 'Balanced 6 o’clock base, knees bent, ball secured in hip shooting pocket.', url: 'https://youtube.com/shorts/MSQ4-CvV1F4', grades: { oliver: 'Gold' } },
-        { id: 'MED-186', group: 'D2', source: 'YouTube', title: 'No-Dribble Manu Ginobili Ankle Breaker (Ball Fake)', cue: 'Deceptive shot & drive ball fakes while keeping pivot foot anchored without dribbling.', url: 'https://youtube.com/shorts/DOiVsdr6M5c', grades: { oliver: 'Gold' } },
-        { id: 'MED-187', group: 'D2', source: 'YouTube', title: 'Fast-Break Layup & High-Touch Floater Gather', cue: 'Full-speed transition shuffles, eye fake, euro-step gather, high-touch floater.', url: 'https://youtube.com/shorts/KNymUKNkVRQ', grades: { oliver: 'Gold' } },
-        { id: 'MED-188', group: 'D2', source: 'YouTube', title: 'Speed-to-Bounce Vertical Pull-Up Jumper (Stop Fading)', cue: 'Convert forward sprint momentum into vertical brake and straight-up jumper.', url: 'https://youtube.com/shorts/6jvMvzIC23c', grades: {} },
-        { id: 'MED-193', group: 'D2', source: 'YouTube', title: '2-1 Pro Hop (Derrick Rose Crossover + Jump-Stop Floater)', cue: 'Between-the-legs (2), low no-slowdown crossover (1), wide pro hop & floater.', url: 'https://youtube.com/shorts/YmecwKz-mWA', grades: {} },
-        { id: 'MED-199', group: 'D2', source: 'YouTube', title: 'Anthony Edwards Step-Back, Between-Legs & Up-and-Under', cue: 'Step-back, low between-the-legs (2), 2nd step-back, shot fake & legal step-through.', url: 'https://www.youtube.com/shorts/XvpWTg9haXM', grades: {} },
-        { id: 'MED-200', group: 'D2', source: 'YouTube', title: 'Jump-Step Opposite to Between-Legs (2) & Stop BTB (3)', cue: 'Jump-step opposite to shift hips, explosive between-the-legs (2) & stop BTB (3).', url: 'https://www.youtube.com/shorts/8LQOmOcNEJM', grades: {} },
-        { id: 'MED-201', group: 'D2', source: 'YouTube', title: 'Two-Dribble Retreat & Pull-Back vs. Taller Defenders', cue: 'Retreat dribble to draw big out, read eyes/hips, pull-back crossover into finish.', url: 'https://www.youtube.com/shorts/0sW-O-AwHuM', grades: {} },
-        { id: 'MED-210', group: 'D2', source: 'YouTube', title: 'Half-Turn Hesitation Dribble & Pace Acceleration', cue: 'Half-turn shoulder/head fake to mislead defense, drop hips & explode downhill.', url: 'https://www.youtube.com/shorts/IhDaxZQ1zGw', grades: {} },
-        { id: 'MED-211', group: 'D2', source: 'YouTube', title: 'Dribble-Down Probe Step to Crossover Pull-Back Jumper', cue: 'Wide dribble-down probe step, quick crossover (1), pull-back behind arc & shoot.', url: 'https://www.youtube.com/shorts/4QflZUe0w3s', grades: {} },
-        { id: 'MED-212', group: 'D2', source: 'YouTube', title: 'Wide Turnaround Step & Airborne Gap Split Finish', cue: 'Absorb contact, plant wide turnaround step, glide airborne through defensive gap.', url: 'https://www.youtube.com/shorts/wh1I4KnhUsM', grades: {} },
-        { id: 'MED-213', group: 'D2', source: 'YouTube', title: 'Curry Double Step-Back Three-Pointer', cue: 'Plant left foot for 1st step-back, gather into 2nd step-back, deep three release.', url: 'https://www.youtube.com/shorts/Iy36i0vSQo4', grades: {} },
-        { id: 'MED-214', group: 'D2', source: 'YouTube', title: 'Giannis 3-Point Line Euro-Step & Wide Crossover Blow-By', cue: 'Gather near arc, wide euro-step crossover past defender into long-stride finish.', url: 'https://www.youtube.com/shorts/lDqol8mpOoE', grades: {} },
-        { id: 'MED-215', group: 'D2', source: 'YouTube', title: 'Up-and-Down Pivot Step-Through & Shot-Fake Jumper', cue: 'Dribble into pivot, upward shot fake to lift defender, step-through mid-range jumper.', url: 'https://www.youtube.com/shorts/Feuk7lP0JT8', grades: {} },
-        { id: 'MED-216', group: 'D2', source: 'YouTube', title: 'Cross-Leg Dribble into Large Leaping Stride Jumper', cue: 'Low between-the-legs dribble (2) into large leaping gather stride for contested shot.', url: 'https://www.youtube.com/shorts/bzAwDvd8MtE', grades: {} },
-        { id: 'MED-217', group: 'D2', source: 'YouTube', title: 'Long-Stride Pivot Turnaround Mid-Range Jump Shot', cue: 'Long stride for separation, compact turnaround push-off, balanced mid-range shot.', url: 'https://www.youtube.com/shorts/4jo4j4hA6_A', grades: {} },
-        { id: 'MED-230', group: 'D2', source: 'YouTube', title: 'Master Drop-Step & Hip Rotation', cue: 'Drop hips low and snap hip rotation to seal defender and explode past.', url: 'https://www.youtube.com/shorts/rFvuKA6NYrU', grades: {} },
-        { id: 'MED-231', group: 'D2', source: 'YouTube', title: 'Practical, Cool & Fun Lateral Step Back', cue: 'Push laterally off inside foot to create clean perimeter space and square shoulders.', url: 'https://www.youtube.com/shorts/zSeS5nGwls8', grades: {} },
-        { id: 'MED-232', group: 'D2', source: 'YouTube', title: 'Iverson-Style Crossover & Drive Finish', cue: 'Sell wide shoulder/head fake before snapping low crossover across body into drive.', url: 'https://www.youtube.com/shorts/h7GN9PgBplk', grades: {} },
-        { id: 'MED-233', group: 'D2', source: 'YouTube', title: 'Is This Multi-Step Layup Legal?', cue: 'Time gather step cleanly with dribble termination into legal two-step finish.', url: 'https://www.youtube.com/shorts/TVPNkiV6Jgk', grades: {} },
-        { id: 'MED-234', group: 'D2', source: 'YouTube', title: 'Footwork Keeping Defender Half a Beat Behind', cue: 'Sync micro-hesitation footwork and shoulder fakes to keep defender off balance.', url: 'https://www.youtube.com/shorts/tBorPigGa3c', grades: {} },
-        { id: 'MED-235', group: 'D2', source: 'YouTube', title: 'Curry-Style Step-Back Three-Pointer', cue: 'Hard downhill threat into sudden step-back gather behind three-point arc.', url: 'https://www.youtube.com/shorts/v7GTQpdknkc', grades: {} },
-        { id: 'MED-236', group: 'D2', source: 'YouTube', title: 'This Hip Swivel Variation Is UNGUARDABLE', cue: 'Snap hip swivel freeze into behind-the-back counter to blow by defender.', url: 'https://www.youtube.com/shorts/ZUY1vTvxyYI', grades: {} },
-        { id: 'MED-237', group: 'D2', source: 'YouTube', title: 'Drop Step Hesi — Carry or Elite Handles?', cue: 'Keep hand on side/top of ball during drop-step hesitation before crossing over.', url: 'https://www.youtube.com/shorts/4tNz_-5f6Io', grades: {} },
-        { id: 'MED-251', group: 'D2', source: 'YouTube', title: 'Mid-Air Pull-Back vs. Trailing Block', cue: 'Tuck and pull ball back mid-air to evade trailing shot-blocker before soft glass finish.', url: 'https://www.youtube.com/shorts/jtespYFz2Qo', grades: {} },
-        { id: 'MED-252', group: 'D2', source: 'YouTube', title: 'Floater Layup: Good or Travel?', cue: 'Control gather step timing into high-arc paint floater without extra pivot drag.', url: 'https://www.youtube.com/shorts/SKHEcaOZukc', grades: {} },
-        { id: 'MED-253', group: 'D2', source: 'YouTube', title: 'Foot-Lift Fake & Handle Shift', cue: 'Pair quick foot-lift jab with low between-the-legs/crossover shift to freeze defender.', url: 'https://www.youtube.com/shorts/1HL3WS1mS-k', grades: {} },
-        { id: 'MED-254', group: 'D2', source: 'YouTube', title: 'Between-the-Legs Gather & Crossover', cue: 'Probe step into crossover and between-the-legs gather fake before two-step layup.', url: 'https://www.youtube.com/shorts/mzJI_YJkXv0', grades: {} },
-        { id: 'MED-255', group: 'D2', source: 'YouTube', title: 'How to Shake Someone Off', cue: 'Chain drive fake, between-the-legs crossover, rhythm-breaking stop, and step-back jumper.', url: 'https://www.youtube.com/shorts/77LAlzlAVmQ', grades: {} },
-        { id: 'MED-256', group: 'D2', source: 'YouTube', title: 'Curry Double Step-Back Behind-the-Back Three', cue: 'Quick-stop behind-the-back wrap into double step-back separation behind arc.', url: 'https://www.youtube.com/shorts/-5GUVCong7Y', grades: {} },
-        { id: 'MED-257', group: 'D2', source: 'YouTube', title: '2-Point or 3-Point Shot Line Awareness', cue: 'Check foot placement behind three-point line before rising into pull-up shot.', url: 'https://www.youtube.com/shorts/Y8Ql6Qn-oRg', grades: {} },
-        { id: 'MED-258', group: 'D2', source: 'YouTube', title: 'Blurry Crossover Without Slowing Down', cue: 'Keep crossover low below knees at full speed into wide jump-step pull-up jumper.', url: 'https://www.youtube.com/shorts/CiLXi2m7XiQ', grades: {} },
-        { id: 'MED-259', group: 'D2', source: 'YouTube', title: 'Legal or Not? Step-Back Footwork Call', cue: 'Anchor pivot foot cleanly during step-back gather to avoid traveling violation.', url: 'https://www.youtube.com/shorts/iizbZOgflgU', grades: {} },
-        { id: 'MED-260', group: 'D2', source: 'YouTube', title: 'Take One Dribble & Shoot Without Fear of Block', cue: 'Fake drive, take one hard dribble into big-step stop and step-back jumper.', url: 'https://www.youtube.com/shorts/I1wNVugQ2_E', grades: {} },
-        { id: 'MED-268', group: 'D2', source: 'YouTube', title: 'Kobe Teaches You The Probing Step', cue: 'Anchor pivot foot, sell head-fake probe step right, and explode past defender.', url: 'https://www.youtube.com/shorts/4KpklU7-TLQ', grades: {} },
-        { id: 'MED-274', group: 'D2', source: 'YouTube', title: 'How to Effectively Change Direction', cue: 'Abrupt stop-and-pivot into wide back-dribble crossover for instant shooting space.', url: 'https://www.youtube.com/shorts/bsx0h-gQNFE', grades: {} },
-        { id: 'MED-275', group: 'D2', source: 'YouTube', title: 'Low-Center Drop Work Footwork & Separation', cue: 'Drop center of gravity, lift-and-back outer foot with eye deception into jumper.', url: 'https://www.youtube.com/shorts/Jf1CJOUBSsc', grades: {} },
-        { id: 'MED-276', group: 'D2', source: 'YouTube', title: 'Double Between-the-Legs Jab & Pull-Up', cue: 'Double between-the-legs fake, drive-through jab step, and quick vertical pull-up.', url: 'https://www.youtube.com/shorts/fiMi6eR1FRk', grades: {} },
-        { id: 'MED-277', group: 'D2', source: 'YouTube', title: 'Behind-the-Back Layup Weapon', cue: 'Burst behind-the-back dribble into cross-step hold and three-step layup finish.', url: 'https://www.youtube.com/shorts/m7Boi8NPsnU', grades: {} },
-        { id: 'MED-278', group: 'D2', source: 'YouTube', title: 'What to Do After Stopping the Ball (Pivot Counter)', cue: 'Wide misleading stride on dead ball, reverse pivot lifting ball, quick diagonal layup.', url: 'https://www.youtube.com/shorts/JJv-IjdMKJU', grades: {} },
-        { id: 'MED-279', group: 'D2', source: 'YouTube', title: 'Step-Back Jumper After Between-the-Legs', cue: 'Quick-stop between-the-legs pullback into front crossover and lateral jump-step shot.', url: 'https://www.youtube.com/shorts/D3lqB6tAbQk', grades: {} },
-        { id: 'MED-280', group: 'D2', source: 'YouTube', title: 'Why Isn’t This Step Back a Traveling Violation?', cue: 'Time live-dribble gather step so two-step step-back separation remains 100% legal.', url: 'https://www.youtube.com/shorts/EYmop58t7Ic', grades: {} },
-        { id: 'MED-281', group: 'D2', source: 'YouTube', title: 'Eurostep Floater for Smaller Players', cue: 'Quick two-step Euro-step sidestep into high-arc floater over tall rim protectors.', url: 'https://www.youtube.com/shorts/GVe75aqER4s', grades: {} },
-        { id: 'MED-282', group: 'D2', source: 'YouTube', title: 'Create MASSIVE Space with a Wide Crossover', cue: 'Wide lunge fake into behind-the-back crossover and big leap-step downhill burst.', url: 'https://www.youtube.com/shorts/MKtPX0OUVzw', grades: {} },
-        { id: 'MED-298', group: 'D2', source: 'YouTube', title: 'Where the Power Comes From (SeeMikeDunn)', cue: 'Group B shooting power transfer (Pending for group).', url: 'https://www.youtube.com/watch?v=SNTy8DEWvtA', grades: {} },
-        { id: 'KB-03', group: 'D2', source: 'YouTube', title: 'Derrick Rose No-Slowdown Crossover + Floater', cue: 'Full-speed low crossover without decelerating into high-arc paint floater.', url: 'https://www.youtube.com/shorts/YmecwKz-mWA', grades: {} },
-        { id: 'KB-05', group: 'D2', source: 'YouTube', title: 'Triple-Threat Jab Steps & Spin', cue: 'Read defender balance on jab steps before spinning back into open lane.', url: 'https://www.youtube.com/shorts/wvqNSQMYFmo', grades: {} },
-        { id: 'KB-06', group: 'D2', source: 'YouTube', title: 'Fast-Break Layup & Floater', cue: 'Transition stride control into soft glass layup or early help-defender floater.', url: 'https://www.youtube.com/shorts/KNymUKNkVRQ', grades: {} },
-        { id: 'KB-08', group: 'D2', source: 'YouTube', title: 'Jump-Step (Hop Step) Blow-By + Floater', cue: 'Explosive two-foot hop-step landing on balance into soft paint floater.', url: 'https://www.youtube.com/shorts/Wxyuz_alro0', grades: {} },
-        { id: 'BT-YT-01-B', group: 'D2', source: 'YouTube', title: 'Bone Training Will Make Your Body Way Stronger (Green Gains)', cue: 'Bone density, osteogenic loading & dynamic landing mechanics.', url: BONE_VIDEO_URL, grades: {} },
-        { id: 'BT-B1-B5', group: 'D2', source: 'YouTube', title: 'Group B Bone Training Battery (BT-B1..B5) (Body / Ice)', cue: 'Long Jump, Drop Jumps, Side Hops, Fall Push-Ups & Backpack Squats.', url: BONE_VIDEO_URL, grades: {} },
-        { id: 'BT-MASTER-B', group: 'D2', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: BONE_MASTER_VIDEO_URL, grades: {} },
-
-        // --- GROUP B (D2): ALL 4 INSTAGRAM REELS ---
-        { id: 'BB-02', group: 'D2', source: 'Instagram', title: 'Hesi Pull Up', cue: 'Freeze defender with eyes and shoulder hesitation before rising into balanced pull-up.', url: 'https://www.instagram.com/reel/Dg5FfpMs0Xw/', grades: {} },
-        { id: 'BB-06', group: 'D2', source: 'Instagram', title: 'Blow By / Create Space / Protect the Ball / Finish Strong', cue: 'Four-part attacking sequence: first-step blow-by, space creation, ball security, strong finish.', url: 'https://www.instagram.com/reel/Dg2E-HnMY8T/', grades: {} },
-        { id: 'BB-07', group: 'D2', source: 'Instagram', title: '1-on-1 Defender Footwork / Jab Read', cue: 'Mirror hips, stay disciplined on jab fakes, and contest without fouling.', url: 'https://www.instagram.com/reel/Dg1-X36sxpS/', grades: {} },
-        { id: 'BB-14', group: 'D2', source: 'Instagram', title: 'Scissor Step Crossover', cue: 'Quick scissor foot switch paired with low crossover snap to shift defender.', url: 'https://www.instagram.com/reel/DgzAVwwxyVJ/', grades: {} },
-
-        // --- GROUP C (D3V): CORE DAILY ACTIVITIES (36 TOTAL) ---
-        { id: 'JR-SC-C', group: 'D3V', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
-        { id: 'C-01', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 Series', cue: 'Live competitive 1 v 1 to 5.', grades: { jack: 'Gold' } },
-        { id: 'C-02', group: 'D3V', source: 'Daily', title: 'Activity Video Submission', cue: 'Gold-standard daily video proof.', grades: { jack: 'Gold' } },
-        { id: 'DA-20261216-21', group: 'D3V', source: 'Daily', title: '1 v 1 to 5 & Submitted Videos', cue: 'Originator: Jack • Gold for originator, Pending for group.', grades: { jack: 'Gold' } },
-        { id: 'C-03', group: 'D3V', source: 'Daily', title: 'Hover Step Cross to Step-Back', cue: 'Suspended hover step into pull-up.', grades: { will: 'Gold' } },
-        { id: 'C-04', group: 'D3V', source: 'Daily', title: 'Behind-the-Back 5-Drill Fix', cue: 'BTB taps, 1-to-3 cycle & cone attack.', grades: { will: 'Gold' } },
-        { id: 'C-05', group: 'D3V', source: 'Daily', title: 'Dribble Move 2-8-8-1', cue: 'Between-legs into suspended stall cross.', grades: { will: 'Gold', beatrice: 'Gold' } },
-        { id: 'C-06', group: 'D3V', source: 'Daily', title: '0–10 Signature Move Chain', cue: 'Link moves 0–10 with zero bobble.', grades: { will: 'Gold', beatrice: 'Gold' } },
-        { id: 'C-07', group: 'D3V', source: 'Daily', title: '12-Spot Clutch Conditioning', cue: 'Game-speed perimeter make targets.', grades: { mac: 'Gold' } },
-        { id: 'C-08', group: 'D3V', source: 'Daily', title: 'Rooted Stances & Silent Landing', cue: '6 rooted stances & soft landing control.', grades: { will: 'Gold' } },
-
-        // --- GROUP C (D3V): MSD ORIGINATOR & NON-DUPLICATED ACTIVITIES ---
-        { id: 'MSD-C-01', group: 'D3V', source: 'Daily', title: 'Make 50 (x2), Walk/Jog/Run & Lateral Med Ball', cue: 'Originator: Will • Gold for originator, Pending for group.', grades: { will: 'Gold' } },
-        { id: 'MSD-C-02', group: 'D3V', source: 'Daily', title: 'Zig Zag Dribbling/Defense & Brunson 4 Phase', cue: 'Originator: Will • Gold for originator, Pending for group.', grades: { will: 'Gold' } },
-        { id: 'MSD-C-03', group: 'D3V', source: 'Daily', title: 'Kobe Basics, Kyrie Back-to-Basket & Shifty 2', cue: 'Originator: Will • Gold for originator, Pending for group.', grades: { will: 'Gold' } },
-        { id: 'MSD-C-04', group: 'D3V', source: 'Daily', title: '12-Spot Combos (2,6 / 5,6 / 0–4) & 1v1 Limited', cue: 'Originator: Will • Gold for originator, Pending for group.', grades: { will: 'Gold' } },
-        { id: 'MSD-C-05', group: 'D3V', source: 'Daily', title: 'Paige Bueckers — Midrange Stop-and-Pop & Snake Dribble', cue: 'Originator: Beatrice • Gold for originator, Pending for group.', grades: { beatrice: 'Gold' } },
-        { id: 'MSD-C-06', group: 'D3V', source: 'Daily', title: 'Kaitlyn Chen & Sabrina Ionescu Modeling Series', cue: 'Originator: Beatrice • Gold for originator, Pending for group.', grades: { beatrice: 'Gold' } },
-        { id: 'MSD-C-07', group: 'D3V', source: 'Daily', title: 'TTD Make-2, Three-Cone Weave & 1v1 "12-6"', cue: 'Originator: Jack • Gold for originator, Pending for group.', grades: { jack: 'Gold' } },
-        { id: 'MSD-C-08', group: 'D3V', source: 'Daily', title: 'BTB Right Layup & Top-of-Key Jumper', cue: 'Originator: Jack • Gold for originator, Pending for group.', grades: { jack: 'Gold' } },
-        { id: 'MSD-C-09', group: 'D3V', source: 'Daily', title: 'Triple-Threat Jab, Live 1v1 & Pro Hop Two-Foot', cue: 'Originators: Jack & Mac • Gold for originators, Pending for group.', grades: { jack: 'Gold', mac: 'Gold' } },
-        { id: 'MSD-C-10', group: 'D3V', source: 'Daily', title: 'Top-of-Key Jump Shot Follow-Through', cue: 'Originator: Mac • Gold for originator, Pending for group.', grades: { mac: 'Gold' } },
-        { id: 'MSD-C-11', group: 'D3V', source: 'Daily', title: '50-Rep Finishes, Two-Ball Combo & Weak-Hand Control', cue: 'Originator: Jack (Group C) • Gold for originator, Pending for group.', grades: { jack: 'Gold' } },
-        { id: 'MSD-C-12', group: 'D3V', source: 'Daily', title: 'Warmup Laps, Take 50 Shooting & Two-Cone Combos', cue: 'Originator: Jack (Group C) • Gold for originator, Pending for group.', grades: { jack: 'Gold' } },
-        { id: 'MSD-C-13', group: 'D3V', source: 'Daily', title: 'BTB Right Layup & Top-of-Key Jumper', cue: 'Originator: Jack (Group C) • Gold for originator, Pending for group.', grades: { jack: 'Gold' } },
-        { id: 'MSD-C-14', group: 'D3V', source: 'Daily', title: 'D3V Stance Drop-Back, Jab/Step-Back, Cone Combo & Rim Finish', cue: 'Group C Master Benchmark (12/3) • Pending for group.', grades: {} },
-        { id: 'MSD-C-15', group: 'D3V', source: 'Daily', title: 'D3V Low-Angle Squat Drop Shot, Kneeling Pop-Up & Pistol Pete', cue: 'Group C Master Benchmark (12/3) • Pending for group.', grades: {} },
-
-        // Moves 0–10 Group C
-        { id: 'MOVE-00-C', group: 'D3V', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
-        { id: 'MOVE-01-C', group: 'D3V', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: {} },
-        { id: 'MOVE-02-C', group: 'D3V', source: 'Daily', title: '2: Between the Legs Dribble (Body / Ice)', cue: 'Low scissor-stance shift moving defender hips.', grades: {} },
-        { id: 'MOVE-03-C', group: 'D3V', source: 'Daily', title: '3: Behind the Back Dribble (Body / Ice)', cue: 'Tight protective wrap below hips in low squat.', grades: {} },
-        { id: 'MOVE-04-C', group: 'D3V', source: 'Daily', title: '4: Wrap Dribble (Body / Ice)', cue: 'Wide anatomical wrap around hips clearing defender.', grades: {} },
-        { id: 'MOVE-05-C', group: 'D3V', source: 'Daily', title: '5: In & Out Dribble (Mind / Water)', cue: 'Deceptive ball-fake outward shift snapping inside.', grades: {} },
-        { id: 'MOVE-06-C', group: 'D3V', source: 'Daily', title: '6: Spin Move (Soul / Gas)', cue: 'Controlled low-gravity pivot spin into elevated rim finish.', grades: {} },
-        { id: 'MOVE-07-C', group: 'D3V', source: 'Daily', title: '7: Bended Knee (Mind / Water)', cue: 'Low knee-bend deceleration & suspension creating airspace.', grades: {} },
-        { id: 'MOVE-08-C', group: 'D3V', source: 'Daily', title: '8: Snatch (Soul / Gas)', cue: 'Sharp snatch-back / snap pull braking from downhill sprint.', grades: {} },
-        { id: 'MOVE-09-C', group: 'D3V', source: 'Daily', title: '9: Spin & Drop (Soul / Gas)', cue: 'Spin combined with drop-step counter dismantling rim help.', grades: {} },
-        { id: 'MOVE-10-C', group: 'D3V', source: 'Daily', title: '10: Push-Pull (Mind / Water)', cue: 'Dynamic push-pull yo-yo pace modulation manipulating defense.', grades: {} },
-
-        // --- GROUP C (D3V): ALL 45 YOUTUBE VIDEOS (INCLUDING BONE TRAINING BOTH LINKS + MED-299) ---
-        { id: 'MED-189', group: 'D3V', source: 'YouTube', title: 'Hover Step Cross to Step-Back Jumper', cue: 'Setup dribble, suspended right-foot hover step, low crossover snap (1) & step-back.', url: 'https://youtube.com/shorts/QhCKKbYbXbY', grades: { will: 'Gold' } },
-        { id: 'MED-190', group: 'D3V', source: 'YouTube', title: 'D3V Progression Mastery: Move 3 Behind-the-Back 5-Drill Fix', cue: '5-drill 1-min progression: BTB taps, 1-to-3 cycle, hip snap, cone touch & live attack.', url: 'https://youtube.com/shorts/Cc0oU56_s1s', grades: { will: 'Gold' } },
-        { id: 'MED-191', group: 'D3V', source: 'YouTube', title: 'D3V Dribble Move 2-8-8-1 (Double Suspended Stall)', cue: 'Between-the-legs (2) -> double suspended floor-touch stall (8-8) -> wide crossover (1).', url: 'https://youtube.com/shorts/GNfQVeyX9Os', grades: { will: 'Gold', beatrice: 'Gold' } },
-        { id: 'MED-202', group: 'D3V', source: 'YouTube', title: 'Paint Spin Shot-Fake, Stride-Across Feint & Jumper', cue: 'Left-foot paint spin + shot fake, stride-across ball pull feint, reverse pivot jumper.', url: 'https://www.youtube.com/shorts/31tTkomIGbE', grades: {} },
-        { id: 'MED-203', group: 'D3V', source: 'YouTube', title: 'Legal Two-Foot Jump-Stop & Single-Pivot Rotation Counter', cue: 'Two-foot jump-stop gather + multi-step legal rotation around anchored pivot foot.', url: 'https://www.youtube.com/shorts/6eQwibpDu2A', grades: {} },
-        { id: 'MED-218', group: 'D3V', source: 'YouTube', title: 'Dead-Ball Shoulder Squeeze & Dirk One-Leg Fadeaway', cue: 'Dead-ball composure: subtle shoulder squeeze to create space into one-leg fadeaway.', url: 'https://www.youtube.com/shorts/_iAimZcs6zY', grades: {} },
-        { id: 'MED-219', group: 'D3V', source: 'YouTube', title: 'Opposite-Direction Between-the-Legs (2) Split-Lunge', cue: 'Opposite dribble quick-stop into low between-the-legs (2) split lunge & rim blow-by.', url: 'https://www.youtube.com/shorts/Ppn-GlZWQy0', grades: {} },
-        { id: 'MED-220', group: 'D3V', source: 'YouTube', title: 'Paint Reverse-Pivot Spin Around Ball & Protected Layup', cue: 'Step-back direction change in paint, spin around ball on anchored pivot, shielded finish.', url: 'https://www.youtube.com/shorts/fX9H_L4vXKo', grades: {} },
-        { id: 'MED-221', group: 'D3V', source: 'YouTube', title: 'Double-Spin Counter & Fadeaway Jump Shot', cue: '1st turnaround spin + head fake to read defense, immediate counter-spin fadeaway.', url: 'https://www.youtube.com/shorts/wGQ5QUmnLmE', grades: {} },
-        { id: 'MED-222', group: 'D3V', source: 'YouTube', title: 'Opposite-Dribble Step-Back Turnaround Fadeaway Jumper', cue: 'Opposite dribble, right-foot step-back, sweep left foot through turnaround fadeaway.', url: 'https://www.youtube.com/shorts/IjoDVgG7WPQ', grades: {} },
-        { id: 'MED-223', group: 'D3V', source: 'YouTube', title: 'Behind-the-Back (3) Quick-Stop to Step-Back Three', cue: 'Full-speed drive into sudden BTB (3) quick-stop brake, step-back behind arc & shoot.', url: 'https://www.youtube.com/shorts/fkDdceBlLQg', grades: {} },
-        { id: 'MED-224', group: 'D3V', source: 'YouTube', title: 'Kyrie Irving Double-Pump Airborne Reverse Finger Roll', cue: 'Lift ball high at takeoff, mid-air double-pump evasion around blocker, soft finger roll.', url: 'https://www.youtube.com/shorts/4pDBBq1Mr3Q', grades: {} },
-        { id: 'MED-225', group: 'D3V', source: 'YouTube', title: 'Curry Wide-Step-Back Three-Pointer', cue: 'Load right foot toward left, explode into extra-wide step-back separation behind arc.', url: 'https://www.youtube.com/shorts/j_s2iBjYrPA', grades: {} },
-        { id: 'MED-226', group: 'D3V', source: 'YouTube', title: 'Forward-Momentum Pump-Fake & Turnaround Jumper', cue: 'Drive-stop pump fake, tight pivot turnaround, balanced jump shot going forward.', url: 'https://www.youtube.com/shorts/-44_Aez5tZ0', grades: {} },
-        { id: 'MED-238', group: 'D3V', source: 'YouTube', title: 'Kobe-Style Spin Jump-Shot', cue: 'Low spin counter into balanced two-motion fadeaway jump shot.', url: 'https://www.youtube.com/shorts/x-mm7Y8gYuM', grades: {} },
-        { id: 'MED-239', group: 'D3V', source: 'YouTube', title: 'Kevin Durant-Style Drag Step Spin', cue: 'Wide drag-step separation into tight spin counter and rim finish.', url: 'https://www.youtube.com/shorts/CDlOeQMjhyg', grades: {} },
-        { id: 'MED-240', group: 'D3V', source: 'YouTube', title: 'Ultimate Kobe DreamShake Tutorial', cue: 'Multi-fake shoulder/head pivot sequence into up-and-under two-foot finish.', url: 'https://www.youtube.com/shorts/SJ3FKQFGI8U', grades: {} },
-        { id: 'MED-241', group: 'D3V', source: 'YouTube', title: 'Move Looks Illegal But Refs Say It’s CLEAN', cue: 'Drive-stop-spin counter and hesitation shake executed with legal gather timing.', url: 'https://www.youtube.com/shorts/UUOX4aa3Hn8', grades: {} },
-        { id: 'MED-242', group: 'D3V', source: 'YouTube', title: 'How Do You Stop Shaq-Style Bully Ball?', cue: 'Absorb post contact, seal defender hip, and spin into high-percentage paint finish.', url: 'https://www.youtube.com/shorts/9SGp3C0VBho', grades: {} },
-        { id: 'MED-243', group: 'D3V', source: 'YouTube', title: 'Travel, Foul, or Pure Genius? Flip Layup', cue: 'Control footwork gather into creative mid-air flip layup finish.', url: 'https://www.youtube.com/shorts/hxB7aIL2CDY', grades: {} },
-        { id: 'MED-244', group: 'D3V', source: 'YouTube', title: 'No Vertical? The No-Jump Fadeaway Guide', cue: 'Create contact spin into step-back separation and high-release fadeaway.', url: 'https://www.youtube.com/shorts/iGLjpcvOOeo', grades: {} },
-        { id: 'MED-261', group: 'D3V', source: 'YouTube', title: 'Learn This Spin, Pass Smoothly & Finish', cue: 'Push-and-spin direction change into leap step/pivot and two-hand rim finish.', url: 'https://www.youtube.com/shorts/VTEdF5Oxixk', grades: {} },
-        { id: 'MED-262', group: 'D3V', source: 'YouTube', title: 'Multi-Step Aerial Rotation & Rim Finish', cue: 'Coordinate multi-step gather into mid-air body rotation and rim finish.', url: 'https://www.youtube.com/shorts/EBGHRZoblx0', grades: {} },
-        { id: 'MED-263', group: 'D3V', source: 'YouTube', title: 'Triple-Gather Double-Pump Rim Finish', cue: 'Running gather into double-pump mid-air adjustment and rim finish.', url: 'https://www.youtube.com/shorts/6z2cMY7SxVA', grades: {} },
-        { id: 'MED-264', group: 'D3V', source: 'YouTube', title: 'Drag Step Crossover & Pull-Up Jumper', cue: 'Wide drag step and pocket dribble into crossover step and balanced pull-up.', url: 'https://www.youtube.com/shorts/_sdwErp9Xjs', grades: {} },
-        { id: 'MED-265', group: 'D3V', source: 'YouTube', title: 'Classic Streetball Hesitation Shake-Off', cue: 'Hesitation fake into low cross/shake-off sequence and pull-up finish.', url: 'https://www.youtube.com/shorts/vqQVykn-Weg', grades: {} },
-        { id: 'MED-266', group: 'D3V', source: 'YouTube', title: 'Spin, Behind-Back & Pull Step-Back Fadeaway', cue: 'Chain spin back, behind-the-back dribble, and big step-back fadeaway jumper.', url: 'https://www.youtube.com/shorts/iR9VbFf2yIY', grades: {} },
-        { id: 'MED-267', group: 'D3V', source: 'YouTube', title: 'Low-Pocket Release & Rhythm Follow-Through', cue: 'Maintain upward kinetic flow and clean wrist follow-through from low pocket.', url: 'https://www.youtube.com/shorts/n-WLb36qRF0', grades: {} },
-        { id: 'MED-269', group: 'D3V', source: 'YouTube', title: 'Change Hands on the Fly Mid-Air Layup', cue: 'Launch high and switch ball cleanly across hands mid-air to finish opposite side.', url: 'https://www.youtube.com/shorts/JOoUIxf0YVQ', grades: {} },
-        { id: 'MED-283', group: 'D3V', source: 'YouTube', title: 'The Ceiling Move for Dribbling Past Defenders', cue: 'Behind-leg drag dribble into left-to-right push crossover and wide push-off finish.', url: 'https://www.youtube.com/shorts/25jPYYVJ-t4', grades: {} },
-        { id: 'MED-284', group: 'D3V', source: 'YouTube', title: 'Double-Clutch Airborne Reverse Layup', cue: 'High-hangtime mid-air body control and double-clutch reverse rim finish.', url: 'https://www.youtube.com/shorts/E5dCOSxFLYM', grades: {} },
-        { id: 'MED-285', group: 'D3V', source: 'YouTube', title: 'Is This Eurostep Dunk Legal?', cue: 'Giannis-style wide Euro-step gather into airborne finish through help defense.', url: 'https://www.youtube.com/shorts/LWOJWz8_exo', grades: {} },
-        { id: 'MED-286', group: 'D3V', source: 'YouTube', title: 'Kobe Head-Fake Double-Spin Fadeaway Jumper', cue: 'Quick-stop hold, head-fake spin, second counter-spin, and two-foot fadeaway.', url: 'https://www.youtube.com/shorts/CfSsatgePks', grades: {} },
-        { id: 'MED-287', group: 'D3V', source: 'YouTube', title: 'Steal-Attempt Pull-Back to Wide Spin Layup', cue: 'Protect ball on sudden steal reach into wide spin move and finger-roll layup.', url: 'https://www.youtube.com/shorts/1gAuTU6hHGU', grades: {} },
-        { id: 'MED-288', group: 'D3V', source: 'YouTube', title: 'Dribble, Wide Spin & Step-Through Layup', cue: 'Right-drive jab fake into wide spin, up-and-under shot fake, and step-through layup.', url: 'https://www.youtube.com/shorts/QE13jtujcTo', grades: {} },
-        { id: 'MED-289', group: 'D3V', source: 'YouTube', title: 'Catch-Spin, Shot-Fake Crossover & Fadeaway', cue: 'Catch-and-spin left, shot fake, live crossover, head probe left, and right spin fadeaway.', url: 'https://www.youtube.com/shorts/og1wYRX0X8A', grades: {} },
-        { id: 'MED-290', group: 'D3V', source: 'YouTube', title: 'Behind-Back Pullback, Jump Tween & Spin Three', cue: 'Behind-the-back pullback, forward-jump between-the-legs, and spin fadeaway three.', url: 'https://www.youtube.com/shorts/wlvkfvaVEdU', grades: {} },
-        { id: 'MED-299', group: 'D3V', source: 'YouTube', title: 'How to shoot a free throw (SeeMikeDunn)', cue: 'Group C free-throw routine & mechanics (Pending for group).', url: 'https://www.youtube.com/shorts/6uPNCCcv9A8', grades: {} },
-        { id: 'KB-07', group: 'D3V', source: 'YouTube', title: 'Giannis 3-Point Line Euro Step', cue: 'Long-stride gather from perimeter arc into wide Euro-step finish around help.', url: 'https://www.youtube.com/shorts/lDqol8mpOoE', grades: {} },
-        { id: 'KB-09', group: 'D3V', source: 'YouTube', title: 'Kyrie Irving Same-Foot Pivot Spin', cue: 'Tight same-foot pivot spin off defender contact into soft glass finish.', url: 'https://www.youtube.com/shorts/-Cb81NSMpB0', grades: {} },
-        { id: 'KB-10', group: 'D3V', source: 'YouTube', title: 'Shooting When Tightly Guarded', cue: 'Create micro-separation with footwork and high release against tight closeouts.', url: 'https://www.youtube.com/shorts/pYxeQe2-Bls', grades: {} },
-        { id: 'KB-11', group: 'D3V', source: 'YouTube', title: 'Kobe Bryant Up-and-Under (Soma Step)', cue: 'Sell upward shot fake on anchored pivot, step through cleanly for uncontested finish.', url: 'https://www.youtube.com/shorts/NotwhAkckH0', grades: {} },
-        { id: 'BT-YT-01-C', group: 'D3V', source: 'YouTube', title: 'Bone Training Will Make Your Body Way Stronger (Green Gains)', cue: 'Bone density, osteogenic loading & dynamic landing mechanics.', url: BONE_VIDEO_URL, grades: {} },
-        { id: 'BT-C1-C5', group: 'D3V', source: 'YouTube', title: 'Group C Bone Training Apex Battery (BT-C1..C5) (Body / Ice)', cue: 'Apex lower-body & bone resilience battery.', url: BONE_VIDEO_URL, grades: {} },
-        { id: 'BT-MASTER-C', group: 'D3V', source: 'YouTube', title: 'Bone Training Master Video: Bone Remodeling & Stance (Body / Ice)', cue: 'YouTube Master Video for bone density, hop elasticity & stance foundation.', url: BONE_MASTER_VIDEO_URL, grades: {} },
-
-        // --- GROUP C (D3V): ALL 24 INSTAGRAM REELS (GC-IG-01..24) ---
-        { id: 'GC-IG-01', group: 'D3V', source: 'Instagram', title: 'GC-IG-01 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg8evkBPwHP/?bqrl=Y2U2bTI5ZTF3YTZt', grades: {} },
-        { id: 'GC-IG-02', group: 'D3V', source: 'Instagram', title: 'GC-IG-02 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg7hn5SvV7Y/?dmpr=MWRrYzR5eGU2ZHNp', grades: {} },
-        { id: 'GC-IG-03', group: 'D3V', source: 'Instagram', title: 'GC-IG-03 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg47j_5x3FJ/?cnvx=MWY3cHNnMTQ5NWV6cQ==', grades: {} },
-        { id: 'GC-IG-04', group: 'D3V', source: 'Instagram', title: 'GC-IG-04 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg2ihrnxytU/?evlk=MWx5anp6ZWF4NWVxaA==', grades: {} },
-        { id: 'GC-IG-05', group: 'D3V', source: 'Instagram', title: 'GC-IG-05 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dg0Fep9NcXP/?knvt=YmUycm03ZmJxYXJj', grades: {} },
-        { id: 'GC-IG-06', group: 'D3V', source: 'Instagram', title: 'GC-IG-06 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgxwGfNvG9T/?jplx=MWJ5dXd0bWEwaW1lag==', grades: {} },
-        { id: 'GC-IG-07', group: 'D3V', source: 'Instagram', title: 'GC-IG-07 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgvK7_Avmaw/?cnvx=eDBxNzQzand5M2Fq', grades: {} },
-        { id: 'GC-IG-08', group: 'D3V', source: 'Instagram', title: 'GC-IG-08 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgtIDHShlY1/?evlk=MXNsM2lseXM5MzM4cQ==', grades: {} },
-        { id: 'GC-IG-09', group: 'D3V', source: 'Instagram', title: 'GC-IG-09 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgqRGR-TdKd/?fqnt=MTFjdnJmaTlmNnliag==', grades: {} },
-        { id: 'GC-IG-10', group: 'D3V', source: 'Instagram', title: 'GC-IG-10 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dgk_XtlvLk6/?gwpx=bnhsNjAxeGZ5bDZl', grades: {} },
-        { id: 'GC-IG-11', group: 'D3V', source: 'Instagram', title: 'GC-IG-11 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Dghue9gPm0K/?fqnt=endxNGtpajVvc3I4', grades: {} },
-        { id: 'GC-IG-12', group: 'D3V', source: 'Instagram', title: 'GC-IG-12 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgfVnPaP16m/?bqrl=ZWd0Z3o2Mjh2aTQz', grades: {} },
-        { id: 'GC-IG-13', group: 'D3V', source: 'Instagram', title: 'GC-IG-13 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgczoguxpC1/?jplx=MTRuNWNkbmFoZTFrZg==', grades: {} },
-        { id: 'GC-IG-14', group: 'D3V', source: 'Instagram', title: 'GC-IG-14 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgaIlwgxtEL/?gwpx=MWVicHJ2dGhmYXJjOA==', grades: {} },
-        { id: 'GC-IG-15', group: 'D3V', source: 'Instagram', title: 'GC-IG-15 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgYbWnjhU5T/?cnvx=aXNqam1yODJmMjBu', grades: {} },
-        { id: 'GC-IG-16', group: 'D3V', source: 'Instagram', title: 'GC-IG-16 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgS6jCqP-mI/?gwpx=YmwxbWhpZnppeWVy', grades: {} },
-        { id: 'GC-IG-17', group: 'D3V', source: 'Instagram', title: 'GC-IG-17 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgQP_8Rvr8d/?lqvp=MXdwZXAxcjVscTJyMA==', grades: {} },
-        { id: 'GC-IG-18', group: 'D3V', source: 'Instagram', title: 'GC-IG-18 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgVwZ2Sv6M6/?avpt=aWRhY25qMGVoaGtm', grades: {} },
-        { id: 'GC-IG-19', group: 'D3V', source: 'Instagram', title: 'GC-IG-19 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgN6uWiPyo8/?gwpx=YWowb2pnYm80ZWY5', grades: {} },
-        { id: 'GC-IG-20', group: 'D3V', source: 'Instagram', title: 'GC-IG-20 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgIW4F1PlyA/?gwpx=MWN1MDA3cm8zeDlzdg==', grades: {} },
-        { id: 'GC-IG-21', group: 'D3V', source: 'Instagram', title: 'GC-IG-21 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgGTCqTPWun/?gwpx=eXZwbXhhaXh4dHJo', grades: {} },
-        { id: 'GC-IG-22', group: 'D3V', source: 'Instagram', title: 'GC-IG-22 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Df-d4gsPQ-b/?lqvp=MW9teXQ3emNsdDloeg==', grades: {} },
-        { id: 'GC-IG-23', group: 'D3V', source: 'Instagram', title: 'GC-IG-23 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgARUM8P5Ef/?lqvp=b2xuN3IycWRuNmt2', grades: {} },
-        { id: 'GC-IG-24', group: 'D3V', source: 'Instagram', title: 'GC-IG-24 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgD7P6ev1_F/?hvrq=NWoyaXZnaDVpc2V5', grades: {} }
-      ];
-
-      const groupRosters = {
-        D1: [
-          { id: 'adrian', name: 'Adrian', badge: 'Group A • D1' },
-          { id: 'nolan', name: 'Nolan', badge: 'Group A • Age 4, Pre-K' },
-          { id: 'kit_kat', name: 'Kit Kat', badge: 'Group A • D1' },
-          { id: 'eli', name: 'Eli', badge: 'Group A • D1' },
-          { id: 'ryan', name: 'Ryan', badge: 'Group A • D1' },
-          { id: 'gabby', name: 'Gabby', badge: 'Group A • Gold' },
-          { id: 'zibby', name: 'Zibby', badge: 'Group A • Gold' },
-          { id: 'eli_o', name: 'Eli O', badge: 'Group A • D1' },
-          { id: 'leo', name: 'Leo', badge: 'Group A • D1' },
-          { id: 'gabriel_coll', name: 'Gabriel Coll', badge: 'Group A • D1' },
-          { id: 'eliana', name: 'Eliana', badge: 'Group A • D1' },
-          { id: 'liana', name: 'Liana', badge: 'Group A • D1' },
-          { id: 'levi', name: 'Levi', badge: 'Group A • D1' },
-          { id: 'zoe', name: 'Zoe', badge: 'Group A • D1' },
-          { id: 'teddy', name: 'Teddy', badge: 'Group A • D1' }
-        ],
-        D2: [
-          { id: 'oliver', name: 'Oliver', badge: 'Group B • D2' },
-          { id: 'anastella', name: 'Anastella', badge: 'Group B • D2' },
-          { id: 'salim', name: 'Salim', badge: 'Group B • D2' },
-          { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B • D2' },
-          { id: 'max', name: 'Max', badge: 'Group B • D2' },
-          { id: 'talia', name: 'Talia', badge: 'Group B • D2' },
-          { id: 'anthony', name: 'Anthony', badge: 'Group B • D2' },
-          { id: 'ben', name: 'Ben', badge: 'Group B • D2' },
-          { id: 'marc', name: 'Marc', badge: 'Group B • D2' },
-          { id: 'clyde', name: 'Clyde', badge: 'Group B • D2' },
-          { id: 'phord', name: 'Phord', badge: 'Group B • D2' },
-          { id: 'james', name: 'James', badge: 'Group B • D2' },
-          { id: 'schmuel', name: 'Schmuel', badge: 'Group B • D2' },
-          { id: 'issac', name: 'Issac', badge: 'Group B • D2' },
-          { id: 'veer', name: 'Veer', badge: 'Group B • D2' },
-          { id: 'becca', name: 'Becca', badge: 'Group B • 4th Grade' },
-          { id: 'eden', name: 'Eden', badge: 'Group B • 6th Grade' },
-          { id: 'frida', name: 'Frida', badge: 'Group B • 5th Grade' },
-          { id: 'dean', name: 'Dean', badge: 'Group B • D2' },
-          { id: 'erwin', name: 'Erwin', badge: 'Group B • D2' },
-          { id: 'leo_t', name: 'Leo T', badge: 'Group B • D2' },
-          { id: 'caleb_t', name: 'Caleb T', badge: 'Group B • D2' }
-        ],
-        D3V: [
-          { id: 'jack', name: 'Jack', badge: 'Group C • D3V' },
-          { id: 'will', name: 'Will', badge: 'Group C • Leader' },
-          { id: 'beatrice', name: 'Beatrice', badge: 'Group C • D3V' },
-          { id: 'mac', name: 'Mac', badge: 'Group C • D3V' }
-        ]
-      };
-
-      const SOURCE_LABELS = {
-        Daily: 'Daily Activities',
-        YouTube: 'YouTube',
-        Instagram: 'Instagram'
-      };
-
-      const STORAGE_KEY = '3dev_v27_zoe_1218_gold_v55';
-      let items = [];
+    function loadState() {
       try {
-        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        items = Array.isArray(stored) && stored.length >= DEFAULT_ITEMS.length ? stored : DEFAULT_ITEMS;
-      } catch (e) { items = DEFAULT_ITEMS; }
-      function saveItems() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+          state = { ...state, ...saved };
+        }
+      } catch (e) {}
+    }
 
-      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED';
-      const athleteDropdown = document.getElementById('athleteSelectDropdown');
-      const checklistGrid = document.getElementById('portalChecklistGrid');
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-      function getAthleteGrade(item, athId) {
-        const raw = item.grades && item.grades[athId];
-        return toWebsiteGrade(raw);
-      }
+    function getAllowedGroups() {
+      if (state.scope === 'D1') return ['D1'];
+      if (state.scope === 'D2') return ['D2'];
+      if (state.scope === 'D3V') return ['D3V'];
+      return ['D1', 'D2', 'D3V'];
+    }
 
-      function getGroupItems(groupKey) {
-        return items.filter(x => x.group === groupKey);
-      }
+    function renderAthleteDropdown() {
+      const select = document.getElementById('athleteSelectDropdown');
+      select.innerHTML = '';
+      const groups = state.activeGroup === 'DRDEV' ? getAllowedGroups() : [state.activeGroup];
 
-      function getRootSourceItems(groupKey, sourceKey) {
-        return items.filter(x => x.group === groupKey && x.source === sourceKey);
-      }
-
-      function syncSourceTabStyles() {
-        document.querySelectorAll('.source-filter-btn').forEach(b => {
-          if (b.dataset.source === currentSource) {
-            b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
-          } else if (b.dataset.source === 'Daily') {
-            b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer';
-          } else {
-            b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer';
-          }
-        });
-      }
-
-      function updateCounters(groupItems) {
-        document.getElementById('countDailySrc').textContent = groupItems.filter(x => x.source === 'Daily').length;
-        document.getElementById('countYtSrc').textContent = groupItems.filter(x => x.source === 'YouTube').length;
-        document.getElementById('countIgSrc').textContent = groupItems.filter(x => x.source === 'Instagram').length;
-
-        document.getElementById('tabCountD1').textContent = items.filter(x => x.group === 'D1').length;
-        document.getElementById('tabCountD2').textContent = items.filter(x => x.group === 'D2').length;
-        document.getElementById('tabCountD3V').textContent = items.filter(x => x.group === 'D3V').length;
-        document.getElementById('navTotalItems').textContent = items.length;
-      }
-
-      function populateAthleteDropdown(groupKey) {
-        const roster = groupRosters[groupKey] || groupRosters.D1;
-        const rootItems = getRootSourceItems(groupKey, currentSource);
-        document.getElementById('athleteCountInGroup').textContent = roster.length;
-        athleteDropdown.innerHTML = '';
-        roster.forEach(ath => {
+      groups.forEach(g => {
+        const labelMap = { D1: 'Group A (Mini)', D2: 'Group B (Learner)', D3V: 'Group C (Advanced)' };
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = labelMap[g];
+        ROSTER[g].forEach(name => {
           const opt = document.createElement('option');
-          opt.value = ath.id;
-          const graded = rootItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
-          opt.textContent = `${ath.name} (${graded}/${rootItems.length} ${SOURCE_LABELS[currentSource]})`;
-          athleteDropdown.appendChild(opt);
+          opt.value = `${g}::${name}`;
+          opt.textContent = `${name} (${labelMap[g]})`;
+          optgroup.appendChild(opt);
         });
-        currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
-        athleteDropdown.value = currentAthleteId;
-      }
-
-      function renderPortal() {
-        applyGroupBackground(currentGroup);
-        syncSourceTabStyles();
-        const roster = groupRosters[currentGroup] || groupRosters.D1;
-        const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
-        const groupItems = getGroupItems(currentGroup);
-        const rootItems = getRootSourceItems(currentGroup, currentSource);
-        updateCounters(groupItems);
-
-        let goldCount = 0, earnedPts = 0;
-        rootItems.forEach(x => {
-          const g = getAthleteGrade(x, ath.id);
-          if (g === 'Gold') { goldCount++; earnedPts += GRADE_POINTS.Gold; }
-        });
-
-        const gradedCount = goldCount;
-        const total = rootItems.length;
-        const maxPts = total * GRADE_POINTS.Gold;
-        const remaining = Math.max(0, total - gradedCount);
-        const pct = total > 0 ? ((gradedCount / total) * 100).toFixed(1) : '0.0';
-        const srcLabel = SOURCE_LABELS[currentSource] || currentSource;
-
-        document.getElementById('activeAthleteAvatar').textContent = ath.name.slice(0, 2).toUpperCase();
-        document.getElementById('activeAthleteName').textContent = ath.name;
-        document.getElementById('activeAthleteBadge').textContent = `${ath.badge} • ${srcLabel}`;
-        document.getElementById('activeAthleteGradeBreakdown').textContent = `★ Gold: ${goldCount} • Silver/Bronze → Gold on Website`;
-        document.getElementById('activePointsEarned').textContent = `${earnedPts} / ${maxPts} pts`;
-        document.getElementById('portalRemainingLabel').textContent = `${remaining} Remaining (${srcLabel})`;
-        document.getElementById('portalProgressText').textContent = `${gradedCount} / ${total} (${pct}%)`;
-        document.getElementById('portalProgressBar').style.width = `${pct}%`;
-
-        let visible = rootItems;
-        if (currentStatus === 'GRADED') visible = visible.filter(x => !!getAthleteGrade(x, ath.id));
-        else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
-
-        checklistGrid.innerHTML = visible.length ? visible.map(x => {
-          const grade = getAthleteGrade(x, ath.id);
-          const isIG = x.source === 'Instagram';
-          const isYT = x.source === 'YouTube';
-          const cardBorder = grade === 'Gold'
-            ? 'bg-emerald-950/20 border-emerald-500/40'
-            : 'bg-obsidian-950/85 border-slate-800';
-
-          return `
-            <div class="${cardBorder} border rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
-                  <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${x.id}</span>
-                  <span class="${isIG ? 'text-pink-300' : isYT ? 'text-gold-300' : 'text-emerald-300'}">${isIG ? 'IG Reel' : x.source === 'Daily' ? 'Daily Activity' : x.source}</span>
-                </div>
-                <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${x.title}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">${x.cue || ''}</p>
-              </div>
-              <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  ${x.url
-                    ? `<a href="${x.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35'} text-xs font-bold transition-colors">
-                         <svg class="w-3.5 h-3.5 ${isIG ? 'text-pink-400' : 'text-gold-400'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                         <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
-                       </a>`
-                    : `<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Group Goal</span>`}
-                  <span class="text-xs font-bold ${grade === 'Gold' ? 'text-gold-400' : 'text-slate-500'}">
-                    ${grade ? `★ Gold (${GRADE_POINTS.Gold}p)` : 'Pending'}
-                  </span>
-                </div>
-                <div class="grid grid-cols-3 gap-1.5" data-iid="${x.id}">
-                  <button type="button" data-grade="Gold" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:bg-gold-500/15'}">Gold (3p)</button>
-                  <button type="button" data-grade="Silver" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-obsidian-900 text-slate-300 border border-slate-600/50 hover:bg-slate-700/30">Silver → Gold</button>
-                  <button type="button" data-grade="Bronze" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-obsidian-900 text-amber-400 border border-amber-700/40 hover:bg-amber-700/20">Bronze → Gold</button>
-                </div>
-              </div>
-            </div>`;
-        }).join('') : `<div class="col-span-full text-center py-8 text-xs text-slate-500 bg-obsidian-950/60 rounded-xl border border-slate-800">No items match this filter.</div>`;
-
-        document.querySelectorAll('.grade-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const itemId = btn.parentElement.dataset.iid;
-            const chosenGrade = btn.dataset.grade;
-            const target = items.find(x => x.id === itemId);
-            if (!target) return;
-            if (!target.grades) target.grades = {};
-            const currentNorm = getAthleteGrade(target, ath.id);
-            if (currentNorm === 'Gold' && chosenGrade === 'Gold') {
-              delete target.grades[ath.id];
-            } else {
-              target.grades[ath.id] = 'Gold';
-            }
-            saveItems();
-            populateAthleteDropdown(currentGroup);
-            renderPortal();
-          });
-        });
-      }
-
-      function unlockPortal(gate) {
-        lockError.classList.add('hidden');
-        lockScreen.style.display = 'none'; lockScreen.classList.add('hidden');
-        portalAppContent.classList.remove('hidden'); portalAppContent.style.display = 'block';
-        openCalBtn.classList.remove('hidden');
-        syncScheduleLockUI();
-        if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
-        activeRoleBadge.textContent = `★ ${gate.label}`;
-        currentGroup = gate.defaultGroup === 'DRDEV' ? 'D1' : gate.defaultGroup;
-        applyGroupBackground(currentGroup);
-        document.querySelectorAll('.portal-group-btn').forEach(btn => {
-          btn.style.display = (gate.scope === 'ALL' || btn.dataset.group === gate.scope) ? '' : 'none';
-          btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
-        });
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      }
-
-      function handleCodeAttempt(e) {
-        if (e) e.preventDefault();
-        const matched = ACCESS_GATES[(passInput.value || '').trim().toLowerCase()];
-        if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
-      }
-      lockForm.addEventListener('submit', handleCodeAttempt);
-      if (unlockBtn) unlockBtn.addEventListener('click', handleCodeAttempt);
-      document.getElementById('lockPortalBtn').addEventListener('click', () => {
-        scheduleUnlocked = false; syncScheduleLockUI(); closeScheduleGate(); calendarModal.classList.add('hidden');
-        portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none';
-        openCalBtn.classList.add('hidden');
-        if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
-        passInput.value = ''; lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
+        select.appendChild(optgroup);
       });
 
-      document.querySelectorAll('.portal-group-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer');
-        btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
-        currentGroup = btn.dataset.group;
-        applyGroupBackground(currentGroup);
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      }));
+      const currentVal = `${state.activeGroup === 'DRDEV' ? groups[0] : state.activeGroup}::${state.activeAthlete}`;
+      const exists = Array.from(select.options).some(o => o.value === currentVal);
+      if (exists) {
+        select.value = currentVal;
+      } else if (select.options.length > 0) {
+        select.selectedIndex = 0;
+        const [g, name] = select.value.split('::');
+        state.activeAthlete = name;
+      }
+    }
 
-      document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        currentSource = btn.dataset.source;
-        syncSourceTabStyles();
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      }));
+    function renderChecklist() {
+      const select = document.getElementById('athleteSelectDropdown');
+      if (!select.value) return;
+      const [groupKey, athleteName] = select.value.split('::');
+      const query = document.getElementById('portalSearchInput').value.trim().toLowerCase();
+      const items = CURRICULUM[groupKey] || [];
 
-      document.querySelectorAll('.status-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.status-filter-btn').forEach(b => b.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer');
-        btn.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
-        currentStatus = btn.dataset.status;
-        renderPortal();
-      }));
+      let goldCount = 0;
+      const container = document.getElementById('checklistItemsContainer');
+      container.innerHTML = '';
 
-      athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
+      items.forEach(item => {
+        const overrideKey = `${groupKey}::${athleteName}::${item.id}`;
+        const defaultGold = item.goldAthletes.includes(athleteName);
+        const status = state.overrides[overrideKey] || (defaultGold ? 'Gold' : 'Pending');
+        const displayGrade = status === 'Pending' ? 'Pending' : toWebsiteGrade(status);
+        if (displayGrade === 'Gold') goldCount++;
 
-      const qrUrl = 'https://devinmrbizthompson-creator.github.io/3Dev/';
-      const qrEl = document.getElementById('qrcode');
-      if (qrEl && window.QRCode) new QRCode(qrEl, { text: qrUrl, width: 150, height: 150 });
-      const lockQrEl = document.getElementById('lockQrcode');
-      if (lockQrEl && window.QRCode) new QRCode(lockQrEl, { text: qrUrl, width: 120, height: 120 });
+        if (query && !item.title.toLowerCase().includes(query) && !item.pillar.toLowerCase().includes(query)) {
+          return;
+        }
+
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center justify-between gap-3 bg-obsidian-950/90 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3';
+        row.innerHTML = `
+          <div class="space-y-0.5">
+            <div class="text-xs sm:text-sm font-semibold text-white">${item.title}</div>
+            <div class="text-[11px] text-slate-400">3Fold Pillar: <span class="text-topaz-400 font-semibold">${item.pillar}</span></div>
+          </div>
+          <button type="button" data-key="${overrideKey}" data-status="${displayGrade}" class="toggle-grade-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors ${
+            displayGrade === 'Gold'
+              ? 'bg-gold-500/20 text-gold-300 border border-gold-400/50'
+              : 'bg-slate-800/80 text-slate-400 border border-slate-700'
+          }">
+            ${displayGrade === 'Gold' ? '★ Gold (3 pts)' : 'Pending'}
+          </button>
+        `;
+        container.appendChild(row);
+      });
+
+      document.getElementById('athleteSummaryBar').innerHTML = `
+        <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-bold">Athlete</div>
+          <div class="text-sm font-bold text-white mt-0.5">${athleteName}</div>
+        </div>
+        <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-bold">Gold Completed</div>
+          <div class="text-sm font-bold text-gold-400 mt-0.5">${goldCount} / ${items.length}</div>
+        </div>
+        <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-bold">Total Points</div>
+          <div class="text-sm font-bold text-emerald-400 mt-0.5">${goldCount * 3} pts</div>
+        </div>
+        <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3">
+          <div class="text-[10px] uppercase text-slate-400 font-bold">Website Rule</div>
+          <div class="text-xs font-semibold text-topaz-400 mt-0.5">Silver/Bronze → Gold</div>
+        </div>
+      `;
+
+      document.querySelectorAll('.toggle-grade-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-key');
+          const curr = btn.getAttribute('data-status');
+          state.overrides[key] = curr === 'Gold' ? 'Pending' : 'Gold';
+          saveState();
+          renderChecklist();
+        });
+      });
+    }
+
+    function applyScopeUI() {
+      const allowed = getAllowedGroups();
+      document.querySelectorAll('.portal-group-btn').forEach(btn => {
+        const g = btn.getAttribute('data-group');
+        const isAllowed = g === 'DRDEV' ? allowed.length === 3 : allowed.includes(g);
+        btn.classList.toggle('hidden', !isAllowed);
+        const isActive = g === state.activeGroup;
+        btn.classList.toggle('bg-gold-500', isActive);
+        btn.classList.toggle('text-obsidian-950', isActive);
+        btn.classList.toggle('bg-obsidian-900', !isActive);
+        btn.classList.toggle('text-slate-300', !isActive);
+      });
+      renderAthleteDropdown();
+      renderChecklist();
+    }
+
+    // Passcode Gate Logic
+    document.getElementById('siteUnlockForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = document.getElementById('sitePasscodeInput').value.trim().toLowerCase();
+      const err = document.getElementById('siteGateError');
+
+      if (raw === '3105' || raw === 'drdev') {
+        state.scope = 'DRDEV';
+        state.activeGroup = 'D1';
+        document.getElementById('portalAccessScopeText').textContent = 'Full Roster Access (41 Athletes)';
+      } else if (raw === 'groupa') {
+        state.scope = 'D1';
+        state.activeGroup = 'D1';
+        document.getElementById('portalAccessScopeText').textContent = 'Group A • Mini Access (15 Athletes)';
+      } else if (raw === 'gb' || raw === 'groupb') {
+        state.scope = 'D2';
+        state.activeGroup = 'D2';
+        document.getElementById('portalAccessScopeText').textContent = 'Group B • Learner Access (22 Athletes)';
+      } else if (raw === 'gc' || raw === 'groupc') {
+        state.scope = 'D3V';
+        state.activeGroup = 'D3V';
+        document.getElementById('portalAccessScopeText').textContent = 'Group C • Advanced Access (4 Athletes)';
+      } else {
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('coachingView').classList.remove('hidden');
+      saveState();
+      applyScopeUI();
     });
+
+    document.getElementById('switchPasscodeBtn').addEventListener('click', () => {
+      document.getElementById('coachingView').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      document.getElementById('sitePasscodeInput').value = '';
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state.overrides = {};
+      saveState();
+      renderChecklist();
+    });
+
+    document.querySelectorAll('.portal-group-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeGroup = btn.getAttribute('data-group');
+        saveState();
+        applyScopeUI();
+      });
+    });
+
+    document.getElementById('athleteSelectDropdown').addEventListener('change', e => {
+      const [, name] = e.target.value.split('::');
+      state.activeAthlete = name;
+      saveState();
+      renderChecklist();
+    });
+
+    document.getElementById('portalSearchInput').addEventListener('input', renderChecklist);
+
+    document.getElementById('scheduleUnlockForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('scheduleCodeInput').value.trim().toUpperCase();
+      if (val === SCHEDULE_UNLOCK_KEY) {
+        document.getElementById('scheduleContentBox').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('lockContactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('lockSenderName').value.trim();
+      const grp = document.getElementById('lockSenderGroup').value.trim();
+      const msg = document.getElementById('lockSenderMsg').value.trim();
+      const subject = encodeURIComponent(`3DEV Portal Inquiry — ${name}${grp ? ' (' + grp + ')' : ''}`);
+      const body = encodeURIComponent(msg);
+      window.location.href = `mailto:devinmrbizthompson@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    loadState();
   </script>
 </body>
 </html>
