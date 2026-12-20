@@ -205,7 +205,7 @@
         </summary>
         <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
           <p>
-            Full YouTube &amp; Instagram checklist and CDT Daily Activities synced across all 41 athletes (15 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
+            Full YouTube, Instagram &amp; Group C NBA Legend checklist and CDT Daily Activities synced across all 41 athletes (15 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while original CDT sheet grades stay untouched.
           </p>
           <div class="grid sm:grid-cols-3 gap-2">
             <div class="bg-obsidian-900/90 border border-gold-500/25 rounded-xl p-2.5">
@@ -513,7 +513,7 @@
         <summary class="px-5 py-5"><h2 class="font-display font-bold text-2xl text-white uppercase">The 3-Fold Development System</h2></summary>
       </details>
 
-      <!-- 1. DAILY ACTIVITIES & COMPLETE YOUTUBE / INSTAGRAM CHECKLIST -->
+      <!-- 1. DAILY ACTIVITIES & COMPLETE YOUTUBE / INSTAGRAM / NBA CHECKLIST -->
       <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
@@ -559,6 +559,9 @@
             </button>
             <button type="button" data-source="Instagram" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">
               Instagram (<span id="countIgSrc">0</span>)
+            </button>
+            <button type="button" id="nbaSourceFilterBtn" data-source="NBA" class="hidden source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/40 hover:border-amber-400 cursor-pointer">
+              NBA (<span id="countNbaSrc">0</span>)
             </button>
           </div>
 
@@ -1247,7 +1250,18 @@
         { id: 'GC-IG-21', group: 'D3V', source: 'Instagram', title: 'GC-IG-21 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgGTCqTPWun/?gwpx=eXZwbXhhaXh4dHJo', grades: {} },
         { id: 'GC-IG-22', group: 'D3V', source: 'Instagram', title: 'GC-IG-22 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/Df-d4gsPQ-b/?lqvp=MW9teXQ3emNsdDloeg==', grades: {} },
         { id: 'GC-IG-23', group: 'D3V', source: 'Instagram', title: 'GC-IG-23 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgARUM8P5Ef/?lqvp=b2xuN3IycWRuNmt2', grades: {} },
-        { id: 'GC-IG-24', group: 'D3V', source: 'Instagram', title: 'GC-IG-24 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgD7P6ev1_F/?hvrq=NWoyaXZnaDVpc2V5', grades: {} }
+        { id: 'GC-IG-24', group: 'D3V', source: 'Instagram', title: 'GC-IG-24 — Advanced Isolation Reel (Soul / Gas)', cue: 'Group C advanced pro isolation reel.', url: 'https://www.instagram.com/reel/DgD7P6ev1_F/?hvrq=NWoyaXZnaDVpc2V5', grades: {} },
+
+        // --- GROUP C (D3V): NBA LEGENDS & GREATS MASTERCLASS SERIES (9 ITEMS — GROUP C ONLY) ---
+        { id: 'NBA-KOBE-01', group: 'D3V', source: 'NBA', title: "KOBE — Kobe Bryant's Signature Move Tutorial", cue: 'Triple-threat reads, jab-step rhythm, fadeaway footwork, pull-up balance & pivot counters.', url: 'http://www.youtube.com/watch?v=3ejXZDVoraE', grades: {} },
+        { id: 'NBA-MJ-01', group: 'D3V', source: 'NBA', title: 'MICHAEL JORDAN — Masterclass: Basketball Fundamentals (Full Version)', cue: 'Triple-threat jab/crossover/shot-fake, ball protection, left/right block fadeaways, free throws, screens & defense.', url: 'http://www.youtube.com/watch?v=ZKZtzwinLFw', grades: {} },
+        { id: 'NBA-CURRY-01', group: 'D3V', source: 'NBA', title: "STEPH CURRY — Stephen Curry's Advice For Any Jump Shot", cue: 'Consistent backspin rotation, balanced release & shooting rhythm on every jumper.', url: 'http://www.youtube.com/watch?v=F3U2EZ1oBhA', grades: {} },
+        { id: 'NBA-CURRY-02', group: 'D3V', source: 'NBA', title: 'STEPH CURRY — Where Steph Aims | MasterClass Moments', cue: 'Locked visual rim-hook target focus & repeatable shooting alignment.', url: 'http://www.youtube.com/watch?v=nievJITvq_o', grades: {} },
+        { id: 'NBA-CURRY-03', group: 'D3V', source: 'NBA', title: 'STEPH CURRY — Stephen Curry Teaches How to Shoot a Basketball', cue: 'One-motion kinetic transfer from feet through fingertips with clean follow-through.', url: 'http://www.youtube.com/watch?v=KD4xqePJVjc', grades: {} },
+        { id: 'NBA-CP3-01', group: 'D3V', source: 'NBA', title: 'CHRIS PAUL — Station 13: Chris Paul Dribbling Drills | Five-Star Basketball', cue: 'Point-guard ball control, low pound cadence & stationary handle precision.', url: 'http://www.youtube.com/watch?v=mgdaiWO3b14', grades: {} },
+        { id: 'NBA-ISIAH-01', group: 'D3V', source: 'NBA', title: 'ISIAH THOMAS — Fundamentals of Dribbling', cue: 'Fingertip control, low center of gravity, eyes-up court vision & change-of-pace handle.', url: 'https://www.youtube.com/watch?v=BnvGa0I8bMc', grades: {} },
+        { id: 'NBA-REGGIE-01', group: 'D3V', source: 'NBA', title: 'REGGIE MILLER — Reggie Miller teaches shooters how to move without the ball', cue: 'Setting up defenders off screens, reading trail vs. over-the-top coverage & corner three footwork.', url: 'http://www.youtube.com/watch?v=tv3EyzBuRb4', grades: {} },
+        { id: 'NBA-AI-01', group: 'D3V', source: 'NBA', title: 'ALLEN IVERSON — Allen Iverson teaches you how to do the crossover (1998)', cue: 'Selling directional deception with eyes/shoulders before snapping low crossover blow-by.', url: 'http://www.youtube.com/watch?v=i5HD5TLqJSA', grades: {} }
       ];
 
       const groupRosters = {
@@ -1303,10 +1317,11 @@
       const SOURCE_LABELS = {
         Daily: 'Daily Activities',
         YouTube: 'YouTube',
-        Instagram: 'Instagram'
+        Instagram: 'Instagram',
+        NBA: 'NBA'
       };
 
-      const STORAGE_KEY = '3dev_v27_dec19_session_v56';
+      const STORAGE_KEY = '3dev_v27_dec19_nba_legends_v57';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -1317,6 +1332,7 @@
       let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
+      const nbaSourceFilterBtn = document.getElementById('nbaSourceFilterBtn');
 
       function getAthleteGrade(item, athId) {
         const raw = item.grades && item.grades[athId];
@@ -1332,11 +1348,23 @@
       }
 
       function syncSourceTabStyles() {
+        const isGroupC = currentGroup === 'D3V';
+        if (nbaSourceFilterBtn) {
+          if (isGroupC) {
+            nbaSourceFilterBtn.classList.remove('hidden');
+          } else {
+            nbaSourceFilterBtn.classList.add('hidden');
+            if (currentSource === 'NBA') currentSource = 'Daily';
+          }
+        }
+
         document.querySelectorAll('.source-filter-btn').forEach(b => {
           if (b.dataset.source === currentSource) {
             b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
           } else if (b.dataset.source === 'Daily') {
             b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-emerald-300 border border-emerald-500/35 hover:border-emerald-400 cursor-pointer';
+          } else if (b.dataset.source === 'NBA') {
+            b.className = `${isGroupC ? '' : 'hidden '}source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/40 hover:border-amber-400 cursor-pointer`;
           } else {
             b.className = 'source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer';
           }
@@ -1347,6 +1375,8 @@
         document.getElementById('countDailySrc').textContent = groupItems.filter(x => x.source === 'Daily').length;
         document.getElementById('countYtSrc').textContent = groupItems.filter(x => x.source === 'YouTube').length;
         document.getElementById('countIgSrc').textContent = groupItems.filter(x => x.source === 'Instagram').length;
+        const countNbaEl = document.getElementById('countNbaSrc');
+        if (countNbaEl) countNbaEl.textContent = groupItems.filter(x => x.source === 'NBA').length;
 
         document.getElementById('tabCountD1').textContent = items.filter(x => x.group === 'D1').length;
         document.getElementById('tabCountD2').textContent = items.filter(x => x.group === 'D2').length;
@@ -1407,18 +1437,21 @@
 
         checklistGrid.innerHTML = visible.length ? visible.map(x => {
           const grade = getAthleteGrade(x, ath.id);
-          const isIG = x.source === 'Instagram';
+          const isIG = x.source === 'Instagram' || (x.url && x.url.includes('instagram.com'));
           const isYT = x.source === 'YouTube';
+          const isNBA = x.source === 'NBA';
           const cardBorder = grade === 'Gold'
             ? 'bg-emerald-950/20 border-emerald-500/40'
-            : 'bg-obsidian-950/85 border-slate-800';
+            : isNBA
+              ? 'bg-obsidian-950/90 border-amber-500/35'
+              : 'bg-obsidian-950/85 border-slate-800';
 
           return `
             <div class="${cardBorder} border rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
                   <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${x.id}</span>
-                  <span class="${isIG ? 'text-pink-300' : isYT ? 'text-gold-300' : 'text-emerald-300'}">${isIG ? 'IG Reel' : x.source === 'Daily' ? 'Daily Activity' : x.source}</span>
+                  <span class="${isNBA ? 'text-amber-300' : isIG ? 'text-pink-300' : isYT ? 'text-gold-300' : 'text-emerald-300'}">${isNBA ? 'NBA Legend' : isIG ? 'IG Reel' : x.source === 'Daily' ? 'Daily Activity' : x.source}</span>
                 </div>
                 <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${x.title}</h4>
                 <p class="text-xs text-slate-400 leading-relaxed">${x.cue || ''}</p>
@@ -1473,11 +1506,13 @@
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         activeRoleBadge.textContent = `★ ${gate.label}`;
         currentGroup = gate.defaultGroup === 'DRDEV' ? 'D1' : gate.defaultGroup;
+        if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
         applyGroupBackground(currentGroup);
         document.querySelectorAll('.portal-group-btn').forEach(btn => {
           btn.style.display = (gate.scope === 'ALL' || btn.dataset.group === gate.scope) ? '' : 'none';
           btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
         });
+        syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
         renderPortal();
       }
@@ -1501,12 +1536,15 @@
         document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer');
         btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
         currentGroup = btn.dataset.group;
+        if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
         applyGroupBackground(currentGroup);
+        syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
         renderPortal();
       }));
 
       document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.dataset.source === 'NBA' && currentGroup !== 'D3V') return;
         currentSource = btn.dataset.source;
         syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
