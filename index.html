@@ -185,7 +185,7 @@
     <div id="lockPageTop" class="w-full max-w-xl bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v70 (12/21 Sync)</span>
         <a href="#lockMessageCoachDev" id="jumpToLockMessageBtn" class="inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors">
           <span>Message</span><span aria-hidden="true">↓</span>
         </a>
@@ -225,7 +225,7 @@
         </summary>
         <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
           <p>
-            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, Live Futuristic Telemetry HUD with Master Session Data dates &amp; 8-Skill Matrix, and Parent Report Cards synced across all 48 athletes (22 Group A • 22 Group B • 4 Group C). Every Silver/Bronze activity maps to Gold (3 pts) on the website while raw CDT sheet grades remain preserved; Team Practice (TP) activities apply strictly to TP members (Purple, Pink, Blue Teams).
+            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities (including 12/21/2026 Marlene Meyerson JCC Gold sync for James O'Meara &amp; Oliver), Live Futuristic Telemetry HUD with Master Session Data dates &amp; 8-Skill Matrix, and Parent Report Cards synced across all 49 athletes (22 Group A • 23 Group B • 4 Group C). Every Silver/Bronze activity maps to Gold (3 pts) on the website while raw CDT sheet grades remain preserved; Team Practice (TP) activities apply strictly to TP members (Purple, Pink, Blue Teams).
           </p>
         </div>
       </details>
@@ -650,10 +650,10 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const ACCESS_GATES = {
-        '3105': { scope: 'ALL', label: 'Master Access • All 48 Athletes', defaultGroup: 'D1' },
-        'drdev': { scope: 'ALL', label: 'Master Access • All 48 Athletes', defaultGroup: 'D1' },
+        '3105': { scope: 'ALL', label: 'Master Access • All 49 Athletes', defaultGroup: 'D1' },
+        'drdev': { scope: 'ALL', label: 'Master Access • All 49 Athletes', defaultGroup: 'D1' },
         'groupa': { scope: 'D1', label: 'Group A Access (22 Athletes)', defaultGroup: 'D1' },
-        'gb': { scope: 'D2', label: 'Group B Access (22 Athletes)', defaultGroup: 'D2' },
+        'gb': { scope: 'D2', label: 'Group B Access (23 Athletes)', defaultGroup: 'D2' },
         'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
       };
 
@@ -681,7 +681,7 @@
         if (/post|fadeaway|dreamshake|bully ball|hook|back-to-basket|back to basket|pivot spin/.test(txt)) return 'Post Play';
         if (/3-point|three-point|three pointer|deep three|step-back three|step back three|3p|fake 3|purple 3p/.test(txt)) return '3-Point Shooting';
         if (/1v1|1 v 1|2v1|3v3|scrimmage|team|passing|pass|assist|swiper|live|synergy|tryout|knockout/.test(txt)) return 'Live Play & Team Builder';
-        if (/defense|defensive|slide|ladder|sprint|conditioning|hop|jump|bone|stance|closeout|angle|rebound|suicide|squat|push-up|soccer agility|deceleration/.test(txt)) return 'Defense & Conditioning';
+        if (/defense|defensive|slide|ladder|sprint|conditioning|hop|jump|bone|stance|closeout|angle|rebound|suicide|squat|push-up|soccer agility|deceleration|wall-sit|endurance/.test(txt)) return 'Defense & Conditioning';
         if (/layup|finish|floater|euro|drive|attack|rim|pro hop|paint|slalom|blow-by|blow by|up-and-under|finger roll|dunk/.test(txt)) return 'Driving & Finishing';
         if (/footwork|jab|pivot|triple threat|triple-threat|step-back|step back|hesi|hesitation|hover|probe|lunge|scissor|turnaround|split/.test(txt)) return 'Footwork & Guard Play';
         if (/shoot|shot|ltu|free throw|ft|jumper|pull-up|pull up|form|12-spot|12 spot|take 50|take 20|take 30|make 50|make 20|make 10|swish/.test(txt)) return 'Shooting';
@@ -915,6 +915,21 @@
             { num: '#1', name: 'Layups — Spot 1, 3, 5, 7, 9', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
             { num: '#2', name: 'Shoot Out — Free Throw Extended', skill: 'Shooting', raw: '2-Star Silver' },
             { num: '#3', name: 'Hop Over — 1, 3', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]}
+        ],
+        james_o_meara: [
+          { date: '2026-12-21', drills: [
+            { num: '#1', name: '0123 Warmup & Live Court Handles (MED-315)', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'Wall-Sit Dual-Ball Conditioning & Exit Dribbles (MED-316)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Catch-and-Shoot & Perimeter Pull-Up Reps (MED-317)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#4', name: 'Multi-Spot Catch-and-Shoot Rhythm & Rebound Follow-Through (MED-318)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Orange Cone Attack & Rim Finish (MED-319)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: 'Cone Read & Mid-Range Pull-Up Jumper (MED-320)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#7', name: 'Low-Stance Figure-8 & Between-the-Legs Dribble Control (MED-321)', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#8', name: 'Live 1v1 Perimeter Closeout & Contested Jumper (MED-322)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#9', name: 'Live 1v1 Size-Up, Jab/Handle & Contested Shot (MED-323)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#10', name: 'Full-Sequence Dribble Combo (Behind-the-Back / Wrap) into Rim Finish (MED-324)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#11', name: 'Rapid-Fire Low Pound, Between-the-Legs & Figure-8 Endurance (MED-325)', skill: 'Dribbling', raw: '3-Star Gold' }
           ]}
         ],
         nolan: [
@@ -1514,6 +1529,19 @@
             { num: '#6', name: 'MED-185: Triple Threat Stance', skill: 'Dribbling', raw: 'Completed' },
             { num: '#7', name: 'MED-186: No-Dribble Ball Fake', skill: 'Defense & Conditioning', raw: 'Completed' },
             { num: '#8', name: 'MED-187: Fast-Break Layup & Floater', skill: 'Driving & Finishing', raw: 'Completed' }
+          ]},
+          { date: '2026-12-21', drills: [
+            { num: '#1', name: '0123 Warmup & Live Court Handles (MED-315)', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'Wall-Sit Dual-Ball Conditioning & Exit Dribbles (MED-316)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Catch-and-Shoot & Perimeter Pull-Up Reps (MED-317)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#4', name: 'Multi-Spot Catch-and-Shoot Rhythm & Rebound Follow-Through (MED-318)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Orange Cone Attack & Rim Finish (MED-319)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: 'Cone Read & Mid-Range Pull-Up Jumper (MED-320)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#7', name: 'Low-Stance Figure-8 & Between-the-Legs Dribble Control (MED-321)', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#8', name: 'Live 1v1 Perimeter Closeout & Contested Jumper (MED-322)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#9', name: 'Live 1v1 Size-Up, Jab/Handle & Contested Shot (MED-323)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#10', name: 'Full-Sequence Dribble Combo (Behind-the-Back / Wrap) into Rim Finish (MED-324)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#11', name: 'Rapid-Fire Low Pound, Between-the-Legs & Figure-8 Endurance (MED-325)', skill: 'Dribbling', raw: '3-Star Gold' }
           ]}
         ],
         ronnie: [
@@ -2025,6 +2053,20 @@
 
         // --- GROUP B (D2): DAILY, TP, MOVES, YOUTUBE & INSTAGRAM ---
         { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
+
+        // --- GROUP B (D2): 12/21/2026 JCC MANHATTAN GOLD VIDEO SESSION (JAMES O'MEARA & OLIVER) ---
+        { id: 'MED-315', group: 'D2', source: 'Daily', title: '0123 Warmup & Live Court Handles (2026-12-21 • 3.5s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Low athletic stance, 0-1-2-3 dribble transitions (0 Pound, 1 Crossover, 2 Between the Legs, 3 Behind the Back) and directional changes.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-316', group: 'D2', source: 'Daily', title: 'Wall-Sit Dual-Ball Conditioning & Exit Dribbles (2026-12-21 • 7.9s)', cue: 'Originators: James O’Meara & Oliver • Mind (Water) • Isometric wall sit against gym pads while maintaining dual-ball control, transitioning into live exit dribbles.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-317', group: 'D2', source: 'Daily', title: 'Catch-and-Shoot & Perimeter Pull-Up Reps (2026-12-21 • 9.4s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Catching off movement in perimeter spots, setting feet, elevating for jump shots, and hustling for rebounds.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-318', group: 'D2', source: 'Daily', title: 'Multi-Spot Catch-and-Shoot Rhythm & Rebound Follow-Through (2026-12-21 • 15.2s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Continuous perimeter shooting rotation with high release and immediate rebound tracking.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-319', group: 'D2', source: 'Daily', title: 'Orange Cone Attack & Rim Finish (2026-12-21 • 10.0s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Driving past the orange cone marker with tight handle into an athletic finish at the basket.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-320', group: 'D2', source: 'Daily', title: 'Cone Read & Mid-Range Pull-Up Jumper (2026-12-21 • 9.3s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Reading the orange cone angle, decelerating into balance, and elevating for clean pull-up jumpers.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-321', group: 'D2', source: 'Daily', title: 'Low-Stance Figure-8 & Between-the-Legs Dribble Control (2026-12-21 • 15.9s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Deep knee bend executing continuous low figure-8 and between-the-legs wraps along the baseline wall.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-322', group: 'D2', source: 'Daily', title: 'Live 1v1 Perimeter Closeout & Contested Jumper (2026-12-21 • 3.5s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live 1v1 matchup with active on-ball defense/closeout against a perimeter pull-up shot.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-323', group: 'D2', source: 'Daily', title: 'Live 1v1 Size-Up, Jab/Handle & Contested Shot (2026-12-21 • 7.5s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live 1v1 isolation size-up with low dribble protection against active hand pressure into a contested jump shot.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-324', group: 'D2', source: 'Daily', title: 'Full-Sequence Dribble Combo (Behind-the-Back / Wrap) into Rim Finish (2026-12-21 • 19.8s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Executing live behind-the-back and wrap handle sequences in transition into balanced drives and finishes at the hoop.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-325', group: 'D2', source: 'Daily', title: 'Rapid-Fire Low Pound, Between-the-Legs & Figure-8 Endurance (2026-12-21 • 14.8s)', cue: 'Originators: James O’Meara & Oliver • Mind (Water) • High-cadence low ball-handling endurance sequence maintaining tight fingertip control under fatigue.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
         { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
@@ -2307,7 +2349,8 @@
           { id: 'ryden', name: 'Ryden', badge: 'Group A • Purple Team (Age 10)', team: 'Purple Team' }
         ],
         D2: [
-          { id: 'oliver', name: 'Oliver', badge: 'Group B • D2' },
+          { id: 'james_o_meara', name: "James O'Meara", badge: 'Group B • D2 (3-Star Gold)' },
+          { id: 'oliver', name: 'Oliver', badge: 'Group B • D2 (3-Star Gold)' },
           { id: 'anastella', name: 'Anastella', badge: 'Group B • D2' },
           { id: 'salim', name: 'Salim', badge: 'Group B • D2' },
           { id: 'devany', name: 'Devany ("Dev2")', badge: 'Group B • D2' },
@@ -2552,7 +2595,7 @@
             const d = getItemSessionDate(item, ath.id);
             if (d) {
               if (!dateMap[d]) dateMap[d] = [];
-              const alreadyListed = dateMap[d].some(entry => entry.itemId === item.id);
+              const alreadyListed = dateMap[d].some(entry => entry.itemId === item.id || entry.title.includes(item.id));
               if (!alreadyListed) {
                 dateMap[d].push({ itemId: item.id, title: item.title, skill: item.skillTag, raw: raw || 'Gold' });
               }
@@ -2632,7 +2675,6 @@
         }).join('');
 
         // Saved Telemetry Vault (All Saved Athlete Data)
-        const localSavedCount = Object.values(gradeOverrides).filter(ov => ov.grades && ov.grades[ath.id]).length;
         document.getElementById('hudSavedVault').innerHTML = `
           <div class="rounded-lg bg-obsidian-950/90 border border-gold-500/25 p-2 text-center">
             <span class="text-[9px] text-slate-400 uppercase block">Raw Gold</span>
