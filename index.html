@@ -225,7 +225,7 @@
         </summary>
         <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
           <p>
-            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, Live Futuristic Telemetry HUD, and Parent Report Cards synced across all 48 athletes (22 Group A • 22 Group B • 4 Group C). Every Silver/Bronze activity maps to Gold (3 pts) on the website while raw CDT sheet grades remain preserved; Team Practice (TP) activities apply strictly to TP members (Purple, Pink, Blue Teams).
+            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, Live Futuristic Telemetry HUD with Master Session Data dates &amp; 8-Skill Matrix, and Parent Report Cards synced across all 48 athletes (22 Group A • 22 Group B • 4 Group C). Every Silver/Bronze activity maps to Gold (3 pts) on the website while raw CDT sheet grades remain preserved; Team Practice (TP) activities apply strictly to TP members (Purple, Pink, Blue Teams).
           </p>
         </div>
       </details>
@@ -455,6 +455,9 @@
             <button type="button" id="nbaSourceFilterBtn" data-source="NBA" class="hidden source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/40 hover:border-amber-400 cursor-pointer">NBA (<span id="countNbaSrc">0</span>)</button>
           </div>
 
+          <!-- 8-Skill Sub-Filter Strip (Synced with MSD Column V & HUD) -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/50 border border-slate-800/80 rounded-xl px-3.5 py-2" id="skillFilterTabs"></div>
+
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
             <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
               <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Graded</button>
@@ -462,7 +465,7 @@
               <button type="button" id="tpPendingFilterBtn" data-status="TP_PENDING" class="hidden status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer">TP Pending (<span id="countTpPending">0</span>)</button>
             </div>
             <div class="relative sm:w-64">
-              <input type="search" id="drillSearchInput" placeholder="Search ID, drill, or move..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none" />
+              <input type="search" id="drillSearchInput" placeholder="Search ID, skill, or drill..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none" />
             </div>
           </div>
 
@@ -519,7 +522,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-                <span>3DEV Neural Telemetry HUD • Live Sync</span>
+                <span>3DEV Neural Telemetry HUD • MSD Live Sync</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -610,10 +613,19 @@
             </div>
           </div>
 
-          <!-- Chronological Session Date Activity Graph -->
+          <!-- 8-Skill Tag Telemetry Matrix (CDT Master Session Data Column V) -->
           <div class="rounded-2xl bg-obsidian-900/85 border border-sky-500/25 p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">Activity Date Timeline • Completed Drills by Date</span>
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-gold-300">8-Skill Telemetry Matrix • CDT MSD Column V</span>
+              <span id="hudSkillSummary" class="text-[10px] font-mono text-sky-300">Click any skill tile to filter checklist</span>
+            </div>
+            <div id="hudSkillGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <!-- Chronological Session Date Activity Graph (Master Session Data + Checklist Logs) -->
+          <div class="rounded-2xl bg-obsidian-900/85 border border-sky-500/25 p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">Master Session Data Timeline • Dated Sessions</span>
               <span id="hudTimelineHint" class="text-[10px] font-mono text-slate-400">Sorted Most Recent First</span>
             </div>
             <div id="hudDateTimeline" class="space-y-2.5"></div>
@@ -650,6 +662,1006 @@
       const BONE_VIDEO_URL = 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0';
       const BONE_MASTER_VIDEO_URL = 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n';
       const JRNBA_SKILLS_CHALLENGE_URL = 'https://youtu.be/3arDYyc3E6E?si=NyZf7o0__H6oRHii';
+
+      // Exact 8 Skill Tags from Master_Session_Data Column V
+      const SKILL_TAGS = [
+        { name: 'Dribbling', short: 'Dribbling', grad: 'from-sky-400 to-cyan-300', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
+        { name: 'Shooting', short: 'Shooting', grad: 'from-gold-400 to-amber-300', badge: 'bg-gold-500/15 text-gold-300 border-gold-500/40' },
+        { name: '3-Point Shooting', short: '3-Pt Shooting', grad: 'from-amber-400 to-yellow-300', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/40' },
+        { name: 'Driving & Finishing', short: 'Driving & Finish', grad: 'from-emerald-400 to-teal-300', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
+        { name: 'Footwork & Guard Play', short: 'Footwork & Guard', grad: 'from-purple-400 to-fuchsia-300', badge: 'bg-purple-500/15 text-purple-300 border-purple-500/40' },
+        { name: 'Post Play', short: 'Post Play', grad: 'from-orange-400 to-red-300', badge: 'bg-orange-500/15 text-orange-300 border-orange-500/40' },
+        { name: 'Defense & Conditioning', short: 'Defense & Cond.', grad: 'from-cyan-400 to-blue-300', badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40' },
+        { name: 'Live Play & Team Builder', short: 'Live & Team', grad: 'from-pink-400 to-rose-300', badge: 'bg-pink-500/15 text-pink-300 border-pink-500/40' }
+      ];
+
+      function classifySkillTag(item) {
+        if (item.skillTag) return item.skillTag;
+        const txt = `${item.id || ''} ${item.title || ''} ${item.cue || ''}`.toLowerCase();
+        if (/post|fadeaway|dreamshake|bully ball|hook|back-to-basket|back to basket|pivot spin/.test(txt)) return 'Post Play';
+        if (/3-point|three-point|three pointer|deep three|step-back three|step back three|3p|fake 3|purple 3p/.test(txt)) return '3-Point Shooting';
+        if (/1v1|1 v 1|2v1|3v3|scrimmage|team|passing|pass|assist|swiper|live|synergy|tryout|knockout/.test(txt)) return 'Live Play & Team Builder';
+        if (/defense|defensive|slide|ladder|sprint|conditioning|hop|jump|bone|stance|closeout|angle|rebound|suicide|squat|push-up|soccer agility|deceleration/.test(txt)) return 'Defense & Conditioning';
+        if (/layup|finish|floater|euro|drive|attack|rim|pro hop|paint|slalom|blow-by|blow by|up-and-under|finger roll|dunk/.test(txt)) return 'Driving & Finishing';
+        if (/footwork|jab|pivot|triple threat|triple-threat|step-back|step back|hesi|hesitation|hover|probe|lunge|scissor|turnaround|split/.test(txt)) return 'Footwork & Guard Play';
+        if (/shoot|shot|ltu|free throw|ft|jumper|pull-up|pull up|form|12-spot|12 spot|take 50|take 20|take 30|make 50|make 20|make 10|swish/.test(txt)) return 'Shooting';
+        return 'Dribbling';
+      }
+
+      // Master_Session_Data Chronological Dated Sessions per Athlete (from CDT Sheet)
+      const MSD_DATED_SESSIONS = {
+        teddy: [
+          { date: '2026-11-09', drills: [
+            { num: '#1', name: 'Offense & Defense Slide', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'Progressive Stepback Form Shooting', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#3', name: 'Reading Paranoia After LTU', skill: 'Footwork & Guard Play', raw: '3-Star Gold' },
+            { num: '#4', name: 'Attack, Protect Pound 2-Step Layup', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#5', name: 'Balloon Slide', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#6', name: '6, 9, 12 Fake 3 / Make 3', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#7', name: 'Transition 6, 3 & Go Right', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#8', name: 'Side Lunges Heavy', skill: 'Footwork & Guard Play', raw: '3-Star Gold' }
+          ]}
+        ],
+        talia: [
+          { date: '2026-11-09', drills: [
+            { num: '#1', name: '3-Speed Medicine Ball (Slow Upright / Medium Shoulder / Fast Waist to Knee)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'LTU as a Starting Knees Over', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#3', name: '1-Arm 1-Hop 3 (21)', skill: '3-Point Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Right Hop 2 Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#5', name: 'Left Hop 2 Shooting', skill: 'Shooting', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-16', drills: [
+            { num: '#1', name: '4 Sprints', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: '12 Spot Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: '0 Attack, 2 Step', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Tap and Go', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Make 20', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: "Master 12, 1, 2, 3, 4, 5, 6, 9 o'clock", skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]}
+        ],
+        max: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: '3 Laps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: '5 to 12 Shooting Warm-Up', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Lower-Body Mobility & Activation Circuit', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Dribble Off Screen', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Dribble Hand-Off (DHO)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Make 50 Shooting Challenge', skill: '3-Point Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Misdirection 1 & 3 / Kills / Manipulation Cones', skill: 'Footwork & Guard Play', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-17', drills: [
+            { num: '#1', name: 'Ball Handling Complex', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'TAKE 50', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: '10 Shooting Drill', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Timed D&D', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Timed Suicide', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Game Situations', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-08', drills: [
+            { num: '#1', name: 'Drag Step & Hang Dribble Snatch Back', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Low Explode Crossover', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Hard Pound Dribble', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#4', name: 'Same-Side Foot Pivot Spin', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Elevated Rim Attack & Glass Layup', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#6', name: 'Full Animated 2106 Combination', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: '1v1 Game Application', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: '1v1 Defensive Slide & Containment', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#9', name: "Animated 3 O'Clock Jab Step 1-Dribble Finish", skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Half-Court 3v3 Defensive Positioning', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Pass-Ahead & Cutting Layup', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        zoe: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: 'Cone Dribbling & Slalom Control', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'Ladder Series — Bunny Hop 3x & Frog Hop 3x', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: '50 Dribbles R & L', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: 'Smallest Ball Shooting over Bar', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Medium Ball Shooting Progression', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#6', name: 'Take 50 (Height 1, 2, 3) Portable Hoop Shooting', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#7', name: 'Sit & Shoot Take 30', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#8', name: 'Purple 3P & Series Challenge Rounds', skill: '3-Point Shooting', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-11-13', drills: [
+            { num: '#1', name: '10 Warm Up Shots', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Right Foot Hop', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: 'Left Foot Hop', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Double Hop', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Split then Hop', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: '10 Shots', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Break', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#8', name: '1v1 — Shooting & Tapping to 10', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-20', drills: [
+            { num: '#1', name: 'Dribbling Around Cone', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'Dribbling Ladder O', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Split & Hop', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: 'Rabbit Hop 3x per Box', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Frog Hop', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#6', name: 'Take 20 over Bar — Smallest Ball', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#7', name: 'Take 30 over Bar — Medium Ball', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#8', name: 'Right Foot Hop', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: 'Left Foot Hop', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#10', name: 'Ladder Sprint & Run-Around Turnaround', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#11', name: 'Skip a Box Ladder', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#12', name: 'LTU shooting over a Bar', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#13', name: 'Mini Shot Challenge', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#14', name: '5 finger Dribbling', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#15', name: 'Medicine Ball Rolls', skill: 'Footwork & Guard Play', raw: '3-Star Gold' },
+            { num: '#16', name: 'Medicine Ball Dribbling', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-04', drills: [
+            { num: '#1', name: '50 Dribbles R & L', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: 'Take 50 Height 1, 2, 3', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Ladder Movement Series', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Cone Dribbling', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Sit & Shoot Take 30', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Ladder Dribbling in Box', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Dribble, Jump & Then Shoot', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-11', drills: [
+            { num: '#1', name: 'Stationary Dribble Series 1', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Stationary Dribble Series 2', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Slalom Dribble 3', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#4', name: 'Change-of-Pace Dribble 4', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Ladder Footwork & Stance 5', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#6', name: 'Lateral Slide & Hop 6', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#7', name: 'Conditioning Sprint & Stance 7', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-18', drills: [
+            { num: '#1', name: 'Low Stance / Squat Cone Progression', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'Controlled Line Travel & Deep Squat Hold', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Cone-Start Pickup/Toss & Deep Squat Deceleration', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: 'Mini-Hoop Shot & Immediate Rebound Hustle', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#5', name: 'Paint Setup & Rapid Mini-Hoop Rebound Put-Backs', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#6', name: 'C Pop: Orange Cone Reset-to-Jump-Shot Rhythm', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#7', name: 'Agility Ladder, Blue Block Two-Foot Jump & Sprint', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+          ]}
+        ],
+        anastella: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: '0 Pound & 1, 2, 3 Steps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: '6, 12, 3 Go / Go Left', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#3', name: '0-2 Shoot Right & Left + Ladder 2 Walks', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Medicine Ball Progressive Dribble', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Layups — Spot 1, 3, 5, 7, 9', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Shoot Out — Free Throw Extended', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Hop Over — 1, 3', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-17', drills: [
+            { num: '#1', name: 'Warm Up — 12 Spots', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'TAKE 50', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: '1 vs 1 — Right Attack', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#4', name: '1 vs 1 — Left Attack', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Hot Spot Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Hot Spot Layup Progression', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#7', name: 'Team Tryouts Preparation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-02', drills: [
+            { num: '#1', name: 'Stance, Right, Left, Stance & Up', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Top of the Key Stance R-L Shot', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Regulation Hoop Perimeter Jump Shot', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Free-Throw Line Dribble-to-Stance Pull-Up', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]}
+        ],
+        eliana: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: 'Dribble Back & Forth', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: "0's in Ladder", skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Ladder Footwork Circuit', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Pass & Slide', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Bounce Over Cone', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Head, Waist, Legs (Ball Wraps)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-18', drills: [
+            { num: '#1', name: 'Video 1: Cone Tap & Go LTU Form Shooting', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-02', drills: [
+            { num: '#1', name: 'Heel-to-Toe Walking', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#2', name: 'Tightrope Line Balance & Pivot Turn', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Jogging Lap Progression', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Sideline Sprint Acceleration', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Full-Court Baseline-to-Baseline Sprint', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Bounce Passing Progression', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Spot Shooting Progression', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#8', name: '2v1 Competitive Advantage', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: '2v1 Team Synergy', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#10', name: '2v1 Advantage Transition', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        kit_kat: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: 'Dribble Back & Forth', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: "0's in Ladder", skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Ladder Footwork Circuit', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Pass & Slide', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Bounce Over Cone', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Head, Waist, Legs (Ball Wraps)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        schmuel: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: '12-Spot Mini Rim Form Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Ladder Out & In', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Box Jump Ladder', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Box Jump Bench', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: "6 o'clock to 3 o'clock: Right/Left 1, 2 Shot", skill: 'Shooting', raw: '2-Star Silver' }
+          ]}
+        ],
+        salim: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: 'Layups — Spot 1, 3, 5, 7, 9', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: 'Shoot Out — Free Throw Extended', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: 'Hop Over — 1, 3', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-16', drills: [
+            { num: '#1', name: '50-Rep Rhythm & Balance Finishes', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Video 1', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#5', name: 'Video 2', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: 'Video 3', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#7', name: 'Video 4', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]}
+        ],
+        james: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: 'Layups — Spot 1, 3, 5, 7, 9', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: 'Shoot Out — Free Throw Extended', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: 'Hop Over — 1, 3', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]}
+        ],
+        nolan: [
+          { date: '2026-11-11', drills: [
+            { num: '#1', name: 'Lower Kinetic Chain Activation', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Upper Body & Core Mobility Sequence', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: '1-Foot Takeoff & Deceleration Jump Mechanics', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: '2-Foot Takeoff & Force Absorption Mechanics', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#5', name: 'Integrated Full Kinetic Jump Performance Circuit', skill: 'Footwork & Guard Play', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-11-18', drills: [
+            { num: '#1', name: 'Cone Tap & Go 10 & 20', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'LTU Take 20', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Left & Right Hand 20 Track Dribble & Wall Target Passing', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'STANCE Time Attack 3', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#5', name: '3 Laps Conditioning & Track Sprint Finish', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#6', name: 'Take 50', skill: 'Shooting', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-02', drills: [
+            { num: '#1', name: 'Stance, Right, Left, Stance & Up', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'Weighted Medicine Ball LTU Form Shooting', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#3', name: 'Empty Bin Challenge', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#4', name: 'Mini-Hoop 10-Make Volume Challenge', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Mini-Hoop Gold Standard Spot Shooting', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-09', drills: [
+            { num: '#1', name: 'Consecutive Two-Hand Set Shots', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Moving Cone-Line Right-Hand Dribble', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Low Seated Wall-Squat Fingertip Dribble', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Cone-Line Dribble-to-Hop Shot', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Cone-Top Balance Pickup', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Cone-Top Quick-Release', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Two-Hand Chest Pass', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Standing Low Stationary Fingertip Dribble', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]}
+        ],
+        will: [
+          { date: '2026-11-13', drills: [
+            { num: '#1', name: 'Make 50', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Walk, Jog, Run into Jumpshot', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Lateral Jump Splits with Medicine Ball', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: 'Lateral Cone Progression into Shot', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Zig Zag Advanced Dribbling', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#6', name: 'Zig Zag Advanced Defense', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#7', name: 'Break 1: Hydration & Breathing Reset', skill: 'Footwork & Guard Play', raw: '3-Star Gold' },
+            { num: '#8', name: 'Make 50 Mid-Session', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#9', name: 'Brunson 4 Phase Moves', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#10', name: 'Kobe Basics', skill: 'Post Play', raw: '3-Star Gold' },
+            { num: '#11', name: 'Kyrie Back to Basket', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#12', name: 'Shifty 2', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#13', name: 'Misdirection 3.0 Pullup', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#14', name: 'Break 2: Tactical Chalk & Hydration', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#15', name: '2, 6 in 12 Spots', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#16', name: '5, 6 in 12 Spots', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#17', name: 'Shifty 2 in 12 Spots', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#18', name: 'Misdirection 3 in 12 Spots', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#19', name: '0, 1, 2, 3, 4 in 12 Spots', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#20', name: '1v1 Limited Dribbles', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#21', name: 'Cool-Down & Free Throws', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-16', drills: [
+            { num: '#1', name: 'Group C Session Tracking & Record', skill: 'Footwork & Guard Play', raw: '3-Star Gold' }
+          ]}
+        ],
+        ryan: [
+          { date: '2026-11-13', drills: [
+            { num: '#1', name: 'Shooting (1st to 3)', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Ladder Dribbling', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: '3 1v1', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Defense & Pointing', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Empty the Bin', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-20', drills: [
+            { num: '#1', name: 'Dynamic Conditioning', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: '0-to-Half Transition Dribble & 1v1 Ball Battle', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Touch Stance & Spot Shooting', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Tap & Go Make 20 & Take 50', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Spot 1 & Spot 2 Assist 10 Makes', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'Swiper No Swiping to 3', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#7', name: 'Live 1v1 Competitive Game to 3', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-09', drills: [
+            { num: '#1', name: 'Cone-Top Balance Pickup', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Blue Plyo-Box Hurdle Layup', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#3', name: 'Two-Hand Chest Pass', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: '3pm Jab, 9pm Jab, 3pm Spin', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#5', name: '12pm Hops 3 Times, Shoot', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#6', name: 'Jab Right, Use 1 to Go Left', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#7', name: 'FT Line Set Shot', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#8', name: 'Triple-Threat Jab Fake & Rip-Through', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: 'Coach-Pointed Spot Relocation', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#10', name: 'Pre-Dribble Jab Step Blow-By', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#11', name: 'Take 50', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#12', name: 'Live 1v1', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]}
+        ],
+        beatrice: [
+          { date: '2026-11-13', drills: [
+            { num: '#1', name: 'Paige Bueckers — Midrange Stop-and-Pop', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Paige Bueckers — Snake Dribble & Pocket Pass', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#3', name: 'Kaitlyn Chen — Downhill Rim Attack', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Kaitlyn Chen — Low-Drive Deceleration & Floater', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#5', name: 'Sabrina Ionescu — PnR Deep 3', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#6', name: 'Sabrina Ionescu — Live Guard Read-and-React', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]}
+        ],
+        adrian: [
+          { date: '2026-11-14', drills: [
+            { num: '#1', name: '12-Spot Perimeter Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Brunson Pro Hops & Shield Finishes', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Soccer Agility & Footwork Ladders', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Dynamic Soccer Ball Control & First Touch', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#5', name: 'Dual-Sport Multi-Directional Deceleration & Recovery', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Live Dual-Sport Competitive Circuit', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-21', drills: [
+            { num: '#1', name: '12-Spot Perimeter Shooting', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: "12 o'clock Strong & Weak Hand Finishing", skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#3', name: "Go Right Hop 3 o'clock", skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#4', name: "Go Left Hop 9 o'clock", skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Test Dribbling 0, 1, 2, 3', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Ladder Pound Cross', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Combo Attack — Make 10', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-12', drills: [
+            { num: '#1', name: '12-Spot Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Soccer Skills Development', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'MED-191B: Three-Step Beginner Layup', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#4', name: 'MED-192: Jab Right, Use 1 to Go Left', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#5', name: 'MED-194: 12pm Hops 3 Times, Shoot', skill: '3-Point Shooting', raw: 'Completed' },
+            { num: '#6', name: 'MED-195: 3pm Jab, 9pm Jab, 3pm Spin Go Right', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#7', name: 'MED-196: Two-Hand Chest Pass', skill: 'Defense & Conditioning', raw: 'Completed' },
+            { num: '#8', name: 'MED-197: Three-Step Reverse Layup', skill: 'Driving & Finishing', raw: 'Completed' }
+          ]},
+          { date: '2026-12-19', drills: [
+            { num: '#1', name: 'Stationary Crossover & Low Dribble Control', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Perimeter Change-of-Direction & Dribble Pull-Up', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]}
+        ],
+        eli: [
+          { date: '2026-11-14', drills: [
+            { num: '#1', name: '12-Spot Perimeter Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Brunson Pro Hops & Shield Finishes', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Soccer Agility & Footwork Ladders', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Dynamic Soccer Ball Control & First Touch', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#5', name: 'Dual-Sport Multi-Directional Deceleration & Recovery', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Live Dual-Sport Competitive Circuit', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-21', drills: [
+            { num: '#1', name: '12-Spot Perimeter Shooting', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: "12 o'clock Strong & Weak Hand Finishing", skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#3', name: "Go Right Hop 3 o'clock", skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#4', name: "Go Left Hop 9 o'clock", skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Test Dribbling 0, 1, 2, 3', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Ladder Pound Cross', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Combo Attack — Make 10', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-05', drills: [
+            { num: '#1', name: '12 Spot Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Hop Over Make 10 — Right', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Hop Over Make 10 — Left', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Tap & Go Take 50', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-12', drills: [
+            { num: '#1', name: '12-Spot Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Soccer Skills Development', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'MED-191B: Three-Step Beginner Layup', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#4', name: 'MED-192: Jab Right, Use 1 to Go Left', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#5', name: 'MED-194: 12pm Hops 3 Times, Shoot', skill: '3-Point Shooting', raw: 'Completed' },
+            { num: '#6', name: 'MED-195: 3pm Jab, 9pm Jab, 3pm Spin Go Right', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#7', name: 'MED-196: Two-Hand Chest Pass', skill: 'Defense & Conditioning', raw: 'Completed' },
+            { num: '#8', name: 'MED-197: Three-Step Reverse Layup', skill: 'Driving & Finishing', raw: 'Completed' }
+          ]},
+          { date: '2026-12-19', drills: [
+            { num: '#1', name: 'Stationary Crossover & Low Dribble Control', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Perimeter Change-of-Direction & Dribble Pull-Up', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Foam-Block & Cone Slalom Dribble into Jump Shot', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]}
+        ],
+        levi: [
+          { date: '2026-11-14', drills: [
+            { num: '#1', name: 'Shooting Game', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Ball Shooting Raise it Up!', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: '9½ Spot 1', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Spot 3', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#5', name: '2nd Grade Baseline', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: '2nd Grade Circuit', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: '1st Grade Baseline Progression', skill: 'Footwork & Guard Play', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-21', drills: [
+            { num: '#1', name: 'Ladder Warm-Up', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: 'Take 30 & Take 20', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: '0 Pound Dribbles & 1 Crossover', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#4', name: 'Line 2 & Line 4 Shooting', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Defensive Slides', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#6', name: 'Protect — Contact, 0 Contact, Shoot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Stance, R, L, Stance, Shoot', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#8', name: "Triple Threat 3 o'clock", skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#9', name: 'Kyrie Finishing Progression', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#10', name: 'LTU Shooting Mechanics', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#11', name: 'Clock-Spot Perimeter Shooting', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#12', name: "Walking 2's", skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#13', name: "Walking 8's", skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#14', name: '10 Bounce Passes -> Shot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#15', name: '10 Chest Passes -> Shot', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#16', name: '10 Overhead Passes -> Shot', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-05', drills: [
+            { num: '#1', name: '12 Spot Shooting 8 FT', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: '12 Spot Normal 10 FT', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Stance Line 2', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Stance Line 5', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#5', name: '1v1 Swiper No Swiping', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'Tap & Go / Take 50', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-12', drills: [
+            { num: '#1', name: 'Wide-Base Pound-to-Crossover', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Low-Stance Crossover & Dive', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Triple-Threat Jab & Pull-Up', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#4', name: 'Triple-Threat Pivot Hold', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#5', name: 'One-Dribble Pull-Up', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Agility Ladder Hops', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'MED-185: Triple Threat Stance', skill: 'Dribbling', raw: 'Completed' },
+            { num: '#8', name: 'MED-186: No-Dribble Ball Fake', skill: 'Defense & Conditioning', raw: 'Completed' },
+            { num: '#9', name: 'MED-187: Fast-Break Layup & Floater', skill: 'Driving & Finishing', raw: 'Completed' },
+            { num: '#10', name: 'MED-188: Speed-to-Bounce Pull-Up', skill: 'Shooting', raw: 'Completed' }
+          ]}
+        ],
+        gabriel_coll: [
+          { date: '2026-11-14', drills: [
+            { num: '#1', name: 'Low Blue One Hand then Switch', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Walk, Jog, Run', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: '20 Size 6', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: '30 Size 7', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Spot Shooting Size 7', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Spot Shooting Size 6', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'MAKE 10 Medicine Ball', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#8', name: '2 Spot Shooting Size 7', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#9', name: '1 to 3 Full Court', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        eli_o: [
+          { date: '2026-11-14', drills: [
+            { num: '#1', name: 'Pound & Pocket Ball Handling', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Agility Ladder Footwork & Transition Burst', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Medicine Ball Explosive Passes & Stance Holds', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: '5-Spot Perimeter Shooting Challenge', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#5', name: 'Attack, Protect & Floater Finishes', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#6', name: 'Full-Court Speed Dribble & Finishing', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-15', drills: [
+            { num: '#1', name: 'TAKE 10 (Height 1–5)', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Blue Path', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Tap & Go', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Grab & Hop', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Empty Bin', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: '0 into 1, 2 Shoot', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-11-21', drills: [
+            { num: '#1', name: 'Take 10 Cone Weave Shooting Height 1', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'Take 10 Cone Weave Shooting Height 2', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#3', name: 'Take 10 Cone Weave Shooting Height 3', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#4', name: 'Take 10 Cone Weave Shooting Height 4', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#5', name: 'Dribble Blue Path', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: "Empty Bin — Shoot 'Em All & Stance Run Stance", skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-05', drills: [
+            { num: '#1', name: '27.5 Take 10', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: '26.5 Take 10', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Hop Over R & L', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Tap & Go Right Take 50', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-12', drills: [
+            { num: '#1', name: 'Pop-Up Defender Slalom Weave', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#2', name: 'Continuous Rebound-to-Spot Shot', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Slalom & Low Cone Tap-and-Go', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-13', drills: [
+            { num: '#1', name: 'Two-Hand Overhead Set-Shot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Dribble-Gather Overhead Jumper', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Sideline Speed Dribble', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Elevated Foam-Block Hoop Shooting', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Full-Lane Crossover-to-Jump-Stop', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#6', name: 'Sideline Cone Hurdle', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Take 50 Tap and Go', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-19', drills: [
+            { num: '#1', name: 'Wall Overhead Self-Toss', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Agility Ladder to Cone-Top Pickup', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Cone-Top Catch & Set Shot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Blue Foam-Block Defender Navigate', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Open-Court Bounce Pass', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'Baseline Cone Curl', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Sideline Dribble Relay', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]}
+        ],
+        anthony: [
+          { date: '2026-11-15', drills: [
+            { num: '#1', name: '3 Laps', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#2', name: '2 Free Throws', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: 'Agility Ladder', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Progressive 1-Foot Towards Basket', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'TAKE 10, TAKE 20', skill: '3-Point Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Record LTU & Levels 0–6', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#7', name: 'Super 21 Explanation & Footwork', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-06', drills: [
+            { num: '#1', name: 'LTU Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: '10 Toes Down', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: '12 Spots Shooting', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#4', name: 'Full-Court Transition Sprint', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Heavy Ball LTU Shooting & Jab-Step', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Half-Court Dribble Pull-Up', skill: '3-Point Shooting', raw: '2-Star Silver' },
+            { num: '#7', name: 'Center-Circle Triple-Threat Pivot & Layup', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#8', name: '1v1 Defensive Sliding Drills', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        phord: [
+          { date: '2026-11-15', drills: [
+            { num: '#1', name: 'MAKE 50', skill: '3-Point Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Kobe Bryant Footwork', skill: 'Post Play', raw: '2-Star Silver' },
+            { num: '#3', name: 'Kyrie Irving Ball Control & Weak Hand Finishing', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#4', name: 'SGA Deceleration & Pace Play', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: '1v1 Challenge Shooter Drill', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: '1v1 Defense Slide into Attack', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        ben: [
+          { date: '2026-11-15', drills: [
+            { num: '#1', name: '12 Spots Mini Rim Form Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Agility Ladder Footwork', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Defensive Slides & Closeouts', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Rebound into Attack', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Strong Right — Score 3 Times', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#6', name: 'MAKE 10', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#7', name: 'Learn 6 & Protect', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-06', drills: [
+            { num: '#1', name: 'Down and Back', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: 'Basketball Suicide Medicine Ball', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: '12 Spot Shooting', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Take 10 Tap and Go FT Line', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Take 10 Tap and Go Heavy Ball', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Take 10 Tap and Go Left 0', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Take 10 Tap and Go Right 0', skill: 'Shooting', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-13', drills: [
+            { num: '#1', name: 'FT Line Set-Shot', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 1v1 Loose-Ball Scramble', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Live 1v1 Defense / Attack', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Live 1v1 Top-of-Key Attack / Containment', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        marc: [
+          { date: '2026-12-13', drills: [
+            { num: '#1', name: 'FT Line Set-Shot', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 1v1 Loose-Ball Scramble', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Live 1v1 Defense / Attack', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Live 1v1 Top-of-Key Attack / Containment', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        gabby: [
+          { date: '2026-11-16', drills: [
+            { num: '#1', name: 'Block 1: Dynamic Warm-Up', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Block 2: Level 0–1 Ball-Handling', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Block 3: Triple-Threat & 0-Attack', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Block 4: Finishing Angles & Layup Mechanics', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Block 5: Form Shooting & Clock-Spot Challenge', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Block 6: Game-Speed Decision & 1v1', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-07', drills: [
+            { num: '#1', name: 'Take 50 as a group', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Stance R L Stance Shot', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Stance 6 Oclock 1 oclock attack R/L', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Stance R L Hop Shot', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Stance 6O 12O Head fake 3O', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: '1v1 swipper no swipping', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#7', name: 'Protect dribble into paint then R L Stance shot', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Move 0: Pound Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'Move 1: Front Crossover', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]}
+        ],
+        zibby: [
+          { date: '2026-11-16', drills: [
+            { num: '#1', name: 'Block 1: Dynamic Warm-Up', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Block 2: Level 0–1 Ball-Handling', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Block 3: Triple-Threat & 0-Attack', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Block 4: Finishing Angles & Layup Mechanics', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Block 5: Form Shooting & Clock-Spot Challenge', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: 'Block 6: Game-Speed Decision & 1v1', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-07', drills: [
+            { num: '#1', name: 'Take 50 as a group', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Stance R L Stance Shot', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Stance 6 Oclock 1 oclock attack R/L', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Stance R L Hop Shot', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Stance 6O 12O Head fake 3O', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: '1v1 swipper no swipping', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#7', name: 'Protect dribble into paint then R L Stance shot', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Move 0: Pound Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'Move 1: Front Crossover', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]}
+        ],
+        liana: [
+          { date: '2026-11-18', drills: [
+            { num: '#1', name: 'Video 2: Cone Tap & Go LTU Form Shooting', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Video 3: Clock Pivots + Bilateral Ball Handling', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Video 4: LTU Shooting Form Breakdown', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-02', drills: [
+            { num: '#1', name: 'Heel-to-Toe Walking', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#2', name: 'Tightrope Line Balance & Pivot Turn', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#3', name: 'Jogging Lap Progression', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Sideline Sprint Acceleration', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#5', name: 'Full-Court Baseline-to-Baseline Sprint', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#6', name: 'Bounce Passing Progression', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Spot Shooting Progression', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#8', name: '2v1 Competitive Advantage', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: '2v1 Team Synergy', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#10', name: '2v1 Advantage Transition', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        issac: [
+          { date: '2026-11-18', drills: [
+            { num: '#1', name: 'Attack Hot Spot Shot', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Attack Hot Spot Layup', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Take 20 Make 10', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Stance Training & Lateral Slides', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'LTU TTD Form Shot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#6', name: '1v1 On-Ball Defense', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Take 20 Perimeter Volume Shooting', skill: 'Shooting', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-02', drills: [
+            { num: '#1', name: '2v1 Defensive Containment', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'Stance R, L, Stance Shot 8ft', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: '10ft Hoop Repeat', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#4', name: 'Stance Drop-Back & Shoot', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Recovery Stage', skill: 'Footwork & Guard Play', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Half-Court 3v3 Defensive Positioning', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Pass-Ahead & Cutting Layup', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        leo: [
+          { date: '2026-11-20', drills: [
+            { num: '#1', name: 'Dynamic Conditioning', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#2', name: '0-to-Half Transition Dribble & 1v1 Ball Battle', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Touch Stance & Spot Shooting', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: 'Tap & Go Make 20 & Take 50', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Spot 1 & Spot 2 Assist 10 Makes', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'Swiper No Swiping to 3', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#7', name: 'Live 1v1 Competitive Game to 3', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-05', drills: [
+            { num: '#1', name: 'Stance Line 4', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Lines 1, 2, 5', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: '1v1 Swiper No Swiping', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Tap & Go / Take 50', skill: 'Driving & Finishing', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-19', drills: [
+            { num: '#1', name: 'Wall Overhead Self-Toss', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#2', name: 'Agility Ladder to Cone-Top Pickup', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#3', name: 'Cone-Top Catch & Set Shot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Attack the Lane & Overhead Floater', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#5', name: 'Blue Foam-Block Defender Navigate', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#6', name: 'Open-Court Bounce Pass', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Cone Curl', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#8', name: 'Sideline Dribble Relay', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#9', name: 'Wing Jab-Step & Rim Finish', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]}
+        ],
+        veer: [
+          { date: '2026-11-21', drills: [
+            { num: '#1', name: '12-Spot Perimeter Shooting', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#2', name: 'Screen Navigation', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Form Shooting & 3-Size Ball Progression', skill: 'Shooting', raw: '1-Star Bronze' },
+            { num: '#4', name: 'Dribbling Level Assessment', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Brunson Pro Hop', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: 'Live 1v1 Competitive Situations', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-05', drills: [
+            { num: '#1', name: 'LTU Reinforce', skill: 'Footwork & Guard Play', raw: '2-Star Silver' },
+            { num: '#2', name: 'Suicide RH, Protect – Switch', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Make 2 FT in a Row', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'LTU 1-2 Step Gather & Shot', skill: 'Shooting', raw: '2-Star Silver' }
+          ]},
+          { date: '2026-12-12', drills: [
+            { num: '#1', name: 'Pound-to-Crossover & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Full-Lane Cone Speed Dribble', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Line Weave', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#4', name: 'Paint Jump-Shot', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#5', name: 'Baseline-to-Wing Cone Slalom', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Close-Range Catch-and-Shoot', skill: 'Dribbling', raw: '2-Star Silver' }
+          ]}
+        ],
+        jack: [
+          { date: '2026-12-03', drills: [
+            { num: '#1', name: 'Warmup Dribbling R & L Laps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Take 50 Shooting Progression', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Stance TTD Make-2 Challenge', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#4', name: 'Take 50 Two-Cone Dribble Combos', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Three-Cone Dribble Weave & Jumper', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#6', name: 'Live 1v1 "12-6" Competitive Series', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-10', drills: [
+            { num: '#1', name: 'Behind-the-Back Dribble & Layup', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Top-of-Key Perimeter Jump Shot', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'Triple-Threat Jab Step', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Live 1v1 Half-Court', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#5', name: 'Pro Hop Two-Foot Jump-Stop', skill: 'Driving & Finishing', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-16', drills: [
+            { num: '#1', name: '50-Rep Rhythm & Balance Finishes', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Two-Ball / Combo Handle Into Head Stop', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#3', name: 'Weak-Hand & Finishing Control', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Video 1', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#5', name: 'Video 2', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: 'Video 3', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#7', name: 'Video 4', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]}
+        ],
+        clyde: [
+          { date: '2026-12-03', drills: [
+            { num: '#1', name: 'Warmup Dribbling R & L Laps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Take 50 Shooting Progression', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#3', name: 'Cone Stance TTD Make-2 Challenge', skill: 'Shooting', raw: '2-Star Silver' },
+            { num: '#4', name: 'Take 50 Two-Cone Dribble Combos', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#5', name: 'Three-Cone Dribble Weave & Jumper', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#6', name: 'Live 1v1 "12-6" Competitive Series', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-08', drills: [
+            { num: '#1', name: 'Perimeter Ball Handling & Passing', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live Half-Court 3v3', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Live 1v1 Transition Attack', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#4', name: '1v1 On-Ball Defensive Stance', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: "3 O'Clock Jab Step Blow-By", skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#6', name: 'Post / Mid-Paint Pivot', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#7', name: "3 O'Clock Jab Step Pull-Up Jumper", skill: 'Dribbling', raw: '3-Star Gold' }
+          ]}
+        ],
+        devany: [
+          { date: '2026-12-03', drills: [
+            { num: '#1', name: 'Catch & Shoot Set Reps', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Wing Jumper & Stance Pocket Correction', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Multi-Rep Catch & Shoot', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: 'Live Demo & Rebound Exchange', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#5', name: 'Standing Orange Post Catch-and-Shoot', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#6', name: 'Orange Post + Dribble Circle Reset', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#7', name: 'Right-Wing Dribble Pull-Up', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#8', name: 'Waterline Square Full-Court Dribble Course', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#9', name: 'D3V Tactical Film Study', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#10', name: 'MED-185: Triple Threat Base', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#11', name: 'MED-185: 3-Option Read', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#12', name: "MED-186: Manu Ginobili's No-Dribble Ankle Breaker", skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#13', name: 'MED-187: Fast-Break Layup', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#14', name: 'MED-188: Mid-Range Pull-Up', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#15', name: 'MED-193: 2-1 Pro Hop', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#16', name: 'MED-199: Anthony Edwards Step-Back & Up-and-Under', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#17', name: 'MED-200: Jump-Step Opposite to Between-the-Legs', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#18', name: 'MED-201: Two-Dribble Retreat & Pull-Back', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#19', name: 'MED-210: Half-Turn Hesitation', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#20', name: 'MED-211: Dribble-Down Probe Step', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#21', name: 'MED-212: Wide Turnaround Step & Gap Split', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#22', name: 'MED-213: Curry Double Step-Back 3', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#23', name: 'MED-214: Giannis 3-Point Line Euro-Step', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#24', name: 'MED-215: Up-and-Down Pivot Step-Through', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#25', name: 'MED-216: Cross-Leg Dribble Leaping Jumper', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#26', name: 'MED-217: Long-Stride Pivot Turnaround', skill: 'Shooting', raw: '3-Star Gold' }
+          ]}
+        ],
+        mac: [
+          { date: '2026-12-10', drills: [
+            { num: '#1', name: 'Triple-Threat Jab Step', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Live 1v1 Half-Court', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'Pro Hop Two-Foot Jump-Stop', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Top-of-Key Jump Shot', skill: 'Shooting', raw: '3-Star Gold' }
+          ]}
+        ],
+        oliver: [
+          { date: '2026-12-11', drills: [
+            { num: '#1', name: 'Set-Point Form Shooting', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#2', name: 'Cone Spot Catch-and-Shoot', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Defensive Slide & Closeout', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#4', name: 'Live Triple-Threat Read', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Decision Drill', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'MED-185: Triple Threat Stance', skill: 'Dribbling', raw: 'Completed' },
+            { num: '#7', name: 'MED-186: No-Dribble Ball Fake', skill: 'Defense & Conditioning', raw: 'Completed' },
+            { num: '#8', name: 'MED-187: Fast-Break Layup & Floater', skill: 'Driving & Finishing', raw: 'Completed' }
+          ]}
+        ],
+        ronnie: [
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Half-Court 3v3 Defensive Positioning', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Pass-Ahead & Cutting Layup', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        erwin: [
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Half-Court 3v3 Defensive Positioning', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Pass-Ahead & Cutting Layup', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        leo_t: [
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Half-Court 3v3 Defensive Positioning', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Pass-Ahead & Cutting Layup', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        caleb_t: [
+          { date: '2026-12-15', drills: [
+            { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#4', name: 'Half-Court 3v3 Defensive Positioning', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#5', name: 'Transition Pass-Ahead & Cutting Layup', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        becca: [
+          { date: '2026-12-17', drills: [
+            { num: '#1', name: 'Close-Range & Spot Shooting Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Partner Passing & Receiving Progression', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Overhead Set-Shot & Rebound Hustle', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Stationary Wide-Base Low Pound Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Sideline Speed Dribble Warm-Up Laps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Layup & Close-Range Shooting Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Agility Ladder Lateral Slide & Low Dribble', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#8', name: 'Agility Ladder Deep-Squat Control Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: 'Blue Stool Obstacle Attack & Paint Finish', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#10', name: 'Blue Stool Jump-Stop Over Obstacle Pull-Up', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#11', name: 'Transition Dribble-Into-Pull-Up Jumper', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        eden: [
+          { date: '2026-12-17', drills: [
+            { num: '#1', name: 'Close-Range & Spot Shooting Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Partner Passing & Receiving Progression', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Overhead Set-Shot & Rebound Hustle', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Stationary Wide-Base Low Pound Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Sideline Speed Dribble Warm-Up Laps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Layup & Close-Range Shooting Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Agility Ladder Lateral Slide & Low Dribble', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#8', name: 'Agility Ladder Deep-Squat Control Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: 'Blue Stool Obstacle Attack & Paint Finish', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#10', name: 'Blue Stool Jump-Stop Over Obstacle Pull-Up', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#11', name: 'Transition Dribble-Into-Pull-Up Jumper', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        frida: [
+          { date: '2026-12-17', drills: [
+            { num: '#1', name: 'Close-Range & Spot Shooting Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#2', name: 'Partner Passing & Receiving Progression', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Overhead Set-Shot & Rebound Hustle', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Stationary Wide-Base Low Pound Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#5', name: 'Sideline Speed Dribble Warm-Up Laps', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#6', name: 'Layup & Close-Range Shooting Rotation', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#7', name: 'Agility Ladder Lateral Slide & Low Dribble', skill: 'Defense & Conditioning', raw: '2-Star Silver' },
+            { num: '#8', name: 'Agility Ladder Deep-Squat Control Dribble', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#9', name: 'Blue Stool Obstacle Attack & Paint Finish', skill: 'Driving & Finishing', raw: '2-Star Silver' },
+            { num: '#10', name: 'Blue Stool Jump-Stop Over Obstacle Pull-Up', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#11', name: 'Transition Dribble-Into-Pull-Up Jumper', skill: 'Live Play & Team Builder', raw: '2-Star Silver' }
+          ]}
+        ],
+        charlie: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Ball-Handling & Transition Weaves (Clip 1)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Cone-Hoop Dribbling Weave (Clip 2)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Live Half-Court Scrimmage / Spacing (Clip 4)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        alex: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Ball-Handling & Transition Weaves (Clip 1)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Cone-Hoop Dribbling Weave (Clip 2)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Live Half-Court Scrimmage / Spacing (Clip 4)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        david: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Ball-Handling & Transition Weaves (Clip 1)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Cone-Hoop Dribbling Weave (Clip 2)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Live Half-Court Scrimmage / Spacing (Clip 4)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        ryden: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Ball-Handling & Transition Weaves (Clip 1)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Cone-Hoop Dribbling Weave (Clip 2)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#3', name: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#4', name: 'Live Half-Court Scrimmage / Spacing (Clip 4)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        sekou: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Cone-Hoop Dribbling Weave (Clip 2)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Live Half-Court Scrimmage / Spacing (Clip 4)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        marley: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Cone-Hoop Dribbling Weave (Clip 2)', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', skill: 'Live Play & Team Builder', raw: '2-Star Silver' },
+            { num: '#3', name: 'Live Half-Court Scrimmage / Spacing (Clip 4)', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ],
+        julian: [
+          { date: '2026-12-20', drills: [
+            { num: '#1', name: 'Warm-Up Ball-Handling Drill', skill: 'Dribbling', raw: '2-Star Silver' },
+            { num: '#2', name: 'Live Half-Court Scrimmage / Spacing', skill: 'Defense & Conditioning', raw: '2-Star Silver' }
+          ]}
+        ]
+      };
 
       const TEAM_ROSTERS = {
         'Purple Team': ['charlie', 'alex', 'david', 'sekou', 'julian', 'marley', 'ryden'],
@@ -720,7 +1732,6 @@
       const lockScreen = document.getElementById('portalLockScreen');
       const lockForm = document.getElementById('lockScreenForm');
       const passInput = document.getElementById('portalPasscodeInput');
-      const unlockBtn = document.getElementById('unlockPortalSubmitBtn');
       const lockError = document.getElementById('lockScreenError');
       const portalAppContent = document.getElementById('portalAppContent');
 
@@ -1337,6 +2348,7 @@
         const ov = gradeOverrides[item.id] || {};
         return {
           ...item,
+          skillTag: classifySkillTag(item),
           grades: { ...(item.grades || {}), ...(ov.grades || {}) },
           rawGrades: { ...(ov.rawGrades || {}) },
           gradedAt: { ...(ov.gradedAt || {}) }
@@ -1348,10 +2360,11 @@
         try { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(gradeOverrides)); } catch (e) {}
       }
 
-      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED', searchQuery = '';
+      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED', currentSkillFilter = 'ALL', searchQuery = '';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const hudAthleteDropdown = document.getElementById('hudAthleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
+      const skillFilterTabs = document.getElementById('skillFilterTabs');
       const nbaSourceFilterBtn = document.getElementById('nbaSourceFilterBtn');
       const tpPendingFilterBtn = document.getElementById('tpPendingFilterBtn');
 
@@ -1437,6 +2450,22 @@
         });
       }
 
+      function renderSkillSubTabs(rootItems) {
+        if (!skillFilterTabs) return;
+        const allBtnClass = currentSkillFilter === 'ALL'
+          ? 'skill-sub-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 text-obsidian-950 cursor-pointer'
+          : 'skill-sub-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-sky-400/50 cursor-pointer';
+        skillFilterTabs.innerHTML = `<button type="button" data-skill="ALL" class="${allBtnClass}">All 8 Skills (${rootItems.length})</button>` +
+          SKILL_TAGS.map(sk => {
+            const cnt = rootItems.filter(x => x.skillTag === sk.name).length;
+            const active = currentSkillFilter === sk.name;
+            const cls = active
+              ? 'skill-sub-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-400 text-obsidian-950 cursor-pointer'
+              : 'skill-sub-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-sky-400/50 cursor-pointer';
+            return `<button type="button" data-skill="${escapeHtml(sk.name)}" class="${cls}">${escapeHtml(sk.short)} (${cnt})</button>`;
+          }).join('');
+      }
+
       function updateCounters(groupItems) {
         document.getElementById('countDailySrc').textContent = groupItems.filter(x => x.source === 'Daily').length;
         document.getElementById('countYtSrc').textContent = groupItems.filter(x => x.source === 'YouTube').length;
@@ -1471,7 +2500,7 @@
       }
 
       // =====================================================================
-      // FUTURISTIC HOLOGRAPHIC TELEMETRY HUD RENDERER
+      // FUTURISTIC HOLOGRAPHIC TELEMETRY HUD RENDERER (MSD + 8 SKILL MATRIX)
       // =====================================================================
       function renderFuturisticHud(ath, athTeam, groupItems) {
         const sourcesToShow = currentGroup === 'D3V'
@@ -1490,6 +2519,26 @@
         let lastDateIso = null, lastGradedItem = null;
         const dateMap = {};
 
+        // 1. Seed dateMap with all Master_Session_Data dated sessions for this athlete
+        const msdSessions = MSD_DATED_SESSIONS[ath.id] || [];
+        msdSessions.forEach(sess => {
+          if (!dateMap[sess.date]) dateMap[sess.date] = [];
+          sess.drills.forEach(d => {
+            dateMap[sess.date].push({
+              title: `${d.num} ${d.name}`,
+              skill: d.skill,
+              raw: d.raw,
+              fromMsd: true
+            });
+          });
+          if (!lastDateIso || sess.date >= lastDateIso) {
+            lastDateIso = sess.date;
+            const lastDrill = sess.drills[sess.drills.length - 1];
+            if (lastDrill) lastGradedItem = { id: `MSD ${sess.date.slice(5)}`, title: lastDrill.name };
+          }
+        });
+
+        // 2. Tally Checklist Items & Any New Device-Graded Logs
         groupItems.forEach(item => {
           const norm = getAthleteGrade(item, ath.id);
           const raw = getRawAthleteGrade(item, ath.id);
@@ -1500,14 +2549,18 @@
             else if (raw === 'Bronze') rawBronze++;
             else rawGold++;
 
-            const d = getItemSessionDate(item, ath.id) || 'Undated Log';
-            if (!dateMap[d]) dateMap[d] = [];
-            dateMap[d].push(item);
-
-            if (d !== 'Undated Log' && (!lastDateIso || d >= lastDateIso)) {
-              lastDateIso = d;
-              lastGradedItem = item;
-            } else if (!lastDateIso) {
+            const d = getItemSessionDate(item, ath.id);
+            if (d) {
+              if (!dateMap[d]) dateMap[d] = [];
+              const alreadyListed = dateMap[d].some(entry => entry.itemId === item.id);
+              if (!alreadyListed) {
+                dateMap[d].push({ itemId: item.id, title: item.title, skill: item.skillTag, raw: raw || 'Gold' });
+              }
+              if (!lastDateIso || d >= lastDateIso) {
+                lastDateIso = d;
+                lastGradedItem = item;
+              }
+            } else if (!lastGradedItem) {
               lastGradedItem = item;
             }
           } else {
@@ -1520,7 +2573,7 @@
         const maxPts = totalAll * GRADE_POINTS.Gold;
         const pct = totalAll > 0 ? (totalGraded / totalAll) * 100 : 0;
         const purityPct = totalGraded > 0 ? (rawGold / totalGraded) * 100 : 0;
-        const datedKeys = Object.keys(dateMap).filter(k => k !== 'Undated Log').sort((a, b) => b.localeCompare(a));
+        const datedKeys = Object.keys(dateMap).sort((a, b) => b.localeCompare(a));
 
         // Header & Chips
         document.getElementById('hudAthleteTitle').innerHTML = `${escapeHtml(ath.name)} <span class="text-sky-400">//</span> <span class="gold-gradient-text">${escapeHtml(currentGroup)} Matrix</span>`;
@@ -1594,29 +2647,64 @@
             <span class="text-amber-400 font-bold">${rawBronze}</span>
           </div>
           <div class="rounded-lg bg-obsidian-950/90 border border-sky-500/30 p-2 text-center">
-            <span class="text-[9px] text-slate-400 uppercase block">Device Saves</span>
-            <span class="text-sky-300 font-bold">${localSavedCount}</span>
+            <span class="text-[9px] text-slate-400 uppercase block">MSD Sessions</span>
+            <span class="text-sky-300 font-bold">${datedKeys.length} Days</span>
           </div>
         `;
 
-        // Chronological Activity Date Timeline
-        const allDateKeys = [...datedKeys, ...(dateMap['Undated Log'] ? ['Undated Log'] : [])];
-        const maxPerDay = Math.max(1, ...allDateKeys.map(k => dateMap[k].length));
+        // 8-Skill Telemetry Matrix (Column V of Master Session Data + Checklist)
+        const hudSkillGrid = document.getElementById('hudSkillGrid');
+        const hudSkillSummary = document.getElementById('hudSkillSummary');
+        if (hudSkillGrid) {
+          let activeSkillsCount = 0;
+          hudSkillGrid.innerHTML = SKILL_TAGS.map(sk => {
+            const skItems = groupItems.filter(x => x.skillTag === sk.name);
+            const g = skItems.filter(x => getAthleteGrade(x, ath.id) === 'Gold').length;
+            const msdSkillDrills = msdSessions.reduce((acc, s) => acc + s.drills.filter(d => d.skill === sk.name).length, 0);
+            if (g > 0 || msdSkillDrills > 0) activeSkillsCount++;
+            const spct = skItems.length > 0 ? Math.round((g / skItems.length) * 100) : 0;
+            const isSelected = currentSkillFilter === sk.name;
+            return `
+              <button type="button" data-hud-skill="${escapeHtml(sk.name)}" class="hud-skill-tile text-left rounded-xl bg-obsidian-950/90 border ${isSelected ? 'border-gold-400 ring-1 ring-gold-400/50' : 'border-slate-800/90 hover:border-sky-500/45'} p-3 space-y-1.5 transition-all cursor-pointer">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-bold text-white truncate">${escapeHtml(sk.name)}</span>
+                  <span class="font-mono text-[10px] font-bold text-sky-300">${spct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-obsidian-900 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r ${sk.grad}" style="width: ${spct}%"></div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>${g}/${skItems.length} Graded</span>
+                  <span class="text-gold-300/90">${msdSkillDrills} MSD</span>
+                </div>
+              </button>`;
+          }).join('');
+          if (hudSkillSummary) {
+            hudSkillSummary.textContent = `${activeSkillsCount} / 8 Skills Active • Click tile to filter`;
+          }
+        }
+
+        // Chronological Master Session Data Timeline
+        const maxPerDay = Math.max(1, ...datedKeys.map(k => dateMap[k].length));
         const timelineEl = document.getElementById('hudDateTimeline');
 
-        if (!allDateKeys.length) {
-          timelineEl.innerHTML = `<div class="text-xs text-slate-500 font-mono py-3 text-center bg-obsidian-950/60 rounded-xl border border-slate-800">No graded activities recorded yet for ${escapeHtml(ath.name)}.</div>`;
+        if (!datedKeys.length) {
+          timelineEl.innerHTML = `<div class="text-xs text-slate-500 font-mono py-3 text-center bg-obsidian-950/60 rounded-xl border border-slate-800">No dated sessions recorded yet for ${escapeHtml(ath.name)}.</div>`;
         } else {
-          timelineEl.innerHTML = allDateKeys.slice(0, 6).map(dateKey => {
+          timelineEl.innerHTML = datedKeys.map(dateKey => {
             const list = dateMap[dateKey];
             const barW = Math.max(12, Math.round((list.length / maxPerDay) * 100));
-            const label = dateKey === 'Undated Log' ? 'Historical / Undated' : formatDisplayDate(dateKey);
-            const preview = list.slice(0, 3).map(i => i.title).join(' • ') + (list.length > 3 ? ` +${list.length - 3} more` : '');
+            const label = formatDisplayDate(dateKey);
+            const skillsUsed = [...new Set(list.map(i => i.skill).filter(Boolean))];
+            const preview = list.slice(0, 4).map(i => i.title).join(' • ') + (list.length > 4 ? ` +${list.length - 4} more` : '');
             return `
               <div class="rounded-xl bg-obsidian-950/85 border border-slate-800/90 p-3 space-y-1.5">
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="font-mono font-bold text-sky-300">${escapeHtml(label)}</span>
-                  <span class="font-mono text-[11px] font-bold text-emerald-400">${list.length} ${list.length === 1 ? 'Drill' : 'Drills'} Done</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-sky-300">${escapeHtml(label)}</span>
+                    <span class="text-[10px] font-mono text-gold-300/90">${escapeHtml(skillsUsed.slice(0, 3).join(' • '))}</span>
+                  </div>
+                  <span class="font-mono text-[11px] font-bold text-emerald-400">${list.length} ${list.length === 1 ? 'Drill' : 'Drills'} Logged</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-obsidian-900 overflow-hidden">
                   <div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 to-gold-400 transition-all duration-700" style="width: ${barW}%"></div>
@@ -1633,9 +2721,18 @@
         const athTeam = ath.team || getAthleteTeam(ath.id);
         const groupItems = getGroupItemsForAthlete(currentGroup, ath.id);
         const sourcesToShow = currentGroup === 'D3V' ? ['Daily', 'YouTube', 'Instagram', 'NBA'] : ['Daily', 'YouTube', 'Instagram'];
+        const msdSessions = MSD_DATED_SESSIONS[ath.id] || [];
 
         let totalGraded = 0, totalPts = 0, lastSessionIso = null, lastGradedItem = null;
         const tpPendingList = [];
+
+        msdSessions.forEach(sess => {
+          if (!lastSessionIso || sess.date >= lastSessionIso) {
+            lastSessionIso = sess.date;
+            const lastD = sess.drills[sess.drills.length - 1];
+            if (lastD) lastGradedItem = { id: `MSD ${sess.date}`, title: lastD.name };
+          }
+        });
 
         groupItems.forEach(item => {
           if (getAthleteGrade(item, ath.id) === 'Gold') {
@@ -1672,7 +2769,7 @@
             </div>
             <div class="text-right">
               <div class="font-mono font-bold text-sm text-gold-300">${totalGraded} Graded • ${totalPending} Pending (${pct}%)</div>
-              <div class="font-mono text-[11px] text-emerald-400">${totalPts} / ${maxPts} pts</div>
+              <div class="font-mono text-[11px] text-emerald-400">${totalPts} / ${maxPts} pts • ${msdSessions.length} MSD Sessions</div>
             </div>
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5">
@@ -1706,7 +2803,7 @@
           `3DEV ATHLETE REPORT CARD — ${ath.name} (${todayStr})`,
           `Tier / Group: ${ath.badge}${athTeam ? ` | ${athTeam}` : ''}`,
           `Overall: ${totalGraded} Graded / ${totalPending} Pending (${pct}%) • ${totalPts}/${maxPts} pts`,
-          `Last Session Date: ${lastSessionLabel}`,
+          `Last Session Date: ${lastSessionLabel} (${msdSessions.length} Dated MSD Sessions)`,
           `Last Graded Activity: ${lastActivityLabel}`,
           `Breakdown:`,
           ...sourceStats.map(s => `- ${s.label}: ${s.graded} Graded | ${s.pending} Pending (${s.total} Total)`)
@@ -1739,6 +2836,7 @@
         const groupItems = getGroupItemsForAthlete(currentGroup, ath.id);
         const rootItems = getRootSourceItemsForAthlete(currentGroup, currentSource, ath.id);
         updateCounters(groupItems);
+        renderSkillSubTabs(rootItems);
 
         if (athleteDropdown) athleteDropdown.value = ath.id;
         if (hudAthleteDropdown) hudAthleteDropdown.value = ath.id;
@@ -1780,19 +2878,21 @@
         syncStatusTabStyles(tpPendingCount, isTpMember);
 
         let visible = rootItems;
+        if (currentSkillFilter !== 'ALL') visible = visible.filter(x => x.skillTag === currentSkillFilter);
         if (currentStatus === 'GRADED') visible = visible.filter(x => !!getAthleteGrade(x, ath.id));
         else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
         else if (currentStatus === 'TP_PENDING') visible = visible.filter(x => isTpPendingForAthlete(x, ath.id));
 
         if (searchQuery) {
           const q = searchQuery.toLowerCase();
-          visible = visible.filter(x => (x.id || '').toLowerCase().includes(q) || (x.title || '').toLowerCase().includes(q) || (x.cue || '').toLowerCase().includes(q));
+          visible = visible.filter(x => (x.id || '').toLowerCase().includes(q) || (x.title || '').toLowerCase().includes(q) || (x.cue || '').toLowerCase().includes(q) || (x.skillTag || '').toLowerCase().includes(q));
         }
 
         checklistGrid.innerHTML = visible.length ? visible.map(x => {
           const grade = getAthleteGrade(x, ath.id);
           const rawGrade = getRawAthleteGrade(x, ath.id);
           const priorityCue = getPriorityCue(x, rawGrade, grade);
+          const skillMeta = SKILL_TAGS.find(s => s.name === x.skillTag) || SKILL_TAGS[0];
           const isIG = x.source === 'Instagram' || (x.url && x.url.includes('instagram.com'));
           const isNBA = x.source === 'NBA';
           const isTP = x.activityType === 'TP';
@@ -1804,8 +2904,11 @@
           return `
             <div class="${cardBorder} border rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
-                  <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${escapeHtml(x.id)}</span>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${escapeHtml(x.id)}</span>
+                    <span class="px-2 py-0.5 rounded border ${skillMeta.badge} font-mono text-[9px]">${escapeHtml(skillMeta.short)}</span>
+                  </div>
                   <span class="${sourceColor}">${escapeHtml(sourceLabel)}</span>
                 </div>
                 <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${escapeHtml(x.title)}</h4>
@@ -1852,6 +2955,29 @@
         renderPortal();
       });
 
+      if (skillFilterTabs) {
+        skillFilterTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.skill-sub-btn');
+          if (!btn) return;
+          currentSkillFilter = btn.dataset.skill || 'ALL';
+          renderPortal();
+        });
+      }
+
+      const hudSkillGridEl = document.getElementById('hudSkillGrid');
+      if (hudSkillGridEl) {
+        hudSkillGridEl.addEventListener('click', (e) => {
+          const tile = e.target.closest('.hud-skill-tile');
+          if (!tile) return;
+          const chosen = tile.dataset.hudSkill;
+          currentSkillFilter = currentSkillFilter === chosen ? 'ALL' : chosen;
+          const portalDetails = document.getElementById('athlete-portal');
+          if (portalDetails) portalDetails.open = true;
+          renderPortal();
+          showToast(currentSkillFilter === 'ALL' ? 'Showing all 8 skills' : `Filtered checklist: ${currentSkillFilter}`);
+        });
+      }
+
       if (drillSearchInput) {
         drillSearchInput.addEventListener('input', (e) => { searchQuery = (e.target.value || '').trim(); renderPortal(); });
       }
@@ -1895,6 +3021,7 @@
         document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer');
         btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
         currentGroup = btn.dataset.group;
+        currentSkillFilter = 'ALL';
         if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
         applyGroupBackground(currentGroup);
         syncSourceTabStyles();
@@ -1905,6 +3032,7 @@
       document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
         if (btn.dataset.source === 'NBA' && currentGroup !== 'D3V') return;
         currentSource = btn.dataset.source;
+        currentSkillFilter = 'ALL';
         syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
         renderPortal();
