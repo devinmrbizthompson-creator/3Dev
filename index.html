@@ -205,16 +205,16 @@
         </summary>
         <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
           <p>
-            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, In-Flow Video Proof logging, Single Priority Cues, and Parent Report Cards synced across all 48 athletes (22 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while raw CDT sheet grades and priority fixes remain preserved; TP activities award Gold to the originating team and assign Pending across all other teams in the matching group.
+            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, and Parent Report Cards synced across all 48 athletes (22 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while raw CDT sheet grades remain preserved; Team Practice (TP) activities apply strictly to TP members (Purple, Pink, Blue Teams), awarding Gold to the originating team and Pending only to other TP members in the matching group.
           </p>
           <div class="grid sm:grid-cols-3 gap-2">
             <div class="bg-obsidian-900/90 border border-gold-500/25 rounded-xl p-2.5">
               <div class="font-display font-bold uppercase text-gold-400 text-xs">★ Grading &amp; TP Rule</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Originator / Originating Team = Gold (3 pts). Other teams in same group = Pending.</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Originating TP Team = Gold (3 pts). Other TP teams in same group = Pending. Non-TP athletes = Excluded.</p>
             </div>
             <div class="bg-obsidian-900/90 border border-emerald-500/25 rounded-xl p-2.5">
               <div class="font-display font-bold uppercase text-emerald-400 text-xs">📦 Archived</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Version tabs, proof links &amp; raw grades preserved in CDT sheet.</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Version tabs, session logs &amp; raw grades preserved in CDT sheet.</p>
             </div>
             <div class="bg-obsidian-900/90 border border-slate-700 rounded-xl p-2.5">
               <div class="font-display font-bold uppercase text-white text-xs">🔒 Secure</div>
@@ -413,7 +413,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- AUTOMATED ATHLETE / PARENT REPORT CARD MODAL (SKILLSHARK UX)          -->
+  <!-- AUTOMATED ATHLETE / PARENT REPORT CARD MODAL                          -->
   <!-- ===================================================================== -->
   <div id="reportCardModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="w-full max-w-2xl bg-obsidian-900 gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
@@ -613,7 +613,7 @@
                 </div>
                 <p id="activeAthleteGradeBreakdown" class="text-[11px] text-gold-300 mt-0.5">★ Gold: 0 • Silver/Bronze → Gold on Website</p>
                 <p id="scoringLegendBar" class="text-[10px] text-slate-400 mt-1">
-                  Website Rule: <span class="text-gold-300 font-semibold">Originator / TP Team = Gold (3 pts)</span> • Other Teams in Matching Group = Pending • <span id="activePointsEarned" class="text-emerald-400 font-mono font-bold">0 / 0 pts</span>
+                  Website Rule: <span class="text-gold-300 font-semibold">Originator / TP Team = Gold (3 pts)</span> • TP applies only to Purple, Pink &amp; Blue Team members • <span id="activePointsEarned" class="text-emerald-400 font-mono font-bold">0 / 0 pts</span>
                 </p>
               </div>
             </div>
@@ -738,6 +738,12 @@
         return null;
       }
 
+      // TP activities apply strictly to TP members (Purple, Pink, Blue Teams).
+      function isItemApplicableToAthlete(item, athId) {
+        if (item.activityType === 'TP') return !!getAthleteTeam(athId);
+        return true;
+      }
+
       const GRADE_POINTS = { Gold: 3, Silver: 3, Bronze: 3 };
       function toWebsiteGrade(rawGrade) {
         if (!rawGrade) return null;
@@ -751,6 +757,28 @@
         if (rawGrade === 'Bronze') return `Bronze → Gold Fix: Slow tempo 20% and lock stance on "${baseCue}"`;
         if (rawGrade === 'Silver') return `Silver → Gold Fix: Eliminate extra gather/hesitation on "${baseCue}"`;
         return `Gold Standard Lock: Maintain game-speed balance — ${baseCue}`;
+      }
+
+      function getItemSessionDate(item, athId) {
+        if (item.gradedAt && item.gradedAt[athId]) {
+          return String(item.gradedAt[athId]).slice(0, 10);
+        }
+        const idCompact = String(item.id || '').match(/(202\d)(\d{2})(\d{2})/);
+        if (idCompact) return `${idCompact[1]}-${idCompact[2]}-${idCompact[3]}`;
+        if (String(item.id || '').startsWith('ZOE-1218-')) return '2026-12-18';
+        if (item.originTeam === 'Pink Team') return '2026-12-17';
+        if (item.originTeam === 'Blue Team') return '2026-12-15';
+        const cueIso = String(item.cue || '').match(/(202\d-\d{2}-\d{2})/);
+        if (cueIso) return cueIso[1];
+        return null;
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return 'No dated session yet';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return isNaN(dt.getTime()) ? isoDate : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
 
       const lockScreen = document.getElementById('portalLockScreen');
@@ -944,10 +972,10 @@
         { id: 'ZOE-1218-07', group: 'D1', source: 'Daily', title: 'Agility Ladder, Blue Block Two-Foot Jump & Sprint Finish (1000056358.mp4 • 16.3s)', cue: 'Originator: Zoe • Physical • Agility ladder along center line, two-foot jump over blue foam block, full sprint through remaining rungs to finish mat.', grades: { zoe: 'Gold' } },
 
         // --- GROUP A (D1): TP (TEAM PRACTICE) — PURPLE TEAM (12/20/2026: CHARLIE, ALEX, DAVID, SEKOU, JULIAN, MARLEY, RYDEN) ---
-        { id: 'TP-20261220-01', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Ball-Handling & Transition Weaves (Wall/Pad Cues) (Clip 1)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Full-court ball-handling & transition weaves with wall/pad touch cues.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-        { id: 'TP-20261220-02', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Cone-Hoop Dribbling Weave (Clip 2)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Tight knee-level dribble control weaving around cone-hoop markers.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-        { id: 'TP-20261220-03', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Ten Toes Down catch-and-shoot reps and active rebound hustle.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-        { id: 'TP-20261220-04', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Live Half-Court Scrimmage / Spacing (Clip 4)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Live multi-player half-court scrimmage, floor spacing & team defense.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-01', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Ball-Handling & Transition Weaves (Wall/Pad Cues) (Clip 1)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A TP Teams: Pending • Full-court ball-handling & transition weaves with wall/pad touch cues.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-02', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Cone-Hoop Dribbling Weave (Clip 2)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A TP Teams: Pending • Tight knee-level dribble control weaving around cone-hoop markers.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-03', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A TP Teams: Pending • Ten Toes Down catch-and-shoot reps and active rebound hustle.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-04', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Live Half-Court Scrimmage / Spacing (Clip 4)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A TP Teams: Pending • Live multi-player half-court scrimmage, floor spacing & team defense.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
 
         // --- GROUP A (D1): INDIVIDUAL PENDING ITEMS (NOLAN) ---
         { id: 'DA-20261216-01', group: 'D1', source: 'Daily', title: 'Nolan Drill 1 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
@@ -1117,27 +1145,27 @@
         { id: 'MSD-B-26', group: 'D2', source: 'Daily', title: 'Cone Line Speed Dribble, Weave, Paint Shot & Pull-Up', cue: 'Originator: Veer • Gold for originator, Pending for group.', grades: { veer: 'Gold' } },
 
         // --- GROUP B (D2): TP (TEAM PRACTICE) — PINK TEAM (12/17/2026: BECCA, EDEN, FRIDA) ---
-        { id: 'MSD-B-27', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Close-Range & Spot Shooting Rotation', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-28', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Partner Passing & Receiving Progression', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-29', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Overhead Set-Shot & Rebound Hustle', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-30', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Stationary Wide-Base Low Pound Dribble', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-31', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Sideline Speed Dribble Warm-Up Laps', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-32', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Layup & Close-Range Shooting Rotation', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-33', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Agility Ladder Lateral Slide & Low Dribble', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-34', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Agility Ladder Deep-Squat Control Dribble', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-35', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Blue Stool Obstacle Attack & Paint Finish', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-36', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Blue Stool Jump-Stop Over Obstacle Pull-Up', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
-        { id: 'MSD-B-37', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Transition Dribble-Into-Pull-Up Jumper', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-27', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Close-Range & Spot Shooting Rotation', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-28', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Partner Passing & Receiving Progression', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-29', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Overhead Set-Shot & Rebound Hustle', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-30', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Stationary Wide-Base Low Pound Dribble', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-31', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Sideline Speed Dribble Warm-Up Laps', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-32', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Layup & Close-Range Shooting Rotation', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-33', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Agility Ladder Lateral Slide & Low Dribble', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-34', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Agility Ladder Deep-Squat Control Dribble', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-35', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Blue Stool Obstacle Attack & Paint Finish', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-36', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Blue Stool Jump-Stop Over Obstacle Pull-Up', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
+        { id: 'MSD-B-37', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Pink Team', title: 'Transition Dribble-Into-Pull-Up Jumper', cue: 'TP • Originating Team: Pink Team (Becca, Eden & Frida — Gold) • Other Group B TP Teams: Pending.', grades: { becca: 'Gold', eden: 'Gold', frida: 'Gold' } },
 
         // --- GROUP B (D2): TP (TEAM PRACTICE) — BLUE TEAM (12/15/2026: RONNIE, ERWIN, LEO T, CALEB T, ISSAC, MAX) ---
-        { id: 'MSD-B-38', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Rapid Follow-Up ("Knockout" Style) Shooting & Rebound Hustle', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Physical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-39', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Live 3v3 Scrimmage & Loose-Ball Recovery', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-40', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Point-Guard Entry, Drive & Fast-Break Finish ("1 Zip")', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-41', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Half-Court 3v3 Game — Defensive Positioning & Rebounding', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-42', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Transition Pass-Ahead & Cutting Layup Finish', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-43', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'On-Ball Pressure, Sideline Containment & Ball Protection (3v3)', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Mental.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-44', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Baseline Drive & Defensive Rotation Recovery', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Physical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-        { id: 'MSD-B-45', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Check-Ball Spacing, Matchup & Defensive Stance Reset', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Mental.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-38', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Rapid Follow-Up ("Knockout" Style) Shooting & Rebound Hustle', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Physical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-39', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Live 3v3 Scrimmage & Loose-Ball Recovery', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-40', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Point-Guard Entry, Drive & Fast-Break Finish ("1 Zip")', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-41', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Half-Court 3v3 Game — Defensive Positioning & Rebounding', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-42', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Transition Pass-Ahead & Cutting Layup Finish', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Tactical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-43', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'On-Ball Pressure, Sideline Containment & Ball Protection (3v3)', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Mental.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-44', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Baseline Drive & Defensive Rotation Recovery', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Physical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
+        { id: 'MSD-B-45', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Check-Ball Spacing, Matchup & Defensive Stance Reset', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B TP Teams: Pending • Mental.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
 
         // Moves 0–10 Group B
         { id: 'MOVE-00-B', group: 'D2', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
@@ -1405,7 +1433,7 @@
         NBA: 'NBA'
       };
 
-      const STORAGE_KEY = '3dev_v29_dec20_ux_v64';
+      const STORAGE_KEY = '3dev_v29_dec20_report_v67';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -1420,11 +1448,7 @@
       const tpPendingFilterBtn = document.getElementById('tpPendingFilterBtn');
 
       function isTpPendingForAthlete(item, athId) {
-        return item.activityType === 'TP' && !getAthleteGrade(item, athId);
-      }
-
-      function getAthleteProof(item, athId) {
-        return (item.proofs && item.proofs[athId]) || null;
+        return item.activityType === 'TP' && !!getAthleteTeam(athId) && !getAthleteGrade(item, athId);
       }
 
       function syncStatusTabStyles(tpPendingCount, isTpMember) {
@@ -1467,7 +1491,8 @@
       function getAthleteGrade(item, athId) {
         if (item.activityType === 'TP' && item.originTeam) {
           const athTeam = getAthleteTeam(athId);
-          if (athTeam && athTeam === item.originTeam) {
+          if (!athTeam) return null;
+          if (athTeam === item.originTeam) {
             return 'Gold';
           }
           if (item.grades && item.grades[athId]) {
@@ -1479,12 +1504,12 @@
         return toWebsiteGrade(raw);
       }
 
-      function getGroupItems(groupKey) {
-        return items.filter(x => x.group === groupKey);
+      function getGroupItemsForAthlete(groupKey, athId) {
+        return items.filter(x => x.group === groupKey && isItemApplicableToAthlete(x, athId));
       }
 
-      function getRootSourceItems(groupKey, sourceKey) {
-        return items.filter(x => x.group === groupKey && x.source === sourceKey);
+      function getRootSourceItemsForAthlete(groupKey, sourceKey, athId) {
+        return items.filter(x => x.group === groupKey && x.source === sourceKey && isItemApplicableToAthlete(x, athId));
       }
 
       function syncSourceTabStyles() {
@@ -1526,15 +1551,15 @@
 
       function populateAthleteDropdown(groupKey) {
         const roster = groupRosters[groupKey] || groupRosters.D1;
-        const rootItems = getRootSourceItems(groupKey, currentSource);
         document.getElementById('athleteCountInGroup').textContent = roster.length;
         athleteDropdown.innerHTML = '';
         roster.forEach(ath => {
           const opt = document.createElement('option');
           opt.value = ath.id;
-          const graded = rootItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
+          const athSourceItems = getRootSourceItemsForAthlete(groupKey, currentSource, ath.id);
+          const graded = athSourceItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
           const teamTag = ath.team ? ` [${ath.team}]` : '';
-          opt.textContent = `${ath.name}${teamTag} (${graded}/${rootItems.length} ${SOURCE_LABELS[currentSource]})`;
+          opt.textContent = `${ath.name}${teamTag} (${graded}/${athSourceItems.length} ${SOURCE_LABELS[currentSource]})`;
           athleteDropdown.appendChild(opt);
         });
         currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
@@ -1553,37 +1578,52 @@
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
         const athTeam = ath.team || getAthleteTeam(ath.id);
-        const groupItems = getGroupItems(currentGroup);
+        const groupItems = getGroupItemsForAthlete(currentGroup, ath.id);
+        const sourcesToShow = currentGroup === 'D3V'
+          ? ['Daily', 'YouTube', 'Instagram', 'NBA']
+          : ['Daily', 'YouTube', 'Instagram'];
 
         let totalGraded = 0;
         let totalPts = 0;
         const tpPendingList = [];
-        const proofList = [];
-        const focusCues = [];
+
+        let lastSessionIso = null;
+        let lastGradedItem = null;
 
         groupItems.forEach(item => {
           const norm = getAthleteGrade(item, ath.id);
-          const raw = getRawAthleteGrade(item, ath.id);
-          const proof = getAthleteProof(item, ath.id);
           if (norm === 'Gold') {
             totalGraded++;
             totalPts += GRADE_POINTS.Gold;
+            const itemDate = getItemSessionDate(item, ath.id);
+            if (itemDate && (!lastSessionIso || itemDate >= lastSessionIso)) {
+              lastSessionIso = itemDate;
+              lastGradedItem = item;
+            } else if (!lastSessionIso) {
+              lastGradedItem = item;
+            }
           }
           if (isTpPendingForAthlete(item, ath.id)) {
             tpPendingList.push(`${item.id}: ${item.title} (${item.originTeam})`);
           }
-          if (proof && proof.url) {
-            proofList.push({ id: item.id, title: item.title, url: proof.url, status: proof.status });
-          }
-          if ((raw === 'Silver' || raw === 'Bronze') && focusCues.length < 4) {
-            focusCues.push(`${item.title} [${raw}]: ${getPriorityCue(item, raw, norm)}`);
-          }
+        });
+
+        const sourceStats = sourcesToShow.map(src => {
+          const srcItems = groupItems.filter(item => item.source === src);
+          const graded = srcItems.filter(item => getAthleteGrade(item, ath.id) === 'Gold').length;
+          const pending = Math.max(0, srcItems.length - graded);
+          return { src, label: SOURCE_LABELS[src] || src, graded, pending, total: srcItems.length };
         });
 
         const totalAll = groupItems.length;
+        const totalPending = Math.max(0, totalAll - totalGraded);
         const maxPts = totalAll * GRADE_POINTS.Gold;
         const pct = totalAll > 0 ? ((totalGraded / totalAll) * 100).toFixed(1) : '0.0';
         const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const lastSessionLabel = formatDisplayDate(lastSessionIso);
+        const lastActivityLabel = lastGradedItem
+          ? `${lastGradedItem.id} — ${lastGradedItem.title}`
+          : 'No graded activity yet';
 
         reportCardTitle.textContent = `${ath.name} • 3DEV Report Card`;
         reportCardCopyFeedback.textContent = '';
@@ -1595,43 +1635,59 @@
               <div class="text-[11px] text-slate-400">${escapeHtml(ath.badge)}${athTeam ? ` • ${escapeHtml(athTeam)}` : ''} • ${todayStr}</div>
             </div>
             <div class="text-right">
-              <div class="font-mono font-bold text-sm text-gold-300">${totalGraded} / ${totalAll} (${pct}%)</div>
+              <div class="font-mono font-bold text-sm text-gold-300">${totalGraded} Graded • ${totalPending} Pending (${pct}%)</div>
               <div class="font-mono text-[11px] text-emerald-400">${totalPts} / ${maxPts} pts</div>
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-2.5">
+            <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Last Session Date</div>
+              <div class="text-xs font-semibold text-white mt-1">${escapeHtml(lastSessionLabel)}</div>
+            </div>
+            <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Last Graded Activity</div>
+              <div class="text-xs font-semibold text-white mt-1 leading-snug">${escapeHtml(lastActivityLabel)}</div>
+            </div>
+          </div>
+
+          <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="font-display font-bold uppercase text-gold-300 text-xs">Graded vs. Pending Breakdown</div>
+            <div class="grid sm:grid-cols-2 gap-2">
+              ${sourceStats.map(s => `
+                <div class="bg-obsidian-900/90 border border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-2">
+                  <span class="font-bold text-slate-200">${escapeHtml(s.label)}</span>
+                  <span class="font-mono text-[11px]">
+                    <span class="text-emerald-400 font-bold">${s.graded} Graded</span>
+                    <span class="text-slate-600"> / </span>
+                    <span class="text-amber-300 font-bold">${s.pending} Pending</span>
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${athTeam ? `
             <div class="bg-obsidian-950/90 border border-purple-500/35 rounded-xl p-3">
               <div class="font-display font-bold uppercase text-purple-300 text-xs mb-1">TP Pending (${tpPendingList.length})</div>
               ${tpPendingList.length
                 ? `<ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4">${tpPendingList.slice(0, 6).map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`
                 : `<p class="text-[11px] text-slate-500">No pending Team Practice items.</p>`}
             </div>
-
-            <div class="bg-obsidian-950/90 border border-sky-500/35 rounded-xl p-3">
-              <div class="font-display font-bold uppercase text-sky-300 text-xs mb-1">Logged Video Proofs (${proofList.length})</div>
-              ${proofList.length
-                ? `<ul class="space-y-1 text-[11px] text-slate-300">${proofList.slice(0, 6).map(p => `<li><span class="font-mono text-gold-400">${escapeHtml(p.id)}</span>: <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="underline text-sky-300">Open Proof ↗</a> <span class="text-[10px] text-slate-400">(${p.status === 'VERIFIED' ? 'Verified' : 'Pending Review'})</span></li>`).join('')}</ul>`
-                : `<p class="text-[11px] text-slate-500">No video proof links submitted yet.</p>`}
-            </div>
-          </div>
-
-          <div class="bg-obsidian-950/90 border border-amber-500/30 rounded-xl p-3">
-            <div class="font-display font-bold uppercase text-amber-300 text-xs mb-1">Priority Mechanical Cues</div>
-            ${focusCues.length
-              ? `<ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4">${focusCues.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>`
-              : `<p class="text-[11px] text-slate-400">All graded items at Gold Standard — focus on game-speed reps on pending checklist items.</p>`}
-          </div>
+          ` : ''}
         `;
 
-        latestReportPlainText = [
+        const reportLines = [
           `3DEV ATHLETE REPORT CARD — ${ath.name} (${todayStr})`,
           `Tier / Group: ${ath.badge}${athTeam ? ` | ${athTeam}` : ''}`,
-          `Progress: ${totalGraded}/${totalAll} (${pct}%) • ${totalPts}/${maxPts} pts`,
-          `TP Pending: ${tpPendingList.length}`,
-          proofList.length ? `Video Proofs:\n${proofList.map(p => `- ${p.id} (${p.title}): ${p.url} [${p.status}]`).join('\n')}` : 'Video Proofs: None logged yet',
-          focusCues.length ? `Priority Cues:\n${focusCues.map(c => `- ${c}`).join('\n')}` : 'Priority Cues: Maintain Gold Standard execution'
-        ].join('\n');
+          `Overall: ${totalGraded} Graded / ${totalPending} Pending (${pct}%) • ${totalPts}/${maxPts} pts`,
+          `Last Session Date: ${lastSessionLabel}`,
+          `Last Graded Activity: ${lastActivityLabel}`,
+          `Breakdown:`,
+          ...sourceStats.map(s => `- ${s.label}: ${s.graded} Graded | ${s.pending} Pending (${s.total} Total)`)
+        ];
+        if (athTeam) reportLines.push(`TP Pending: ${tpPendingList.length}`);
+        latestReportPlainText = reportLines.join('\n');
 
         reportCardModal.classList.remove('hidden');
       }
@@ -1662,8 +1718,8 @@
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
         const athTeam = ath.team || getAthleteTeam(ath.id);
-        const groupItems = getGroupItems(currentGroup);
-        const rootItems = getRootSourceItems(currentGroup, currentSource);
+        const groupItems = getGroupItemsForAthlete(currentGroup, ath.id);
+        const rootItems = getRootSourceItemsForAthlete(currentGroup, currentSource, ath.id);
         updateCounters(groupItems);
 
         let goldCount = 0, earnedPts = 0;
@@ -1701,7 +1757,7 @@
         document.getElementById('portalProgressBar').style.width = `${pct}%`;
 
         const isTpMember = !!athTeam;
-        const tpPendingCount = rootItems.filter(x => isTpPendingForAthlete(x, ath.id)).length;
+        const tpPendingCount = isTpMember ? rootItems.filter(x => isTpPendingForAthlete(x, ath.id)).length : 0;
         syncStatusTabStyles(tpPendingCount, isTpMember);
 
         let visible = rootItems;
@@ -1712,7 +1768,6 @@
         checklistGrid.innerHTML = visible.length ? visible.map(x => {
           const grade = getAthleteGrade(x, ath.id);
           const rawGrade = getRawAthleteGrade(x, ath.id);
-          const proof = getAthleteProof(x, ath.id);
           const priorityCue = getPriorityCue(x, rawGrade, grade);
           const isIG = x.source === 'Instagram' || (x.url && x.url.includes('instagram.com'));
           const isNBA = x.source === 'NBA';
@@ -1747,11 +1802,9 @@
 
           const statusRightLabel = grade
             ? `★ Gold (${GRADE_POINTS.Gold}p)${rawGrade && rawGrade !== 'Gold' ? ` • Raw: ${rawGrade}` : ''}`
-            : proof && proof.status === 'PENDING_REVIEW'
-              ? 'Proof Queued'
-              : isTP
-                ? `Pending (${x.originTeam} TP)`
-                : 'Pending';
+            : isTP
+              ? `Pending (${x.originTeam} TP)`
+              : 'Pending';
 
           return `
             <div class="${cardBorder} border rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
@@ -1774,27 +1827,9 @@
                          <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
                        </a>`
                     : `<span class="text-[11px] font-semibold uppercase tracking-wider ${isTP ? 'text-purple-300' : 'text-slate-500'}">${isTP ? 'Team Practice (TP)' : 'Group Goal'}</span>`}
-                  <span class="text-[11px] font-bold ${grade === 'Gold' ? 'text-gold-400' : proof && proof.status === 'PENDING_REVIEW' ? 'text-sky-300' : isTP ? 'text-purple-300' : 'text-slate-500'}">
+                  <span class="text-[11px] font-bold ${grade === 'Gold' ? 'text-gold-400' : isTP ? 'text-purple-300' : 'text-slate-500'}">
                     ${statusRightLabel}
                   </span>
-                </div>
-
-                <!-- In-Flow Video Submission (Blueprints UX) -->
-                <div class="flex items-center gap-1.5">
-                  <input
-                    type="url"
-                    data-proof-input="${x.id}"
-                    value="${proof && proof.url ? escapeHtml(proof.url) : ''}"
-                    placeholder="Paste video proof link (Short / Reel / Drive)..."
-                    class="flex-1 min-w-0 bg-obsidian-900 border border-slate-700 focus:border-sky-400 rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-slate-500 outline-none"
-                  />
-                  <button
-                    type="button"
-                    data-proof-submit="${x.id}"
-                    class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 cursor-pointer ${proof && proof.url ? 'bg-sky-500 text-obsidian-950' : 'bg-obsidian-900 text-sky-300 border border-sky-500/40 hover:bg-sky-500/15'}"
-                  >
-                    ${proof && proof.url ? 'Saved' : 'Log Proof'}
-                  </button>
                 </div>
 
                 <div class="grid grid-cols-3 gap-1.5" data-iid="${x.id}">
@@ -1806,29 +1841,6 @@
             </div>`;
         }).join('') : `<div class="col-span-full text-center py-8 text-xs text-slate-500 bg-obsidian-950/60 rounded-xl border border-slate-800">No items match this filter.</div>`;
 
-        document.querySelectorAll('[data-proof-submit]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const itemId = btn.dataset.proofSubmit;
-            const inputEl = document.querySelector(`[data-proof-input="${itemId}"]`);
-            const target = items.find(x => x.id === itemId);
-            if (!target || !inputEl) return;
-            const urlVal = (inputEl.value || '').trim();
-            if (!target.proofs) target.proofs = {};
-            if (!urlVal) {
-              delete target.proofs[ath.id];
-            } else {
-              const alreadyGraded = !!getAthleteGrade(target, ath.id);
-              target.proofs[ath.id] = {
-                url: urlVal,
-                status: alreadyGraded ? 'VERIFIED' : 'PENDING_REVIEW',
-                submittedAt: new Date().toISOString()
-              };
-            }
-            saveItems();
-            renderPortal();
-          });
-        });
-
         document.querySelectorAll('.grade-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const itemId = btn.parentElement.dataset.iid;
@@ -1837,19 +1849,16 @@
             if (!target) return;
             if (!target.grades) target.grades = {};
             if (!target.rawGrades) target.rawGrades = {};
+            if (!target.gradedAt) target.gradedAt = {};
             const currentRaw = getRawAthleteGrade(target, ath.id);
             if (currentRaw === chosenGrade) {
               delete target.grades[ath.id];
               delete target.rawGrades[ath.id];
-              if (target.proofs && target.proofs[ath.id]) {
-                target.proofs[ath.id].status = 'PENDING_REVIEW';
-              }
+              delete target.gradedAt[ath.id];
             } else {
               target.rawGrades[ath.id] = chosenGrade;
               target.grades[ath.id] = 'Gold';
-              if (target.proofs && target.proofs[ath.id]) {
-                target.proofs[ath.id].status = 'VERIFIED';
-              }
+              target.gradedAt[ath.id] = new Date().toISOString().slice(0, 10);
             }
             saveItems();
             populateAthleteDropdown(currentGroup);
