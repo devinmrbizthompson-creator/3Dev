@@ -144,9 +144,19 @@
       margin: 0 auto;
       border-radius: 0.5rem;
     }
+
+    @media print {
+      body * { visibility: hidden; }
+      #reportCardModal, #reportCardModal * { visibility: visible; }
+      #reportCardModal { position: static; background: #fff !important; color: #000 !important; }
+      #reportCardModal button { display: none !important; }
+    }
   </style>
 </head>
 <body class="bg-group-bronze antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+  <!-- Toast Notification -->
+  <div id="portalToast" class="fixed bottom-5 right-5 z-[70] hidden max-w-xs px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/50 text-xs font-semibold text-gold-300 shadow-2xl transition-all"></div>
 
   <!-- ===================================================================== -->
   <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + SYSTEM + CREDENTIALS)-->
@@ -432,6 +442,9 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800 shrink-0">
         <span id="reportCardCopyFeedback" class="text-[11px] font-semibold text-emerald-400"></span>
         <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="printReportCardBtn" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-slate-700 font-bold text-xs transition-colors cursor-pointer">
+            Print / PDF
+          </button>
           <button type="button" id="copyReportCardBtn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs transition-colors cursor-pointer">
             Copy Shareable Report
           </button>
@@ -596,10 +609,20 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="statusFilterTabs">
-            <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Graded</button>
-            <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
-            <button type="button" id="tpPendingFilterBtn" data-status="TP_PENDING" class="hidden status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer">TP Pending (<span id="countTpPending">0</span>)</button>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
+              <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Graded</button>
+              <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
+              <button type="button" id="tpPendingFilterBtn" data-status="TP_PENDING" class="hidden status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer">TP Pending (<span id="countTpPending">0</span>)</button>
+            </div>
+            <div class="relative sm:w-64">
+              <input
+                type="search"
+                id="drillSearchInput"
+                placeholder="Search ID, drill, or move..."
+                class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none"
+              />
+            </div>
           </div>
 
           <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -681,7 +704,7 @@
           <form id="coachInquiryForm" class="lg:col-span-7 space-y-3">
             <input type="text" id="parentName" required placeholder="Your Name *" class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
             <textarea id="visitorMessage" rows="3" required placeholder="Message for Coach Dev..." class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea>
-            <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-5 py-3 rounded-xl">Send to Coach Dev</button>
+            <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-5 py-3 rounded-xl cursor-pointer">Send to Coach Dev</button>
           </form>
           <div class="lg:col-span-5 bg-white p-4 rounded-xl text-center">
             <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
@@ -738,7 +761,6 @@
         return null;
       }
 
-      // TP activities apply strictly to TP members (Purple, Pink, Blue Teams).
       function isItemApplicableToAthlete(item, athId) {
         if (item.activityType === 'TP') return !!getAthleteTeam(athId);
         return true;
@@ -746,8 +768,7 @@
 
       const GRADE_POINTS = { Gold: 3, Silver: 3, Bronze: 3 };
       function toWebsiteGrade(rawGrade) {
-        if (!rawGrade) return null;
-        return 'Gold';
+        return rawGrade ? 'Gold' : null;
       }
 
       function getPriorityCue(item, rawGrade, normGrade) {
@@ -760,9 +781,7 @@
       }
 
       function getItemSessionDate(item, athId) {
-        if (item.gradedAt && item.gradedAt[athId]) {
-          return String(item.gradedAt[athId]).slice(0, 10);
-        }
+        if (item.gradedAt && item.gradedAt[athId]) return String(item.gradedAt[athId]).slice(0, 10);
         const idCompact = String(item.id || '').match(/(202\d)(\d{2})(\d{2})/);
         if (idCompact) return `${idCompact[1]}-${idCompact[2]}-${idCompact[3]}`;
         if (String(item.id || '').startsWith('ZOE-1218-')) return '2026-12-18';
@@ -779,6 +798,16 @@
         if (parts.length !== 3) return isoDate;
         const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         return isNaN(dt.getTime()) ? isoDate : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('portalToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
       }
 
       const lockScreen = document.getElementById('portalLockScreen');
@@ -803,6 +832,7 @@
       const reportCardTitle = document.getElementById('reportCardTitle');
       const reportCardBody = document.getElementById('reportCardBody');
       const reportCardCopyFeedback = document.getElementById('reportCardCopyFeedback');
+      const drillSearchInput = document.getElementById('drillSearchInput');
       let latestReportPlainText = '';
 
       const jumpToLockMessageBtn = document.getElementById('jumpToLockMessageBtn');
@@ -815,13 +845,14 @@
         });
       }
 
-      const lockInquiryForm = document.getElementById('lockCoachInquiryForm');
-      if (lockInquiryForm) {
-        lockInquiryForm.addEventListener('submit', (e) => {
+      function wireInquiryForm(formId, nameId, msgId, statusId) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+        form.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = (document.getElementById('lockParentName').value || '').trim();
-          const msg = (document.getElementById('lockVisitorMessage').value || '').trim();
-          const status = document.getElementById('lockInquiryStatus');
+          const name = (document.getElementById(nameId).value || '').trim();
+          const msg = (document.getElementById(msgId).value || '').trim();
+          const status = statusId ? document.getElementById(statusId) : null;
           if (!name || !msg) return;
           const subject = encodeURIComponent(`3DEV Inquiry from ${name}`);
           const body = encodeURIComponent(`${msg}\n\n— ${name}`);
@@ -830,8 +861,11 @@
             status.textContent = 'Opening your mail client to send to Coach Dev.';
             status.classList.remove('hidden');
           }
+          showToast('Opening mail client...');
         });
       }
+      wireInquiryForm('lockCoachInquiryForm', 'lockParentName', 'lockVisitorMessage', 'lockInquiryStatus');
+      wireInquiryForm('coachInquiryForm', 'parentName', 'visitorMessage', null);
 
       const GROUP_BG_CLASSES = {
         D1: 'bg-group-bronze',
@@ -887,6 +921,21 @@
       document.getElementById('relockScheduleBtn').addEventListener('click', () => { scheduleUnlocked = false; syncScheduleLockUI(); calendarModal.classList.add('hidden'); });
       document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
+
+      // Close modals on backdrop click or Escape key
+      [schedulePasswordModal, calendarModal, reportCardModal].forEach(modal => {
+        if (!modal) return;
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeScheduleGate();
+          calendarModal.classList.add('hidden');
+          reportCardModal.classList.add('hidden');
+        }
+      });
 
       const DEFAULT_ITEMS = [
         // --- GROUP A (D1): CORE DAILY ACTIVITIES ---
@@ -1433,15 +1482,35 @@
         NBA: 'NBA'
       };
 
-      const STORAGE_KEY = '3dev_v29_dec20_report_v67';
-      let items = [];
+      // Delta-Only Persistence: keeps DEFAULT_ITEMS always fresh while preserving Coach Dev's local grades across versions
+      const OVERRIDES_KEY = '3dev_grade_overrides_v1';
+      let gradeOverrides = {};
       try {
-        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        items = Array.isArray(stored) && stored.length >= DEFAULT_ITEMS.length ? stored : DEFAULT_ITEMS;
-      } catch (e) { items = DEFAULT_ITEMS; }
-      function saveItems() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+        gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {};
+      } catch (e) { gradeOverrides = {}; }
 
-      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED';
+      const items = DEFAULT_ITEMS.map(item => {
+        const ov = gradeOverrides[item.id] || {};
+        return {
+          ...item,
+          grades: { ...(item.grades || {}), ...(ov.grades || {}) },
+          rawGrades: { ...(ov.rawGrades || {}) },
+          gradedAt: { ...(ov.gradedAt || {}) }
+        };
+      });
+
+      function saveItemOverride(item) {
+        gradeOverrides[item.id] = {
+          grades: item.grades || {},
+          rawGrades: item.rawGrades || {},
+          gradedAt: item.gradedAt || {}
+        };
+        try {
+          localStorage.setItem(OVERRIDES_KEY, JSON.stringify(gradeOverrides));
+        } catch (e) {}
+      }
+
+      let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED', searchQuery = '';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
       const nbaSourceFilterBtn = document.getElementById('nbaSourceFilterBtn');
@@ -1492,12 +1561,8 @@
         if (item.activityType === 'TP' && item.originTeam) {
           const athTeam = getAthleteTeam(athId);
           if (!athTeam) return null;
-          if (athTeam === item.originTeam) {
-            return 'Gold';
-          }
-          if (item.grades && item.grades[athId]) {
-            return toWebsiteGrade(item.grades[athId]);
-          }
+          if (athTeam === item.originTeam) return 'Gold';
+          if (item.grades && item.grades[athId]) return toWebsiteGrade(item.grades[athId]);
           return null;
         }
         const raw = item.grades && item.grades[athId];
@@ -1586,7 +1651,6 @@
         let totalGraded = 0;
         let totalPts = 0;
         const tpPendingList = [];
-
         let lastSessionIso = null;
         let lastGradedItem = null;
 
@@ -1695,12 +1759,15 @@
       document.getElementById('openReportCardBtn').addEventListener('click', openReportCard);
       document.getElementById('closeReportCardBtn').addEventListener('click', () => reportCardModal.classList.add('hidden'));
       document.getElementById('closeReportCardBottomBtn').addEventListener('click', () => reportCardModal.classList.add('hidden'));
+      document.getElementById('printReportCardBtn').addEventListener('click', () => window.print());
       document.getElementById('copyReportCardBtn').addEventListener('click', () => {
         if (!latestReportPlainText) return;
+        const onCopied = () => {
+          reportCardCopyFeedback.textContent = '✓ Report card copied to clipboard.';
+          showToast('Report card copied!');
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(latestReportPlainText).then(() => {
-            reportCardCopyFeedback.textContent = '✓ Report card copied to clipboard.';
-          });
+          navigator.clipboard.writeText(latestReportPlainText).then(onCopied);
         } else {
           const temp = document.createElement('textarea');
           temp.value = latestReportPlainText;
@@ -1708,7 +1775,7 @@
           temp.select();
           document.execCommand('copy');
           document.body.removeChild(temp);
-          reportCardCopyFeedback.textContent = '✓ Report card copied to clipboard.';
+          onCopied();
         }
       });
 
@@ -1765,6 +1832,15 @@
         else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
         else if (currentStatus === 'TP_PENDING') visible = visible.filter(x => isTpPendingForAthlete(x, ath.id));
 
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          visible = visible.filter(x =>
+            (x.id || '').toLowerCase().includes(q) ||
+            (x.title || '').toLowerCase().includes(q) ||
+            (x.cue || '').toLowerCase().includes(q)
+          );
+        }
+
         checklistGrid.innerHTML = visible.length ? visible.map(x => {
           const grade = getAthleteGrade(x, ath.id);
           const rawGrade = getRawAthleteGrade(x, ath.id);
@@ -1810,11 +1886,11 @@
             <div class="${cardBorder} border rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
-                  <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${x.id}</span>
-                  <span class="${sourceColor}">${sourceLabel}</span>
+                  <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${escapeHtml(x.id)}</span>
+                  <span class="${sourceColor}">${escapeHtml(sourceLabel)}</span>
                 </div>
-                <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${x.title}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">${x.cue || ''}</p>
+                <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${escapeHtml(x.title)}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(x.cue || '')}</p>
                 <div class="rounded-lg bg-obsidian-900/90 border border-amber-500/25 px-2.5 py-1.5 text-[11px] text-amber-200 leading-snug">
                   <span class="font-bold uppercase text-[10px] tracking-wider text-gold-400">Priority Cue:</span> ${escapeHtml(priorityCue)}
                 </div>
@@ -1822,17 +1898,17 @@
               <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   ${x.url
-                    ? `<a href="${x.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35'} text-xs font-bold transition-colors">
+                    ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35'} text-xs font-bold transition-colors">
                          <svg class="w-3.5 h-3.5 ${isIG ? 'text-pink-400' : 'text-gold-400'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                          <span>${isIG ? 'Watch Reel' : 'Watch'}</span>
                        </a>`
                     : `<span class="text-[11px] font-semibold uppercase tracking-wider ${isTP ? 'text-purple-300' : 'text-slate-500'}">${isTP ? 'Team Practice (TP)' : 'Group Goal'}</span>`}
                   <span class="text-[11px] font-bold ${grade === 'Gold' ? 'text-gold-400' : isTP ? 'text-purple-300' : 'text-slate-500'}">
-                    ${statusRightLabel}
+                    ${escapeHtml(statusRightLabel)}
                   </span>
                 </div>
 
-                <div class="grid grid-cols-3 gap-1.5" data-iid="${x.id}">
+                <div class="grid grid-cols-3 gap-1.5" data-iid="${escapeHtml(x.id)}">
                   <button type="button" data-grade="Gold" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${rawGrade === 'Gold' || (grade === 'Gold' && !rawGrade) ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-900 text-gold-300 border border-gold-500/30 hover:bg-gold-500/15'}">Gold (3p)</button>
                   <button type="button" data-grade="Silver" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${rawGrade === 'Silver' ? 'bg-slate-300 text-obsidian-950' : 'bg-obsidian-900 text-slate-300 border border-slate-600/50 hover:bg-slate-700/30'}">Silver → Gold</button>
                   <button type="button" data-grade="Bronze" class="grade-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${rawGrade === 'Bronze' ? 'bg-amber-500 text-obsidian-950' : 'bg-obsidian-900 text-amber-400 border border-amber-700/40 hover:bg-amber-700/20'}">Bronze → Gold</button>
@@ -1840,30 +1916,37 @@
               </div>
             </div>`;
         }).join('') : `<div class="col-span-full text-center py-8 text-xs text-slate-500 bg-obsidian-950/60 rounded-xl border border-slate-800">No items match this filter.</div>`;
+      }
 
-        document.querySelectorAll('.grade-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const itemId = btn.parentElement.dataset.iid;
-            const chosenGrade = btn.dataset.grade;
-            const target = items.find(x => x.id === itemId);
-            if (!target) return;
-            if (!target.grades) target.grades = {};
-            if (!target.rawGrades) target.rawGrades = {};
-            if (!target.gradedAt) target.gradedAt = {};
-            const currentRaw = getRawAthleteGrade(target, ath.id);
-            if (currentRaw === chosenGrade) {
-              delete target.grades[ath.id];
-              delete target.rawGrades[ath.id];
-              delete target.gradedAt[ath.id];
-            } else {
-              target.rawGrades[ath.id] = chosenGrade;
-              target.grades[ath.id] = 'Gold';
-              target.gradedAt[ath.id] = new Date().toISOString().slice(0, 10);
-            }
-            saveItems();
-            populateAthleteDropdown(currentGroup);
-            renderPortal();
-          });
+      // Single delegated listener for all grade buttons
+      checklistGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.grade-btn');
+        if (!btn) return;
+        const itemId = btn.parentElement.dataset.iid;
+        const chosenGrade = btn.dataset.grade;
+        const target = items.find(x => x.id === itemId);
+        if (!target) return;
+        const currentRaw = getRawAthleteGrade(target, currentAthleteId);
+        if (currentRaw === chosenGrade) {
+          delete target.grades[currentAthleteId];
+          delete target.rawGrades[currentAthleteId];
+          delete target.gradedAt[currentAthleteId];
+          showToast(`Cleared grade for ${target.id}`);
+        } else {
+          target.rawGrades[currentAthleteId] = chosenGrade;
+          target.grades[currentAthleteId] = 'Gold';
+          target.gradedAt[currentAthleteId] = new Date().toISOString().slice(0, 10);
+          showToast(`Saved ${chosenGrade} → Gold on ${target.id}`);
+        }
+        saveItemOverride(target);
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      });
+
+      if (drillSearchInput) {
+        drillSearchInput.addEventListener('input', (e) => {
+          searchQuery = (e.target.value || '').trim();
+          renderPortal();
         });
       }
 
