@@ -526,6 +526,10 @@
               </h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2 bg-obsidian-950/90 border border-sky-500/35 rounded-xl px-2.5 py-1">
+                <label for="hudAthleteSelectDropdown" class="text-[10px] font-mono uppercase tracking-wider text-sky-300 shrink-0">Athlete</label>
+                <select id="hudAthleteSelectDropdown" class="bg-transparent text-xs font-mono font-semibold text-white outline-none cursor-pointer pr-1"></select>
+              </div>
               <span id="hudGroupChip" class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 font-mono text-[11px] font-bold text-gold-300 uppercase">Group A • D1</span>
               <span id="hudTeamChip" class="hidden px-3 py-1 rounded-full font-mono text-[11px] font-bold uppercase"></span>
               <span id="hudLastDateChip" class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/40 font-mono text-[11px] font-bold text-sky-300">Last Session: —</span>
@@ -801,7 +805,6 @@
         }
       }
       schedulePasswordForm.addEventListener('submit', handleScheduleUnlockSubmit);
-      document.getElementById('submitSchedulePasswordBtn').addEventListener('click', handleScheduleUnlockSubmit);
       document.getElementById('closeScheduleGateBtn').addEventListener('click', closeScheduleGate);
       document.getElementById('cancelScheduleGateBtn').addEventListener('click', closeScheduleGate);
       openCalBtn.addEventListener('click', openScheduleGate);
@@ -1347,6 +1350,7 @@
 
       let currentGroup = 'D1', currentAthleteId = 'adrian', currentSource = 'Daily', currentStatus = 'GRADED', searchQuery = '';
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
+      const hudAthleteDropdown = document.getElementById('hudAthleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
       const nbaSourceFilterBtn = document.getElementById('nbaSourceFilterBtn');
       const tpPendingFilterBtn = document.getElementById('tpPendingFilterBtn');
@@ -1448,18 +1452,22 @@
       function populateAthleteDropdown(groupKey) {
         const roster = groupRosters[groupKey] || groupRosters.D1;
         document.getElementById('athleteCountInGroup').textContent = roster.length;
-        athleteDropdown.innerHTML = '';
-        roster.forEach(ath => {
-          const opt = document.createElement('option');
-          opt.value = ath.id;
-          const athSourceItems = getRootSourceItemsForAthlete(groupKey, currentSource, ath.id);
-          const graded = athSourceItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
-          const teamTag = ath.team ? ` [${ath.team}]` : '';
-          opt.textContent = `${ath.name}${teamTag} (${graded}/${athSourceItems.length} ${SOURCE_LABELS[currentSource]})`;
-          athleteDropdown.appendChild(opt);
-        });
         currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
-        athleteDropdown.value = currentAthleteId;
+
+        [athleteDropdown, hudAthleteDropdown].forEach(sel => {
+          if (!sel) return;
+          sel.innerHTML = '';
+          roster.forEach(ath => {
+            const opt = document.createElement('option');
+            opt.value = ath.id;
+            const athSourceItems = getRootSourceItemsForAthlete(groupKey, currentSource, ath.id);
+            const graded = athSourceItems.filter(x => !!getAthleteGrade(x, ath.id)).length;
+            const teamTag = ath.team ? ` [${ath.team}]` : '';
+            opt.textContent = `${ath.name}${teamTag} (${graded}/${athSourceItems.length} ${SOURCE_LABELS[currentSource]})`;
+            sel.appendChild(opt);
+          });
+          sel.value = currentAthleteId;
+        });
       }
 
       // =====================================================================
@@ -1732,6 +1740,9 @@
         const rootItems = getRootSourceItemsForAthlete(currentGroup, currentSource, ath.id);
         updateCounters(groupItems);
 
+        if (athleteDropdown) athleteDropdown.value = ath.id;
+        if (hudAthleteDropdown) hudAthleteDropdown.value = ath.id;
+
         // Live-update the Futuristic Telemetry HUD right under the checklist
         renderFuturisticHud(ath, athTeam, groupItems);
 
@@ -1871,7 +1882,6 @@
         if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
       }
       lockForm.addEventListener('submit', handleCodeAttempt);
-      if (unlockBtn) unlockBtn.addEventListener('click', handleCodeAttempt);
       document.getElementById('lockPortalBtn').addEventListener('click', () => {
         scheduleUnlocked = false; syncScheduleLockUI(); closeScheduleGate(); calendarModal.classList.add('hidden');
         reportCardModal.classList.add('hidden');
@@ -1905,7 +1915,9 @@
         renderPortal();
       }));
 
-      athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
+      const onAthleteChange = (e) => { currentAthleteId = e.target.value; renderPortal(); };
+      if (athleteDropdown) athleteDropdown.addEventListener('change', onAthleteChange);
+      if (hudAthleteDropdown) hudAthleteDropdown.addEventListener('change', onAthleteChange);
 
       const lockQrEl = document.getElementById('lockQrcode');
       if (lockQrEl && window.QRCode) new QRCode(lockQrEl, { text: 'https://devinmrbizthompson-creator.github.io/3Dev/', width: 120, height: 120 });
