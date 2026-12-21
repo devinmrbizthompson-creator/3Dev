@@ -140,7 +140,7 @@
       transform: rotate(180deg);
     }
 
-    #qrcode img, #qrcode canvas {
+    #lockQrcode img, #lockQrcode canvas {
       margin: 0 auto;
       border-radius: 0.5rem;
     }
@@ -479,8 +479,6 @@
           <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalItems">0</span>)</a>
           <a href="#drills" class="hidden hover:text-white transition-colors">Drills</a>
           <a href="#rankings" class="hidden hover:text-white transition-colors">Rankings</a>
-          <a href="#highlights" class="hover:text-white transition-colors">Highlights</a>
-          <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -493,7 +491,7 @@
             <span>Lock</span>
           </button>
 
-          <a href="#contact-section" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
+          <a href="mailto:DevinMrBizThompson@gmail.com" class="inline-flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-3.5 py-2 rounded-xl transition-all">
             <span>Message</span>
           </a>
         </div>
@@ -666,52 +664,6 @@
       <details id="drills" class="hidden"><summary>Signature Drills</summary></details>
       <details id="rankings" class="hidden"><summary>Rankings</summary></details>
 
-      <!-- 4. HIGHLIGHTS & TESTIMONIALS (Starts Collapsed) -->
-      <details id="highlights" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Footage &amp; Parent Reviews</span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-              Highlights &amp; <span class="gold-gradient-text">Testimonials</span>
-            </h2>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>Click to expand</span>
-            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </summary>
-        <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 grid sm:grid-cols-2 gap-4 text-xs text-slate-300">
-          <div class="bg-obsidian-950/80 border border-slate-800 rounded-xl p-4">"Nolan shot for ages on this crazy ~7 basket hoop. And started pulling out passing the ball through his legs" — Nolan's Parent</div>
-          <div class="bg-obsidian-950/80 border border-slate-800 rounded-xl p-4">"Btw: Anthony made his school team. I think he’s on varsity this year 🎉🎊" — Anthony's Parent</div>
-        </div>
-      </details>
-
-      <!-- 5. CONTACT & QR CODE (Starts Collapsed) -->
-      <details id="contact-section" class="bg-obsidian-900/90 border border-slate-800 rounded-2xl overflow-hidden">
-        <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-gold-400">Inquiries &amp; Campaign QR</span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-0.5">
-              Message Coach Dev &amp; <span class="gold-gradient-text">QR Share</span>
-            </h2>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <span>Click to expand</span>
-            <svg class="w-5 h-5 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </summary>
-        <div class="px-5 sm:px-7 pb-7 pt-4 border-t border-slate-800/80 grid lg:grid-cols-12 gap-6 items-start">
-          <form id="coachInquiryForm" class="lg:col-span-7 space-y-3">
-            <input type="text" id="parentName" required placeholder="Your Name *" class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
-            <textarea id="visitorMessage" rows="3" required placeholder="Message for Coach Dev..." class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></textarea>
-            <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs px-5 py-3 rounded-xl cursor-pointer">Send to Coach Dev</button>
-          </form>
-          <div class="lg:col-span-5 bg-white p-4 rounded-xl text-center">
-            <div id="qrcode" class="flex justify-center items-center min-h-[150px]"></div>
-          </div>
-        </div>
-      </details>
-
     </main>
 
     <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
@@ -845,14 +797,13 @@
         });
       }
 
-      function wireInquiryForm(formId, nameId, msgId, statusId) {
-        const form = document.getElementById(formId);
-        if (!form) return;
-        form.addEventListener('submit', (e) => {
+      const lockInquiryForm = document.getElementById('lockCoachInquiryForm');
+      if (lockInquiryForm) {
+        lockInquiryForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = (document.getElementById(nameId).value || '').trim();
-          const msg = (document.getElementById(msgId).value || '').trim();
-          const status = statusId ? document.getElementById(statusId) : null;
+          const name = (document.getElementById('lockParentName').value || '').trim();
+          const msg = (document.getElementById('lockVisitorMessage').value || '').trim();
+          const status = document.getElementById('lockInquiryStatus');
           if (!name || !msg) return;
           const subject = encodeURIComponent(`3DEV Inquiry from ${name}`);
           const body = encodeURIComponent(`${msg}\n\n— ${name}`);
@@ -864,8 +815,6 @@
           showToast('Opening mail client...');
         });
       }
-      wireInquiryForm('lockCoachInquiryForm', 'lockParentName', 'lockVisitorMessage', 'lockInquiryStatus');
-      wireInquiryForm('coachInquiryForm', 'parentName', 'visitorMessage', null);
 
       const GROUP_BG_CLASSES = {
         D1: 'bg-group-bronze',
@@ -2013,8 +1962,6 @@
       athleteDropdown.addEventListener('change', (e) => { currentAthleteId = e.target.value; renderPortal(); });
 
       const qrUrl = 'https://devinmrbizthompson-creator.github.io/3Dev/';
-      const qrEl = document.getElementById('qrcode');
-      if (qrEl && window.QRCode) new QRCode(qrEl, { text: qrUrl, width: 150, height: 150 });
       const lockQrEl = document.getElementById('lockQrcode');
       if (lockQrEl && window.QRCode) new QRCode(lockQrEl, { text: qrUrl, width: 120, height: 120 });
     });
