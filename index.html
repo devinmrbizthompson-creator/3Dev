@@ -205,7 +205,7 @@
         </summary>
         <div class="px-4 pb-4 pt-2.5 border-t border-slate-800/80 space-y-3 text-xs text-slate-300 leading-relaxed">
           <p>
-            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, In-Flow Video Proof logging, Single Priority Cues, and Parent Report Cards synced across all 48 athletes (19 Group A • 25 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while raw CDT sheet grades and priority fixes remain preserved; TP activities award Gold to the originating team and assign Pending across all other teams in the matching group.
+            Full YouTube, Instagram &amp; Group C NBA Legend checklist, CDT Daily Activities, In-Flow Video Proof logging, Single Priority Cues, and Parent Report Cards synced across all 48 athletes (22 Group A • 22 Group B • 4 Group C). On the website, every Silver/Bronze activity maps to Gold (3 pts) while raw CDT sheet grades and priority fixes remain preserved; TP activities award Gold to the originating team and assign Pending across all other teams in the matching group.
           </p>
           <div class="grid sm:grid-cols-3 gap-2">
             <div class="bg-obsidian-900/90 border border-gold-500/25 rounded-xl p-2.5">
@@ -576,7 +576,7 @@
             </div>
 
             <div class="space-y-1.5">
-              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">19</span>)</label>
+              <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">22</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
           </div>
@@ -708,8 +708,8 @@
       const ACCESS_GATES = {
         '3105': { scope: 'ALL', label: 'Master Access • All 48 Athletes', defaultGroup: 'D1' },
         'drdev': { scope: 'ALL', label: 'Master Access • All 48 Athletes', defaultGroup: 'D1' },
-        'groupa': { scope: 'D1', label: 'Group A Access (19 Athletes)', defaultGroup: 'D1' },
-        'gb': { scope: 'D2', label: 'Group B Access (25 Athletes)', defaultGroup: 'D2' },
+        'groupa': { scope: 'D1', label: 'Group A Access (22 Athletes)', defaultGroup: 'D1' },
+        'gb': { scope: 'D2', label: 'Group B Access (22 Athletes)', defaultGroup: 'D2' },
         'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
       };
 
@@ -943,11 +943,11 @@
         { id: 'ZOE-1218-06', group: 'D1', source: 'Daily', title: 'C Pop: Orange Cone Reset-to-Jump-Shot Rhythm (1000056354.mp4 • 17.7s)', cue: 'Originator: Zoe • Mental • Orange cone setup, two-handed jump shot at mini-hoop, immediate rebound chase, reset to cone, second live shot.', grades: { zoe: 'Gold' } },
         { id: 'ZOE-1218-07', group: 'D1', source: 'Daily', title: 'Agility Ladder, Blue Block Two-Foot Jump & Sprint Finish (1000056358.mp4 • 16.3s)', cue: 'Originator: Zoe • Physical • Agility ladder along center line, two-foot jump over blue foam block, full sprint through remaining rungs to finish mat.', grades: { zoe: 'Gold' } },
 
-        // --- GROUP A (D1): TP (TEAM PRACTICE) — PURPLE TEAM (12/20/2026) ---
-        { id: 'TP-20261220-01', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Ball-Handling & Transition Weaves (Wall/Pad Cues) (Clip 1)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Full-court ball-handling & transition weaves with wall/pad touch cues.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold' } },
-        { id: 'TP-20261220-02', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Cone-Hoop Dribbling Weave (Clip 2)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Tight knee-level dribble control weaving around cone-hoop markers.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold' } },
-        { id: 'TP-20261220-03', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Ten Toes Down catch-and-shoot reps and active rebound hustle.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold' } },
-        { id: 'TP-20261220-04', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Live Half-Court Scrimmage / Spacing (Clip 4)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Live multi-player half-court scrimmage, floor spacing & team defense.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold' } },
+        // --- GROUP A (D1): TP (TEAM PRACTICE) — PURPLE TEAM (12/20/2026: CHARLIE, ALEX, DAVID, SEKOU, JULIAN, MARLEY, RYDEN) ---
+        { id: 'TP-20261220-01', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Ball-Handling & Transition Weaves (Wall/Pad Cues) (Clip 1)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Full-court ball-handling & transition weaves with wall/pad touch cues.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-02', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Cone-Hoop Dribbling Weave (Clip 2)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Tight knee-level dribble control weaving around cone-hoop markers.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-03', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Ten Toes Down catch-and-shoot reps and active rebound hustle.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
+        { id: 'TP-20261220-04', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Live Half-Court Scrimmage / Spacing (Clip 4)', cue: 'TP • Originating Team: Purple Team (Gold) • Other Group A Teams: Pending • Live multi-player half-court scrimmage, floor spacing & team defense.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
 
         // --- GROUP A (D1): INDIVIDUAL PENDING ITEMS (NOLAN) ---
         { id: 'DA-20261216-01', group: 'D1', source: 'Daily', title: 'Nolan Drill 1 (Pending)', cue: 'Logged 2026-12-16 MSD row — Pending for group.', grades: {} },
@@ -1138,12 +1138,6 @@
         { id: 'MSD-B-43', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'On-Ball Pressure, Sideline Containment & Ball Protection (3v3)', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Mental.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
         { id: 'MSD-B-44', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Baseline Drive & Defensive Rotation Recovery', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Physical.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
         { id: 'MSD-B-45', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Blue Team', title: 'Check-Ball Spacing, Matchup & Defensive Stance Reset', cue: 'TP • Originating Team: Blue Team (Ronnie, Erwin, Leo T, Caleb T, Issac & Max — Gold) • Other Group B Teams: Pending • Mental.', grades: { ronnie: 'Gold', erwin: 'Gold', leo_t: 'Gold', caleb_t: 'Gold', issac: 'Gold', max: 'Gold' } },
-
-        // --- GROUP B (D2): TP (TEAM PRACTICE) — PURPLE TEAM (12/20/2026: JULIAN, MARLEY, RYDEN) ---
-        { id: 'TP-20261220-B01', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Ball-Handling & Transition Weaves (Wall/Pad Cues) (Clip 1)', cue: 'TP • Originating Team: Purple Team (Julian, Marley & Ryden — Gold) • Other Group B Teams (Pink & Blue): Pending.', grades: { julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-        { id: 'TP-20261220-B02', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Cone-Hoop Dribbling Weave (Clip 2)', cue: 'TP • Originating Team: Purple Team (Julian, Marley & Ryden — Gold) • Other Group B Teams (Pink & Blue): Pending.', grades: { julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-        { id: 'TP-20261220-B03', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', cue: 'TP • Originating Team: Purple Team (Julian, Marley & Ryden — Gold) • Other Group B Teams (Pink & Blue): Pending.', grades: { julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-        { id: 'TP-20261220-B04', group: 'D2', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Live Half-Court Scrimmage / Spacing (Clip 4)', cue: 'TP • Originating Team: Purple Team (Julian, Marley & Ryden — Gold) • Other Group B Teams (Pink & Blue): Pending.', grades: { julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
 
         // Moves 0–10 Group B
         { id: 'MOVE-00-B', group: 'D2', source: 'Daily', title: '0: Pound Dribble & Athletic Stance Control (Body / Ice)', cue: 'Heavy wrist-snap pounds R & L, bilateral control.', grades: {} },
@@ -1367,7 +1361,10 @@
           { id: 'charlie', name: 'Charlie', badge: 'Group A • Purple Team (Age 7)', team: 'Purple Team' },
           { id: 'alex', name: 'Alex', badge: 'Group A • Purple Team (Age 8)', team: 'Purple Team' },
           { id: 'david', name: 'David', badge: 'Group A • Purple Team (Age 8)', team: 'Purple Team' },
-          { id: 'sekou', name: 'Sekou', badge: 'Group A • Purple Team (Age 8)', team: 'Purple Team' }
+          { id: 'sekou', name: 'Sekou', badge: 'Group A • Purple Team (Age 8)', team: 'Purple Team' },
+          { id: 'julian', name: 'Julian', badge: 'Group A • Purple Team (Age 9)', team: 'Purple Team' },
+          { id: 'marley', name: 'Marley', badge: 'Group A • Purple Team (Age 9)', team: 'Purple Team' },
+          { id: 'ryden', name: 'Ryden', badge: 'Group A • Purple Team (Age 10)', team: 'Purple Team' }
         ],
         D2: [
           { id: 'oliver', name: 'Oliver', badge: 'Group B • D2' },
@@ -1391,10 +1388,7 @@
           { id: 'ronnie', name: 'Ronnie', badge: 'Group B • Blue Team (D2)', team: 'Blue Team' },
           { id: 'erwin', name: 'Erwin', badge: 'Group B • Blue Team (D2)', team: 'Blue Team' },
           { id: 'leo_t', name: 'Leo T', badge: 'Group B • Blue Team (D2)', team: 'Blue Team' },
-          { id: 'caleb_t', name: 'Caleb T', badge: 'Group B • Blue Team (D2)', team: 'Blue Team' },
-          { id: 'julian', name: 'Julian', badge: 'Group B • Purple Team (Age 9)', team: 'Purple Team' },
-          { id: 'marley', name: 'Marley', badge: 'Group B • Purple Team (Age 9)', team: 'Purple Team' },
-          { id: 'ryden', name: 'Ryden', badge: 'Group B • Purple Team (Age 10)', team: 'Purple Team' }
+          { id: 'caleb_t', name: 'Caleb T', badge: 'Group B • Blue Team (D2)', team: 'Blue Team' }
         ],
         D3V: [
           { id: 'jack', name: 'Jack', badge: 'Group C • D3V' },
@@ -1411,7 +1405,7 @@
         NBA: 'NBA'
       };
 
-      const STORAGE_KEY = '3dev_v29_dec20_ux_v63';
+      const STORAGE_KEY = '3dev_v29_dec20_ux_v64';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
