@@ -600,7 +600,6 @@
             <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Graded</button>
             <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
             <button type="button" id="tpPendingFilterBtn" data-status="TP_PENDING" class="hidden status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer">TP Pending (<span id="countTpPending">0</span>)</button>
-            <button type="button" id="proofReviewFilterBtn" data-status="PROOF_REVIEW" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-sky-950/70 text-sky-300 border border-sky-500/45 hover:border-sky-400 cursor-pointer">Proof Queued (<span id="countProofQueued">0</span>)</button>
           </div>
 
           <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -1412,7 +1411,7 @@
         NBA: 'NBA'
       };
 
-      const STORAGE_KEY = '3dev_v29_dec20_ux_v62';
+      const STORAGE_KEY = '3dev_v29_dec20_ux_v63';
       let items = [];
       try {
         const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -1434,12 +1433,7 @@
         return (item.proofs && item.proofs[athId]) || null;
       }
 
-      function isProofQueuedForAthlete(item, athId) {
-        const p = getAthleteProof(item, athId);
-        return !!(p && p.status === 'PENDING_REVIEW');
-      }
-
-      function syncStatusTabStyles(tpPendingCount, isTpMember, proofQueuedCount) {
+      function syncStatusTabStyles(tpPendingCount, isTpMember) {
         if (tpPendingFilterBtn) {
           const countEl = document.getElementById('countTpPending');
           if (countEl) countEl.textContent = tpPendingCount;
@@ -1450,22 +1444,16 @@
             if (currentStatus === 'TP_PENDING') currentStatus = 'PENDING';
           }
         }
-        const proofCountEl = document.getElementById('countProofQueued');
-        if (proofCountEl) proofCountEl.textContent = proofQueuedCount;
 
         document.querySelectorAll('.status-filter-btn').forEach(b => {
           if (b.dataset.status === currentStatus) {
             if (b.dataset.status === 'TP_PENDING') {
               b.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-500 text-white border border-purple-300 cursor-pointer';
-            } else if (b.dataset.status === 'PROOF_REVIEW') {
-              b.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-obsidian-950 border border-sky-300 cursor-pointer';
             } else {
               b.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
             }
           } else if (b.dataset.status === 'TP_PENDING') {
             b.className = `${isTpMember ? '' : 'hidden '}status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer`;
-          } else if (b.dataset.status === 'PROOF_REVIEW') {
-            b.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-sky-950/70 text-sky-300 border border-sky-500/45 hover:border-sky-400 cursor-pointer';
           } else {
             b.className = 'status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer';
           }
@@ -1720,19 +1708,17 @@
 
         const isTpMember = !!athTeam;
         const tpPendingCount = rootItems.filter(x => isTpPendingForAthlete(x, ath.id)).length;
-        const proofQueuedCount = rootItems.filter(x => isProofQueuedForAthlete(x, ath.id)).length;
-        syncStatusTabStyles(tpPendingCount, isTpMember, proofQueuedCount);
+        syncStatusTabStyles(tpPendingCount, isTpMember);
 
         let visible = rootItems;
         if (currentStatus === 'GRADED') visible = visible.filter(x => !!getAthleteGrade(x, ath.id));
         else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
         else if (currentStatus === 'TP_PENDING') visible = visible.filter(x => isTpPendingForAthlete(x, ath.id));
-        else if (currentStatus === 'PROOF_REVIEW') visible = visible.filter(x => isProofQueuedForAthlete(x, ath.id));
 
         checklistGrid.innerHTML = visible.length ? visible.map(x => {
           const grade = getAthleteGrade(x, ath.id);
           const rawGrade = getRawAthleteGrade(x, ath.id);
-          const proof = getAthleteProof(item = x, ath.id);
+          const proof = getAthleteProof(x, ath.id);
           const priorityCue = getPriorityCue(x, rawGrade, grade);
           const isIG = x.source === 'Instagram' || (x.url && x.url.includes('instagram.com'));
           const isNBA = x.source === 'NBA';
