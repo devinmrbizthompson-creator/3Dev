@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,12 +44,121 @@
   </script>
 
   <style>
-    body {
-      background-color: #06070A;
-      color: #F8FAFC;
-      overflow-x: hidden;
-      transition: background 0.6s ease;
+    :root {
+      --surface-glass: rgba(11, 13, 18, 0.72);
+      --surface-glass-strong: rgba(17, 20, 28, 0.86);
+      --surface-border: rgba(148, 163, 184, 0.22);
+      --surface-glow: rgba(212, 175, 55, 0.22);
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --bg-base: #06070A;
+      --hud-bg: rgba(6, 8, 14, 0.94);
     }
+
+    html[data-theme="light"] {
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-glass-strong: rgba(248, 250, 252, 0.92);
+      --surface-border: rgba(15, 23, 42, 0.14);
+      --surface-glow: rgba(180, 142, 30, 0.24);
+      --text-primary: #0F172A;
+      --text-muted: #475569;
+      --bg-base: #F1F5F9;
+      --hud-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    @media (prefers-color-scheme: light) {
+      html[data-theme="auto"] {
+        --surface-glass: rgba(255, 255, 255, 0.78);
+        --surface-glass-strong: rgba(248, 250, 252, 0.92);
+        --surface-border: rgba(15, 23, 42, 0.14);
+        --surface-glow: rgba(180, 142, 30, 0.24);
+        --text-primary: #0F172A;
+        --text-muted: #475569;
+        --bg-base: #F1F5F9;
+        --hud-bg: rgba(255, 255, 255, 0.92);
+      }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.35s ease;
+    }
+
+    /* Glassmorphic Card Utility */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid var(--surface-border);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(250, 204, 21, 0.45);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), 0 0 26px -6px var(--surface-glow);
+    }
+
+    /* Staggered Fade-Up Entry Animation */
+    @keyframes cardFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-entry {
+      animation: cardFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 45ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-card-entry,
+      .hud-scanline {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .glass-card:hover {
+        transform: none !important;
+      }
+    }
+
+    /* Light Theme Surface Adaptation */
+    html[data-theme="light"] .bg-obsidian-950,
+    html[data-theme="light"] .bg-obsidian-950\/90,
+    html[data-theme="light"] .bg-obsidian-950\/85,
+    html[data-theme="light"] .bg-obsidian-950\/80,
+    html[data-theme="light"] .bg-obsidian-950\/75,
+    html[data-theme="light"] .bg-obsidian-950\/60,
+    html[data-theme="light"] .bg-obsidian-950\/50 {
+      background-color: rgba(255, 255, 255, 0.82) !important;
+    }
+    html[data-theme="light"] .bg-obsidian-900,
+    html[data-theme="light"] .bg-obsidian-900\/95,
+    html[data-theme="light"] .bg-obsidian-900\/90,
+    html[data-theme="light"] .bg-obsidian-900\/85 {
+      background-color: rgba(248, 250, 252, 0.92) !important;
+    }
+    html[data-theme="light"] .bg-obsidian-850,
+    html[data-theme="light"] .bg-obsidian-850\/80 {
+      background-color: rgba(241, 245, 249, 0.9) !important;
+    }
+    html[data-theme="light"] .text-white { color: #0F172A !important; }
+    html[data-theme="light"] .text-slate-200,
+    html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
+    html[data-theme="light"] .text-slate-400 { color: #475569 !important; }
+    html[data-theme="light"] .border-slate-800,
+    html[data-theme="light"] .border-slate-800\/90,
+    html[data-theme="light"] .border-slate-800\/80,
+    html[data-theme="light"] .border-slate-700 { border-color: rgba(15, 23, 42, 0.14) !important; }
 
     /* Shiny Metallic Group Background Themes */
     body.bg-group-bronze {
@@ -85,6 +194,16 @@
       background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
 
+    html[data-theme="light"] body.bg-group-bronze,
+    html[data-theme="light"] body.bg-group-silver,
+    html[data-theme="light"] body.bg-group-gold {
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.22) 0%, rgba(148, 163, 184, 0.12) 55%, transparent 85%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+    }
+
     .gold-gradient-text {
       background: linear-gradient(135deg, #FDE047 0%, #D4AF37 50%, #F59E0B 100%);
       -webkit-background-clip: text;
@@ -98,7 +217,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(250, 204, 21, 0.18), rgba(212, 175, 55, 0.12));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.55), rgba(250, 204, 21, 0.22), rgba(56, 189, 248, 0.18));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -108,9 +227,10 @@
     /* Futuristic HUD Animations & Styling */
     .hud-shell {
       position: relative;
-      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.10), transparent 45%),
-                  radial-gradient(circle at 85% 90%, rgba(250, 204, 21, 0.10), transparent 45%),
-                  rgba(6, 8, 14, 0.94);
+      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 45%),
+                  radial-gradient(circle at 85% 90%, rgba(250, 204, 21, 0.12), transparent 45%),
+                  var(--hud-bg);
+      backdrop-filter: blur(18px);
       border: 1px solid rgba(56, 189, 248, 0.35);
       box-shadow: 0 0 40px rgba(14, 165, 233, 0.12), inset 0 0 24px rgba(250, 204, 21, 0.05);
     }
@@ -182,13 +302,18 @@
   <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + SYSTEM + CREDENTIALS)-->
   <!-- ===================================================================== -->
   <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto scroll-smooth">
-    <div id="lockPageTop" class="w-full max-w-xl bg-obsidian-900/95 gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+    <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v72 (12/26 Gold-Only Sync)</span>
-        <a href="#lockMessageCoachDev" id="jumpToLockMessageBtn" class="inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors">
-          <span>Message</span><span aria-hidden="true">↓</span>
-        </a>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
+            <span class="theme-toggle-label">🌙 Dark</span>
+          </button>
+          <a href="#lockMessageCoachDev" id="jumpToLockMessageBtn" class="inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-[11px] px-2.5 py-1 rounded-lg transition-colors">
+            <span>Message</span><span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
 
       <div class="flex flex-col items-center text-center space-y-1.5">
@@ -215,7 +340,7 @@
         </iframe>
       </div>
 
-      <details id="heroDetailsBox" class="w-full bg-obsidian-950/80 border border-slate-800 rounded-2xl text-left overflow-hidden">
+      <details id="heroDetailsBox" class="w-full glass-card rounded-2xl text-left overflow-hidden">
         <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold text-gold-300 hover:text-gold-200">
           <span>System Overview, Grading &amp; Security</span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
@@ -230,7 +355,7 @@
         </div>
       </details>
 
-      <details id="coachCredentialsBox" class="w-full bg-obsidian-950/75 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
+      <details id="coachCredentialsBox" class="w-full glass-card border-gold-500/35 rounded-2xl text-left overflow-hidden">
         <summary class="px-4 py-3 flex items-center justify-between text-xs font-bold text-gold-300 hover:text-gold-200">
           <span>Coach Credentials — Click to expand</span>
           <svg class="w-4 h-4 text-gold-400 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -263,7 +388,7 @@
         <button type="submit" id="unlockPortalSubmitBtn" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg cursor-pointer">Unlock Portal</button>
       </form>
 
-      <details id="lockMessageCoachDev" class="w-full bg-obsidian-950/80 border border-gold-500/35 rounded-2xl text-left overflow-hidden">
+      <details id="lockMessageCoachDev" class="w-full glass-card border-gold-500/35 rounded-2xl text-left overflow-hidden">
         <summary class="px-4 py-3 flex items-center justify-between gap-3 text-xs font-bold text-gold-300 hover:text-gold-200">
           <span>Message Coach Dev &amp; QR Share</span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-[11px] font-bold uppercase text-gold-300">
@@ -289,7 +414,7 @@
 
   <!-- SCHEDULE PASSWORD GATE MODAL -->
   <div id="schedulePasswordModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-obsidian-900 gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+    <div class="w-full max-w-sm glass-card gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Protected Option</span>
@@ -313,7 +438,7 @@
 
   <!-- REPORT CARD MODAL -->
   <div id="reportCardModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-2xl bg-obsidian-900 gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+    <div class="w-full max-w-2xl glass-card gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 shrink-0">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Parent &amp; Virtual Learner Snapshot</span>
@@ -340,7 +465,7 @@
   <!-- ===================================================================== -->
   <div id="portalAppContent" class="hidden">
 
-    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <header class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-xl border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a href="#" class="flex items-center gap-3 shrink-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-[1.5px]">
@@ -359,6 +484,9 @@
         </nav>
 
         <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 font-semibold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
+            <span class="theme-toggle-label">🌙 Dark</span>
+          </button>
           <button type="button" id="openCalendarWidgetBtn" class="hidden inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all cursor-pointer" title="Schedule (Password Protected)">
             <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span id="scheduleBtnLabel">Schedule 🔒</span>
@@ -375,7 +503,7 @@
 
     <!-- KJ Pro Calendar Modal -->
     <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
-      <div class="bg-obsidian-900 gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
+      <div class="glass-card gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
           <div class="flex items-center gap-2.5">
             <span class="text-lg">📅</span>
@@ -402,8 +530,8 @@
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
 
-      <section class="py-6 sm:py-10 text-center max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-900 border border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
+      <section class="py-6 sm:py-10 text-center max-w-3xl mx-auto space-y-4 animate-card-entry">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
           <span id="activeRoleBadge">★ Coach Devin "Mr. Biz" Thompson</span>
         </div>
         <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] text-white">
@@ -412,7 +540,7 @@
       </section>
 
       <!-- 1. DAILY ACTIVITIES & COMPLETE YOUTUBE / INSTAGRAM / NBA CHECKLIST -->
-      <details id="athlete-portal" class="bg-obsidian-900/90 gold-border rounded-2xl shadow-xl overflow-hidden">
+      <details id="athlete-portal" class="glass-card gold-border rounded-2xl shadow-xl overflow-hidden">
         <summary class="px-5 sm:px-7 py-5 flex items-center justify-between gap-4 hover:bg-obsidian-850/50 transition-colors">
           <div>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">
@@ -426,7 +554,18 @@
         </summary>
 
         <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-4">
-          <div class="grid sm:grid-cols-2 gap-3.5 items-end bg-obsidian-950/80 border border-slate-800/90 rounded-2xl p-4">
+          <!-- Portfolio Category Filtering Tabs (Highlights, Stats & Records, Events, Media) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian-950/75 border border-slate-800/90 rounded-2xl px-3.5 py-2.5" id="portfolioCategoryTabs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-category="ALL" class="portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Highlights (All)</button>
+              <button type="button" data-category="STATS" class="portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-sky-300 border border-sky-500/35 hover:border-sky-400 cursor-pointer">Stats &amp; Records</button>
+              <button type="button" data-category="EVENTS" class="portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-purple-300 border border-purple-500/35 hover:border-purple-400 cursor-pointer">Events &amp; TP</button>
+              <button type="button" data-category="MEDIA" class="portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/35 hover:border-pink-400 cursor-pointer">Media &amp; Reels</button>
+            </div>
+            <span id="portfolioCategoryCount" class="text-[11px] font-mono text-slate-400">Showing all items</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5 items-end glass-card rounded-2xl p-4">
             <div class="space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
               <div class="grid grid-cols-3 gap-1.5" id="portalGroupTabs">
@@ -469,7 +608,7 @@
             </div>
           </div>
 
-          <div class="bg-obsidian-850/80 border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
               <span id="activeAthleteAvatar" class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 font-display font-bold text-base flex items-center justify-center shrink-0">AD</span>
               <div>
@@ -508,7 +647,7 @@
       <!-- ===================================================================== -->
       <!-- 2. FUTURISTIC HOLOGRAPHIC TELEMETRY HUD (REACTS LIVE TO GROUP/ATHLETE)-->
       <!-- ===================================================================== -->
-      <section id="futuristicHud" class="hud-shell rounded-3xl p-5 sm:p-7 overflow-hidden">
+      <section id="futuristicHud" class="hud-shell rounded-3xl p-5 sm:p-7 overflow-hidden animate-card-entry">
         <div class="hud-grid-bg pointer-events-none absolute inset-0 opacity-75"></div>
         <div class="hud-scanline"></div>
         <span class="hud-corner top-3 left-3 border-t-2 border-l-2 rounded-tl-md"></span>
@@ -541,22 +680,22 @@
 
           <!-- 4 Neon KPI Readouts -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="rounded-2xl bg-obsidian-900/90 border border-emerald-500/35 p-4 shadow-[0_0_20px_rgba(16,185,129,0.08)]">
+            <div class="glass-card rounded-2xl border-emerald-500/35 p-4 shadow-[0_0_20px_rgba(16,185,129,0.08)]">
               <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">3-Star Gold</div>
               <div id="hudKpiGraded" class="font-display font-bold text-3xl text-emerald-400 mt-1">0</div>
               <div id="hudKpiGradedSub" class="text-[10px] font-mono text-emerald-300/80 mt-0.5">0% Completed</div>
             </div>
-            <div class="rounded-2xl bg-obsidian-900/90 border border-amber-500/35 p-4 shadow-[0_0_20px_rgba(245,158,11,0.08)]">
+            <div class="glass-card rounded-2xl border-amber-500/35 p-4 shadow-[0_0_20px_rgba(245,158,11,0.08)]">
               <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Pending Drills</div>
               <div id="hudKpiPending" class="font-display font-bold text-3xl text-amber-300 mt-1">0</div>
               <div id="hudKpiPendingSub" class="text-[10px] font-mono text-amber-200/80 mt-0.5">Remaining Queue</div>
             </div>
-            <div class="rounded-2xl bg-obsidian-900/90 border border-gold-500/40 p-4 shadow-[0_0_20px_rgba(250,204,21,0.10)]">
+            <div class="glass-card rounded-2xl border-gold-500/40 p-4 shadow-[0_0_20px_rgba(250,204,21,0.10)]">
               <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Points Earned</div>
               <div id="hudKpiPoints" class="font-display font-bold text-3xl text-gold-300 mt-1">0</div>
               <div id="hudKpiPointsSub" class="text-[10px] font-mono text-gold-200/80 mt-0.5">of 0 Max Pts</div>
             </div>
-            <div class="rounded-2xl bg-obsidian-900/90 border border-sky-500/35 p-4 shadow-[0_0_20px_rgba(56,189,248,0.10)]">
+            <div class="glass-card rounded-2xl border-sky-500/35 p-4 shadow-[0_0_20px_rgba(56,189,248,0.10)]">
               <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Dated Sessions</div>
               <div id="hudKpiSessions" class="font-display font-bold text-3xl text-sky-300 mt-1">0</div>
               <div id="hudKpiSessionsSub" class="text-[10px] font-mono text-sky-200/80 mt-0.5">Active Log Days</div>
@@ -566,7 +705,7 @@
           <!-- Dual-Ring Reactor Core + Multi-Channel Telemetry Bars -->
           <div class="grid lg:grid-cols-12 gap-5 items-stretch">
             <!-- Dual-Ring SVG Reactor -->
-            <div class="lg:col-span-4 rounded-2xl bg-obsidian-900/85 border border-sky-500/25 p-5 flex flex-col items-center justify-between">
+            <div class="lg:col-span-4 glass-card rounded-2xl border-sky-500/25 p-5 flex flex-col items-center justify-between">
               <div class="w-full flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-sky-300">
                 <span>Reactor Core</span>
                 <span id="hudReactorStatus" class="text-emerald-400">GOLD STANDARD</span>
@@ -603,7 +742,7 @@
             </div>
 
             <!-- Multi-Channel Telemetry Bars -->
-            <div class="lg:col-span-8 rounded-2xl bg-obsidian-900/85 border border-sky-500/25 p-5 flex flex-col justify-between gap-4">
+            <div class="lg:col-span-8 glass-card rounded-2xl border-sky-500/25 p-5 flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
                 <span class="text-gold-300 font-bold">Channel Matrix • 3-Star Gold vs. Pending</span>
                 <span id="hudLastGradedTag" class="text-emerald-400 truncate max-w-[260px]">Last: —</span>
@@ -614,7 +753,7 @@
           </div>
 
           <!-- 8-Skill Tag Telemetry Matrix (CDT Master Session Data Column V) -->
-          <div class="rounded-2xl bg-obsidian-900/85 border border-sky-500/25 p-5 space-y-3.5">
+          <div class="glass-card rounded-2xl border-sky-500/25 p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-gold-300">8-Skill Telemetry Matrix • CDT MSD Column V</span>
               <span id="hudSkillSummary" class="text-[10px] font-mono text-sky-300">Click any skill tile to filter checklist</span>
@@ -623,7 +762,7 @@
           </div>
 
           <!-- Chronological Session Date Activity Graph (Master Session Data + Checklist Logs) -->
-          <div class="rounded-2xl bg-obsidian-900/85 border border-sky-500/25 p-5 space-y-3.5">
+          <div class="glass-card rounded-2xl border-sky-500/25 p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">Master Session Data Timeline • Dated Sessions</span>
               <span id="hudTimelineHint" class="text-[10px] font-mono text-slate-400">Sorted Most Recent First</span>
@@ -649,6 +788,34 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Theme System (Dark / Light / Auto with localStorage persistence)
+      const THEME_KEY = '3dev_theme_mode_v1';
+      const THEME_MODES = ['dark', 'light', 'auto'];
+      const THEME_LABELS = { dark: '🌙 Dark', light: '☀️ Light', auto: '🖥️ Auto' };
+      let currentThemeMode = 'dark';
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (THEME_MODES.includes(savedTheme)) currentThemeMode = savedTheme;
+      } catch (e) {}
+
+      function applyThemeMode(mode) {
+        currentThemeMode = THEME_MODES.includes(mode) ? mode : 'dark';
+        document.documentElement.setAttribute('data-theme', currentThemeMode);
+        document.querySelectorAll('.theme-toggle-label').forEach(el => {
+          el.textContent = THEME_LABELS[currentThemeMode];
+        });
+        try { localStorage.setItem(THEME_KEY, currentThemeMode); } catch (e) {}
+      }
+      applyThemeMode(currentThemeMode);
+
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextMode = THEME_MODES[(THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length];
+          applyThemeMode(nextMode);
+          showToast(`Theme: ${THEME_LABELS[nextMode]}`);
+        });
+      });
+
       const ACCESS_GATES = {
         '3105': { scope: 'ALL', label: 'Master Access • All 49 Athletes', defaultGroup: 'D1' },
         'drdev': { scope: 'ALL', label: 'Master Access • All 49 Athletes', defaultGroup: 'D1' },
@@ -1991,7 +2158,7 @@
         { id: 'A-31', group: 'D1', source: 'Daily', title: '1: Front Crossover & Downhill Snap (Body / Ice)', cue: 'Low, sharp front crossover below knee.', grades: { gabby: 'Gold', zibby: 'Gold' } },
         { id: 'A-32', group: 'D1', source: 'Daily', title: 'Three-Step Beginner Layup', cue: 'Big 1st step, quick 2nd, vertical takeoff.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
         { id: 'A-33', group: 'D1', source: 'Daily', title: 'Jab Right, Crossover Left', cue: 'Triple threat jab into low crossover.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
-        { id: 'A-34', group: 'D1', source: 'Daily', title: '12pm Hops & Form Shoot', cue: '3 pogo hops into unified release.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold' } },
+        { id: 'A-34', group: 'D1', source: 'Daily', title: '12pm Hops & Form Shoot', cue: '3 pogo hops into unified release.', grades: { adrian: 'Gold', eli: 'Gold', ryan: 'Gold', nolan: 'Gold' } },
         { id: 'A-35', group: 'D1', source: 'Daily', title: '3pm/9pm Jab & Spin Right', cue: 'Read jab angles into clean spin.', grades: { adrian: 'Gold', eli: 'Gold' } },
         { id: 'A-36', group: 'D1', source: 'Daily', title: 'Reverse Layup (Both Hands)', cue: 'Shield ball under rim on takeoff.', grades: { adrian: 'Gold', eli: 'Gold' } },
         { id: 'A-37', group: 'D1', source: 'Daily', title: 'Cone Tap & Go LTU Shooting', cue: 'Tap cone into balanced L-T-U stroke.', grades: { nolan: 'Gold', eliana: 'Gold', liana: 'Gold' } },
@@ -2465,7 +2632,7 @@
         { id: 'NBA-CP3-01', group: 'D3V', source: 'NBA', title: 'CHRIS PAUL — Station 13: Chris Paul Dribbling Drills | Five-Star Basketball', cue: 'Point-guard ball control, low pound cadence & stationary handle precision.', url: 'http://www.youtube.com/watch?v=mgdaiWO3b14', grades: {} },
         { id: 'NBA-ISIAH-01', group: 'D3V', source: 'NBA', title: 'ISIAH THOMAS — Fundamentals of Dribbling', cue: 'Fingertip control, low center of gravity, eyes-up court vision & change-of-pace handle.', url: 'https://www.youtube.com/watch?v=BnvGa0I8bMc', grades: {} },
         { id: 'NBA-REGGIE-01', group: 'D3V', source: 'NBA', title: 'REGGIE MILLER — Reggie Miller teaches shooters how to move without the ball', cue: 'Setting up defenders off screens, reading trail vs. over-the-top coverage & corner three footwork.', url: 'http://www.youtube.com/watch?v=tv3EyzBuRb4', grades: {} },
-        { id: 'NBA-AI-01', group: 'D3V', source: 'NBA', title: 'ALLEN IVERSON — Allen Iverson teaches you how to do the crossover (1998)', cue: 'Selling directional deception with eyes/shoulders before snapping low crossover blow-by.', url: 'http://www.youtube.com/watch?v=i5HD5TLqJSA', grades: {} },
+        { id: 'NBA-AI-01', group: 'D3V', source: 'NBA', title: 'ALLEN IVERSON — Allen Iverson teaches you how to do the crossover (1998)', cue: 'Selling directional deception with eyes/shoulders before snapping low crossover blow-by.', url: 'https://www.youtube.com/watch?v=i5HD5TLqJSA', grades: {} },
         { id: 'NBA-DREAM-01', group: 'D3V', source: 'NBA', title: 'HAKEEM OLAJUWON ("THE DREAM") — Offense Arsenal (Power Forward / Center)', cue: 'Post seals, jump hooks & counters, spin moves, baseline options, face-up reads & pivot footwork.', url: 'https://www.youtube.com/watch?v=dkxFtT0GUP0', grades: {} },
         { id: 'NBA-KYRIE-01', group: 'D3V', source: 'NBA', title: 'KYRIE IRVING — Kyrie Irving Teaching Fundamentals', cue: 'Triple-threat left-foot pivot & jab reads, FT-line spin finish, and sideline step-up pick-and-roll between-cross counters.', url: 'https://youtu.be/cpaK9KyyRZ8', grades: {} }
       ];
@@ -2553,7 +2720,7 @@
         } catch (e) {}
       }
 
-      let currentGroup = 'D1', currentAthleteId = 'nolan', currentSource = 'Daily', currentStatus = 'GRADED', currentSkillFilter = 'ALL', searchQuery = '';
+      let currentGroup = 'D1', currentAthleteId = 'nolan', currentSource = 'Daily', currentStatus = 'GRADED', currentSkillFilter = 'ALL', currentPortfolioCategory = 'ALL', searchQuery = '', renderEpoch = 0;
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const hudAthleteDropdown = document.getElementById('hudAthleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
@@ -2586,6 +2753,29 @@
 
       function getRootSourceItemsForAthlete(groupKey, sourceKey, athId) {
         return items.filter(x => x.group === groupKey && x.source === sourceKey && isItemApplicableToAthlete(x, athId));
+      }
+
+      function matchesPortfolioCategory(item) {
+        if (currentPortfolioCategory === 'ALL') return true;
+        if (currentPortfolioCategory === 'STATS') return !!item.grades && Object.keys(item.grades).length > 0;
+        if (currentPortfolioCategory === 'EVENTS') return item.activityType === 'TP' || String(item.id || '').startsWith('DA-202612');
+        if (currentPortfolioCategory === 'MEDIA') return !!item.url || item.source === 'YouTube' || item.source === 'Instagram' || item.source === 'NBA';
+        return true;
+      }
+
+      function syncPortfolioCategoryTabs() {
+        document.querySelectorAll('.portfolio-cat-btn').forEach(btn => {
+          const active = btn.dataset.category === currentPortfolioCategory;
+          if (active) {
+            btn.className = 'portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer';
+          } else if (btn.dataset.category === 'STATS') {
+            btn.className = 'portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-sky-300 border border-sky-500/35 hover:border-sky-400 cursor-pointer';
+          } else if (btn.dataset.category === 'EVENTS') {
+            btn.className = 'portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-purple-300 border border-purple-500/35 hover:border-purple-400 cursor-pointer';
+          } else {
+            btn.className = 'portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/35 hover:border-pink-400 cursor-pointer';
+          }
+        });
       }
 
       function syncStatusTabStyles(tpPendingCount, isTpMember) {
@@ -3005,7 +3195,9 @@
       });
 
       function renderPortal() {
+        renderEpoch++;
         applyGroupBackground(currentGroup);
+        syncPortfolioCategoryTabs();
         syncSourceTabStyles();
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
@@ -3054,7 +3246,7 @@
         const tpPendingCount = isTpMember ? rootItems.filter(x => isTpPendingForAthlete(x, ath.id)).length : 0;
         syncStatusTabStyles(tpPendingCount, isTpMember);
 
-        let visible = rootItems;
+        let visible = rootItems.filter(matchesPortfolioCategory);
         if (currentSkillFilter !== 'ALL') visible = visible.filter(x => x.skillTag === currentSkillFilter);
         if (currentStatus === 'GRADED') visible = visible.filter(x => !!getAthleteGrade(x, ath.id));
         else if (currentStatus === 'PENDING') visible = visible.filter(x => !getAthleteGrade(x, ath.id));
@@ -3065,20 +3257,24 @@
           visible = visible.filter(x => (x.id || '').toLowerCase().includes(q) || (x.title || '').toLowerCase().includes(q) || (x.cue || '').toLowerCase().includes(q) || (x.skillTag || '').toLowerCase().includes(q));
         }
 
-        checklistGrid.innerHTML = visible.length ? visible.map(x => {
+        const catCountEl = document.getElementById('portfolioCategoryCount');
+        if (catCountEl) catCountEl.textContent = `${visible.length} of ${rootItems.length} in ${srcLabel}`;
+
+        checklistGrid.innerHTML = visible.length ? visible.map((x, idx) => {
           const grade = getAthleteGrade(x, ath.id);
           const priorityCue = getPriorityCue(x, grade);
           const skillMeta = SKILL_TAGS.find(s => s.name === x.skillTag) || SKILL_TAGS[0];
           const isIG = x.source === 'Instagram' || (x.url && x.url.includes('instagram.com'));
           const isNBA = x.source === 'NBA';
           const isTP = x.activityType === 'TP';
-          const cardBorder = grade === 'Gold' ? 'bg-emerald-950/20 border-emerald-500/40' : isTP ? 'bg-purple-950/20 border-purple-500/35' : isNBA ? 'bg-obsidian-950/90 border-amber-500/35' : 'bg-obsidian-950/85 border-slate-800';
+          const cardBorder = grade === 'Gold' ? 'bg-emerald-950/25 border-emerald-500/45' : isTP ? 'bg-purple-950/25 border-purple-500/40' : isNBA ? 'bg-obsidian-950/90 border-amber-500/40' : 'border-slate-800';
           const sourceLabel = isNBA ? 'NBA Legend' : isIG ? 'IG Reel' : isTP ? `TP • ${x.originTeam || 'Team Practice'}` : x.source === 'Daily' ? 'Daily Activity' : x.source;
           const sourceColor = isNBA ? 'text-amber-300' : isIG ? 'text-pink-300' : isTP ? 'text-purple-300' : x.source === 'YouTube' ? 'text-gold-300' : 'text-emerald-300';
           const statusRightLabel = grade === 'Gold' ? `★ 3-Star Gold (${GRADE_POINTS.Gold}p)` : isTP ? `Pending (${x.originTeam} TP)` : 'Pending (0p)';
+          const staggerIdx = Math.min(idx, 12);
 
           return `
-            <div class="${cardBorder} border rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
+            <div key-epoch="${renderEpoch}" style="--stagger: ${staggerIdx}" class="glass-card animate-card-entry ${cardBorder} rounded-xl p-4 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold uppercase tracking-wider">
                   <div class="flex items-center gap-1.5">
@@ -3129,6 +3325,11 @@
         populateAthleteDropdown(currentGroup);
         renderPortal();
       });
+
+      document.querySelectorAll('.portfolio-cat-btn').forEach(btn => btn.addEventListener('click', () => {
+        currentPortfolioCategory = btn.dataset.category || 'ALL';
+        renderPortal();
+      }));
 
       if (skillFilterTabs) {
         skillFilterTabs.addEventListener('click', (e) => {
