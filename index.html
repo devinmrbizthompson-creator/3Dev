@@ -46,22 +46,18 @@
   <style>
     :root {
       --surface-glass: rgba(11, 13, 18, 0.72);
-      --surface-glass-strong: rgba(17, 20, 28, 0.86);
       --surface-border: rgba(148, 163, 184, 0.22);
       --surface-glow: rgba(212, 175, 55, 0.22);
       --text-primary: #F8FAFC;
-      --text-muted: #94A3B8;
       --bg-base: #06070A;
       --hud-bg: rgba(6, 8, 14, 0.94);
     }
 
     html[data-theme="light"] {
       --surface-glass: rgba(255, 255, 255, 0.78);
-      --surface-glass-strong: rgba(248, 250, 252, 0.92);
       --surface-border: rgba(15, 23, 42, 0.14);
       --surface-glow: rgba(180, 142, 30, 0.24);
       --text-primary: #0F172A;
-      --text-muted: #475569;
       --bg-base: #F1F5F9;
       --hud-bg: rgba(255, 255, 255, 0.92);
     }
@@ -69,11 +65,9 @@
     @media (prefers-color-scheme: light) {
       html[data-theme="auto"] {
         --surface-glass: rgba(255, 255, 255, 0.78);
-        --surface-glass-strong: rgba(248, 250, 252, 0.92);
         --surface-border: rgba(15, 23, 42, 0.14);
         --surface-glow: rgba(180, 142, 30, 0.24);
         --text-primary: #0F172A;
-        --text-muted: #475569;
         --bg-base: #F1F5F9;
         --hud-bg: rgba(255, 255, 255, 0.92);
       }
@@ -86,7 +80,6 @@
       transition: background 0.6s ease, color 0.35s ease;
     }
 
-    /* Glassmorphic Card Utility */
     .glass-card {
       background: var(--surface-glass);
       backdrop-filter: blur(16px) saturate(150%);
@@ -102,16 +95,9 @@
       box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), 0 0 26px -6px var(--surface-glow);
     }
 
-    /* Staggered Fade-Up Entry Animation */
     @keyframes cardFadeUp {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .animate-card-entry {
@@ -120,37 +106,23 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-card-entry,
-      .hud-scanline {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .glass-card:hover {
-        transform: none !important;
-      }
+      .animate-card-entry, .hud-scanline { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .glass-card:hover { transform: none !important; }
     }
 
-    /* Light Theme Surface Adaptation */
     html[data-theme="light"] .bg-obsidian-950,
     html[data-theme="light"] .bg-obsidian-950\/90,
     html[data-theme="light"] .bg-obsidian-950\/85,
     html[data-theme="light"] .bg-obsidian-950\/80,
     html[data-theme="light"] .bg-obsidian-950\/75,
     html[data-theme="light"] .bg-obsidian-950\/60,
-    html[data-theme="light"] .bg-obsidian-950\/50 {
-      background-color: rgba(255, 255, 255, 0.82) !important;
-    }
+    html[data-theme="light"] .bg-obsidian-950\/50 { background-color: rgba(255, 255, 255, 0.82) !important; }
     html[data-theme="light"] .bg-obsidian-900,
     html[data-theme="light"] .bg-obsidian-900\/95,
     html[data-theme="light"] .bg-obsidian-900\/90,
-    html[data-theme="light"] .bg-obsidian-900\/85 {
-      background-color: rgba(248, 250, 252, 0.92) !important;
-    }
+    html[data-theme="light"] .bg-obsidian-900\/85 { background-color: rgba(248, 250, 252, 0.92) !important; }
     html[data-theme="light"] .bg-obsidian-850,
-    html[data-theme="light"] .bg-obsidian-850\/80 {
-      background-color: rgba(241, 245, 249, 0.9) !important;
-    }
+    html[data-theme="light"] .bg-obsidian-850\/80 { background-color: rgba(241, 245, 249, 0.9) !important; }
     html[data-theme="light"] .text-white { color: #0F172A !important; }
     html[data-theme="light"] .text-slate-200,
     html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
@@ -160,7 +132,6 @@
     html[data-theme="light"] .border-slate-800\/80,
     html[data-theme="light"] .border-slate-700 { border-color: rgba(15, 23, 42, 0.14) !important; }
 
-    /* Shiny Metallic Group Background Themes */
     body.bg-group-bronze {
       background-color: #090604;
       background-image:
@@ -224,7 +195,6 @@
       pointer-events: none;
     }
 
-    /* Futuristic HUD Animations & Styling */
     .hud-shell {
       position: relative;
       background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 45%),
@@ -254,13 +224,7 @@
       animation: hudScan 5.5s linear infinite;
       pointer-events: none;
     }
-    .hud-corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(250, 204, 21, 0.75);
-      pointer-events: none;
-    }
+    .hud-corner { position: absolute; width: 14px; height: 14px; border-color: rgba(250, 204, 21, 0.75); pointer-events: none; }
 
     .globetrotter-rwb-card {
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(255, 255, 255, 0.05), rgba(37, 99, 235, 0.16));
@@ -295,12 +259,9 @@
 </head>
 <body class="bg-group-bronze antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-  <!-- Toast Notification -->
   <div id="portalToast" class="fixed bottom-5 right-5 z-[70] hidden max-w-xs px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/50 text-xs font-semibold text-gold-300 shadow-2xl transition-all"></div>
 
-  <!-- ===================================================================== -->
-  <!-- PASSWORD-PROTECTED FIRST SCREEN (YOUTUBE SHORT + SYSTEM + CREDENTIALS)-->
-  <!-- ===================================================================== -->
+  <!-- PASSWORD-PROTECTED FIRST SCREEN -->
   <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto scroll-smooth">
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
@@ -460,9 +421,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- AUTHENTICATED PORTAL WRAPPER                                          -->
-  <!-- ===================================================================== -->
+  <!-- AUTHENTICATED PORTAL WRAPPER -->
   <div id="portalAppContent" class="hidden">
 
     <header class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-xl border-b border-slate-800/80">
@@ -554,7 +513,6 @@
         </summary>
 
         <div class="px-5 sm:px-7 pb-7 pt-3 border-t border-slate-800/80 space-y-4">
-          <!-- Portfolio Category Filtering Tabs (Highlights, Stats & Records, Events, Media) -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-obsidian-950/75 border border-slate-800/90 rounded-2xl px-3.5 py-2.5" id="portfolioCategoryTabs">
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" data-category="ALL" class="portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Highlights (All)</button>
@@ -594,7 +552,6 @@
             <button type="button" id="nbaSourceFilterBtn" data-source="NBA" class="hidden source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-amber-300 border border-amber-500/40 hover:border-amber-400 cursor-pointer">NBA (<span id="countNbaSrc">0</span>)</button>
           </div>
 
-          <!-- 8-Skill Sub-Filter Strip (Synced with MSD Column V & HUD) -->
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/50 border border-slate-800/80 rounded-xl px-3.5 py-2" id="skillFilterTabs"></div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
@@ -644,9 +601,7 @@
         </div>
       </details>
 
-      <!-- ===================================================================== -->
-      <!-- 2. FUTURISTIC HOLOGRAPHIC TELEMETRY HUD (REACTS LIVE TO GROUP/ATHLETE)-->
-      <!-- ===================================================================== -->
+      <!-- 2. FUTURISTIC HOLOGRAPHIC TELEMETRY HUD -->
       <section id="futuristicHud" class="hud-shell rounded-3xl p-5 sm:p-7 overflow-hidden animate-card-entry">
         <div class="hud-grid-bg pointer-events-none absolute inset-0 opacity-75"></div>
         <div class="hud-scanline"></div>
@@ -656,7 +611,6 @@
         <span class="hud-corner bottom-3 right-3 border-b-2 border-r-2 rounded-br-md"></span>
 
         <div class="relative z-10 space-y-6">
-          <!-- HUD Top Identity Strip -->
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-500/25 pb-4">
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
@@ -678,7 +632,6 @@
             </div>
           </div>
 
-          <!-- 4 Neon KPI Readouts -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="glass-card rounded-2xl border-emerald-500/35 p-4 shadow-[0_0_20px_rgba(16,185,129,0.08)]">
               <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">3-Star Gold</div>
@@ -702,9 +655,7 @@
             </div>
           </div>
 
-          <!-- Dual-Ring Reactor Core + Multi-Channel Telemetry Bars -->
           <div class="grid lg:grid-cols-12 gap-5 items-stretch">
-            <!-- Dual-Ring SVG Reactor -->
             <div class="lg:col-span-4 glass-card rounded-2xl border-sky-500/25 p-5 flex flex-col items-center justify-between">
               <div class="w-full flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-sky-300">
                 <span>Reactor Core</span>
@@ -723,10 +674,8 @@
                       <stop offset="100%" stop-color="#F59E0B" />
                     </linearGradient>
                   </defs>
-                  <!-- Outer Track & Arc (Completion %) -->
                   <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(30,41,59,0.9)" stroke-width="10" />
                   <circle id="hudOuterArc" cx="70" cy="70" r="56" fill="none" stroke="url(#hudOuterGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1); filter: drop-shadow(0 0 8px rgba(56,189,248,0.5));" />
-                  <!-- Inner Track & Arc (Gold Mastery %) -->
                   <circle cx="70" cy="70" r="41" fill="none" stroke="rgba(30,41,59,0.75)" stroke-width="6" />
                   <circle id="hudInnerArc" cx="70" cy="70" r="41" fill="none" stroke="url(#hudInnerGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="257.61" stroke-dashoffset="257.61" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1);" />
                 </svg>
@@ -741,7 +690,6 @@
               </div>
             </div>
 
-            <!-- Multi-Channel Telemetry Bars -->
             <div class="lg:col-span-8 glass-card rounded-2xl border-sky-500/25 p-5 flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
                 <span class="text-gold-300 font-bold">Channel Matrix • 3-Star Gold vs. Pending</span>
@@ -752,7 +700,6 @@
             </div>
           </div>
 
-          <!-- 8-Skill Tag Telemetry Matrix (CDT Master Session Data Column V) -->
           <div class="glass-card rounded-2xl border-sky-500/25 p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-gold-300">8-Skill Telemetry Matrix • CDT MSD Column V</span>
@@ -761,7 +708,6 @@
             <div id="hudSkillGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
           </div>
 
-          <!-- Chronological Session Date Activity Graph (Master Session Data + Checklist Logs) -->
           <div class="glass-card rounded-2xl border-sky-500/25 p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">Master Session Data Timeline • Dated Sessions</span>
@@ -788,7 +734,6 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Theme System (Dark / Light / Auto with localStorage persistence)
       const THEME_KEY = '3dev_theme_mode_v1';
       const THEME_MODES = ['dark', 'light', 'auto'];
       const THEME_LABELS = { dark: '🌙 Dark', light: '☀️ Light', auto: '🖥️ Auto' };
@@ -830,7 +775,6 @@
       const BONE_MASTER_VIDEO_URL = 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n';
       const JRNBA_SKILLS_CHALLENGE_URL = 'https://youtu.be/3arDYyc3E6E?si=NyZf7o0__H6oRHii';
 
-      // Exact 8 Skill Tags from Master_Session_Data Column V
       const SKILL_TAGS = [
         { name: 'Dribbling', short: 'Dribbling', grad: 'from-sky-400 to-cyan-300', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
         { name: 'Shooting', short: 'Shooting', grad: 'from-gold-400 to-amber-300', badge: 'bg-gold-500/15 text-gold-300 border-gold-500/40' },
@@ -855,7 +799,6 @@
         return 'Dribbling';
       }
 
-      // Master_Session_Data & Athlete Tab Chronological Dated Sessions (Strictly 3-Star Gold)
       const MSD_DATED_SESSIONS = {
         teddy: [
           { date: '2026-11-09', drills: [
@@ -1978,7 +1921,6 @@
         return true;
       }
 
-      // Strictly 3-Star Gold (3 pts) or Pending (0 pts)
       const GRADE_POINTS = { Gold: 3 };
       function toWebsiteGrade(rawGrade) { return rawGrade ? 'Gold' : null; }
 
@@ -1998,8 +1940,7 @@
         if (item.originTeam === 'Pink Team') return '2026-12-17';
         if (item.originTeam === 'Blue Team') return '2026-12-15';
         const cueIso = String(item.cue || '').match(/(202\d-\d{2}-\d{2})/);
-        if (cueIso) return cueIso[1];
-        return null;
+        return cueIso ? cueIso[1] : null;
       }
 
       function formatDisplayDate(isoDate) {
@@ -2168,8 +2109,6 @@
         { id: 'A-41', group: 'D1', source: 'Daily', title: 'STANCE Time Attack 3', cue: '3 timed 30-second sets of defensive slides, footwork & agility.', grades: { nolan: 'Gold' } },
         { id: 'A-42', group: 'D1', source: 'Daily', title: 'Take 20 Perimeter Shots (LTU Mechanics)', cue: '20 balanced perimeter shots using L-T-U form.', grades: { nolan: 'Gold' } },
         { id: 'A-43', group: 'D1', source: 'Daily', title: 'Track Dribble & Wall Target Mastery', cue: 'Logged 2026-12-16 CDT Daily Activity completion.', grades: { nolan: 'Gold' } },
-
-        // --- GROUP A (D1): 12/26/2026 JCC MANHATTAN 3-STAR GOLD SESSIONS (NOLAN, ELI O, ELI) ---
         { id: 'DA-20261226-NOL-01', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Two-Hand Low Pound Dribble Progression & Controlled Pickup (12/26 • VID-10)', cue: 'Originator: Nolan • Physical • video_1.mp4 (9.3s) • Baseline low pound dribble progression, two-hand pickup & athletic continuation.', grades: { nolan: 'Gold' } },
         { id: 'DA-20261226-NOL-02', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Mini-Hoop Form Shooting & Cone Ball-Placement Circuit (12/26 • VID-11)', cue: 'Originators: Nolan & Eli O • Physical • video_2.mp4 (20.0s) • Orange cone set-point alignment & consecutive mini-hoop set-shot makes.', grades: { nolan: 'Gold', eli_o: 'Gold' } },
         { id: 'DA-20261226-NOL-03', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Alternating Mini-Hoop Shooting & Active Rebound Pursuit (12/26 • VID-12)', cue: 'Originators: Nolan & Eli O • Mental • video_3.mp4 (11.0s) • Immediate rim rebound pursuit & alternating overhead/two-hand set shots.', grades: { nolan: 'Gold', eli_o: 'Gold' } },
@@ -2185,8 +2124,6 @@
         { id: 'DA-20261226-NOL-13', group: 'D1', source: 'Daily', skillTag: 'Defense & Conditioning', title: 'Batch 2 • Quick Transition Speed Dribble Push & Chase (12/26 • VID-22)', cue: 'Originators: Nolan & Eli O • Physical • video_3.mp4 (2.5s) • Explosive transition speed dribble push vs. backcourt pursuit sprint.', grades: { nolan: 'Gold', eli_o: 'Gold' } },
         { id: 'DA-20261226-NOL-14', group: 'D1', source: 'Daily', skillTag: 'Live Play & Team Builder', title: 'Batch 2 • Live 1v1 Ball-Protection Shield & Open-Space Escape (12/26 • VID-23)', cue: 'Originators: Nolan & Eli O • Tactical • video_4.mp4 (6.9s) • Body-shield pivot under pressure into clean open-space dribble escape.', grades: { nolan: 'Gold', eli_o: 'Gold' } },
         { id: 'DA-20261226-NOL-15', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Batch 2 • Cone-Spot Dribble Circuit, Ball-Handoff & Mini-Hoop Finish (12/26 • VID-24)', cue: 'Originators: Nolan & Eli O • Physical • video_5.mp4 (32.4s) • Multi-color spot pounds, wall cone touch, partner handoffs & mini-hoop finish.', grades: { nolan: 'Gold', eli_o: 'Gold' } },
-
-        // --- GROUP A (D1): 12/26/2026 ELI OBSTACLE SLALOM & PULL-UP SESSION (8 DRILLS) ---
         { id: 'DA-20261226-ELI-01', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Cone-to-Yellow-Pad Dribble Drive & Pull-Up Jumper (12/26 • Video 1)', cue: 'Originator: Eli • Physical • video_1.mp4 (5.6s) • Left-hand dribble around yellow trapezoid pad into balanced two-hand pull-up & rebound track.', grades: { eli: 'Gold' } },
         { id: 'DA-20261226-ELI-02', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Cone & Blue-Pillar Obstacle Dribble Weave into Pull-Up Shot (12/26 • Video 2)', cue: 'Originator: Eli • Physical • video_2.mp4 (7.7s) • Tight right-hand weave around orange cone & tall blue pillar into wide-base jumper.', grades: { eli: 'Gold' } },
         { id: 'DA-20261226-ELI-03', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Blue-Pillar Dribble Escape & Mid-Range Jumper (12/26 • Video 3)', cue: 'Originator: Eli • Physical • video_3.mp4 (7.3s) • Low-stance dribble escape from behind blue pillar into squared mid-range jumper.', grades: { eli: 'Gold' } },
@@ -2195,15 +2132,11 @@
         { id: 'DA-20261226-ELI-06', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Foam-Wedge Tight-Angle Dribble Slalom & Swish Finish (12/26 • Video 6)', cue: 'Originator: Eli • Physical • video_6.mp4 (7.3s) • Narrow corridor weave between orange wedge & yellow pad into clean swish.', grades: { eli: 'Gold' } },
         { id: 'DA-20261226-ELI-07', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Multi-Obstacle Slalom (Yellow Pad, Orange Wedge & Blue Pillar) into Pull-Up (12/26 • Video 7)', cue: 'Originator: Eli • Mental • video_7.mp4 (6.0s) • 3-obstacle right-hand slalom into foul-line deceleration pull-up.', grades: { eli: 'Gold' } },
         { id: 'DA-20261226-ELI-08', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Foam-Arch / Wedge Obstacle Dribble Circuit & Off-Ball Runner/Shot (12/26 • Video 8)', cue: 'Originator: Eli • Tactical • video_8.mp4 (7.2s) • Foam-arch & wedge dribble circuit accelerating into lane runner/jumper.', grades: { eli: 'Gold' } },
-
-        // --- GROUP A (D1): 12/23/2026 ELIANA & NOLAN 3-STAR GOLD SESSIONS ---
         { id: 'DA-20261223-ELI-01', group: 'D1', source: 'Daily', skillTag: 'Defense & Conditioning', title: '12/23 Warm-Up: Stationary Pound Dribble, Stance & Ladder O / Rabbit & Frog Hop', cue: 'Originators: Eliana & Nolan • Physical • Low athletic stance pound control + full agility ladder circuit.', grades: { eliana: 'Gold', nolan: 'Gold' } },
         { id: 'DA-20261223-ELI-02', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: '12/23 Body (Ice): Dribbles 0–3 Control, Cone Dribble & 5-Finger Dribbling', cue: 'Originators: Eliana & Nolan • Physical • Pound, Crossover, Between Legs, Behind Back & fingertip sensitivity.', grades: { eliana: 'Gold', nolan: 'Gold' } },
         { id: 'DA-20261223-ELI-03', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: '12/23 Mind (Water): Stepback Form Shooting, Slides & LTU / Take 20–30 Over Bar', cue: 'Originators: Eliana & Nolan • Mental • High-arc LTU trajectory discipline over bar & balanced stepback shots.', grades: { eliana: 'Gold', nolan: 'Gold' } },
         { id: 'DA-20261223-ELI-04', group: 'D1', source: 'Daily', skillTag: 'Live Play & Team Builder', title: '12/23 Soul (Gas): Med Ball Rolls/Dribbling & Open-Court Bounce Pass Catch-in-Stride', cue: 'Originators: Eliana & Nolan • Tactical • Ball strength & crisp two-hand transition bounce passes.', grades: { eliana: 'Gold', nolan: 'Gold' } },
         { id: 'DA-20261223-ELI-05', group: 'D1', source: 'Daily', skillTag: 'Defense & Conditioning', title: '12/23 Cool-Down / Wrap: Karaoke x3, Squats x20, High Knees x20 & Sprints (25/50/50/100)', cue: 'Originators: Eliana & Nolan • Physical • Full-court conditioning sprints & lower-body endurance.', grades: { eliana: 'Gold', nolan: 'Gold' } },
-
-        // --- GROUP A (D1): 12/21/2026 GABBY 3-STAR GOLD SESSION (7 DRILLS) ---
         { id: 'DA-20261221-GAB-01', group: 'D1', source: 'Daily', skillTag: 'Defense & Conditioning', title: 'Tap & Go (Take 50) (12/21)', cue: 'Originator: Gabby • Physical (Water) • 50 Reps • Quick ball control, fingertip rhythm & pacing endurance.', grades: { gabby: 'Gold' } },
         { id: 'DA-20261221-GAB-02', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Cone Weave — Pounds (0) (12/21)', cue: 'Originator: Gabby • Physical (Water) • Full weave • Combo 0 (Pound) dribble weaves through cones with low hips.', grades: { gabby: 'Gold' } },
         { id: 'DA-20261221-GAB-03', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Two-Ball Pounds Around Cone (12/21)', cue: 'Originator: Gabby • Physical (Water) • Continuous around cone • Simultaneous/alternating heavy pounds circling cone; weak-hand control.', grades: { gabby: 'Gold' } },
@@ -2211,8 +2144,6 @@
         { id: 'DA-20261221-GAB-05', group: 'D1', source: 'Daily', skillTag: 'Footwork & Guard Play', title: 'Clock Pivots & Go (12/21)', cue: 'Originator: Gabby • Mental (Ice) • 12 6 12 3 Go Right; 12 3 9 Go • Sharp directional jab/pivot sequencing before explosive first step.', grades: { gabby: 'Gold' } },
         { id: 'DA-20261221-GAB-06', group: 'D1', source: 'Daily', skillTag: 'Live Play & Team Builder', title: '2-2-2 Pass (12/21)', cue: 'Originator: Gabby • Tactical (Gas) • Cadence sets • Two-dribble rhythm into crisp, on-target game-speed passes.', grades: { gabby: 'Gold' } },
         { id: 'DA-20261221-GAB-07', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'LTU Shooting (12/21)', cue: 'Originator: Gabby • Tactical (Gas) • Spots 4 & 6 • Load-To-Up mechanics and 10 toes down alignment at clock spots 4 and 6.', grades: { gabby: 'Gold' } },
-
-        // --- GROUP A (D1): 12/19/2026 JCC MANHATTAN GOLD VIDEO SESSION ---
         { id: 'DA-20261219-LEO-01', group: 'D1', source: 'Daily', title: 'Wall Overhead Self-Toss & Shooting Form Catch (video_4.mp4 • 5.7s)', cue: 'Originator: Leo • Physical • Overhead self-toss off wall into balanced shooting-pocket catch and form setup.', grades: { leo: 'Gold' } },
         { id: 'DA-20261219-LEO-02', group: 'D1', source: 'Daily', title: 'Agility Ladder Footwork to Cone-Top Pickup & Mini-Hoop Finish (video_5.mp4 • 13.1s)', cue: 'Originator: Leo • Physical • Quick agility ladder footwork into cone-top ball pickup and controlled mini-hoop finish.', grades: { leo: 'Gold' } },
         { id: 'DA-20261219-LEO-03', group: 'D1', source: 'Daily', title: 'Cone-Top Catch, Pivot & Mini-Hoop Set Shot (video_6.mp4 • 6.4s)', cue: 'Originator: Leo • Physical • Clean catch off cone top, square pivot base, and balanced mini-hoop set shot.', grades: { leo: 'Gold' } },
@@ -2235,8 +2166,6 @@
         { id: 'DA-20261219-ELI-01', group: 'D1', source: 'Daily', title: 'Stationary Crossover & Low Dribble Control (video_1.mp4 • 5.7s)', cue: 'Originator: Eli • Physical • Low athletic stance stationary crossover and fingertip dribble control.', grades: { eli: 'Gold' } },
         { id: 'DA-20261219-ELI-02', group: 'D1', source: 'Daily', title: 'Perimeter Change-of-Direction & Dribble Pull-Up (video_2.mp4 • 6.1s)', cue: 'Originator: Eli • Physical • Sharp perimeter change of direction into balanced dribble pull-up jumper.', grades: { eli: 'Gold' } },
         { id: 'DA-20261219-ELI-03', group: 'D1', source: 'Daily', title: 'Foam-Block & Cone Slalom Dribble into Jump Shot (video_3.mp4 • 10.7s)', cue: 'Originator: Eli • Tactical • Slalom handle through foam-block and cone obstacles into clean jump shot.', grades: { eli: 'Gold' } },
-
-        // --- GROUP A (D1): ZOE 12/18/2026 ---
         { id: 'ZOE-1218-01', group: 'D1', source: 'Daily', title: 'Low Stance / Squat Cone Progression & Ball-Control Reset (1000056345.mp4 • 4.2s)', cue: 'Originator: Zoe • Physical • Low-stance drops and ball-control resets along the blue center line.', grades: { zoe: 'Gold' } },
         { id: 'ZOE-1218-02', group: 'D1', source: 'Daily', title: 'Controlled Line Travel & Deep Squat / Stance Hold (1000056346.mp4 • 2.8s)', cue: 'Originator: Zoe • Mental • Controlled line travel into a deep squat/stance hold.', grades: { zoe: 'Gold' } },
         { id: 'ZOE-1218-03', group: 'D1', source: 'Daily', title: 'Cone-Start Pickup/Toss, Deep Squat Deceleration & Line Dribble Continuation (1000056348.mp4 • 7.6s)', cue: 'Originator: Zoe • Tactical • Cone-start pickup/toss, deep squat deceleration, and forward line dribbling down the court.', grades: { zoe: 'Gold' } },
@@ -2244,14 +2173,10 @@
         { id: 'ZOE-1218-05', group: 'D1', source: 'Daily', title: 'Paint Setup & Rapid Mini-Hoop Rebound Put-Back Volume (1000056352.mp4 • 14.2s)', cue: 'Originator: Zoe • Tactical • Paint setup and repeated close-range shots off portable mini-hoop.', grades: { zoe: 'Gold' } },
         { id: 'ZOE-1218-06', group: 'D1', source: 'Daily', title: 'C Pop: Orange Cone Reset-to-Jump-Shot Rhythm (1000056354.mp4 • 17.7s)', cue: 'Originator: Zoe • Mental • Orange cone setup, two-handed jump shot at mini-hoop, immediate rebound chase.', grades: { zoe: 'Gold' } },
         { id: 'ZOE-1218-07', group: 'D1', source: 'Daily', title: 'Agility Ladder, Blue Block Two-Foot Jump & Sprint Finish (1000056358.mp4 • 16.3s)', cue: 'Originator: Zoe • Physical • Agility ladder along center line, two-foot jump over blue foam block, full sprint finish.', grades: { zoe: 'Gold' } },
-
-        // --- GROUP A (D1): TP — PURPLE TEAM (12/20/2026) ---
         { id: 'TP-20261220-01', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Ball-Handling & Transition Weaves (Wall/Pad Cues) (Clip 1)', cue: 'TP • Originating Team: Purple Team (3-Star Gold) • Full-court ball-handling & transition weaves with wall/pad touch cues.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
         { id: 'TP-20261220-02', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Cone-Hoop Dribbling Weave (Clip 2)', cue: 'TP • Originating Team: Purple Team (3-Star Gold) • Tight knee-level dribble control weaving around cone-hoop markers.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
         { id: 'TP-20261220-03', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Catch-and-Shoot / Rebounding Reps (Clip 3)', cue: 'TP • Originating Team: Purple Team (3-Star Gold) • Ten Toes Down catch-and-shoot reps and active rebound hustle.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
         { id: 'TP-20261220-04', group: 'D1', source: 'Daily', activityType: 'TP', originTeam: 'Purple Team', title: 'Live Half-Court Scrimmage / Spacing (Clip 4)', cue: 'TP • Originating Team: Purple Team (3-Star Gold) • Live multi-player half-court scrimmage, floor spacing & team defense.', grades: { charlie: 'Gold', alex: 'Gold', david: 'Gold', sekou: 'Gold', julian: 'Gold', marley: 'Gold', ryden: 'Gold' } },
-
-        // --- GROUP A (D1): NOLAN 12/16 RESOLVED 3-STAR GOLD ITEMS & MSD ---
         { id: 'DA-20261216-01', group: 'D1', source: 'Daily', title: 'Nolan 12/16 • Warmup: 3 Laps Dribbling Basketball', cue: 'Originator: Nolan • 3-Star Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
         { id: 'DA-20261216-02', group: 'D1', source: 'Daily', title: 'Nolan 12/16 • Video 1: Drive Past Foam Obstacle & Shot at Portable Hoop', cue: 'Originator: Nolan • 3-Star Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
         { id: 'DA-20261216-03', group: 'D1', source: 'Daily', title: 'Nolan 12/16 • Video 2: Stance / Ball Handling & Shot at Portable Hoop', cue: 'Originator: Nolan • 3-Star Gold for originator, Pending for group.', grades: { nolan: 'Gold' } },
@@ -2359,28 +2284,22 @@
 
         // --- GROUP B (D2): DAILY, TP, MOVES, YOUTUBE & INSTAGRAM ---
         { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
-
-        // --- GROUP B (D2): 12/21/2026 JCC MANHATTAN GOLD VIDEO SESSION (JAMES O'MEARA & OLIVER) ---
-        { id: 'MED-315', group: 'D2', source: 'Daily', title: '0123 Warmup & Live Court Handles (2026-12-21 • 3.5s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Low athletic stance, 0-1-2-3 dribble transitions (0 Pound, 1 Crossover, 2 Between the Legs, 3 Behind the Back) and directional changes.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-316', group: 'D2', source: 'Daily', title: 'Wall-Sit Dual-Ball Conditioning & Exit Dribbles (2026-12-21 • 7.9s)', cue: 'Originators: James O’Meara & Oliver • Mind (Water) • Isometric wall sit against gym pads while maintaining dual-ball control, transitioning into live exit dribbles.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-317', group: 'D2', source: 'Daily', title: 'Catch-and-Shoot & Perimeter Pull-Up Reps (2026-12-21 • 9.4s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Catching off movement in perimeter spots, setting feet, elevating for jump shots, and hustling for rebounds.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-318', group: 'D2', source: 'Daily', title: 'Multi-Spot Catch-and-Shoot Rhythm & Rebound Follow-Through (2026-12-21 • 15.2s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Continuous perimeter shooting rotation with high release and immediate rebound tracking.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-319', group: 'D2', source: 'Daily', title: 'Orange Cone Attack & Rim Finish (2026-12-21 • 10.0s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Driving past the orange cone marker with tight handle into an athletic finish at the basket.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-320', group: 'D2', source: 'Daily', title: 'Cone Read & Mid-Range Pull-Up Jumper (2026-12-21 • 9.3s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Reading the orange cone angle, decelerating into balance, and elevating for clean pull-up jumpers.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-321', group: 'D2', source: 'Daily', title: 'Low-Stance Figure-8 & Between-the-Legs Dribble Control (2026-12-21 • 15.9s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Deep knee bend executing continuous low figure-8 and between-the-legs wraps along the baseline wall.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-322', group: 'D2', source: 'Daily', title: 'Live 1v1 Perimeter Closeout & Contested Jumper (2026-12-21 • 3.5s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live 1v1 matchup with active on-ball defense/closeout against a perimeter pull-up shot.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-323', group: 'D2', source: 'Daily', title: 'Live 1v1 Size-Up, Jab/Handle & Contested Shot (2026-12-21 • 7.5s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live 1v1 isolation size-up with low dribble protection against active hand pressure into a contested jump shot.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-324', group: 'D2', source: 'Daily', title: 'Full-Sequence Dribble Combo (Behind-the-Back / Wrap) into Rim Finish (2026-12-21 • 19.8s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Executing live behind-the-back and wrap handle sequences in transition into balanced drives and finishes at the hoop.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-        { id: 'MED-325', group: 'D2', source: 'Daily', title: 'Rapid-Fire Low Pound, Between-the-Legs & Figure-8 Endurance (2026-12-21 • 14.8s)', cue: 'Originators: James O’Meara & Oliver • Mind (Water) • High-cadence low ball-handling endurance sequence maintaining tight fingertip control under fatigue.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-
-        // --- GROUP B (D2): 12/11/2026 OLIVER 3-STAR GOLD SPOT SHOOTING & D2 PROGRESSION ---
+        { id: 'MED-315', group: 'D2', source: 'Daily', title: '0123 Warmup & Live Court Handles (2026-12-21 • 3.5s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Low athletic stance, 0-1-2-3 dribble transitions and directional changes.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-316', group: 'D2', source: 'Daily', title: 'Wall-Sit Dual-Ball Conditioning & Exit Dribbles (2026-12-21 • 7.9s)', cue: 'Originators: James O’Meara & Oliver • Mind (Water) • Isometric wall sit with dual-ball control into live exit dribbles.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-317', group: 'D2', source: 'Daily', title: 'Catch-and-Shoot & Perimeter Pull-Up Reps (2026-12-21 • 9.4s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Perimeter catch-and-shoot, elevation & rebound hustle.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-318', group: 'D2', source: 'Daily', title: 'Multi-Spot Catch-and-Shoot Rhythm & Rebound Follow-Through (2026-12-21 • 15.2s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Continuous perimeter rotation & rebound tracking.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-319', group: 'D2', source: 'Daily', title: 'Orange Cone Attack & Rim Finish (2026-12-21 • 10.0s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Cone drive & athletic rim finish.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-320', group: 'D2', source: 'Daily', title: 'Cone Read & Mid-Range Pull-Up Jumper (2026-12-21 • 9.3s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Cone deceleration into pull-up jumpers.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-321', group: 'D2', source: 'Daily', title: 'Low-Stance Figure-8 & Between-the-Legs Dribble Control (2026-12-21 • 15.9s)', cue: 'Originators: James O’Meara & Oliver • Body (Ice) • Low figure-8 & between-the-legs wraps along baseline wall.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-322', group: 'D2', source: 'Daily', title: 'Live 1v1 Perimeter Closeout & Contested Jumper (2026-12-21 • 3.5s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live 1v1 on-ball closeout vs. pull-up shot.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-323', group: 'D2', source: 'Daily', title: 'Live 1v1 Size-Up, Jab/Handle & Contested Shot (2026-12-21 • 7.5s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live 1v1 isolation size-up & contested shot.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-324', group: 'D2', source: 'Daily', title: 'Full-Sequence Dribble Combo (Behind-the-Back / Wrap) into Rim Finish (2026-12-21 • 19.8s)', cue: 'Originators: James O’Meara & Oliver • Soul (Gas) • Live behind-the-back/wrap transition into finish.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+        { id: 'MED-325', group: 'D2', source: 'Daily', title: 'Rapid-Fire Low Pound, Between-the-Legs & Figure-8 Endurance (2026-12-21 • 14.8s)', cue: 'Originators: James O’Meara & Oliver • Mind (Water) • High-cadence fingertip endurance sequence.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
         { id: 'DA-20261211-OLI-01', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: '12/11 Set-Point Form Shooting — Waist-to-Chest Rise (video_1.mp4)', cue: 'Originator: Oliver • Physical • Waist-to-chest set point into fluid shot elevation & bounce tracking.', grades: { oliver: 'Gold' } },
         { id: 'DA-20261211-OLI-02', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: '12/11 Cone Marker Spot Shot & Rebound Pickup (video_2.mp4)', cue: 'Originator: Oliver • Tactical • Spot shot from cone marker into active bounce pickup.', grades: { oliver: 'Gold' } },
         { id: 'DA-20261211-OLI-03', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: '12/11 Pocket-to-Release Cone Spot Shot (video_3.mp4)', cue: 'Originator: Oliver • Physical • Chest-pocket gather into spot shot elevation & forward step.', grades: { oliver: 'Gold' } },
         { id: 'DA-20261211-OLI-04', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: '12/11 High Follow-Through Spot Shot (video_4.mp4)', cue: 'Originator: Oliver • Mental • High locked follow-through spot shot & visual rebound tracking.', grades: { oliver: 'Gold' } },
         { id: 'DA-20261211-OLI-05', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: '12/11 Rim-Tracking Spot Shot & Follow (video_5.mp4)', cue: 'Originator: Oliver • Tactical • Set shot into rim pursuit & paint rebound crash.', grades: { oliver: 'Gold' } },
-
-        // --- GROUP B (D2): ANASTELLA 12/16 RESOLVED 3-STAR GOLD ITEMS ---
         { id: 'B-01', group: 'D2', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: '3 laps dribbling basketball.', grades: { anastella: 'Gold' } },
         { id: 'B-02', group: 'D2', source: 'Daily', title: 'Walking Ball Wraps', cue: 'Waist, head, waist continuous wraps.', grades: { anastella: 'Gold' } },
         { id: 'B-03', group: 'D2', source: 'Daily', title: 'Fake-and-Go Drive', cue: 'Fake the first, reset, and explode.', grades: { anastella: 'Gold' } },
@@ -2697,7 +2616,6 @@
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-      const STORAGE_KEY = '3dev_v30_dec26_gold_only_v72';
       const OVERRIDES_KEY = '3dev_grade_overrides_v72';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
@@ -2714,10 +2632,7 @@
 
       function saveItemOverride(item) {
         gradeOverrides[item.id] = { grades: item.grades || {}, gradedAt: item.gradedAt || {} };
-        try {
-          localStorage.setItem(OVERRIDES_KEY, JSON.stringify(gradeOverrides));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (e) {}
+        try { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(gradeOverrides)); } catch (e) {}
       }
 
       let currentGroup = 'D1', currentAthleteId = 'nolan', currentSource = 'Daily', currentStatus = 'GRADED', currentSkillFilter = 'ALL', currentPortfolioCategory = 'ALL', searchQuery = '', renderEpoch = 0;
@@ -2872,14 +2787,8 @@
         });
       }
 
-      // =====================================================================
-      // FUTURISTIC HOLOGRAPHIC TELEMETRY HUD RENDERER (GOLD OR PENDING ONLY)
-      // =====================================================================
       function renderFuturisticHud(ath, athTeam, groupItems) {
-        const sourcesToShow = currentGroup === 'D3V'
-          ? ['Daily', 'YouTube', 'Instagram', 'NBA']
-          : ['Daily', 'YouTube', 'Instagram'];
-
+        const sourcesToShow = currentGroup === 'D3V' ? ['Daily', 'YouTube', 'Instagram', 'NBA'] : ['Daily', 'YouTube', 'Instagram'];
         const channelMeta = {
           Daily: { label: 'Daily Activities', grad: 'from-emerald-400 via-teal-300 to-cyan-300' },
           YouTube: { label: 'YouTube', grad: 'from-gold-400 via-amber-300 to-yellow-200' },
@@ -2891,18 +2800,10 @@
         let lastDateIso = null, lastGradedItem = null;
         const dateMap = {};
 
-        // 1. Seed dateMap with all Master_Session_Data & Tab dated sessions for this athlete
         const msdSessions = MSD_DATED_SESSIONS[ath.id] || [];
         msdSessions.forEach(sess => {
           if (!dateMap[sess.date]) dateMap[sess.date] = [];
-          sess.drills.forEach(d => {
-            dateMap[sess.date].push({
-              title: `${d.num} ${d.name}`,
-              skill: d.skill,
-              raw: '3-Star Gold',
-              fromMsd: true
-            });
-          });
+          sess.drills.forEach(d => dateMap[sess.date].push({ title: `${d.num} ${d.name}`, skill: d.skill, raw: '3-Star Gold' }));
           if (!lastDateIso || sess.date >= lastDateIso) {
             lastDateIso = sess.date;
             const lastDrill = sess.drills[sess.drills.length - 1];
@@ -2910,27 +2811,19 @@
           }
         });
 
-        // 2. Tally Checklist Items & Any New Device-Graded Logs
         groupItems.forEach(item => {
           const norm = getAthleteGrade(item, ath.id);
           if (norm === 'Gold') {
             totalGraded++;
             earnedPts += GRADE_POINTS.Gold;
-
             const d = getItemSessionDate(item, ath.id);
             if (d) {
               if (!dateMap[d]) dateMap[d] = [];
-              const alreadyListed = dateMap[d].some(entry => entry.itemId === item.id || entry.title.includes(item.id));
-              if (!alreadyListed) {
+              if (!dateMap[d].some(entry => entry.itemId === item.id || entry.title.includes(item.id))) {
                 dateMap[d].push({ itemId: item.id, title: item.title, skill: item.skillTag, raw: '3-Star Gold' });
               }
-              if (!lastDateIso || d >= lastDateIso) {
-                lastDateIso = d;
-                lastGradedItem = item;
-              }
-            } else if (!lastGradedItem) {
-              lastGradedItem = item;
-            }
+              if (!lastDateIso || d >= lastDateIso) { lastDateIso = d; lastGradedItem = item; }
+            } else if (!lastGradedItem) { lastGradedItem = item; }
           } else {
             totalPending++;
             if (isTpPendingForAthlete(item, ath.id)) tpPendingCount++;
@@ -2943,7 +2836,6 @@
         const goldMasteryPct = totalGraded > 0 ? 100 : 0;
         const datedKeys = Object.keys(dateMap).sort((a, b) => b.localeCompare(a));
 
-        // Header & Chips
         document.getElementById('hudAthleteTitle').innerHTML = `${escapeHtml(ath.name)} <span class="text-sky-400">//</span> <span class="gold-gradient-text">${escapeHtml(currentGroup)} Matrix</span>`;
         document.getElementById('hudGroupChip').textContent = ath.badge;
         document.getElementById('hudLastDateChip').textContent = `Last Session: ${formatDisplayDate(lastDateIso)}`;
@@ -2956,7 +2848,6 @@
           hudTeamChip.className = 'hidden';
         }
 
-        // KPI Readouts
         document.getElementById('hudKpiGraded').textContent = totalGraded;
         document.getElementById('hudKpiGradedSub').textContent = `${pct.toFixed(1)}% Completed`;
         document.getElementById('hudKpiPending').textContent = totalPending;
@@ -2966,16 +2857,13 @@
         document.getElementById('hudKpiSessions').textContent = datedKeys.length;
         document.getElementById('hudKpiSessionsSub').textContent = datedKeys.length ? `Latest ${datedKeys[0]}` : 'No dated logs';
 
-        // Dual-Ring Reactor Arcs
-        const outerC = 351.86;
-        const innerC = 257.61;
+        const outerC = 351.86, innerC = 257.61;
         document.getElementById('hudOuterArc').style.strokeDashoffset = (outerC - (pct / 100) * outerC).toFixed(2);
         document.getElementById('hudInnerArc').style.strokeDashoffset = (innerC - (goldMasteryPct / 100) * innerC).toFixed(2);
         document.getElementById('hudCenterPct').textContent = `${pct.toFixed(0)}%`;
         document.getElementById('hudPurityLabel').textContent = `3-Star Gold ${goldMasteryPct}%`;
         document.getElementById('hudLastGradedTag').textContent = lastGradedItem ? `Last: ${lastGradedItem.id}` : 'Last: None';
 
-        // Channel Bars
         document.getElementById('hudChannelBars').innerHTML = sourcesToShow.map(src => {
           const srcItems = groupItems.filter(x => x.source === src);
           const g = srcItems.filter(x => getAthleteGrade(x, ath.id) === 'Gold').length;
@@ -2999,27 +2887,13 @@
             </div>`;
         }).join('');
 
-        // Saved Telemetry Vault (Strict Gold vs Pending Summary)
         document.getElementById('hudSavedVault').innerHTML = `
-          <div class="rounded-lg bg-obsidian-950/90 border border-gold-500/35 p-2 text-center">
-            <span class="text-[9px] text-slate-400 uppercase block">3-Star Gold (3p)</span>
-            <span class="text-gold-300 font-bold">${totalGraded}</span>
-          </div>
-          <div class="rounded-lg bg-obsidian-950/90 border border-amber-500/30 p-2 text-center">
-            <span class="text-[9px] text-slate-400 uppercase block">Pending (0p)</span>
-            <span class="text-amber-300 font-bold">${totalPending}</span>
-          </div>
-          <div class="rounded-lg bg-obsidian-950/90 border border-emerald-500/30 p-2 text-center">
-            <span class="text-[9px] text-slate-400 uppercase block">Earned Score</span>
-            <span class="text-emerald-400 font-bold">${earnedPts} Pts</span>
-          </div>
-          <div class="rounded-lg bg-obsidian-950/90 border border-sky-500/30 p-2 text-center">
-            <span class="text-[9px] text-slate-400 uppercase block">Session Days</span>
-            <span class="text-sky-300 font-bold">${datedKeys.length} Days</span>
-          </div>
+          <div class="rounded-lg bg-obsidian-950/90 border border-gold-500/35 p-2 text-center"><span class="text-[9px] text-slate-400 uppercase block">3-Star Gold (3p)</span><span class="text-gold-300 font-bold">${totalGraded}</span></div>
+          <div class="rounded-lg bg-obsidian-950/90 border border-amber-500/30 p-2 text-center"><span class="text-[9px] text-slate-400 uppercase block">Pending (0p)</span><span class="text-amber-300 font-bold">${totalPending}</span></div>
+          <div class="rounded-lg bg-obsidian-950/90 border border-emerald-500/30 p-2 text-center"><span class="text-[9px] text-slate-400 uppercase block">Earned Score</span><span class="text-emerald-400 font-bold">${earnedPts} Pts</span></div>
+          <div class="rounded-lg bg-obsidian-950/90 border border-sky-500/30 p-2 text-center"><span class="text-[9px] text-slate-400 uppercase block">Session Days</span><span class="text-sky-300 font-bold">${datedKeys.length} Days</span></div>
         `;
 
-        // 8-Skill Telemetry Matrix (Column V of Master Session Data + Checklist)
         const hudSkillGrid = document.getElementById('hudSkillGrid');
         const hudSkillSummary = document.getElementById('hudSkillSummary');
         if (hudSkillGrid) {
@@ -3037,24 +2911,15 @@
                   <span class="text-[11px] font-bold text-white truncate">${escapeHtml(sk.name)}</span>
                   <span class="font-mono text-[10px] font-bold text-sky-300">${spct}%</span>
                 </div>
-                <div class="w-full h-1.5 rounded-full bg-obsidian-900 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r ${sk.grad}" style="width: ${spct}%"></div>
-                </div>
-                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                  <span>${g}/${skItems.length} Gold</span>
-                  <span class="text-gold-300/90">${msdSkillDrills} Logs</span>
-                </div>
+                <div class="w-full h-1.5 rounded-full bg-obsidian-900 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r ${sk.grad}" style="width: ${spct}%"></div></div>
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400"><span>${g}/${skItems.length} Gold</span><span class="text-gold-300/90">${msdSkillDrills} Logs</span></div>
               </button>`;
           }).join('');
-          if (hudSkillSummary) {
-            hudSkillSummary.textContent = `${activeSkillsCount} / 8 Skills Active • Click tile to filter`;
-          }
+          if (hudSkillSummary) hudSkillSummary.textContent = `${activeSkillsCount} / 8 Skills Active • Click tile to filter`;
         }
 
-        // Chronological Master Session Data Timeline
         const maxPerDay = Math.max(1, ...datedKeys.map(k => dateMap[k].length));
         const timelineEl = document.getElementById('hudDateTimeline');
-
         if (!datedKeys.length) {
           timelineEl.innerHTML = `<div class="text-xs text-slate-500 font-mono py-3 text-center bg-obsidian-950/60 rounded-xl border border-slate-800">No dated sessions recorded yet for ${escapeHtml(ath.name)}.</div>`;
         } else {
@@ -3073,9 +2938,7 @@
                   </div>
                   <span class="font-mono text-[11px] font-bold text-emerald-400">${list.length} ${list.length === 1 ? 'Drill' : 'Drills'} • 3-Star Gold</span>
                 </div>
-                <div class="w-full h-2 rounded-full bg-obsidian-900 overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 to-gold-400 transition-all duration-700" style="width: ${barW}%"></div>
-                </div>
+                <div class="w-full h-2 rounded-full bg-obsidian-900 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 to-gold-400 transition-all duration-700" style="width: ${barW}%"></div></div>
                 <p class="text-[11px] text-slate-400 truncate">${escapeHtml(preview)}</p>
               </div>`;
           }).join('');
@@ -3140,14 +3003,8 @@
             </div>
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5">
-            <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Last Session Date</div>
-              <div class="text-xs font-semibold text-white mt-1">${escapeHtml(lastSessionLabel)}</div>
-            </div>
-            <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Last Graded Activity</div>
-              <div class="text-xs font-semibold text-white mt-1 leading-snug">${escapeHtml(lastActivityLabel)}</div>
-            </div>
+            <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Last Session Date</div><div class="text-xs font-semibold text-white mt-1">${escapeHtml(lastSessionLabel)}</div></div>
+            <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Last Graded Activity</div><div class="text-xs font-semibold text-white mt-1 leading-snug">${escapeHtml(lastActivityLabel)}</div></div>
           </div>
           <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
             <div class="font-display font-bold uppercase text-gold-300 text-xs">3-Star Gold vs. Pending Breakdown</div>
@@ -3210,7 +3067,6 @@
         if (athleteDropdown) athleteDropdown.value = ath.id;
         if (hudAthleteDropdown) hudAthleteDropdown.value = ath.id;
 
-        // Live-update the Futuristic Telemetry HUD right under the checklist
         renderFuturisticHud(ath, athTeam, groupItems);
 
         let goldCount = 0, earnedPts = 0;
@@ -3274,7 +3130,7 @@
           const staggerIdx = Math.min(idx, 12);
 
           return `
-            <div key-epoch="${renderEpoch}" style="--stagger: ${staggerIdx}" class="glass-card animate-card-entry ${cardBorder} rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div style="--stagger: ${staggerIdx}" class="glass-card animate-card-entry ${cardBorder} rounded-xl p-4 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold uppercase tracking-wider">
                   <div class="flex items-center gap-1.5">
@@ -3366,7 +3222,7 @@
         syncScheduleLockUI();
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         activeRoleBadge.textContent = `★ ${gate.label}`;
-        currentGroup = gate.defaultGroup === 'DRDEV' ? 'D1' : gate.defaultGroup;
+        currentGroup = gate.defaultGroup;
         if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
         applyGroupBackground(currentGroup);
         document.querySelectorAll('.portal-group-btn').forEach(btn => {
