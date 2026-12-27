@@ -526,10 +526,6 @@
           <button type="button" data-theme-toggle class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 font-semibold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
           </button>
-          <button type="button" id="openCalendarWidgetBtn" class="hidden inline-flex items-center gap-1.5 bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all cursor-pointer" title="Schedule (Password Protected)">
-            <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span id="scheduleBtnLabel">Schedule 🔒</span>
-          </button>
           <button type="button" id="lockPortalBtn" class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer" title="Lock Portal">
             <span>Lock</span>
           </button>
@@ -2138,7 +2134,7 @@
       schedulePasswordForm.addEventListener('submit', handleScheduleUnlockSubmit);
       document.getElementById('closeScheduleGateBtn').addEventListener('click', closeScheduleGate);
       document.getElementById('cancelScheduleGateBtn').addEventListener('click', closeScheduleGate);
-      openCalBtn.addEventListener('click', openScheduleGate);
+      if (openCalBtn) openCalBtn.addEventListener('click', openScheduleGate);
       document.getElementById('relockScheduleBtn').addEventListener('click', () => { scheduleUnlocked = false; syncScheduleLockUI(); calendarModal.classList.add('hidden'); });
       document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
       document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
@@ -3328,7 +3324,7 @@
         lockError.classList.add('hidden');
         lockScreen.style.display = 'none'; lockScreen.classList.add('hidden');
         portalAppContent.classList.remove('hidden'); portalAppContent.style.display = 'block';
-        openCalBtn.classList.remove('hidden');
+        if (openCalBtn) openCalBtn.classList.remove('hidden');
         syncScheduleLockUI();
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         currentAthleteLockId = gate.scope === 'ATHLETE' ? gate.athleteId : null;
@@ -3361,7 +3357,7 @@
         scheduleUnlocked = false; syncScheduleLockUI(); closeScheduleGate(); calendarModal.classList.add('hidden');
         reportCardModal.classList.add('hidden');
         portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none';
-        openCalBtn.classList.add('hidden');
+        if (openCalBtn) openCalBtn.classList.add('hidden');
         if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
         passInput.value = ''; lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
       });
