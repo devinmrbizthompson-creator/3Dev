@@ -416,7 +416,10 @@
 
       <form id="lockScreenForm" class="space-y-3" autocomplete="off">
         <label for="portalPasscodeInput" class="sr-only">Access Code</label>
-        <input type="password" id="portalPasscodeInput" placeholder="Enter Access Code" required class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none transition-colors" />
+        <div class="relative flex items-center">
+          <input type="password" id="portalPasscodeInput" placeholder="Enter Access Code" required class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl pl-4 pr-16 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none transition-colors" />
+          <button type="button" id="togglePasscodeVisibilityBtn" class="absolute right-2 px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/30 text-xs font-bold transition-colors cursor-pointer select-none">Show</button>
+        </div>
         <div id="lockScreenError" class="hidden text-center text-xs text-rose-400 font-semibold">Invalid access code. Please try again.</div>
         <button type="submit" id="unlockPortalSubmitBtn" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg cursor-pointer">Unlock Portal</button>
       </form>
@@ -2050,6 +2053,15 @@
       const passInput = document.getElementById('portalPasscodeInput');
       const lockError = document.getElementById('lockScreenError');
       const portalAppContent = document.getElementById('portalAppContent');
+      const togglePasscodeBtn = document.getElementById('togglePasscodeVisibilityBtn');
+      if (togglePasscodeBtn && passInput) {
+        togglePasscodeBtn.addEventListener('click', () => {
+          const isPassword = passInput.type === 'password';
+          passInput.type = isPassword ? 'text' : 'password';
+          togglePasscodeBtn.textContent = isPassword ? 'Hide' : 'Show';
+          passInput.focus();
+        });
+      }
 
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
       const scheduleBtnLabel = document.getElementById('scheduleBtnLabel');
@@ -3315,7 +3327,6 @@
       const ATHLETE_ALIASES = {
         'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
         'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany'
-        'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany'
       };
       Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
         const normTarget = targetId.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -3342,6 +3353,12 @@
         populateAthleteDropdown(currentGroup);
         renderPortal();
         window.scrollTo({ top: 0, behavior: 'instant' });
+        const hudSection = document.getElementById('futuristicHud');
+        if (hudSection) {
+          hudSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
       }
 
       function handleCodeAttempt(e) {
@@ -3371,7 +3388,9 @@
         if (openCalBtn) openCalBtn.classList.add('hidden');
         if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
         if (lockError) lockError.classList.add('hidden');
-        passInput.value = ''; lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
+        passInput.value = ''; passInput.type = 'password';
+        if (togglePasscodeBtn) togglePasscodeBtn.textContent = 'Show';
+        lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
       });
 
       document.querySelectorAll('.portal-group-btn').forEach(btn => btn.addEventListener('click', () => {
