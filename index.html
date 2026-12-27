@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v74 (12/26 All-Athlete Date Sync)</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v75 (12/26 All-Athlete Date Sync)</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -610,7 +610,7 @@
             <span id="portfolioCategoryCount" class="text-[11px] font-mono text-slate-400">Showing all items</span>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-3.5 items-end glass-card rounded-2xl p-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 items-end glass-card rounded-2xl p-4">
             <div class="space-y-1.5">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Group</label>
               <div class="grid grid-cols-3 gap-1.5" id="portalGroupTabs">
@@ -630,9 +630,19 @@
               <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">22</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
+            </div>
+            <div class="space-y-1.5 sm:col-span-2 lg:col-span-1">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400">3. 3-Star Gold / Pending (Completed)</label>
+              <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
+                <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">3-Star Gold</button>
+                <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
+                <button type="button" id="tpPendingFilterBtn" data-status="TP_PENDING" class="hidden status-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer">TP Pending (<span id="countTpPending">0</span>)</button>
+              </div>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5" id="sourceFilterTabs">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">4. Source:</span>
             <button type="button" data-source="Daily" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">Daily Activities (<span id="countDailySrc">0</span>)</button>
             <button type="button" data-source="YouTube" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">YouTube (<span id="countYtSrc">0</span>)</button>
             <button type="button" data-source="Instagram" class="source-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/40 cursor-pointer">Instagram (<span id="countIgSrc">0</span>)</button>
@@ -641,13 +651,8 @@
 
           <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-950/50 border border-slate-800/80 rounded-xl px-3.5 py-2" id="skillFilterTabs"></div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-            <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
-              <button type="button" data-status="GRADED" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 cursor-pointer">3-Star Gold</button>
-              <button type="button" data-status="PENDING" class="status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-obsidian-900 text-slate-300 border border-slate-700 cursor-pointer">Pending</button>
-              <button type="button" id="tpPendingFilterBtn" data-status="TP_PENDING" class="hidden status-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-purple-950/70 text-purple-300 border border-purple-500/45 hover:border-purple-400 cursor-pointer">TP Pending (<span id="countTpPending">0</span>)</button>
-            </div>
-            <div class="relative sm:w-64">
+          <div class="flex items-center justify-end bg-obsidian-950/60 border border-slate-800/80 rounded-xl px-3.5 py-2">
+            <div class="relative w-full sm:w-64">
               <input type="search" id="drillSearchInput" placeholder="Search ID, skill, or drill..." class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none" />
             </div>
           </div>
@@ -702,7 +707,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-                <span>3DEV Neural Telemetry HUD • v74 All-Athlete Date Sync</span>
+<span>3DEV Neural Telemetry HUD • v75 All-Athlete Date Sync</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -945,7 +950,7 @@
             { num: '#8', name: '1v1 Defensive Slide & Containment', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#9', name: "Animated 3 O'Clock Jab Step 1-Dribble Finish", skill: 'Driving & Finishing', raw: '3-Star Gold' }
           ]},
-          { date: '2026-12-15', drills: [
+{ date: '2026-12-15', drills: [
             { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
@@ -954,8 +959,14 @@
             { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
             { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-22', drills: [
+            { num: '#1', name: 'Live 1v1 Half-Court Attack, Hesitation/Crossover & Contested Glass Finish (1000056740.mp4 • 12.5s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Wing 3PT Attempt, Left-Hand Paint Penetration & Kick-Out Assist (MED-331 • 1000056742.mp4 • 22.6s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Free-Throw Line Pass Deflection / Interception Effort (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+{ num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Deep Left-Wing 3PT Attempt, Baseline Pressure & Make Recovery (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
           ]}
-        ],
+        ]},
         zoe: [
           { date: '2026-11-11', drills: [
             { num: '#1', name: 'Cone Dribbling & Slalom Control', skill: 'Dribbling', raw: '3-Star Gold' },
@@ -1005,13 +1016,13 @@
             { num: '#7', name: 'Dribble, Jump & Then Shoot', skill: 'Dribbling', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-11', drills: [
-            { num: '#1', name: 'Stationary Dribble Series 1', skill: 'Dribbling', raw: '3-Star Gold' },
-            { num: '#2', name: 'Stationary Dribble Series 2', skill: 'Dribbling', raw: '3-Star Gold' },
-            { num: '#3', name: 'Cone Slalom Dribble 3', skill: 'Dribbling', raw: '3-Star Gold' },
-            { num: '#4', name: 'Change-of-Pace Dribble 4', skill: 'Dribbling', raw: '3-Star Gold' },
-            { num: '#5', name: 'Ladder Footwork & Stance 5', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-            { num: '#6', name: 'Lateral Slide & Hop 6', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-            { num: '#7', name: 'Conditioning Sprint & Stance 7', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+{ num: '#1', name: 'Fingertip Ball Pats / Warm-Up', skill: 'Dribbling', raw: '3-Star Gold' },
+{ num: '#2', name: 'One-Knee Rhythm Dribble ("Bounce, Bounce, Catch")', skill: 'Dribbling', raw: '3-Star Gold' },
+{ num: '#3', name: 'Standing Left-Hand Rhythm Dribble ("Bounce, Bounce, Catch")', skill: 'Dribbling', raw: '3-Star Gold' },
+{ num: '#4', name: 'One-Knee Continuous Dribble Challenge (10 Reps)', skill: 'Dribbling', raw: '3-Star Gold' },
+{ num: '#5', name: 'Low Stance / Squat Cone Progression — Marker Pickups (video_2.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+{ num: '#6', name: 'Multi-Cone Squat Bounce-Catch & Dribble Course (video_2.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+{ num: '#7', name: 'Agility Ladder Dribble & Squat Bounce-Catch (video_1.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-18', drills: [
             { num: '#1', name: 'Low Stance / Squat Cone Progression', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
@@ -1677,7 +1688,10 @@
             { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-22', drills: [
-            { num: '#1', name: 'Defensive Containment & Perimeter Stance Slide (1000056740.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+{ num: '#1', name: 'Defensive Containment & Perimeter Stance Slide (1000056740.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+{ num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Corner Jumper, Baseline Save, Relocation & Made 3PT (MED-331 • 1000056742.mp4 • 22.6s)', skill: '3-Point Shooting', raw: '3-Star Gold' },
+{ num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Elbow Paint Drive, Baseline Pivot & Kick-Out (MED-332 • video_1.mp4 • 7.2s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+{ num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Paint Rebound, Baseline Dribble Shield & Cross-Court Assist (MED-333 • video_2.mp4 • 10.7s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-23', drills: [
             { num: '#1', name: '20 Off-Screen Both Directions (L/R)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
@@ -1781,8 +1795,13 @@
             { num: '#5', name: "3 O'Clock Jab Step Blow-By", skill: 'Driving & Finishing', raw: '3-Star Gold' },
             { num: '#6', name: 'Post / Mid-Paint Pivot', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#7', name: "3 O'Clock Jab Step Pull-Up Jumper", skill: 'Dribbling', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-22', drills: [
+            { num: '#1', name: 'Live 2v2 Half-Court Scrimmage — Wing Outlet Catch, Middle Drive & Corner Kick-Out (MED-331 • 1000056742.mp4 • 22.6s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Help-Side Pressure & Loose-Ball Sideline Sprint (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+{ num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Arc Catch-and-Shoot Made 3PT Over Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
           ]}
-        ],
+        ]},
         devany: [
           { date: '2026-12-03', drills: [
             { num: '#1', name: 'Catch & Shoot Set Reps', skill: 'Shooting', raw: '3-Star Gold' },
@@ -1844,8 +1863,13 @@
             { num: '#9', name: 'Live 1v1 Size-Up, Jab/Handle & Contested Shot (MED-323)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#10', name: 'Full-Sequence Dribble Combo (Behind-the-Back / Wrap) into Rim Finish (MED-324)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
             { num: '#11', name: 'Rapid-Fire Low Pound, Between-the-Legs & Figure-8 Endurance (MED-325)', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-22', drills: [
+            { num: '#1', name: 'Live 2v2 Half-Court Scrimmage — Paint Rebound, Outlet, Baseline Trap & Closeout Contest (MED-331 • 1000056742.mp4 • 22.6s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
+            { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Trailing Lane Defense & Perimeter Pass Contest (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+{ num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Wing 3PT Contest, Baseline Pressure & Late Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]}
-        ],
+        ]},
         ronnie: [
           { date: '2026-12-15', drills: [
             { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
@@ -1992,10 +2016,10 @@
           ]}
         ]
       };
-      const APPENDED_SYNC_LOG_V74 = {
-        version: 'v74',
+const APPENDED_SYNC_LOG_V75 = {
+version: 'v75',
         syncDate: '2026-12-26',
-        description: 'v74 all-athlete master session data sync including 12/22 & 12/23 Isaac sessions, 12/26 Nolan, Eli O & Eli sessions, 12/23 Eliana sessions, and 12/21 Oliver & James O sessions'
+description: 'v75 all-athlete master session data sync including 12/22 Live 2v2 and 1v1 sessions for Max, Clyde, Oliver & Isaac, updated 12/11 Zoe drill titles, and unified Eli login alias'
       };
 
       const TEAM_ROSTERS = {
@@ -2395,6 +2419,10 @@
         // --- GROUP B (D2): DAILY, TP, MOVES, YOUTUBE & INSTAGRAM ---
         { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'MED-315', group: 'D2', source: 'Daily', title: '0123 Warmup & Live Court Handles (2026-12-21 • 3.5s)', cue: 'Originators: James O & Oliver • Body (Ice) • Low athletic stance, 0-1-2-3 dribble transitions and directional changes.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
+{ id: 'DA-20261222-1V1', group: 'D2', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Live 1v1 Half-Court Attack, Hesitation/Crossover & Contested Glass Finish (12/22 • 1000056740.mp4 • 12.5s)', cue: 'Originators: Max & Isaac • Soul (Gas) • Live 1v1 half-court drive, hesitation/crossover and contested glass finish.', grades: { max: 'Gold', issac: 'Gold' } },
+{ id: 'MED-331', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: 'Live 2v2 Half-Court Scrimmage — Transition Drive, Corner Save & Made 3PT (12/22 • 1000056742.mp4 • 22.6s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Soul (Gas) • Multi-phase live 2v2 scrimmage: wing kick-outs, baseline corner saves, relocation & made 3PT.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
+{ id: 'MED-332', group: 'D2', source: 'Daily', skillTag: 'Defense & Conditioning', title: 'Live 2v2 Half-Court Scrimmage — Paint Drive, Pass Deflection & Loose-Ball Sprint (12/22 • video_1.mp4 • 7.2s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Mind (Water) • Paint drive & kick vs. FT-line pass deflection, trailing defense & sideline loose-ball sprint.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
+{ id: 'MED-333', group: 'D2', source: 'Daily', skillTag: '3-Point Shooting', title: 'Live 2v2 Half-Court Scrimmage — Perimeter 3PT Contest, Rebound & Cross-Court Assist (12/22 • video_2.mp4 • 10.7s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Physical (Ice) • Left-arc 3PT attempt over closeout, baseline rebound shield & cross-court assist.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
         { id: 'MED-316', group: 'D2', source: 'Daily', title: 'Wall-Sit Dual-Ball Conditioning & Exit Dribbles (2026-12-21 • 7.9s)', cue: 'Originators: James O & Oliver • Mind (Water) • Isometric wall sit with dual-ball control into live exit dribbles.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
         { id: 'MED-317', group: 'D2', source: 'Daily', title: 'Catch-and-Shoot & Perimeter Pull-Up Reps (2026-12-21 • 9.4s)', cue: 'Originators: James O & Oliver • Body (Ice) • Perimeter catch-and-shoot, elevation & rebound hustle.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
         { id: 'MED-318', group: 'D2', source: 'Daily', title: 'Multi-Spot Catch-and-Shoot Rhythm & Rebound Follow-Through (2026-12-21 • 15.2s)', cue: 'Originators: James O & Oliver • Body (Ice) • Continuous perimeter rotation & rebound tracking.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
@@ -2726,7 +2754,7 @@
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-      const OVERRIDES_KEY = '3dev_grade_overrides_v74';
+const OVERRIDES_KEY = '3dev_grade_overrides_v75';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3340,7 +3368,7 @@
       });
       const ATHLETE_ALIASES = {
         'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
-        'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany'
+'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany', 'elim': 'eli'
       };
       Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
         const normTarget = targetId.toLowerCase().replace(/[^a-z0-9]/g, '');
