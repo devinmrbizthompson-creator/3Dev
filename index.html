@@ -2861,9 +2861,6 @@
         }
         document.getElementById('athleteCountInGroup').textContent = roster.length;
         currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : (roster[0] ? roster[0].id : currentAthleteId);
-        const roster = groupRosters[groupKey] || groupRosters.D1;
-        document.getElementById('athleteCountInGroup').textContent = roster.length;
-        currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
 
         [athleteDropdown, hudAthleteDropdown].forEach(sel => {
           if (!sel) return;
@@ -3347,16 +3344,13 @@
         syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
         renderPortal();
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       function handleCodeAttempt(e) {
         if (e) e.preventDefault();
         const rawInput = (passInput.value || '').trim().toLowerCase();
         const matched = ACCESS_GATES[rawInput] || ATHLETE_ACCESS_GATES[rawInput.replace(/[^a-z0-9]/g, '')];
-        if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
-      }
-        if (e) e.preventDefault();
-        const matched = ACCESS_GATES[(passInput.value || '').trim().toLowerCase()];
         if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
       }
       lockForm.addEventListener('submit', handleCodeAttempt);
