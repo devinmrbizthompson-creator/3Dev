@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v72 (12/26 Gold-Only Sync)</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v74 (12/26 All-Athlete Date Sync)</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -702,7 +702,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-                <span>3DEV Neural Telemetry HUD • 12/26 Gold-Only Sync</span>
+                <span>3DEV Neural Telemetry HUD • v74 All-Athlete Date Sync</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -1675,6 +1675,15 @@
             { num: '#6', name: 'On-Ball Pressure & Sideline Containment', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
             { num: '#7', name: 'Baseline Drive & Defensive Rotation', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-22', drills: [
+            { num: '#1', name: 'Defensive Containment & Perimeter Stance Slide (1000056740.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+          ]},
+          { date: '2026-12-23', drills: [
+            { num: '#1', name: '20 Off-Screen Both Directions (L/R)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#2', name: 'Two Free Throws Swish Execution', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: '20 R/L Screen Dribbling Circuit', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#4', name: '1v1 Live Game 5 Competitive Series', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
           ]}
         ],
         leo: [
@@ -1982,6 +1991,11 @@
             { num: '#2', name: 'Live Half-Court Scrimmage / Spacing', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]}
         ]
+      };
+      const APPENDED_SYNC_LOG_V74 = {
+        version: 'v74',
+        syncDate: '2026-12-26',
+        description: 'v74 all-athlete master session data sync including 12/22 & 12/23 Isaac sessions, 12/26 Nolan, Eli O & Eli sessions, 12/23 Eliana sessions, and 12/21 Oliver & James O sessions'
       };
 
       const TEAM_ROSTERS = {
@@ -2712,7 +2726,7 @@
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-      const OVERRIDES_KEY = '3dev_grade_overrides_v72';
+      const OVERRIDES_KEY = '3dev_grade_overrides_v74';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
