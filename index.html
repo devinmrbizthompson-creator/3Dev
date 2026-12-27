@@ -2101,7 +2101,7 @@
 
       let scheduleUnlocked = false;
       function syncScheduleLockUI() {
-        scheduleBtnLabel.textContent = scheduleUnlocked ? 'Schedule' : 'Schedule 🔒';
+        if (scheduleBtnLabel) scheduleBtnLabel.textContent = scheduleUnlocked ? 'Schedule' : 'Schedule 🔒';
         if (!scheduleUnlocked) kjProCalendarFrame.src = 'about:blank';
       }
       function openScheduleGate() {
@@ -3314,6 +3314,7 @@
       });
       const ATHLETE_ALIASES = {
         'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
+        'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany'
         'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany'
       };
       Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
@@ -3345,13 +3346,23 @@
 
       function handleCodeAttempt(e) {
         if (e) e.preventDefault();
+        if (lockError) lockError.classList.add('hidden');
         const rawInput = (passInput.value || '').trim().toLowerCase();
         const matched = ACCESS_GATES[rawInput] || ATHLETE_ACCESS_GATES[rawInput.replace(/[^a-z0-9]/g, '')];
-        if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
+        if (matched) {
+          unlockPortal(matched);
+        } else if (lockError) {
+          lockError.textContent = 'Invalid access code. Try an athlete name (e.g., Nolan, Eli O) or master/group code.';
+          lockError.classList.remove('hidden');
+        }
       }
       lockForm.addEventListener('submit', handleCodeAttempt);
+      if (passInput && lockError) {
+        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
+      }
       document.getElementById('lockPortalBtn').addEventListener('click', () => {
         currentAthleteLockId = null;
+        document.querySelectorAll('.portal-group-btn').forEach(btn => { btn.style.display = ''; });
         if (athleteDropdown) athleteDropdown.disabled = false;
         if (hudAthleteDropdown) hudAthleteDropdown.disabled = false;
         scheduleUnlocked = false; syncScheduleLockUI(); closeScheduleGate(); calendarModal.classList.add('hidden');
@@ -3359,6 +3370,7 @@
         portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none';
         if (openCalBtn) openCalBtn.classList.add('hidden');
         if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
+        if (lockError) lockError.classList.add('hidden');
         passInput.value = ''; lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
       });
 
