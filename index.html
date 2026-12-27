@@ -2723,7 +2723,7 @@
         try { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(gradeOverrides)); } catch (e) {}
       }
 
-      let currentGroup = 'D1', currentAthleteId = 'nolan', currentSource = 'Daily', currentStatus = 'GRADED', currentSkillFilter = 'ALL', currentPortfolioCategory = 'ALL', searchQuery = '', renderEpoch = 0;
+      let currentGroup = 'D1', currentAthleteId = 'nolan', currentAthleteLockId = null, currentSource = 'Daily', currentStatus = 'GRADED', currentSkillFilter = 'ALL', currentPortfolioCategory = 'ALL', searchQuery = '', renderEpoch = 0;
       const athleteDropdown = document.getElementById('athleteSelectDropdown');
       const hudAthleteDropdown = document.getElementById('hudAthleteSelectDropdown');
       const checklistGrid = document.getElementById('portalChecklistGrid');
@@ -2855,6 +2855,12 @@
       }
 
       function populateAthleteDropdown(groupKey) {
+        let roster = groupRosters[groupKey] || groupRosters.D1;
+        if (currentAthleteLockId) {
+          roster = roster.filter(a => a.id === currentAthleteLockId);
+        }
+        document.getElementById('athleteCountInGroup').textContent = roster.length;
+        currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : (roster[0] ? roster[0].id : currentAthleteId);
         const roster = groupRosters[groupKey] || groupRosters.D1;
         document.getElementById('athleteCountInGroup').textContent = roster.length;
         currentAthleteId = roster.some(a => a.id === currentAthleteId) ? currentAthleteId : roster[0].id;
@@ -2872,6 +2878,7 @@
             sel.appendChild(opt);
           });
           sel.value = currentAthleteId;
+          sel.disabled = !!currentAthleteLockId;
         });
       }
 
@@ -3302,6 +3309,24 @@
         drillSearchInput.addEventListener('input', (e) => { searchQuery = (e.target.value || '').trim(); renderPortal(); });
       }
 
+      const ATHLETE_ACCESS_GATES = {};
+      Object.entries(groupRosters).forEach(([groupKey, roster]) => {
+        roster.forEach(ath => {
+          const gateObj = { scope: 'ATHLETE', athleteId: ath.id, defaultGroup: groupKey, label: `${ath.name} • Individual Access` };
+          const normId = ath.id.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const normName = ath.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          ATHLETE_ACCESS_GATES[normId] = gateObj;
+          ATHLETE_ACCESS_GATES[normName] = gateObj;
+        });
+      });
+      const ATHLETE_ALIASES = {
+        'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
+        'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany'
+      };
+      Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
+        const normTarget = targetId.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (ATHLETE_ACCESS_GATES[normTarget]) ATHLETE_ACCESS_GATES[alias] = ATHLETE_ACCESS_GATES[normTarget];
+      });
       function unlockPortal(gate) {
         lockError.classList.add('hidden');
         lockScreen.style.display = 'none'; lockScreen.classList.add('hidden');
@@ -3309,12 +3334,14 @@
         openCalBtn.classList.remove('hidden');
         syncScheduleLockUI();
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
+        currentAthleteLockId = gate.scope === 'ATHLETE' ? gate.athleteId : null;
         activeRoleBadge.textContent = `★ ${gate.label}`;
+        if (currentAthleteLockId) currentAthleteId = currentAthleteLockId;
         currentGroup = gate.defaultGroup;
         if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
         applyGroupBackground(currentGroup);
         document.querySelectorAll('.portal-group-btn').forEach(btn => {
-          btn.style.display = (gate.scope === 'ALL' || btn.dataset.group === gate.scope) ? '' : 'none';
+          btn.style.display = (gate.scope === 'ALL' || (gate.scope === 'ATHLETE' && btn.dataset.group === gate.defaultGroup) || btn.dataset.group === gate.scope) ? '' : 'none';
           btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
         });
         syncSourceTabStyles();
@@ -3324,11 +3351,19 @@
 
       function handleCodeAttempt(e) {
         if (e) e.preventDefault();
+        const rawInput = (passInput.value || '').trim().toLowerCase();
+        const matched = ACCESS_GATES[rawInput] || ATHLETE_ACCESS_GATES[rawInput.replace(/[^a-z0-9]/g, '')];
+        if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
+      }
+        if (e) e.preventDefault();
         const matched = ACCESS_GATES[(passInput.value || '').trim().toLowerCase()];
         if (matched) unlockPortal(matched); else lockError.classList.remove('hidden');
       }
       lockForm.addEventListener('submit', handleCodeAttempt);
       document.getElementById('lockPortalBtn').addEventListener('click', () => {
+        currentAthleteLockId = null;
+        if (athleteDropdown) athleteDropdown.disabled = false;
+        if (hudAthleteDropdown) hudAthleteDropdown.disabled = false;
         scheduleUnlocked = false; syncScheduleLockUI(); closeScheduleGate(); calendarModal.classList.add('hidden');
         reportCardModal.classList.add('hidden');
         portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none';
