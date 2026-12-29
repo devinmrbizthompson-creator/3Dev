@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">3DEV Entry • v76 (12/28 All-Athlete Date Sync)</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/28/2026 • v77</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -630,7 +630,6 @@
               <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">23</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
-            </div>
             <div class="space-y-1.5 sm:col-span-2 lg:col-span-1">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400">3. 3-Star Gold / Pending (Completed)</label>
               <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
@@ -707,7 +706,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • v76 All-Athlete Date Sync</span>
+<span>3DEV Neural Telemetry HUD • 12/28/2026 • v77</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -825,7 +824,7 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    function initPortalApp() {
       const THEME_KEY = '3dev_theme_mode_v1';
       const THEME_MODES = ['dark', 'light', 'auto'];
       const THEME_LABELS = { dark: '🌙 Dark', light: '☀️ Light', auto: '🖥️ Auto' };
@@ -1743,7 +1742,6 @@
             { num: '#7', name: 'Master Check into Triple Threat Reads (video_7.mp4)', skill: 'Footwork & Guard Play', raw: '3-Star Gold' },
             { num: '#8', name: 'Regulation Hoop Catch-and-Shoot & Spot Pull-Up (video_6.mp4 & video_7.mp4)', skill: 'Shooting', raw: '3-Star Gold' }
           ]}
-        ],
         leo: [
           { date: '2026-11-20', drills: [
             { num: '#1', name: 'Dynamic Conditioning', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
@@ -2071,7 +2069,7 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v76',
+version: 'v77',
         syncDate: '2026-12-28',
 description: 'v76 all-athlete master session data sync including 12/27 Nolan & Eli O sessions, 12/28 Isaac, Nolan & August #5 sessions, and August #5 onboarding into Group A'
       };
@@ -2853,7 +2851,7 @@ description: 'v76 all-athlete master session data sync including 12/27 Nolan & E
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v76';
+const OVERRIDES_KEY = '3dev_grade_overrides_v77';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3566,7 +3564,12 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v76';
 
       const lockQrEl = document.getElementById('lockQrcode');
       if (lockQrEl && window.QRCode) new QRCode(lockQrEl, { text: 'https://devinmrbizthompson-creator.github.io/3Dev/', width: 120, height: 120 });
-    });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortalApp);
+    } else {
+      initPortalApp();
+    }
   </script>
 </body>
 </html>
