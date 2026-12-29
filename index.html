@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/28/2026 • v77</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/28/2026 • v79</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -414,11 +414,11 @@
         </div>
       </details>
 
-      <form id="lockScreenForm" class="space-y-3" autocomplete="off">
+<form id="lockScreenForm" class="space-y-3" autocomplete="off" onsubmit="return window.submit3DevCode ? window.submit3DevCode(event) : false;">
         <label for="portalPasscodeInput" class="sr-only">Access Code</label>
         <div class="relative flex items-center">
           <input type="password" id="portalPasscodeInput" placeholder="Enter Access Code" required class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl pl-4 pr-16 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none transition-colors" />
-          <button type="button" id="togglePasscodeVisibilityBtn" class="absolute right-2 px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/30 text-xs font-bold transition-colors cursor-pointer select-none">Show</button>
+<button type="button" id="togglePasscodeVisibilityBtn" onclick="window.toggle3DevPasscode &amp;&amp; window.toggle3DevPasscode()" class="absolute right-2 px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/30 text-xs font-bold transition-colors cursor-pointer select-none">Show</button>
         </div>
         <div id="lockScreenError" class="hidden text-center text-xs text-rose-400 font-semibold">Invalid access code. Please try again.</div>
         <button type="submit" id="unlockPortalSubmitBtn" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg cursor-pointer">Unlock Portal</button>
@@ -706,7 +706,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/28/2026 • v77</span>
+<span>3DEV Neural Telemetry HUD • 12/28/2026 • v79</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -824,6 +824,42 @@
   </div>
 
   <script>
+    window.toggle3DevPasscode = function() {
+      const input = document.getElementById('portalPasscodeInput');
+      const btn = document.getElementById('togglePasscodeVisibilityBtn');
+      if (input && btn) {
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        btn.textContent = isPw ? 'Hide' : 'Show';
+        input.focus();
+      }
+    };
+    window.submit3DevCode = function(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const input = document.getElementById('portalPasscodeInput');
+      const err = document.getElementById('lockScreenError');
+      if (!input) return false;
+      const code = (input.value || '').trim().toLowerCase();
+      if (window.handle3DevUnlockAttempt) {
+        return window.handle3DevUnlockAttempt(code);
+      }
+      return false;
+    };
+    (function setupEarlyLockGuards() {
+      try {
+        const btn = document.getElementById('togglePasscodeVisibilityBtn');
+        const input = document.getElementById('portalPasscodeInput');
+        if (btn && input && !btn.dataset.guarded) {
+          btn.dataset.guarded = 'true';
+          btn.addEventListener('click', () => {
+            const isPw = input.type === 'password';
+            input.type = isPw ? 'text' : 'password';
+            btn.textContent = isPw ? 'Hide' : 'Show';
+            input.focus();
+          });
+        }
+      } catch (e) {}
+    })();
     function initPortalApp() {
       const THEME_KEY = '3dev_theme_mode_v1';
       const THEME_MODES = ['dark', 'light', 'auto'];
@@ -2069,7 +2105,7 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v77',
+version: 'v79',
         syncDate: '2026-12-28',
 description: 'v76 all-athlete master session data sync including 12/27 Nolan & Eli O sessions, 12/28 Isaac, Nolan & August #5 sessions, and August #5 onboarding into Group A'
       };
@@ -2851,7 +2887,7 @@ description: 'v76 all-athlete master session data sync including 12/27 Nolan & E
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v77';
+const OVERRIDES_KEY = '3dev_grade_overrides_v79';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3499,6 +3535,18 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v77';
           window.scrollTo({ top: 0, behavior: 'instant' });
         }
       }
+      window.handle3DevUnlockAttempt = function(rawInput) {
+        if (lockError) lockError.classList.add('hidden');
+        const matched = ACCESS_GATES[rawInput] || ATHLETE_ACCESS_GATES[rawInput.replace(/[^a-z0-9]/g, '')];
+        if (matched) {
+          unlockPortal(matched);
+          return true;
+        } else if (lockError) {
+          lockError.textContent = 'Invalid access code. Try an athlete name (e.g., Nolan, Eli O) or master/group code.';
+          lockError.classList.remove('hidden');
+        }
+        return false;
+      };
 
       function handleCodeAttempt(e) {
         if (e) e.preventDefault();
