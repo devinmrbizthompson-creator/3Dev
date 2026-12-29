@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/28/2026 • v80</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/28/2026 • v81</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -706,7 +706,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/28/2026 • v80</span>
+<span>3DEV Neural Telemetry HUD • 12/28/2026 • v81</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -846,21 +846,6 @@
       }
       return false;
     };
-    (function setupEarlyLockGuards() {
-      try {
-        const btn = document.getElementById('togglePasscodeVisibilityBtn');
-        const input = document.getElementById('portalPasscodeInput');
-        if (btn && input && !btn.dataset.guarded) {
-          btn.dataset.guarded = 'true';
-          btn.addEventListener('click', () => {
-            const isPw = input.type === 'password';
-            input.type = isPw ? 'text' : 'password';
-            btn.textContent = isPw ? 'Hide' : 'Show';
-            input.focus();
-          });
-        }
-      } catch (e) {}
-    })();
   </script>
 
   <!-- Main Application Logic -->
@@ -1006,7 +991,7 @@
             { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Free-Throw Line Pass Deflection / Interception Effort (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
 { num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Deep Left-Wing 3PT Attempt, Baseline Pressure & Make Recovery (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
           ]}
-        ]},
+        ],
         zoe: [
           { date: '2026-11-11', drills: [
             { num: '#1', name: 'Cone Dribbling & Slalom Control', skill: 'Dribbling', raw: '3-Star Gold' },
@@ -1885,7 +1870,7 @@
             { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Help-Side Pressure & Loose-Ball Sideline Sprint (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
 { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Arc Catch-and-Shoot Made 3PT Over Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
           ]}
-        ]},
+        ],
         devany: [
           { date: '2026-12-03', drills: [
             { num: '#1', name: 'Catch & Shoot Set Reps', skill: 'Shooting', raw: '3-Star Gold' },
@@ -1953,7 +1938,7 @@
             { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Trailing Lane Defense & Perimeter Pass Contest (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
 { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Wing 3PT Contest, Baseline Pressure & Late Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]}
-        ]},
+        ],
         ronnie: [
           { date: '2026-12-15', drills: [
             { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
@@ -2111,7 +2096,7 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v80',
+version: 'v81',
         syncDate: '2026-12-28',
 description: 'v76 all-athlete master session data sync including 12/27 Nolan & Eli O sessions, 12/28 Isaac, Nolan & August #5 sessions, and August #5 onboarding into Group A'
       };
@@ -2188,14 +2173,6 @@ description: 'v76 all-athlete master session data sync including 12/27 Nolan & E
       const lockError = document.getElementById('lockScreenError');
       const portalAppContent = document.getElementById('portalAppContent');
       const togglePasscodeBtn = document.getElementById('togglePasscodeVisibilityBtn');
-      if (togglePasscodeBtn && passInput) {
-        togglePasscodeBtn.addEventListener('click', () => {
-          const isPassword = passInput.type === 'password';
-          passInput.type = isPassword ? 'text' : 'password';
-          togglePasscodeBtn.textContent = isPassword ? 'Hide' : 'Show';
-          passInput.focus();
-        });
-      }
 
       const openCalBtn = document.getElementById('openCalendarWidgetBtn');
       const scheduleBtnLabel = document.getElementById('scheduleBtnLabel');
@@ -2893,7 +2870,7 @@ description: 'v76 all-athlete master session data sync including 12/27 Nolan & E
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v80';
+const OVERRIDES_KEY = '3dev_grade_overrides_v81';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3554,19 +3531,6 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v80';
         return false;
       };
 
-      function handleCodeAttempt(e) {
-        if (e) e.preventDefault();
-        if (lockError) lockError.classList.add('hidden');
-        const rawInput = (passInput.value || '').trim().toLowerCase();
-        const matched = ACCESS_GATES[rawInput] || ATHLETE_ACCESS_GATES[rawInput.replace(/[^a-z0-9]/g, '')];
-        if (matched) {
-          unlockPortal(matched);
-        } else if (lockError) {
-          lockError.textContent = 'Invalid access code. Try an athlete name (e.g., Nolan, Eli O) or master/group code.';
-          lockError.classList.remove('hidden');
-        }
-      }
-      lockForm.addEventListener('submit', handleCodeAttempt);
       if (passInput && lockError) {
         passInput.addEventListener('input', () => lockError.classList.add('hidden'));
       }
