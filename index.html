@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/29/2026 • v86</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">12/30/2026 • v87</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -706,7 +706,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/29/2026 • v86</span>
+<span>3DEV Neural Telemetry HUD • 12/30/2026 • v87</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -1563,6 +1563,7 @@
             { num: '#5', name: 'Open-Court Bounce Pass', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#6', name: 'Baseline Cone Curl', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#7', name: 'Sideline Dribble Relay', skill: 'Dribbling', raw: '3-Star Gold' }
+            { num: '#8', name: 'Pivot, Square Up & Mini-Hoop Set Shot (video_2.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
           ]},
           { date: '2026-12-26', drills: [
             { num: '#1', name: 'Mini-Hoop Two-Hand Set-Shot & Cone Alignment Reset (VID-1226-02)', skill: 'Shooting', raw: '3-Star Gold' },
@@ -1624,7 +1625,7 @@
             { num: '#4', name: 'SGA Deceleration & Pace Play', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#5', name: '1v1 Challenge Shooter Drill', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
             { num: '#6', name: '1v1 Defense Slide into Attack', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
-          ]}
+          ]},
           { date: '2026-12-29', drills: [
             { num: '#1', name: 'LTU Review — Load-To-Up Shooting Form & Balance (video_1.mp4 • 4.4s)', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#2', name: '3-Point % Review — Perimeter 3PT Volume & Swish Execution (video_1.mp4 • 4.4s)', skill: '3-Point Shooting', raw: '3-Star Gold' },
@@ -2118,9 +2119,9 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v86',
-        syncDate: '2026-12-29',
-description: 'v86 all-athlete master session data sync including Nolan & Phord 12/29 all-Gold sessions and Phord syntax fix'
+version: 'v87',
+        syncDate: '2026-12-30',
+description: 'v87 MSD vs Index.html full reconciliation, Phord missing-comma syntax fix, Eli O 12/19 #8 & 12/27 badge sync, and Isaac 12/23 Daily Activities sync'
       };
 
       const TEAM_ROSTERS = {
@@ -2566,6 +2567,10 @@ description: 'v86 all-athlete master session data sync including Nolan & Phord 1
 { id: 'MED-331', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: 'Live 2v2 Half-Court Scrimmage — Transition Drive, Corner Save & Made 3PT (12/22 • 1000056742.mp4 • 22.6s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Soul (Gas) • Multi-phase live 2v2 scrimmage: wing kick-outs, baseline corner saves, relocation & made 3PT.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
 { id: 'MED-332', group: 'D2', source: 'Daily', skillTag: 'Defense & Conditioning', title: 'Live 2v2 Half-Court Scrimmage — Paint Drive, Pass Deflection & Loose-Ball Sprint (12/22 • video_1.mp4 • 7.2s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Mind (Water) • Paint drive & kick vs. FT-line pass deflection, trailing defense & sideline loose-ball sprint.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
 { id: 'MED-333', group: 'D2', source: 'Daily', skillTag: '3-Point Shooting', title: 'Live 2v2 Half-Court Scrimmage — Perimeter 3PT Contest, Rebound & Cross-Court Assist (12/22 • video_2.mp4 • 10.7s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Physical (Ice) • Left-arc 3PT attempt over closeout, baseline rebound shield & cross-court assist.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
+        { id: 'DA-20261223-ISA-01', group: 'D2', source: 'Daily', skillTag: 'Driving & Finishing', title: '20 Off-Screen Both Directions (L/R) (12/23)', cue: 'Originator: Isaac • Physical • Coming off screens both left and right into balanced rim finishes.', grades: { issac: 'Gold' } },
+        { id: 'DA-20261223-ISA-02', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: 'Two Free Throws Swish Execution (12/23)', cue: 'Originator: Isaac • Mental • Composed free-throw routine and clean swish execution.', grades: { issac: 'Gold' } },
+        { id: 'DA-20261223-ISA-03', group: 'D2', source: 'Daily', skillTag: 'Dribbling', title: '20 R/L Screen Dribbling Circuit (12/23)', cue: 'Originator: Isaac • Physical • Low-stance screen dribbling progression attacking right and left.', grades: { issac: 'Gold' } },
+        { id: 'DA-20261223-ISA-04', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: '1v1 Live Game 5 Competitive Series (12/23)', cue: 'Originator: Isaac • Tactical • Live game-speed 1v1 competitive series to 5.', grades: { issac: 'Gold' } },
         { id: 'DA-20261228-ISA-01', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: '2v2 Tap & Go Challenge (12/28 • video_6.mp4 & video_7.mp4)', cue: 'Originator: Isaac • Tactical • High-motor 2v2 floor communication, baseline sprint and transition play.', grades: { issac: 'Gold' } },
         { id: 'DA-20261228-ISA-02', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: 'Live 1v1 Competitive Series (12/28 • video_7.mp4)', cue: 'Originator: Isaac • Tactical • Game-speed 1v1 isolation reads, defense and transition pace.', grades: { issac: 'Gold' } },
         { id: 'DA-20261228-ISA-03', group: 'D2', source: 'Daily', skillTag: 'Dribbling', title: 'Master Pound (Move 0) (12/28)', cue: 'Originator: Isaac • Physical • Heavy wrist-snap pound dribble cadence and stance control.', grades: { issac: 'Gold' } },
@@ -2860,7 +2865,7 @@ description: 'v86 all-athlete master session data sync including Nolan & Phord 1
           { id: 'ryan', name: 'Ryan', badge: 'Group A • D1' },
           { id: 'gabby', name: 'Gaby', badge: 'Group A • 3-Star Gold (27/27)' },
           { id: 'zibby', name: 'Zibby', badge: 'Group A • 3-Star Gold' },
-          { id: 'eli_o', name: 'Eli O', badge: 'Group A • 3-Star Gold (12/26 Synced)' },
+          { id: 'eli_o', name: 'Eli O', badge: 'Group A • 3-Star Gold (12/27 Synced)' },
           { id: 'leo', name: 'Leo', badge: 'Group A • D1' },
           { id: 'gabriel_coll', name: 'Gabriel C', badge: 'Group A • D1' },
           { id: 'eliana', name: 'Eliana', badge: 'Group A • 3-Star Gold (45/45 pts)' },
@@ -2911,7 +2916,7 @@ description: 'v86 all-athlete master session data sync including Nolan & Phord 1
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v86';
+const OVERRIDES_KEY = '3dev_grade_overrides_v87';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3571,6 +3576,12 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v86';
         }
         return false;
       };
+      initPortalApp();
+    }
+    document.addEventListener('DOMContentLoaded', initPortalApp);
+  </script>
+</body>
+</html>
 
       if (passInput && lockError) {
         passInput.addEventListener('input', () => lockError.classList.add('hidden'));
