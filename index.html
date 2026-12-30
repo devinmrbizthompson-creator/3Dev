@@ -3525,6 +3525,15 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v89';
           renderPortal();
         });
       });
+      if (passInput && lockError) {
+        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
+      }
+      const lockQrEl = document.getElementById('lockQrcode');
+      if (lockQrEl && window.QRCode) {
+        try {
+          new QRCode(lockQrEl, { text: window.location.href, width: 110, height: 110, colorDark: '#06070A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+        } catch (e) {}
+      }
       populateAthleteDropdown(currentGroup);
       renderPortal();
     }
@@ -3532,69 +3541,6 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v89';
   </script>
 </body>
 </html>
-        syncSourceTabStyles();
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-      window.handle3DevUnlockAttempt = function(rawInput) {
-        const norm = (rawInput || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (!norm) return false;
-        const masterGate = ACCESS_GATES[norm];
-        if (masterGate) { unlockPortal(masterGate); return true; }
-        const athGate = ATHLETE_ACCESS_GATES[norm];
-        if (athGate) { unlockPortal(athGate); return true; }
-        if (lockError) lockError.classList.remove('hidden');
-        return false;
-      };
-      if (passInput && lockError) {
-        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
-      }
-      if (lockForm) {
-        lockForm.addEventListener('submit', (e) => {
-          if (e && e.preventDefault) e.preventDefault();
-          const code = (passInput ? passInput.value : '').trim().toLowerCase();
-          if (!window.handle3DevUnlockAttempt(code) && passInput) passInput.focus();
-        });
-      }
-      document.getElementById('lockPortalBtn').addEventListener('click', () => {
-        portalAppContent.classList.add('hidden');
-        portalAppContent.style.display = 'none';
-        lockScreen.classList.remove('hidden');
-        lockScreen.style.display = 'flex';
-        if (passInput) passInput.value = '';
-        if (lockError) lockError.classList.add('hidden');
-        if (openCalBtn) openCalBtn.classList.add('hidden');
-        if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
-        currentAthleteLockId = null;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      });
-      document.querySelectorAll('.portal-group-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentGroup = btn.dataset.group;
-          if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
-          document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.className = b.dataset.group === currentGroup
-              ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer'
-              : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
-          });
-          populateAthleteDropdown(currentGroup);
-          renderPortal();
-        });
-      });
-      [athleteDropdown, hudAthleteDropdown].forEach(sel => {
-        if (!sel) return;
-        sel.addEventListener('change', (e) => {
-          currentAthleteId = e.target.value;
-          renderPortal();
-        });
-      });
-      document.querySelectorAll('.source-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSource = btn.dataset.source;
-          currentSkillFilter = 'ALL';
-          populateAthleteDropdown(currentGroup);
-          renderPortal();
         });
       });
       document.querySelectorAll('.status-filter-btn').forEach(btn => {
