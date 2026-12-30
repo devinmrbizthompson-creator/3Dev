@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3DEV Development — 12/30/2026 • v88 — Coach Devin "Mr. Biz" Thompson</title>
+  <title>3DEV Development — 12/30/2026 • v89 — Coach Devin "Mr. Biz" Thompson</title>
 
   <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/30/2026 • v88</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/30/2026 • v89</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -456,30 +456,6 @@
     </div>
   </div>
 
-  <!-- SCHEDULE PASSWORD GATE MODAL -->
-  <div id="schedulePasswordModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm glass-card gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Protected Option</span>
-          <h3 class="font-display font-bold text-xl text-white uppercase leading-tight">Schedule Locked</h3>
-        </div>
-        <button type="button" id="closeScheduleGateBtn" class="p-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors" aria-label="Close">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p class="text-xs text-slate-400">Enter the schedule password to unlock KJ Pro Training Schedule.</p>
-      <form id="schedulePasswordForm" class="space-y-3" autocomplete="off">
-        <input type="password" id="schedulePasswordInput" placeholder="Schedule Password" required class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none" />
-        <div id="schedulePasswordError" class="hidden text-center text-xs text-rose-400 font-semibold">Incorrect password. Schedule stays locked.</div>
-        <div class="flex items-center gap-2">
-          <button type="submit" id="submitSchedulePasswordBtn" class="flex-1 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-xs sm:text-sm py-2.5 rounded-xl transition-all cursor-pointer">Unlock Schedule</button>
-          <button type="button" id="cancelScheduleGateBtn" class="px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-slate-700 font-semibold text-xs sm:text-sm transition-all cursor-pointer">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- REPORT CARD MODAL -->
   <div id="reportCardModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="w-full max-w-2xl glass-card gold-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
@@ -520,7 +496,7 @@
               3DEV <span class="text-gold-400">BASKETBALL</span>
             </div>
             <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gold-300/90 mt-0.5">
-              Updated 12/30/2026 • v88
+              Updated 12/30/2026 • v89
             </div>
           </div>
         </a>
@@ -543,33 +519,6 @@
         </div>
       </div>
     </header>
-
-    <!-- KJ Pro Calendar Modal -->
-    <div id="calendarModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
-      <div class="glass-card gold-border rounded-2xl max-w-5xl w-full p-4 sm:p-6 shadow-2xl flex flex-col h-[92vh]">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3 shrink-0">
-          <div class="flex items-center gap-2.5">
-            <span class="text-lg">📅</span>
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-none">KJ Pro Training Schedule</h3>
-              <p class="text-[11px] text-slate-400 mt-1">Schedule View • Auto-adjusts to your local time zone</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="relockScheduleBtn" class="px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-400 border border-gold-500/30 text-xs font-semibold transition-colors cursor-pointer">Lock Schedule</button>
-            <button type="button" id="closeCalendarModalBtn" class="p-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Close Schedule">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="relative w-full flex-1 bg-white rounded-xl overflow-hidden border border-slate-800">
-          <iframe id="kjProCalendarFrame" data-src="https://calendar.google.com/calendar/embed?src=594a50b345fc26942d138f74d85e06e0072709c06b8dd80d0b31b92b9f69b6f6%40group.calendar.google.com&ctz=America%2FEl_Salvador&mode=AGENDA&showTabs=0&showPrint=0&showCalendars=0&showTitle=0" src="about:blank" style="border: 0" class="w-full h-full" frameborder="0" scrolling="yes"></iframe>
-        </div>
-        <div class="flex items-center justify-end pt-3 shrink-0">
-          <button type="button" id="closeCalendarModalBottomBtn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs transition-colors cursor-pointer">Close Schedule</button>
-        </div>
-      </div>
-    </div>
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
 
@@ -711,7 +660,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/30/2026 • v88</span>
+<span>3DEV Neural Telemetry HUD • 12/30/2026 • v89</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -891,7 +840,6 @@
         'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
       };
 
-      const SCHEDULE_UNLOCK_KEY = 'KJPRO';
       const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/54gu57OBXqk?autoplay=1&mute=1&loop=1&playlist=54gu57OBXqk&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
       const BONE_VIDEO_URL = 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0';
       const BONE_MASTER_VIDEO_URL = 'https://youtu.be/lTm-DrXFy8U?is=KfzSyWG3xKZzOh7n';
@@ -2124,9 +2072,9 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v88',
+version: 'v89',
         syncDate: '2026-12-30',
-description: 'v88 header updated-version badge restored, Eli O 12/19 #7 missing-comma syntax fix, and bottom script premature-close cleanup'
+description: 'v89 removed all Schedule/Calendar modal & script code, deleted orphaned trailing JS/HTML blocks, and tightened Lock & Group reset handlers'
       };
 
       const TEAM_ROSTERS = {
@@ -2203,14 +2151,6 @@ description: 'v88 header updated-version badge restored, Eli O 12/19 #7 missing-
       const portalAppContent = document.getElementById('portalAppContent');
       const togglePasscodeBtn = document.getElementById('togglePasscodeVisibilityBtn');
 
-      const openCalBtn = document.getElementById('openCalendarWidgetBtn');
-      const scheduleBtnLabel = document.getElementById('scheduleBtnLabel');
-      const calendarModal = document.getElementById('calendarModal');
-      const kjProCalendarFrame = document.getElementById('kjProCalendarFrame');
-      const schedulePasswordModal = document.getElementById('schedulePasswordModal');
-      const schedulePasswordForm = document.getElementById('schedulePasswordForm');
-      const schedulePasswordInput = document.getElementById('schedulePasswordInput');
-      const schedulePasswordError = document.getElementById('schedulePasswordError');
       const firstScreenVideo = document.getElementById('firstScreenVideo');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
 
@@ -2251,52 +2191,11 @@ description: 'v88 header updated-version badge restored, Eli O 12/19 #7 missing-
         document.body.classList.add(GROUP_BG_CLASSES[groupKey] || 'bg-group-bronze');
       }
 
-      let scheduleUnlocked = false;
-      function syncScheduleLockUI() {
-        if (scheduleBtnLabel) scheduleBtnLabel.textContent = scheduleUnlocked ? 'Schedule' : 'Schedule 🔒';
-        if (!scheduleUnlocked) kjProCalendarFrame.src = 'about:blank';
+      if (reportCardModal) {
+        reportCardModal.addEventListener('click', (e) => { if (e.target === reportCardModal) reportCardModal.classList.add('hidden'); });
       }
-      function openScheduleGate() {
-        if (scheduleUnlocked) {
-          if (kjProCalendarFrame.dataset.src && kjProCalendarFrame.src === 'about:blank') kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
-          calendarModal.classList.remove('hidden');
-          return;
-        }
-        schedulePasswordError.classList.add('hidden');
-        schedulePasswordInput.value = '';
-        schedulePasswordModal.classList.remove('hidden');
-        setTimeout(() => schedulePasswordInput.focus(), 50);
-      }
-      function closeScheduleGate() {
-        schedulePasswordModal.classList.add('hidden');
-        schedulePasswordError.classList.add('hidden');
-        schedulePasswordInput.value = '';
-      }
-      function handleScheduleUnlockSubmit(e) {
-        if (e) e.preventDefault();
-        if ((schedulePasswordInput.value || '').trim().toUpperCase() === SCHEDULE_UNLOCK_KEY) {
-          scheduleUnlocked = true; syncScheduleLockUI(); closeScheduleGate();
-          kjProCalendarFrame.src = kjProCalendarFrame.dataset.src;
-          calendarModal.classList.remove('hidden');
-        } else {
-          scheduleUnlocked = false; syncScheduleLockUI();
-          schedulePasswordError.classList.remove('hidden');
-        }
-      }
-      schedulePasswordForm.addEventListener('submit', handleScheduleUnlockSubmit);
-      document.getElementById('closeScheduleGateBtn').addEventListener('click', closeScheduleGate);
-      document.getElementById('cancelScheduleGateBtn').addEventListener('click', closeScheduleGate);
-      if (openCalBtn) openCalBtn.addEventListener('click', openScheduleGate);
-      document.getElementById('relockScheduleBtn').addEventListener('click', () => { scheduleUnlocked = false; syncScheduleLockUI(); calendarModal.classList.add('hidden'); });
-      document.getElementById('closeCalendarModalBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
-      document.getElementById('closeCalendarModalBottomBtn').addEventListener('click', () => calendarModal.classList.add('hidden'));
-
-      [schedulePasswordModal, calendarModal, reportCardModal].forEach(modal => {
-        if (!modal) return;
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
-      });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { closeScheduleGate(); calendarModal.classList.add('hidden'); reportCardModal.classList.add('hidden'); }
+        if (e.key === 'Escape') { if (reportCardModal) reportCardModal.classList.add('hidden'); }
       });
 
       const DEFAULT_ITEMS = [
@@ -2921,7 +2820,7 @@ description: 'v88 header updated-version badge restored, Eli O 12/19 #7 missing-
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v88';
+const OVERRIDES_KEY = '3dev_grade_overrides_v89';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3545,8 +3444,6 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v88';
         lockError.classList.add('hidden');
         lockScreen.style.display = 'none'; lockScreen.classList.add('hidden');
         portalAppContent.classList.remove('hidden'); portalAppContent.style.display = 'block';
-        if (openCalBtn) openCalBtn.classList.remove('hidden');
-        syncScheduleLockUI();
         if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
         currentAthleteLockId = gate.scope === 'ATHLETE' ? gate.athleteId : null;
         activeRoleBadge.textContent = `★ ${gate.label}`;
@@ -3558,6 +3455,83 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v88';
           btn.style.display = (gate.scope === 'ALL' || (gate.scope === 'ATHLETE' && btn.dataset.group === gate.defaultGroup) || btn.dataset.group === gate.scope) ? '' : 'none';
           btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
         });
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      }
+      window.handle3DevUnlockAttempt = function(code) {
+        const gate = ACCESS_GATES[code] || ATHLETE_ACCESS_GATES[code];
+        if (gate) { unlockPortal(gate); return true; }
+        lockError.classList.remove('hidden');
+        return false;
+      };
+      if (lockForm) {
+        lockForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = (passInput.value || '').trim().toLowerCase();
+          window.handle3DevUnlockAttempt(code);
+        });
+      }
+      const lockPortalBtn = document.getElementById('lockPortalBtn');
+      if (lockPortalBtn) {
+        lockPortalBtn.addEventListener('click', () => {
+          portalAppContent.classList.add('hidden');
+          portalAppContent.style.display = 'none';
+          lockScreen.style.display = 'flex';
+          lockScreen.classList.remove('hidden');
+          if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
+          if (reportCardModal) reportCardModal.classList.add('hidden');
+          passInput.value = '';
+          passInput.type = 'password';
+          if (togglePasscodeBtn) togglePasscodeBtn.textContent = 'Show';
+          lockError.classList.add('hidden');
+          currentAthleteLockId = null;
+          if (athleteDropdown) athleteDropdown.disabled = false;
+          if (hudAthleteDropdown) hudAthleteDropdown.disabled = false;
+          document.querySelectorAll('.portal-group-btn').forEach(btn => { btn.style.display = ''; });
+        });
+      }
+      document.querySelectorAll('.portal-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentGroup = btn.dataset.group;
+          currentSkillFilter = 'ALL';
+          if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
+          document.querySelectorAll('.portal-group-btn').forEach(b => {
+            b.className = b.dataset.group === currentGroup
+              ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer'
+              : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
+          });
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+        });
+      });
+      [athleteDropdown, hudAthleteDropdown].forEach(sel => {
+        if (!sel) return;
+        sel.addEventListener('change', (e) => {
+          currentAthleteId = e.target.value;
+          renderPortal();
+        });
+      });
+      document.querySelectorAll('.source-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSource = btn.dataset.source;
+          currentSkillFilter = 'ALL';
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+        });
+      });
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStatus = btn.dataset.status;
+          renderPortal();
+        });
+      });
+      populateAthleteDropdown(currentGroup);
+      renderPortal();
+    }
+    document.addEventListener('DOMContentLoaded', initPortalApp);
+  </script>
+</body>
+</html>
         syncSourceTabStyles();
         populateAthleteDropdown(currentGroup);
         renderPortal();
