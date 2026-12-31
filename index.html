@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3DEV Development — 12/30/2026 • v91 — Coach Devin "Mr. Biz" Thompson</title>
+<title>3DEV Development — 12/30/2026 • v92 — Coach Devin "Mr. Biz" Thompson</title>
 
   <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/30/2026 • v91</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/30/2026 • v92</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -496,7 +496,7 @@
               3DEV <span class="text-gold-400">BASKETBALL</span>
             </div>
             <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gold-300/90 mt-0.5">
-              Updated 12/30/2026 • v91
+              Updated 12/30/2026 • v92
             </div>
           </div>
         </a>
@@ -660,7 +660,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/30/2026 • v91</span>
+<span>3DEV Neural Telemetry HUD • 12/30/2026 • v92</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -779,6 +779,89 @@
 
   <!-- Independent Passcode Guard Script -->
   <script>
+    (function() {
+      const STANDALONE_GATES = {
+        '3105': { scope: 'ALL', label: 'Master Access • All 51 Athletes', defaultGroup: 'D1' },
+        'drdev': { scope: 'ALL', label: 'Master Access • All 51 Athletes', defaultGroup: 'D1' },
+        'groupa': { scope: 'D1', label: 'Group A Access (24 Athletes)', defaultGroup: 'D1' },
+        'gb': { scope: 'D2', label: 'Group B Access (23 Athletes)', defaultGroup: 'D2' },
+        'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' },
+        'kayla': { scope: 'ATHLETE', athleteId: 'kayla', defaultGroup: 'D1' },
+        'adrian': { scope: 'ATHLETE', athleteId: 'adrian', defaultGroup: 'D1' },
+        'nolan': { scope: 'ATHLETE', athleteId: 'nolan', defaultGroup: 'D1' },
+        'august': { scope: 'ATHLETE', athleteId: 'august', defaultGroup: 'D1' },
+        'august5': { scope: 'ATHLETE', athleteId: 'august', defaultGroup: 'D1' },
+        'kitkat': { scope: 'ATHLETE', athleteId: 'kit_kat', defaultGroup: 'D1' },
+        'eli': { scope: 'ATHLETE', athleteId: 'eli', defaultGroup: 'D1' },
+        'elim': { scope: 'ATHLETE', athleteId: 'eli', defaultGroup: 'D1' },
+        'ryan': { scope: 'ATHLETE', athleteId: 'ryan', defaultGroup: 'D1' },
+        'gabby': { scope: 'ATHLETE', athleteId: 'gabby', defaultGroup: 'D1' },
+        'gaby': { scope: 'ATHLETE', athleteId: 'gabby', defaultGroup: 'D1' },
+        'zibby': { scope: 'ATHLETE', athleteId: 'zibby', defaultGroup: 'D1' },
+        'elio': { scope: 'ATHLETE', athleteId: 'eli_o', defaultGroup: 'D1' },
+        'leo': { scope: 'ATHLETE', athleteId: 'leo', defaultGroup: 'D1' },
+        'gabrielc': { scope: 'ATHLETE', athleteId: 'gabriel_coll', defaultGroup: 'D1' },
+        'eliana': { scope: 'ATHLETE', athleteId: 'eliana', defaultGroup: 'D1' },
+        'liana': { scope: 'ATHLETE', athleteId: 'liana', defaultGroup: 'D1' },
+        'levi': { scope: 'ATHLETE', athleteId: 'levi', defaultGroup: 'D1' },
+        'zoe': { scope: 'ATHLETE', athleteId: 'zoe', defaultGroup: 'D1' },
+        'teddy': { scope: 'ATHLETE', athleteId: 'teddy', defaultGroup: 'D1' },
+        'charlie': { scope: 'ATHLETE', athleteId: 'charlie', defaultGroup: 'D1' },
+        'alex': { scope: 'ATHLETE', athleteId: 'alex', defaultGroup: 'D1' },
+        'david': { scope: 'ATHLETE', athleteId: 'david', defaultGroup: 'D1' },
+        'sekou': { scope: 'ATHLETE', athleteId: 'sekou', defaultGroup: 'D1' },
+        'julian': { scope: 'ATHLETE', athleteId: 'julian', defaultGroup: 'D1' },
+        'marley': { scope: 'ATHLETE', athleteId: 'marley', defaultGroup: 'D1' },
+        'ryden': { scope: 'ATHLETE', athleteId: 'ryden', defaultGroup: 'D1' },
+        'jameso': { scope: 'ATHLETE', athleteId: 'james_o_meara', defaultGroup: 'D2' },
+        'oliver': { scope: 'ATHLETE', athleteId: 'oliver', defaultGroup: 'D2' },
+        'anastella': { scope: 'ATHLETE', athleteId: 'anastella', defaultGroup: 'D2' },
+        'salim': { scope: 'ATHLETE', athleteId: 'salim', defaultGroup: 'D2' },
+        'devany': { scope: 'ATHLETE', athleteId: 'devany', defaultGroup: 'D2' },
+        'dev2': { scope: 'ATHLETE', athleteId: 'devany', defaultGroup: 'D2' },
+        'max': { scope: 'ATHLETE', athleteId: 'max', defaultGroup: 'D2' },
+        'talia': { scope: 'ATHLETE', athleteId: 'talia', defaultGroup: 'D2' },
+        'anthony': { scope: 'ATHLETE', athleteId: 'anthony', defaultGroup: 'D2' },
+        'ben': { scope: 'ATHLETE', athleteId: 'ben', defaultGroup: 'D2' },
+        'marc': { scope: 'ATHLETE', athleteId: 'marc', defaultGroup: 'D2' },
+        'clyde': { scope: 'ATHLETE', athleteId: 'clyde', defaultGroup: 'D2' },
+        'phord': { scope: 'ATHLETE', athleteId: 'phord', defaultGroup: 'D2' },
+        'james': { scope: 'ATHLETE', athleteId: 'james', defaultGroup: 'D2' },
+        'schmuel': { scope: 'ATHLETE', athleteId: 'schmuel', defaultGroup: 'D2' },
+        'issac': { scope: 'ATHLETE', athleteId: 'issac', defaultGroup: 'D2' },
+        'isaac': { scope: 'ATHLETE', athleteId: 'issac', defaultGroup: 'D2' },
+        'veer': { scope: 'ATHLETE', athleteId: 'veer', defaultGroup: 'D2' },
+        'becca': { scope: 'ATHLETE', athleteId: 'becca', defaultGroup: 'D2' },
+        'eden': { scope: 'ATHLETE', athleteId: 'eden', defaultGroup: 'D2' },
+        'frida': { scope: 'ATHLETE', athleteId: 'frida', defaultGroup: 'D2' },
+        'ronnie': { scope: 'ATHLETE', athleteId: 'ronnie', defaultGroup: 'D2' },
+        'erwin': { scope: 'ATHLETE', athleteId: 'erwin', defaultGroup: 'D2' },
+        'leot': { scope: 'ATHLETE', athleteId: 'leo_t', defaultGroup: 'D2' },
+        'calebt': { scope: 'ATHLETE', athleteId: 'caleb_t', defaultGroup: 'D2' },
+        'jack': { scope: 'ATHLETE', athleteId: 'jack', defaultGroup: 'D3V' },
+        'will': { scope: 'ATHLETE', athleteId: 'will', defaultGroup: 'D3V' },
+        'beatrice': { scope: 'ATHLETE', athleteId: 'beatrice', defaultGroup: 'D3V' },
+        'mac': { scope: 'ATHLETE', athleteId: 'mac', defaultGroup: 'D3V' }
+      };
+      window.handle3DevUnlockAttempt = function(code) {
+        const clean = (code || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        const gate = STANDALONE_GATES[clean];
+        const err = document.getElementById('lockScreenError');
+        if (!gate) {
+          if (err) err.classList.remove('hidden');
+          return false;
+        }
+        if (err) err.classList.add('hidden');
+        const lockScreen = document.getElementById('portalLockScreen');
+        const portalAppContent = document.getElementById('portalAppContent');
+        if (lockScreen) lockScreen.classList.add('hidden');
+        if (portalAppContent) portalAppContent.classList.remove('hidden');
+        if (window.initPortalFullUnlock) {
+          window.initPortalFullUnlock(gate);
+        }
+        return true;
+      };
+    })();
     window.toggle3DevPasscode = function() {
       const input = document.getElementById('portalPasscodeInput');
       const btn = document.getElementById('togglePasscodeVisibilityBtn');
@@ -872,18 +955,18 @@
       const MSD_DATED_SESSIONS = {
         kayla: [
           { date: '2026-12-30', drills: [
-            { num: '#1', name: 'Purple-to-Green Spot Dribble Attack &amp; Mini-Hoop Make (video_1.mp4 • 8.9s)', skill: 'Driving &amp; Finishing', raw: '3-Star Gold' },
+            { num: '#1', name: 'Purple-to-Green Spot Dribble Attack & Mini-Hoop Make (video_1.mp4 • 8.9s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
             { num: '#2', name: 'Dribble Approach Past Green Spot (video_2.mp4 • 0.9s)', skill: 'Dribbling', raw: '3-Star Gold' },
-            { num: '#3', name: 'Purple-to-Green Spot Dribble-to-Shot &amp; Rebound Track (video_3.mp4 • 6.3s)', skill: 'Driving &amp; Finishing', raw: '3-Star Gold' },
-            { num: '#4', name: '6-Spot Rainbow Arc Shooting — Blue &amp; Purple Spots (video_4.mp4 • 10.1s)', skill: 'Shooting', raw: '3-Star Gold' },
-            { num: '#5', name: 'Rainbow Line Spot Shooting &amp; Rebound Hustle — Green Spot (video_5.mp4 • 9.8s)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Purple-to-Green Spot Dribble-to-Shot & Rebound Track (video_3.mp4 • 6.3s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: '6-Spot Rainbow Arc Shooting — Blue & Purple Spots (video_4.mp4 • 10.1s)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#5', name: 'Rainbow Line Spot Shooting & Rebound Hustle — Green Spot (video_5.mp4 • 9.8s)', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#6', name: 'Rainbow Line Deep-Spot Shooting — Red/Orange Spots (video_6.mp4 • 8.7s)', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#7', name: 'Rainbow Arc Wing/Corner Spot Shooting — Red Spot (video_7.mp4 • 12.1s)', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#10', name: 'Batch 2 • Blue-Line Low-Stance Fingertip Pound Dribble Reset (video_3.mp4 • 2.8s)', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#11', name: 'Batch 2 • Contested Mini-Hoop Form Set Shot vs. Foam Noodle (video_4.mp4 • 10.0s)', skill: 'Shooting', raw: '3-Star Gold' },
-            { num: '#12', name: 'Batch 2 • Baseline Dribble Drive &amp; Contested Mini-Hoop Shot (video_5.mp4 • 8.3s)', skill: 'Driving &amp; Finishing', raw: '3-Star Gold' },
-            { num: '#13', name: 'Batch 2 • Downhill Drive &amp; Quick Close-Range Mini-Hoop Finish (video_6.mp4 • 4.3s)', skill: 'Driving &amp; Finishing', raw: '3-Star Gold' },
-            { num: '#14', name: 'Batch 2 • Green-Red-Yellow Floor-Spot Lateral Slide &amp; Step-In Shot (video_7.mp4 • 10.2s)', skill: 'Footwork &amp; Guard Play', raw: '3-Star Gold' },
+            { num: '#12', name: 'Batch 2 • Baseline Dribble Drive & Contested Mini-Hoop Shot (video_5.mp4 • 8.3s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#13', name: 'Batch 2 • Downhill Drive & Quick Close-Range Mini-Hoop Finish (video_6.mp4 • 4.3s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#14', name: 'Batch 2 • Green-Red-Yellow Floor-Spot Lateral Slide & Step-In Shot (video_7.mp4 • 10.2s)', skill: 'Footwork & Guard Play', raw: '3-Star Gold' },
             { num: '#15', name: 'Batch 2 • Full-Court Blue-Line Right-Hand Dribble Progression (video_8.mp4 • 12.7s)', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#16', name: 'Batch 2 • Blue-Line Right-Hand Speed Dribble Push Past Spot (video_9.mp4 • 6.3s)', skill: 'Dribbling', raw: '3-Star Gold' }
           ]}
@@ -1096,19 +1179,19 @@
             { num: '#3', name: 'Mind (Water): Stepback Form Shooting, Slides & LTU / Take 20–30 Over Bar', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#4', name: 'Soul (Gas): Med Ball Rolls/Dribbling & Open-Court Bounce Pass Catch-in-Stride', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#5', name: 'Cool-Down / Wrap: Karaoke x3, Squats x20, High Knees x20 & Sprints (25/50/50/100)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
-            { num: '#5', name: 'Cool-Down / Wrap: Karaoke x3, Squats x20, High Knees x20 & Sprints (25/50/50/100)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-30', drills: [
-            { num: '#1', name: 'Mini-Hoop Cone-Reset Shooting &amp; Rebound Pursuit (Small Green Ball • video_1.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#1', name: 'Mini-Hoop Cone-Reset Shooting & Rebound Pursuit (Small Green Ball • video_1.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#2', name: 'Red-Line Right-Hand Dribble Control (Off-Hand Behind Back • video_2.mp4)', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#3', name: 'Red-Line Left-Hand Dribble Control (Off-Hand Behind Back • video_3.mp4)', skill: 'Dribbling', raw: '3-Star Gold' },
-            { num: '#4', name: 'Mini-Hoop Form Set Shot &amp; Held Follow-Through (video_4.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#4', name: 'Mini-Hoop Form Set Shot & Held Follow-Through (video_4.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
             { num: '#5', name: 'Red-Line Right-Hand Dribble Progression (Off-Hand Behind Back • video_5.mp4)', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#6', name: 'Red-Line Left-Hand Dribble Progression (Off-Hand Behind Back • video_6.mp4)', skill: 'Dribbling', raw: '3-Star Gold' },
             { num: '#7', name: 'Green-to-Orange Floor-Spot Step-In Mini-Hoop Shot — Rep 1 (video_7.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
-            { num: '#8', name: 'Green-to-Orange Floor-Spot Jump Shot &amp; High Follow-Through — Rep 2 (video_8.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
-            { num: '#9', name: 'Floor-Spot Mini-Hoop Swish &amp; Follow-Through Finish — Rep 3 (video_9.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
-            { num: '#10', name: 'Red-Line Balance Walk &amp; Right-Hand Ball Control (video_10.mp4)', skill: 'Dribbling', raw: '3-Star Gold' }
+            { num: '#8', name: 'Green-to-Orange Floor-Spot Jump Shot & High Follow-Through — Rep 2 (video_8.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#9', name: 'Floor-Spot Mini-Hoop Swish & Follow-Through Finish — Rep 3 (video_9.mp4)', skill: 'Shooting', raw: '3-Star Gold' },
+            { num: '#10', name: 'Red-Line Balance Walk & Right-Hand Ball Control (video_10.mp4)', skill: 'Dribbling', raw: '3-Star Gold' }
+          ]}
         ],
         kit_kat: [
           { date: '2026-11-11', drills: [
@@ -2102,9 +2185,9 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v91',
+version: 'v92',
         syncDate: '2026-12-30',
-description: 'v91 synced Eliana 12/30 10-drill all-Gold session (75/75 pts) and Kayla 12/30 14-drill all-Gold session (42/42 pts)'
+description: 'v92 fixed MSD_DATED_SESSIONS.eliana closing brace & duplicate #5 syntax errors, unescaped JS &amp; entities, hardened standalone Passcode Guard script, and cleaned trailing EOF block'
       };
 
       const TEAM_ROSTERS = {
@@ -2230,30 +2313,30 @@ description: 'v91 synced Eliana 12/30 10-drill all-Gold session (75/75 pts) and 
 
       const DEFAULT_ITEMS = [
         // --- GROUP A (D1): CORE DAILY ACTIVITIES ---
-        { id: 'DA-20261230-KAY-01', group: 'D1', source: 'Daily', skillTag: 'Driving &amp; Finishing', title: 'Purple-to-Green Spot Dribble Attack &amp; Mini-Hoop Make (12/30 • video_1.mp4)', cue: 'Originator: Kayla • Physical • Right-hand dribble from purple spot to green spot, balanced gather, clean make, and rebound hustle to the foam mat.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-01', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Purple-to-Green Spot Dribble Attack & Mini-Hoop Make (12/30 • video_1.mp4)', cue: 'Originator: Kayla • Physical • Right-hand dribble from purple spot to green spot, balanced gather, clean make, and rebound hustle to the foam mat.', grades: { kayla: 'Gold' } },
         { id: 'DA-20261230-KAY-02', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Dribble Approach Past Green Spot (12/30 • video_2.mp4)', cue: 'Originator: Kayla • Physical • Controlled right-hand dribble approach advancing toward the basket.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-03', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Purple-to-Green Spot Dribble-to-Shot &amp; Rebound Track (12/30 • video_3.mp4)', cue: 'Originator: Kayla • Tactical • Right-hand dribble from purple to green spot into a balanced two-hand mini-hoop shot and immediate rebound reaction.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-04', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: '6-Spot Rainbow Arc Shooting — Blue &amp; Purple Spots (12/30 • video_4.mp4)', cue: 'Originator: Kayla • Physical • Clean make from the blue spot on the 6-spot arc (pink/red ball), quick rebound, and reset to the purple spot for a second shot.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-05', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Rainbow Line Spot Shooting &amp; Rebound Hustle — Green Spot (12/30 • video_5.mp4)', cue: 'Originator: Kayla • Mental • Consecutive shots from the green spot on the 6-spot line (brown ball) with catch-and-reset rhythm and hustle over the foam mat.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-03', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Purple-to-Green Spot Dribble-to-Shot & Rebound Track (12/30 • video_3.mp4)', cue: 'Originator: Kayla • Tactical • Right-hand dribble from purple to green spot into a balanced two-hand mini-hoop shot and immediate rebound reaction.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-04', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: '6-Spot Rainbow Arc Shooting — Blue & Purple Spots (12/30 • video_4.mp4)', cue: 'Originator: Kayla • Physical • Clean make from the blue spot on the 6-spot arc (pink/red ball), quick rebound, and reset to the purple spot for a second shot.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-05', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Rainbow Line Spot Shooting & Rebound Hustle — Green Spot (12/30 • video_5.mp4)', cue: 'Originator: Kayla • Mental • Consecutive shots from the green spot on the 6-spot line (brown ball) with catch-and-reset rhythm and hustle over the foam mat.', grades: { kayla: 'Gold' } },
         { id: 'DA-20261230-KAY-06', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Rainbow Line Deep-Spot Shooting — Red/Orange Spots (12/30 • video_6.mp4)', cue: 'Originator: Kayla • Mental • Long-range mini-hoop reps from the back red/orange spots with loose-ball recovery and full reset to the red spot.', grades: { kayla: 'Gold' } },
         { id: 'DA-20261230-KAY-07', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Rainbow Arc Wing/Corner Spot Shooting — Red Spot (12/30 • video_7.mp4)', cue: 'Originator: Kayla • Physical • Two consecutive high-arc makes from the red wing spot (pink/red ball) with quick rebound recovery between reps.', grades: { kayla: 'Gold' } },
         { id: 'DA-20261230-KAY-10', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Batch 2 • Blue-Line Low-Stance Fingertip Pound Dribble Reset (12/30 • video_3.mp4)', cue: 'Originator: Kayla • Physical • Low athletic stance fingertip pound dribble reset tracking the blue floor stripe.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-11', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Batch 2 • Contested Mini-Hoop Form Set Shot vs. Foam Noodle (12/30 • video_4.mp4)', cue: 'Originator: Kayla &amp; Group A Teammate • Mental • Portable mini-hoop form set shot and locked follow-through under foam noodle closeout contest.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-12', group: 'D1', source: 'Daily', skillTag: 'Driving &amp; Finishing', title: 'Batch 2 • Baseline Dribble Drive &amp; Contested Mini-Hoop Shot (12/30 • video_5.mp4)', cue: 'Originator: Kayla &amp; Group A Teammate • Tactical • Baseline dribble drive attacking the paint against defensive foam noodle contest.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-13', group: 'D1', source: 'Daily', skillTag: 'Driving &amp; Finishing', title: 'Batch 2 • Downhill Drive &amp; Quick Close-Range Mini-Hoop Finish (12/30 • video_6.mp4)', cue: 'Originator: Kayla &amp; Group A Teammate • Tactical • Downhill drive into quick deceleration and close-range mini-hoop finish.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-KAY-14', group: 'D1', source: 'Daily', skillTag: 'Footwork &amp; Guard Play', title: 'Batch 2 • Green-Red-Yellow Floor-Spot Lateral Slide &amp; Step-In Shot (12/30 • video_7.mp4)', cue: 'Originator: Kayla &amp; Group A Teammate • Physical • Lateral slide balance across green/red/yellow floor spots into forward step and mini-hoop shot.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-11', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Batch 2 • Contested Mini-Hoop Form Set Shot vs. Foam Noodle (12/30 • video_4.mp4)', cue: 'Originator: Kayla & Group A Teammate • Mental • Portable mini-hoop form set shot and locked follow-through under foam noodle closeout contest.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-12', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Batch 2 • Baseline Dribble Drive & Contested Mini-Hoop Shot (12/30 • video_5.mp4)', cue: 'Originator: Kayla & Group A Teammate • Tactical • Baseline dribble drive attacking the paint against defensive foam noodle contest.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-13', group: 'D1', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Batch 2 • Downhill Drive & Quick Close-Range Mini-Hoop Finish (12/30 • video_6.mp4)', cue: 'Originator: Kayla & Group A Teammate • Tactical • Downhill drive into quick deceleration and close-range mini-hoop finish.', grades: { kayla: 'Gold' } },
+        { id: 'DA-20261230-KAY-14', group: 'D1', source: 'Daily', skillTag: 'Footwork & Guard Play', title: 'Batch 2 • Green-Red-Yellow Floor-Spot Lateral Slide & Step-In Shot (12/30 • video_7.mp4)', cue: 'Originator: Kayla & Group A Teammate • Physical • Lateral slide balance across green/red/yellow floor spots into forward step and mini-hoop shot.', grades: { kayla: 'Gold' } },
         { id: 'DA-20261230-KAY-15', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Batch 2 • Full-Court Blue-Line Right-Hand Dribble Progression (12/30 • video_8.mp4)', cue: 'Originator: Kayla • Physical • Full-court right-hand dribble progression tracking the blue court stripe with control.', grades: { kayla: 'Gold' } },
         { id: 'DA-20261230-KAY-16', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Batch 2 • Blue-Line Right-Hand Speed Dribble Push Past Spot (12/30 • video_9.mp4)', cue: 'Originator: Kayla • Physical • Low-base right-hand speed dribble push advancing along the blue line past floor spot.', grades: { kayla: 'Gold' } },
-        { id: 'DA-20261230-ELI-01', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Mini-Hoop Cone-Reset Shooting &amp; Rebound Pursuit (12/30 • video_1.mp4)', cue: 'Originator: Eliana • Physical • Small green ball mini-hoop set shot, cone reset and aggressive rebound follow.', grades: { eliana: 'Gold' } },
+        { id: 'DA-20261230-ELI-01', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Mini-Hoop Cone-Reset Shooting & Rebound Pursuit (12/30 • video_1.mp4)', cue: 'Originator: Eliana • Physical • Small green ball mini-hoop set shot, cone reset and aggressive rebound follow.', grades: { eliana: 'Gold' } },
         { id: 'DA-20261230-ELI-02', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Red-Line Right-Hand Dribble Control (12/30 • video_2.mp4)', cue: 'Originator: Eliana • Physical • Right-hand pound dribble tracking the red line with off-hand locked behind back.', grades: { eliana: 'Gold' } },
         { id: 'DA-20261230-ELI-03', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Red-Line Left-Hand Dribble Control (12/30 • video_3.mp4)', cue: 'Originator: Eliana • Physical • Weak-hand left-hand dribble cadence along red line with off-hand behind back.', grades: { eliana: 'Gold' } },
-        { id: 'DA-20261230-ELI-04', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Mini-Hoop Form Set Shot &amp; Held Follow-Through (12/30 • video_4.mp4)', cue: 'Originator: Eliana • Mental • Clean high-arc mini-hoop form set shot with held follow-through balance.', grades: { eliana: 'Gold' } },
+        { id: 'DA-20261230-ELI-04', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Mini-Hoop Form Set Shot & Held Follow-Through (12/30 • video_4.mp4)', cue: 'Originator: Eliana • Mental • Clean high-arc mini-hoop form set shot with held follow-through balance.', grades: { eliana: 'Gold' } },
         { id: 'DA-20261230-ELI-05', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Red-Line Right-Hand Dribble Progression (12/30 • video_5.mp4)', cue: 'Originator: Eliana • Physical • Controlled right-hand line dribble progression with isolated off-arm discipline.', grades: { eliana: 'Gold' } },
         { id: 'DA-20261230-ELI-06', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Red-Line Left-Hand Dribble Progression (12/30 • video_6.mp4)', cue: 'Originator: Eliana • Physical • Extended left-hand line dribble repetition reinforcing weak-hand feel and posture.', grades: { eliana: 'Gold' } },
         { id: 'DA-20261230-ELI-07', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Green-to-Orange Floor-Spot Step-In Mini-Hoop Shot — Rep 1 (12/30 • video_7.mp4)', cue: 'Originator: Eliana • Physical • Floor-spot step-in footwork from green to orange spot into high-touch shot.', grades: { eliana: 'Gold' } },
-        { id: 'DA-20261230-ELI-08', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Green-to-Orange Floor-Spot Jump Shot &amp; High Follow-Through — Rep 2 (12/30 • video_8.mp4)', cue: 'Originator: Eliana • Physical • Step-in gather between colored floor spots into elevated jumper and locked follow-through.', grades: { eliana: 'Gold' } },
-        { id: 'DA-20261230-ELI-09', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Floor-Spot Mini-Hoop Swish &amp; Follow-Through Finish — Rep 3 (12/30 • video_9.mp4)', cue: 'Originator: Eliana • Mental • Spot-shot swish execution and immediate release balance at portable hoop.', grades: { eliana: 'Gold' } },
-        { id: 'DA-20261230-ELI-10', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Red-Line Balance Walk &amp; Right-Hand Ball Control (12/30 • video_10.mp4)', cue: 'Originator: Eliana • Physical • Balance walk tracking red court boundary paired with steady right-hand dribbles.', grades: { eliana: 'Gold' } },
+        { id: 'DA-20261230-ELI-08', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Green-to-Orange Floor-Spot Jump Shot & High Follow-Through — Rep 2 (12/30 • video_8.mp4)', cue: 'Originator: Eliana • Physical • Step-in gather between colored floor spots into elevated jumper and locked follow-through.', grades: { eliana: 'Gold' } },
+        { id: 'DA-20261230-ELI-09', group: 'D1', source: 'Daily', skillTag: 'Shooting', title: 'Floor-Spot Mini-Hoop Swish & Follow-Through Finish — Rep 3 (12/30 • video_9.mp4)', cue: 'Originator: Eliana • Mental • Spot-shot swish execution and immediate release balance at portable hoop.', grades: { eliana: 'Gold' } },
+        { id: 'DA-20261230-ELI-10', group: 'D1', source: 'Daily', skillTag: 'Dribbling', title: 'Red-Line Balance Walk & Right-Hand Ball Control (12/30 • video_10.mp4)', cue: 'Originator: Eliana • Physical • Balance walk tracking red court boundary paired with steady right-hand dribbles.', grades: { eliana: 'Gold' } },
         { id: 'JR-SC-A', group: 'D1', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'A-01', group: 'D1', source: 'Daily', title: 'Warmup — 3 Laps Dribbling', cue: 'Controlled dribble for 3 laps.', grades: { nolan: 'Gold' } },
         { id: 'A-02', group: 'D1', source: 'Daily', title: 'Foam Obstacle Drive & Shot', cue: 'Drive past obstacle into shot.', grades: { nolan: 'Gold' } },
@@ -2875,7 +2958,7 @@ description: 'v91 synced Eliana 12/30 10-drill all-Gold session (75/75 pts) and 
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v91';
+const OVERRIDES_KEY = '3dev_grade_overrides_v92';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3488,6 +3571,43 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v91';
         });
       });
       const ATHLETE_ALIASES = {
+        'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
+        'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany',
+        'elim': 'eli', 'august5': 'august'
+      };
+      Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
+        let foundGroup = 'D1';
+        for (const [gk, roster] of Object.entries(groupRosters)) {
+          if (roster.some(a => a.id === targetId)) { foundGroup = gk; break; }
+        }
+        ATHLETE_ACCESS_GATES[alias] = { scope: 'ATHLETE', athleteId: targetId, defaultGroup: foundGroup, label: `Direct Athlete Access (${targetId})` };
+      });
+      window.initPortalFullUnlock = function(gate) {
+        if (gate.scope === 'ATHLETE') {
+          currentAthleteLockId = gate.athleteId;
+          currentAthleteId = gate.athleteId;
+          currentGroup = gate.defaultGroup || 'D1';
+        } else if (gate.scope === 'ALL') {
+          currentAthleteLockId = null;
+          currentGroup = gate.defaultGroup || 'D1';
+        } else {
+          currentAthleteLockId = null;
+          currentGroup = gate.scope;
+        }
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      };
+      populateAthleteDropdown(currentGroup);
+      renderPortal();
+    }
+    try {
+      initPortalApp();
+    } catch (err) {
+      console.error('3DEV Init Error:', err);
+    }
+  </script>
+</body>
+</html>
         'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
 'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany', 'elim': 'eli', 'august5': 'august'
       };
