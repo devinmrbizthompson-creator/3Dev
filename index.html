@@ -3,19 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3DEV Development — 12/31/2026 • v96 — Coach Devin "Mr. Biz" Thompson</title>
-
+  <title>3DEV Development — 12/31/2026 • v96 — Coach Devin "Mr. Biz" Thompson</title>
   <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <!-- QRCode.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -42,7 +38,6 @@
       }
     }
   </script>
-
   <style>
     :root {
       --surface-glass: rgba(11, 13, 18, 0.72);
@@ -52,7 +47,6 @@
       --bg-base: #06070A;
       --hud-bg: rgba(6, 8, 14, 0.94);
     }
-
     html[data-theme="light"] {
       --surface-glass: rgba(255, 255, 255, 0.78);
       --surface-border: rgba(15, 23, 42, 0.14);
@@ -61,7 +55,6 @@
       --bg-base: #F1F5F9;
       --hud-bg: rgba(255, 255, 255, 0.92);
     }
-
     @media (prefers-color-scheme: light) {
       html[data-theme="auto"] {
         --surface-glass: rgba(255, 255, 255, 0.78);
@@ -72,14 +65,12 @@
         --hud-bg: rgba(255, 255, 255, 0.92);
       }
     }
-
     body {
       background-color: var(--bg-base);
       color: var(--text-primary);
       overflow-x: hidden;
       transition: background 0.6s ease, color 0.35s ease;
     }
-
     .glass-card {
       background: var(--surface-glass);
       backdrop-filter: blur(16px) saturate(150%);
@@ -88,28 +79,23 @@
       box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.35s ease;
     }
-
     .glass-card:hover {
       transform: translateY(-4px);
       border-color: rgba(250, 204, 21, 0.45);
       box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65), 0 0 26px -6px var(--surface-glow);
     }
-
     @keyframes cardFadeUp {
       0% { opacity: 0; transform: translateY(16px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     .animate-card-entry {
       animation: cardFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: calc(var(--stagger, 0) * 45ms);
     }
-
     @media (prefers-reduced-motion: reduce) {
       .animate-card-entry, .hud-scanline { animation: none !important; opacity: 1 !important; transform: none !important; }
       .glass-card:hover { transform: none !important; }
     }
-
     html[data-theme="light"] .bg-obsidian-950,
     html[data-theme="light"] .bg-obsidian-950\/90,
     html[data-theme="light"] .bg-obsidian-950\/85,
@@ -131,7 +117,6 @@
     html[data-theme="light"] .border-slate-800\/90,
     html[data-theme="light"] .border-slate-800\/80,
     html[data-theme="light"] .border-slate-700 { border-color: rgba(15, 23, 42, 0.14) !important; }
-
     body.bg-group-bronze {
       background-color: #090604;
       background-image:
@@ -142,7 +127,6 @@
         linear-gradient(to bottom, rgba(217, 119, 6, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
-
     body.bg-group-silver {
       background-color: #06080C;
       background-image:
@@ -153,7 +137,6 @@
         linear-gradient(to bottom, rgba(203, 213, 225, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
-
     body.bg-group-gold {
       background-color: #090803;
       background-image:
@@ -164,7 +147,6 @@
         linear-gradient(to bottom, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
-
     html[data-theme="light"] body.bg-group-bronze,
     html[data-theme="light"] body.bg-group-silver,
     html[data-theme="light"] body.bg-group-gold {
@@ -174,13 +156,11 @@
         linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 56px 56px, 56px 56px;
     }
-
     .gold-gradient-text {
       background: linear-gradient(135deg, #FDE047 0%, #D4AF37 50%, #F59E0B 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .gold-border { position: relative; }
     .gold-border::before {
       content: "";
@@ -194,7 +174,6 @@
       mask-composite: exclude;
       pointer-events: none;
     }
-
     .hud-shell {
       position: relative;
       background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 45%),
@@ -225,7 +204,6 @@
       pointer-events: none;
     }
     .hud-corner { position: absolute; width: 14px; height: 14px; border-color: rgba(250, 204, 21, 0.75); pointer-events: none; }
-
     .globetrotter-rwb-card {
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(255, 255, 255, 0.05), rgba(37, 99, 235, 0.16));
       border: 1px solid rgba(255, 255, 255, 0.24);
@@ -241,8 +219,6 @@
       border: 1px solid rgba(253, 224, 71, 0.6);
       box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
     }
-
-    /* Animated Bouncing Basketball "MORE" Expand Trigger */
     @keyframes bballDribble {
       0%, 100% { transform: translateY(-5px) scale(1, 1) rotate(-12deg); }
       45% { transform: translateY(4px) scale(1.12, 0.86) rotate(8deg); }
@@ -272,33 +248,20 @@
       animation: bballDribble 0.95s cubic-bezier(0.36, 0, 0.66, -0.56) infinite;
       filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.65));
     }
-    details > summary:hover .bball-orb {
-      animation-duration: 0.55s;
-    }
-    .bball-floor-shadow {
-      animation: bballShadow 0.95s cubic-bezier(0.36, 0, 0.66, -0.56) infinite;
-    }
-    details[open] > summary .bball-orb {
-      animation: none;
-      transform: rotate(180deg);
-    }
-    details[open] > summary .bball-floor-shadow {
-      opacity: 0.25;
-      transform: scaleX(0.75);
-    }
+    details > summary:hover .bball-orb { animation-duration: 0.55s; }
+    .bball-floor-shadow { animation: bballShadow 0.95s cubic-bezier(0.36, 0, 0.66, -0.56) infinite; }
+    details[open] > summary .bball-orb { animation: none; transform: rotate(180deg); }
+    details[open] > summary .bball-floor-shadow { opacity: 0.25; transform: scaleX(0.75); }
     details[open] > summary .expand-label-closed { display: none; }
     details:not([open]) > summary .expand-label-open { display: none; }
     @media (prefers-reduced-motion: reduce) {
       .bball-orb, .bball-floor-shadow, .bball-expand-pill { animation: none !important; }
     }
-
     details > summary { list-style: none; cursor: pointer; user-select: none; }
     details > summary::-webkit-details-marker { display: none; }
     details .chevron-icon { transition: transform 0.2s ease; }
     details[open] > summary .chevron-icon { transform: rotate(180deg); }
-
     #lockQrcode img, #lockQrcode canvas { margin: 0 auto; border-radius: 0.5rem; }
-
     @media print {
       body * { visibility: hidden; }
       #reportCardModal, #reportCardModal * { visibility: visible; }
@@ -308,15 +271,13 @@
   </style>
 </head>
 <body class="bg-group-bronze antialiased selection:bg-gold-500 selection:text-obsidian-950">
-
   <div id="portalToast" class="fixed bottom-5 right-5 z-[70] hidden max-w-xs px-4 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/50 text-xs font-semibold text-gold-300 shadow-2xl transition-all"></div>
 
   <!-- PASSWORD-PROTECTED FIRST SCREEN -->
   <div id="portalLockScreen" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center p-4 sm:p-6 overflow-y-auto scroll-smooth">
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
-
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/31/2026 • v96</span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/31/2026 • v96</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -414,11 +375,11 @@
         </div>
       </details>
 
-<form id="lockScreenForm" class="space-y-3" autocomplete="off" onsubmit="return window.submit3DevCode ? window.submit3DevCode(event) : false;">
+      <form id="lockScreenForm" class="space-y-3" autocomplete="off" onsubmit="return window.submit3DevCode ? window.submit3DevCode(event) : false;">
         <label for="lockPortalPasscodeInput" class="sr-only">Access Code</label>
         <div class="relative flex items-center">
           <input type="password" id="lockPortalPasscodeInput" placeholder="Enter Access Code" required class="w-full bg-obsidian-950 border border-slate-700 focus:border-gold-400 rounded-xl pl-4 pr-16 py-3 text-center text-sm font-semibold tracking-widest text-white placeholder-slate-500 outline-none transition-colors" />
-<button type="button" id="lockTogglePasscodeBtn" onclick="window.toggle3DevPasscode &amp;&amp; window.toggle3DevPasscode()" class="absolute right-2 px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/30 text-xs font-bold transition-colors cursor-pointer select-none">Show</button>
+          <button type="button" id="lockTogglePasscodeBtn" onclick="window.toggle3DevPasscode && window.toggle3DevPasscode()" class="absolute right-2 px-2.5 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/30 text-xs font-bold transition-colors cursor-pointer select-none">Show</button>
         </div>
         <div id="lockPortalError" class="hidden text-center text-xs text-rose-400 font-semibold">Please Message Coach Dev. Invalid code.</div>
         <button type="submit" id="unlockPortalSubmitBtn" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm py-3 rounded-xl transition-all shadow-lg cursor-pointer">Unlock Portal</button>
@@ -452,7 +413,6 @@
           </div>
         </div>
       </details>
-
     </div>
   </div>
 
@@ -482,7 +442,6 @@
 
   <!-- AUTHENTICATED PORTAL WRAPPER -->
   <div id="portalAppContent" class="hidden">
-
     <header class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-xl border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a href="#" class="flex items-center gap-3 shrink-0">
@@ -500,12 +459,10 @@
             </div>
           </div>
         </a>
-
         <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
           <a href="#athlete-portal" class="text-emerald-400 hover:text-emerald-300 transition-colors">Checklist (<span id="navTotalItems">0</span>)</a>
           <a href="#futuristicHud" class="text-sky-400 hover:text-sky-300 transition-colors">Live HUD</a>
         </nav>
-
         <div class="flex items-center gap-2">
           <button type="button" data-theme-toggle class="inline-flex items-center gap-1 bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 font-semibold text-xs px-3 py-2 rounded-xl transition-all cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -521,7 +478,6 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-
       <section class="py-6 sm:py-10 text-center max-w-3xl mx-auto space-y-4 animate-card-entry">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card border-gold-500/30 text-[11px] font-semibold uppercase tracking-widest text-gold-300">
           <span id="activeRoleBadge">★ Coach Devin "Mr. Biz" Thompson</span>
@@ -584,6 +540,7 @@
               <label for="athleteSelectDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Athlete (<span id="athleteCountInGroup">24</span>)</label>
               <select id="athleteSelectDropdown" class="w-full bg-obsidian-900 border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white outline-none cursor-pointer"></select>
             </div>
+
             <div class="space-y-1.5 sm:col-span-2 lg:col-span-1">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400">3. 3-Star Gold / Pending (Completed)</label>
               <div class="flex flex-wrap items-center gap-1.5" id="statusFilterTabs">
@@ -660,7 +617,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/31/2026 • v96</span>
+                <span>3DEV Neural Telemetry HUD • 12/31/2026 • v96</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -762,7 +719,6 @@
           </div>
         </div>
       </section>
-
     </main>
 
     <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 mt-12">
@@ -877,7 +833,6 @@
     window.submit3DevCode = function(e) {
       if (e && e.preventDefault) e.preventDefault();
       const input = document.getElementById('lockPortalPasscodeInput');
-      const err = document.getElementById('lockPortalError');
       if (!input) return false;
       const code = (input.value || '').trim().toLowerCase();
       if (window.handle3DevUnlockAttempt) {
@@ -918,14 +873,6 @@
           showToast(`Theme: ${THEME_LABELS[nextMode]}`);
         });
       });
-
-      const ACCESS_GATES = {
-        '3105': { scope: 'ALL', label: 'Master Access • All 51 Athletes', defaultGroup: 'D1' },
-        'drdev': { scope: 'ALL', label: 'Master Access • All 51 Athletes', defaultGroup: 'D1' },
-        'groupa': { scope: 'D1', label: 'Group A Access (24 Athletes)', defaultGroup: 'D1' },
-        'gb': { scope: 'D2', label: 'Group B Access (23 Athletes)', defaultGroup: 'D2' },
-        'gc': { scope: 'D3V', label: 'Group C Access (4 Athletes)', defaultGroup: 'D3V' }
-      };
 
       const LOCK_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/54gu57OBXqk?autoplay=1&mute=1&loop=1&playlist=54gu57OBXqk&controls=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
       const BONE_VIDEO_URL = 'https://youtu.be/CnZwEITc1ps?is=ObOXz7uLoquGIUk0';
@@ -1033,7 +980,7 @@
             { num: '#8', name: '1v1 Defensive Slide & Containment', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#9', name: "Animated 3 O'Clock Jab Step 1-Dribble Finish", skill: 'Driving & Finishing', raw: '3-Star Gold' }
           ]},
-{ date: '2026-12-15', drills: [
+          { date: '2026-12-15', drills: [
             { num: '#1', name: 'Rapid Follow-Up Shooting (Blue Team)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#2', name: 'Live 3v3 Scrimmage & Loose-Ball Recovery', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#3', name: 'PG Entry, Drive & Fast-Break Finish', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
@@ -1047,7 +994,7 @@
             { num: '#1', name: 'Live 1v1 Half-Court Attack, Hesitation/Crossover & Contested Glass Finish (1000056740.mp4 • 12.5s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
             { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Wing 3PT Attempt, Left-Hand Paint Penetration & Kick-Out Assist (MED-331 • 1000056742.mp4 • 22.6s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Free-Throw Line Pass Deflection / Interception Effort (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-{ num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Deep Left-Wing 3PT Attempt, Baseline Pressure & Make Recovery (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
+            { num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Deep Left-Wing 3PT Attempt, Baseline Pressure & Make Recovery (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
           ]}
         ],
         zoe: [
@@ -1099,13 +1046,13 @@
             { num: '#7', name: 'Dribble, Jump & Then Shoot', skill: 'Dribbling', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-11', drills: [
-{ num: '#1', name: 'Fingertip Ball Pats / Warm-Up', skill: 'Dribbling', raw: '3-Star Gold' },
-{ num: '#2', name: 'One-Knee Rhythm Dribble ("Bounce, Bounce, Catch")', skill: 'Dribbling', raw: '3-Star Gold' },
-{ num: '#3', name: 'Standing Left-Hand Rhythm Dribble ("Bounce, Bounce, Catch")', skill: 'Dribbling', raw: '3-Star Gold' },
-{ num: '#4', name: 'One-Knee Continuous Dribble Challenge (10 Reps)', skill: 'Dribbling', raw: '3-Star Gold' },
-{ num: '#5', name: 'Low Stance / Squat Cone Progression — Marker Pickups (video_2.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-{ num: '#6', name: 'Multi-Cone Squat Bounce-Catch & Dribble Course (video_2.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-{ num: '#7', name: 'Agility Ladder Dribble & Squat Bounce-Catch (video_1.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+            { num: '#1', name: 'Fingertip Ball Pats / Warm-Up', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#2', name: 'One-Knee Rhythm Dribble ("Bounce, Bounce, Catch")', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#3', name: 'Standing Left-Hand Rhythm Dribble ("Bounce, Bounce, Catch")', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#4', name: 'One-Knee Continuous Dribble Challenge (10 Reps)', skill: 'Dribbling', raw: '3-Star Gold' },
+            { num: '#5', name: 'Low Stance / Squat Cone Progression — Marker Pickups (video_2.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#6', name: 'Multi-Cone Squat Bounce-Catch & Dribble Course (video_2.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#7', name: 'Agility Ladder Dribble & Squat Bounce-Catch (video_1.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-18', drills: [
             { num: '#1', name: 'Low Stance / Squat Cone Progression', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
@@ -1840,10 +1787,10 @@
             { num: '#8', name: 'Check-Ball Spacing & Matchup Reset', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-22', drills: [
-{ num: '#1', name: 'Defensive Containment & Perimeter Stance Slide (1000056740.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-{ num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Corner Jumper, Baseline Save, Relocation & Made 3PT (MED-331 • 1000056742.mp4 • 22.6s)', skill: '3-Point Shooting', raw: '3-Star Gold' },
-{ num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Elbow Paint Drive, Baseline Pivot & Kick-Out (MED-332 • video_1.mp4 • 7.2s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
-{ num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Paint Rebound, Baseline Dribble Shield & Cross-Court Assist (MED-333 • video_2.mp4 • 10.7s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
+            { num: '#1', name: 'Defensive Containment & Perimeter Stance Slide (1000056740.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
+            { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Corner Jumper, Baseline Save, Relocation & Made 3PT (MED-331 • 1000056742.mp4 • 22.6s)', skill: '3-Point Shooting', raw: '3-Star Gold' },
+            { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Elbow Paint Drive, Baseline Pivot & Kick-Out (MED-332 • video_1.mp4 • 7.2s)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
+            { num: '#4', name: 'Live 2v2 Half-Court Scrimmage — Paint Rebound, Baseline Dribble Shield & Cross-Court Assist (MED-333 • video_2.mp4 • 10.7s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' }
           ]},
           { date: '2026-12-23', drills: [
             { num: '#1', name: '20 Off-Screen Both Directions (L/R)', skill: 'Driving & Finishing', raw: '3-Star Gold' },
@@ -1961,7 +1908,7 @@
           { date: '2026-12-22', drills: [
             { num: '#1', name: 'Live 2v2 Half-Court Scrimmage — Wing Outlet Catch, Middle Drive & Corner Kick-Out (MED-331 • 1000056742.mp4 • 22.6s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Help-Side Pressure & Loose-Ball Sideline Sprint (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-{ num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Arc Catch-and-Shoot Made 3PT Over Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
+            { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Left-Arc Catch-and-Shoot Made 3PT Over Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: '3-Point Shooting', raw: '3-Star Gold' }
           ]}
         ],
         devany: [
@@ -2029,7 +1976,7 @@
           { date: '2026-12-22', drills: [
             { num: '#1', name: 'Live 2v2 Half-Court Scrimmage — Paint Rebound, Outlet, Baseline Trap & Closeout Contest (MED-331 • 1000056742.mp4 • 22.6s)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#2', name: 'Live 2v2 Half-Court Scrimmage — Trailing Lane Defense & Perimeter Pass Contest (MED-332 • video_1.mp4 • 7.2s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' },
-{ num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Wing 3PT Contest, Baseline Pressure & Late Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
+            { num: '#3', name: 'Live 2v2 Half-Court Scrimmage — Wing 3PT Contest, Baseline Pressure & Late Closeout (MED-333 • video_2.mp4 • 10.7s)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]}
         ],
         ronnie: [
@@ -2186,12 +2133,13 @@
             { num: '#5', name: '2v2 Tap & Go Challenge — Transition Mini-Hoop Shot & Cone Reset (video_7.mp4)', skill: 'Live Play & Team Builder', raw: '3-Star Gold' },
             { num: '#6', name: 'Live 1v1 On-Ball Defense & Containment vs. Nolan (video_7.mp4)', skill: 'Defense & Conditioning', raw: '3-Star Gold' }
           ]}
-        ],
+        ]
       };
-const APPENDED_SYNC_LOG_V76 = {
-version: 'v96',
+
+      const APPENDED_SYNC_LOG_V76 = {
+        version: 'v96',
         syncDate: '2026-12-31',
-description: 'v96 deep audit: purged all orphaned trailing HTML/JS after </html>, fixed duplicate const lockPortalBtn SyntaxError, repaired theme emoji encoding, synced group tab active styles, and restored live Gold/Pending grading buttons'
+        description: 'v96 complete clean build: single valid HTML document ending cleanly at </html> with zero trailing overflow'
       };
 
       const TEAM_ROSTERS = {
@@ -2262,15 +2210,12 @@ description: 'v96 deep audit: purged all orphaned trailing HTML/JS after </html>
       }
 
       const lockScreen = document.getElementById('portalLockScreen');
-      const lockForm = document.getElementById('lockScreenForm');
       const passInput = document.getElementById('lockPortalPasscodeInput');
       const lockError = document.getElementById('lockPortalError');
       const portalAppContent = document.getElementById('portalAppContent');
       const togglePasscodeBtn = document.getElementById('lockTogglePasscodeBtn');
-
       const firstScreenVideo = document.getElementById('firstScreenVideo');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
-
       const reportCardModal = document.getElementById('reportCardModal');
       const reportCardTitle = document.getElementById('reportCardTitle');
       const reportCardBody = document.getElementById('reportCardBody');
@@ -2608,10 +2553,10 @@ description: 'v96 deep audit: purged all orphaned trailing HTML/JS after </html>
         // --- GROUP B (D2): DAILY, TP, MOVES, YOUTUBE & INSTAGRAM ---
         { id: 'JR-SC-B', group: 'D2', source: 'Daily', title: 'Jr. NBA Skills Challenge Instructional Video', cue: 'Defense slides + FT, wall passing, 5-cone dribbling, elbow shooting & layups.', url: JRNBA_SKILLS_CHALLENGE_URL, grades: {} },
         { id: 'MED-315', group: 'D2', source: 'Daily', title: '0123 Warmup & Live Court Handles (2026-12-21 • 3.5s)', cue: 'Originators: James O & Oliver • Body (Ice) • Low athletic stance, 0-1-2-3 dribble transitions and directional changes.', grades: { james_o_meara: 'Gold', oliver: 'Gold' } },
-{ id: 'DA-20261222-1V1', group: 'D2', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Live 1v1 Half-Court Attack, Hesitation/Crossover & Contested Glass Finish (12/22 • 1000056740.mp4 • 12.5s)', cue: 'Originators: Max & Isaac • Soul (Gas) • Live 1v1 half-court drive, hesitation/crossover and contested glass finish.', grades: { max: 'Gold', issac: 'Gold' } },
-{ id: 'MED-331', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: 'Live 2v2 Half-Court Scrimmage — Transition Drive, Corner Save & Made 3PT (12/22 • 1000056742.mp4 • 22.6s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Soul (Gas) • Multi-phase live 2v2 scrimmage: wing kick-outs, baseline corner saves, relocation & made 3PT.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
-{ id: 'MED-332', group: 'D2', source: 'Daily', skillTag: 'Defense & Conditioning', title: 'Live 2v2 Half-Court Scrimmage — Paint Drive, Pass Deflection & Loose-Ball Sprint (12/22 • video_1.mp4 • 7.2s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Mind (Water) • Paint drive & kick vs. FT-line pass deflection, trailing defense & sideline loose-ball sprint.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
-{ id: 'MED-333', group: 'D2', source: 'Daily', skillTag: '3-Point Shooting', title: 'Live 2v2 Half-Court Scrimmage — Perimeter 3PT Contest, Rebound & Cross-Court Assist (12/22 • video_2.mp4 • 10.7s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Physical (Ice) • Left-arc 3PT attempt over closeout, baseline rebound shield & cross-court assist.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
+        { id: 'DA-20261222-1V1', group: 'D2', source: 'Daily', skillTag: 'Driving & Finishing', title: 'Live 1v1 Half-Court Attack, Hesitation/Crossover & Contested Glass Finish (12/22 • 1000056740.mp4 • 12.5s)', cue: 'Originators: Max & Isaac • Soul (Gas) • Live 1v1 half-court drive, hesitation/crossover and contested glass finish.', grades: { max: 'Gold', issac: 'Gold' } },
+        { id: 'MED-331', group: 'D2', source: 'Daily', skillTag: 'Live Play & Team Builder', title: 'Live 2v2 Half-Court Scrimmage — Transition Drive, Corner Save & Made 3PT (12/22 • 1000056742.mp4 • 22.6s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Soul (Gas) • Multi-phase live 2v2 scrimmage: wing kick-outs, baseline corner saves, relocation & made 3PT.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
+        { id: 'MED-332', group: 'D2', source: 'Daily', skillTag: 'Defense & Conditioning', title: 'Live 2v2 Half-Court Scrimmage — Paint Drive, Pass Deflection & Loose-Ball Sprint (12/22 • video_1.mp4 • 7.2s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Mind (Water) • Paint drive & kick vs. FT-line pass deflection, trailing defense & sideline loose-ball sprint.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
+        { id: 'MED-333', group: 'D2', source: 'Daily', skillTag: '3-Point Shooting', title: 'Live 2v2 Half-Court Scrimmage — Perimeter 3PT Contest, Rebound & Cross-Court Assist (12/22 • video_2.mp4 • 10.7s)', cue: 'Originators: Max, Clyde, Oliver & Isaac • Physical (Ice) • Left-arc 3PT attempt over closeout, baseline rebound shield & cross-court assist.', grades: { max: 'Gold', clyde: 'Gold', oliver: 'Gold', issac: 'Gold' } },
         { id: 'DA-20261223-ISA-01', group: 'D2', source: 'Daily', skillTag: 'Driving & Finishing', title: '20 Off-Screen Both Directions (L/R) (12/23)', cue: 'Originator: Isaac • Physical • Coming off screens both left and right into balanced rim finishes.', grades: { issac: 'Gold' } },
         { id: 'DA-20261223-ISA-02', group: 'D2', source: 'Daily', skillTag: 'Shooting', title: 'Two Free Throws Swish Execution (12/23)', cue: 'Originator: Isaac • Mental • Composed free-throw routine and clean swish execution.', grades: { issac: 'Gold' } },
         { id: 'DA-20261223-ISA-03', group: 'D2', source: 'Daily', skillTag: 'Dribbling', title: '20 R/L Screen Dribbling Circuit (12/23)', cue: 'Originator: Isaac • Physical • Low-stance screen dribbling progression attacking right and left.', grades: { issac: 'Gold' } },
@@ -2961,8 +2906,7 @@ description: 'v96 deep audit: purged all orphaned trailing HTML/JS after </html>
       };
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
-
-const OVERRIDES_KEY = '3dev_grade_overrides_v96';
+      const OVERRIDES_KEY = '3dev_grade_overrides_v96';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3036,6 +2980,15 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
           } else {
             btn.className = 'portfolio-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-900 text-pink-300 border border-pink-500/35 hover:border-pink-400 cursor-pointer';
           }
+        });
+      }
+
+      function syncGroupTabStyles() {
+        document.querySelectorAll('.portal-group-btn').forEach(btn => {
+          const active = btn.dataset.group === currentGroup;
+          btn.className = active
+            ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer'
+            : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
         });
       }
 
@@ -3477,8 +3430,9 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
           const cardBorder = grade === 'Gold' ? 'bg-emerald-950/25 border-emerald-500/45' : isTP ? 'bg-purple-950/25 border-purple-500/40' : isNBA ? 'bg-obsidian-950/90 border-amber-500/40' : 'border-slate-800';
           const sourceLabel = isNBA ? 'NBA Legend' : isIG ? 'IG Reel' : isTP ? `TP • ${x.originTeam || 'Team Practice'}` : x.source === 'Daily' ? 'Daily Activity' : x.source;
           const sourceColor = isNBA ? 'text-amber-300' : isIG ? 'text-pink-300' : isTP ? 'text-purple-300' : x.source === 'YouTube' ? 'text-gold-300' : 'text-emerald-300';
+          const staggerIdx = Math.min(idx, 12);
           return `
-            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 ${cardBorder} animate-card-entry" style="--stagger: ${idx}">
+            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 ${cardBorder} animate-card-entry" style="--stagger: ${staggerIdx}">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${sourceColor}">${escapeHtml(sourceLabel)}</span>
@@ -3492,24 +3446,15 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
               </div>
               <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                  <button type="button" data-grade-item="${escapeHtml(x.id)}" data-set-grade="Gold" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950 shadow-md' : 'bg-obsidian-900 text-gold-300 border border-gold-500/40 hover:bg-gold-500/20'}">★ Gold</button>
-                  <button type="button" data-grade-item="${escapeHtml(x.id)}" data-set-grade="Pending" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${!grade ? 'bg-slate-700 text-white font-bold' : 'bg-obsidian-900 text-slate-400 border border-slate-700 hover:text-white'}">Pending</button>
+                  <button type="button" data-grade-item="${escapeHtml(x.id)}" data-set-grade="Gold" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950 shadow-md' : 'bg-obsidian-900 text-gold-300 border border-gold-500/40 hover:bg-gold-500/20'}">★ 3-Star Gold (3p)</button>
+                  <button type="button" data-grade-item="${escapeHtml(x.id)}" data-set-grade="Pending" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${!grade ? 'bg-slate-700 text-white font-bold' : 'bg-obsidian-900 text-slate-400 border border-slate-700 hover:text-white'}">⏳ Pending (0p)</button>
                 </div>
-                ${x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-400 hover:text-sky-300 underline">Watch ↗</a>` : ''}
+                ${x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-400 hover:text-sky-300 underline shrink-0">Watch ↗</a>` : ''}
               </div>
             </div>`;
         }).join('') : `<div class="sm:col-span-2 lg:col-span-3 text-center py-12 glass-card rounded-2xl text-slate-400 text-sm font-semibold">No items match current filters.</div>`;
       }
-      function syncGroupTabStyles() {
-        document.querySelectorAll('.portal-group-btn').forEach(btn => {
-          const active = btn.dataset.group === currentGroup;
-          if (active) {
-            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
-          } else {
-            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
-          }
-        });
-      }
+
       document.querySelectorAll('.portal-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const g = btn.dataset.group;
@@ -3520,25 +3465,30 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
           renderPortal();
         });
       });
+
       document.querySelectorAll('.portfolio-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentPortfolioCategory = btn.dataset.category || 'ALL';
           renderPortal();
         });
       });
+
       document.querySelectorAll('.source-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentSource = btn.dataset.source || 'Daily';
           currentSkillFilter = 'ALL';
+          populateAthleteDropdown(currentGroup);
           renderPortal();
         });
       });
+
       document.querySelectorAll('.status-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentStatus = btn.dataset.status || 'GRADED';
           renderPortal();
         });
       });
+
       if (skillFilterTabs) {
         skillFilterTabs.addEventListener('click', (e) => {
           const btn = e.target.closest('.skill-sub-btn');
@@ -3547,6 +3497,7 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
           renderPortal();
         });
       }
+
       const hudSkillGridEl = document.getElementById('hudSkillGrid');
       if (hudSkillGridEl) {
         hudSkillGridEl.addEventListener('click', (e) => {
@@ -3557,24 +3508,32 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
           renderPortal();
         });
       }
+
       if (athleteDropdown) {
         athleteDropdown.addEventListener('change', () => {
           currentAthleteId = athleteDropdown.value;
           renderPortal();
         });
       }
+
       if (hudAthleteDropdown) {
         hudAthleteDropdown.addEventListener('change', () => {
           currentAthleteId = hudAthleteDropdown.value;
           renderPortal();
         });
       }
+
       if (drillSearchInput) {
         drillSearchInput.addEventListener('input', () => {
           searchQuery = drillSearchInput.value.trim();
           renderPortal();
         });
       }
+
+      if (passInput && lockError) {
+        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
+      }
+
       if (checklistGrid) {
         checklistGrid.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-grade-item]');
@@ -3595,154 +3554,11 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
             showToast(`Marked Pending: ${item.title}`);
           }
           saveItemOverride(item);
+          populateAthleteDropdown(currentGroup);
           renderPortal();
         });
       }
-      const lockPortalBtn = document.getElementById('lockPortalBtn');
-      if (lockPortalBtn) {
-        lockPortalBtn.addEventListener('click', () => {
-          if (portalAppContent) { portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none'; }
-          if (lockScreen) { lockScreen.classList.remove('hidden'); lockScreen.style.display = 'flex'; }
-          if (firstScreenVideo) { firstScreenVideo.src = LOCK_VIDEO_EMBED_URL; }
-          if (passInput) passInput.value = '';
-          currentAthleteLockId = null;
-          showToast('Portal locked.');
-        });
-      }
-      window.initPortalFullUnlock = function(gate) {
-        if (gate.label && activeRoleBadge) activeRoleBadge.textContent = `★ ${gate.label}`;
-        if (gate.scope === 'ATHLETE') {
-          currentAthleteLockId = gate.athleteId;
-          currentAthleteId = gate.athleteId;
-          currentGroup = gate.defaultGroup || 'D1';
-        } else if (gate.scope === 'D1' || gate.scope === 'D2' || gate.scope === 'D3V') {
-          currentGroup = gate.scope;
-          currentAthleteLockId = null;
-        } else {
-          currentGroup = gate.defaultGroup || 'D1';
-          currentAthleteLockId = null;
-        }
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-        showToast(`Unlocked: ${gate.label || gate.scope}`);
-      };
-      const lockQrContainer = document.getElementById('lockQrcode');
-      if (lockQrContainer && window.QRCode && !lockQrContainer.hasChildNodes()) {
-        try {
-          new QRCode(lockQrContainer, { text: window.location.href, width: 120, height: 120, colorDark: '#06070A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
-        } catch (e) {}
-      }
-      populateAthleteDropdown(currentGroup);
-      renderPortal();
-    }
-    if (document.readyState === 'interactive' || document.readyState === 'complete') {
-      initPortalApp();
-    } else {
-      document.addEventListener('DOMContentLoaded', initPortalApp);
-    }
-  </script>
-</body>
-</html>
-                <div class="text-[11px] font-mono font-semibold ${grade === 'Gold' ? 'text-emerald-400' : 'text-amber-300/90'}">${escapeHtml(priorityCue)}</div>
-                ${x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-gold-400 hover:text-gold-300 transition-colors"><span>Watch Demo</span><span aria-hidden="true">↗</span></a>` : ''}
-              </div>
-              <div class="pt-2 border-t border-slate-800/80">
-                <div class="grid grid-cols-2 gap-2" data-iid="${escapeHtml(x.id)}">
-                  <button type="button" data-grade-btn="Gold" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950 font-extrabold shadow-md' : 'bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50'}">★ 3-Star Gold (3p)</button>
-                  <button type="button" data-grade-btn="Pending" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${!grade ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 font-extrabold' : 'bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-slate-600'}">⏳ Pending (0p)</button>
-                </div>
-              </div>
-            </div>`;
-        }).join('') : `<div class="col-span-full py-12 text-center text-slate-500 text-xs font-mono bg-obsidian-950/40 rounded-2xl border border-slate-800">No items match current filters.</div>`;
-      }
-      function syncGroupTabStyles() {
-        document.querySelectorAll('.portal-group-btn').forEach(btn => {
-          const active = btn.dataset.group === currentGroup;
-          if (active) {
-            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
-          } else {
-            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
-          }
-        });
-      }
-      document.getElementById('portalGroupTabs')?.addEventListener('click', e => {
-        const btn = e.target.closest('.portal-group-btn');
-        if (!btn || btn.dataset.group === currentGroup) return;
-        currentGroup = btn.dataset.group;
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      });
-      document.getElementById('sourceFilterTabs')?.addEventListener('click', e => {
-        const btn = e.target.closest('.source-filter-btn');
-        if (!btn || btn.dataset.source === currentSource) return;
-        currentSource = btn.dataset.source;
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      });
-      document.getElementById('statusFilterTabs')?.addEventListener('click', e => {
-        const btn = e.target.closest('.status-filter-btn');
-        if (!btn || btn.dataset.status === currentStatus) return;
-        currentStatus = btn.dataset.status;
-        renderPortal();
-      });
-      document.getElementById('portfolioCategoryTabs')?.addEventListener('click', e => {
-        const btn = e.target.closest('.portfolio-cat-btn');
-        if (!btn || btn.dataset.category === currentPortfolioCategory) return;
-        currentPortfolioCategory = btn.dataset.category;
-        renderPortal();
-      });
-      skillFilterTabs?.addEventListener('click', e => {
-        const btn = e.target.closest('.skill-sub-btn');
-        if (!btn) return;
-        currentSkillFilter = btn.dataset.skill;
-        renderPortal();
-      });
-      document.getElementById('hudSkillGrid')?.addEventListener('click', e => {
-        const tile = e.target.closest('.hud-skill-tile');
-        if (!tile) return;
-        const sk = tile.dataset.hudSkill;
-        currentSkillFilter = currentSkillFilter === sk ? 'ALL' : sk;
-        renderPortal();
-        document.getElementById('athlete-portal')?.scrollIntoView({ behavior: 'smooth' });
-      });
-      athleteDropdown?.addEventListener('change', e => {
-        currentAthleteId = e.target.value;
-        renderPortal();
-      });
-      hudAthleteDropdown?.addEventListener('change', e => {
-        currentAthleteId = e.target.value;
-        renderPortal();
-      });
-      drillSearchInput?.addEventListener('input', e => {
-        searchQuery = (e.target.value || '').trim();
-        renderPortal();
-      });
-      if (passInput && lockError) {
-        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
-      }
-      checklistGrid?.addEventListener('click', e => {
-        const btn = e.target.closest('[data-grade-btn]');
-        if (!btn) return;
-        const box = btn.closest('[data-iid]');
-        if (!box) return;
-        const iid = box.dataset.iid;
-        const item = items.find(x => x.id === iid);
-        if (!item) return;
-        const targetGrade = btn.dataset.gradeBtn === 'Gold' ? 'Gold' : null;
-        if (!item.grades) item.grades = {};
-        if (!item.gradedAt) item.gradedAt = {};
-        if (targetGrade) {
-          item.grades[currentAthleteId] = 'Gold';
-          item.gradedAt[currentAthleteId] = new Date().toISOString();
-        } else {
-          delete item.grades[currentAthleteId];
-          delete item.gradedAt[currentAthleteId];
-        }
-        saveItemOverride(item);
-        showToast(targetGrade ? 'Marked 3-Star Gold' : 'Set to Pending');
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      });
+
       const lockPortalBtn = document.getElementById('lockPortalBtn');
       if (lockPortalBtn) {
         lockPortalBtn.addEventListener('click', () => {
@@ -3760,8 +3576,10 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
           showToast('Portal locked.');
         });
       }
+
       window.initPortalFullUnlock = function(gate) {
-        if (gate.scope === 'ATHLETE' && gate.athleteId) {
+        if (gate.label && activeRoleBadge) activeRoleBadge.textContent = `★ ${gate.label}`;
+        if (gate.scope === 'ATHLETE') {
           currentAthleteLockId = gate.athleteId;
           currentAthleteId = gate.athleteId;
           currentGroup = gate.defaultGroup || 'D1';
@@ -3769,23 +3587,32 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
             btn.style.display = btn.dataset.group === currentGroup ? '' : 'none';
           });
         } else if (gate.scope === 'D1' || gate.scope === 'D2' || gate.scope === 'D3V') {
-          currentAthleteLockId = null;
           currentGroup = gate.scope;
+          currentAthleteLockId = null;
           document.querySelectorAll('.portal-group-btn').forEach(btn => {
             btn.style.display = btn.dataset.group === currentGroup ? '' : 'none';
           });
         } else {
+          currentGroup = gate.defaultGroup || 'D1';
           currentAthleteLockId = null;
           document.querySelectorAll('.portal-group-btn').forEach(btn => { btn.style.display = ''; });
         }
         populateAthleteDropdown(currentGroup);
-        syncGroupTabStyles();
         renderPortal();
+        showToast(`Unlocked: ${gate.label || gate.scope}`);
       };
+
+      const lockQrContainer = document.getElementById('lockQrcode');
+      if (lockQrContainer && window.QRCode && !lockQrContainer.hasChildNodes()) {
+        try {
+          new QRCode(lockQrContainer, { text: window.location.href, width: 120, height: 120, colorDark: '#06070A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+        } catch (e) {}
+      }
+
       populateAthleteDropdown(currentGroup);
-      syncGroupTabStyles();
       renderPortal();
     }
+
     if (document.readyState === 'interactive' || document.readyState === 'complete') {
       initPortalApp();
     } else {
@@ -3794,427 +3621,3 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v96';
   </script>
 </body>
 </html>
-          const statusRightLabel = grade === 'Gold' ? `★ 3-Star Gold (${GRADE_POINTS.Gold}p)` : isTP ? `Pending (${x.originTeam} TP)` : 'Pending (0p)';
-          const staggerIdx = Math.min(idx, 12);
-
-          return `
-            <div style="--stagger: ${staggerIdx}" class="glass-card animate-card-entry ${cardBorder} rounded-xl p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold uppercase tracking-wider">
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded bg-obsidian-900 border border-slate-700 text-gold-400 font-mono">${escapeHtml(x.id)}</span>
-                    <span class="px-2 py-0.5 rounded border ${skillMeta.badge} font-mono text-[9px]">${escapeHtml(skillMeta.short)}</span>
-                  </div>
-                  <span class="${sourceColor}">${escapeHtml(sourceLabel)}</span>
-                </div>
-                <div class="space-y-1">
-                  <h4 class="font-display font-bold text-sm text-white leading-snug">${escapeHtml(x.title)}</h4>
-                  <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHtml(x.cue || '')}</p>
-                </div>
-                <div class="pt-2 border-t border-slate-800/80 text-[10px] font-mono text-gold-300/90 leading-tight">
-                  ${escapeHtml(priorityCue)}
-                </div>
-              </div>
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-                <span class="font-mono text-[11px] font-bold ${grade === 'Gold' ? 'text-emerald-400' : 'text-amber-300'}">${statusRightLabel}</span>
-                ${x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[10px] font-bold uppercase transition-colors">Watch ↗</a>` : ''}
-              </div>
-            </div>`;
-        }).join('') : `<div class="sm:col-span-2 lg:col-span-3 text-center py-10 glass-card rounded-2xl border-slate-800 text-xs text-slate-400 font-mono">No items found matching the current filters.</div>`;
-      }
-      window.initPortalFullUnlock = function(gate) {
-        if (gate.label && activeRoleBadge) activeRoleBadge.textContent = `★ ${gate.label}`;
-        if (gate.scope === 'ATHLETE') {
-          currentAthleteLockId = gate.athleteId;
-          currentAthleteId = gate.athleteId;
-          currentGroup = gate.defaultGroup || 'D1';
-          document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.style.display = b.dataset.group === currentGroup ? '' : 'none';
-          });
-        } else if (gate.scope === 'ALL') {
-          currentAthleteLockId = null;
-          currentGroup = 'D1';
-          document.querySelectorAll('.portal-group-btn').forEach(b => b.style.display = '');
-        } else {
-          currentAthleteLockId = null;
-          currentGroup = gate.scope;
-          document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.style.display = b.dataset.group === currentGroup ? '' : 'none';
-          });
-        }
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      };
-      document.querySelectorAll('.portal-group-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentGroup = btn.dataset.group;
-          currentSkillFilter = 'ALL';
-          populateAthleteDropdown(currentGroup);
-          renderPortal();
-        });
-      });
-      [athleteDropdown, hudAthleteDropdown].forEach(sel => {
-        if (!sel) return;
-        sel.addEventListener('change', (e) => {
-          currentAthleteId = e.target.value;
-          renderPortal();
-        });
-      });
-      document.querySelectorAll('.source-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSource = btn.dataset.source;
-          currentSkillFilter = 'ALL';
-          renderPortal();
-        });
-      });
-      document.querySelectorAll('.status-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentStatus = btn.dataset.status;
-          renderPortal();
-        });
-      });
-      document.querySelectorAll('.portfolio-cat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentPortfolioCategory = btn.dataset.category;
-          renderPortal();
-        });
-      });
-      if (skillFilterTabs) {
-        skillFilterTabs.addEventListener('click', (e) => {
-          const btn = e.target.closest('.skill-sub-btn');
-          if (!btn) return;
-          currentSkillFilter = btn.dataset.skill;
-          renderPortal();
-        });
-      }
-      const hudSkillGridEl = document.getElementById('hudSkillGrid');
-      if (hudSkillGridEl) {
-        hudSkillGridEl.addEventListener('click', (e) => {
-          const tile = e.target.closest('.hud-skill-tile');
-          if (!tile) return;
-          const sk = tile.dataset.hudSkill;
-          currentSkillFilter = currentSkillFilter === sk ? 'ALL' : sk;
-          renderPortal();
-          const portalDetails = document.getElementById('athlete-portal');
-          if (portalDetails && !portalDetails.open) portalDetails.open = true;
-          if (portalDetails) portalDetails.scrollIntoView({ behavior: 'smooth' });
-        });
-      }
-      if (drillSearchInput) {
-        drillSearchInput.addEventListener('input', (e) => {
-          searchQuery = (e.target.value || '').trim();
-          renderPortal();
-        });
-      }
-      const lockPortalBtn = document.getElementById('lockPortalBtn');
-      if (lockPortalBtn) {
-        lockPortalBtn.addEventListener('click', () => {
-          if (portalAppContent) { portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none'; }
-          if (lockScreen) { lockScreen.classList.remove('hidden'); lockScreen.style.display = 'flex'; }
-          if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
-          if (passInput) passInput.value = '';
-          currentAthleteLockId = null;
-          document.querySelectorAll('.portal-group-btn').forEach(b => b.style.display = '');
-          if (athleteDropdown) athleteDropdown.disabled = false;
-          if (hudAthleteDropdown) hudAthleteDropdown.disabled = false;
-          showToast('Portal locked.');
-        });
-      }
-      const lockQrContainer = document.getElementById('lockQrcode');
-      if (lockQrContainer && window.QRCode) {
-        try {
-          new QRCode(lockQrContainer, { text: window.location.href, width: 120, height: 120, colorDark: '#06070A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
-        } catch (e) {}
-      }
-      populateAthleteDropdown(currentGroup);
-      renderPortal();
-    }
-    document.addEventListener('DOMContentLoaded', initPortalApp);
-    if (document.readyState === 'interactive' || document.readyState === 'complete') { initPortalApp(); }
-  </script>
-</body>
-</html>
-                <h4 class="font-display font-bold text-sm sm:text-base text-white uppercase leading-snug">${escapeHtml(x.title)}</h4>
-                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(x.cue || '')}</p>
-                <div class="rounded-lg bg-obsidian-900/90 border border-amber-500/25 px-2.5 py-1.5 text-[11px] text-amber-200 leading-snug">
-                  <span class="font-bold uppercase text-[10px] tracking-wider text-gold-400">Priority Cue:</span> ${escapeHtml(priorityCue)}
-                </div>
-              </div>
-              <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  ${x.url
-                    ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${isIG ? 'bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40' : 'bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35'} text-xs font-bold transition-colors"><svg class="w-3.5 h-3.5 ${isIG ? 'text-pink-400' : 'text-gold-400'}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${isIG ? 'Watch Reel' : 'Watch'}</span></a>`
-                    : `<span class="text-[11px] font-semibold uppercase tracking-wider ${isTP ? 'text-purple-300' : 'text-slate-500'}">${isTP ? 'Team Practice (TP)' : 'Group Goal'}</span>`}
-                  <span class="text-[11px] font-bold ${grade === 'Gold' ? 'text-gold-400' : isTP ? 'text-purple-300' : 'text-slate-500'}">${escapeHtml(statusRightLabel)}</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2" data-iid="${escapeHtml(x.id)}">
-                  <button type="button" data-action="GOLD" class="grade-btn py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950 shadow-md' : 'bg-obsidian-900 text-gold-300 border border-gold-500/35 hover:bg-gold-500/15'}">★ 3-Star Gold (3p)</button>
-                  <button type="button" data-action="PENDING" class="grade-btn py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${!grade ? 'bg-amber-500/25 text-amber-200 border border-amber-500/50' : 'bg-obsidian-900 text-slate-400 border border-slate-700 hover:text-white'}">⏳ Pending (0p)</button>
-                </div>
-              </div>
-            </div>`;
-        }).join('') : `<div class="col-span-full text-center py-8 text-xs text-slate-500 bg-obsidian-950/60 rounded-xl border border-slate-800">No items match this filter.</div>`;
-      }
-
-      checklistGrid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.grade-btn');
-        if (!btn) return;
-        const itemId = btn.parentElement.dataset.iid;
-        const action = btn.dataset.action;
-        const target = items.find(x => x.id === itemId);
-        if (!target) return;
-        if (action === 'PENDING') {
-          delete target.grades[currentAthleteId];
-          delete target.gradedAt[currentAthleteId];
-          showToast(`Set ${target.id} to Pending (0 pts)`);
-        } else {
-          target.grades[currentAthleteId] = 'Gold';
-          target.gradedAt[currentAthleteId] = new Date().toISOString().slice(0, 10);
-          showToast(`Saved 3-Star Gold (3 pts) on ${target.id}`);
-        }
-        saveItemOverride(target);
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      });
-
-      document.querySelectorAll('.portfolio-cat-btn').forEach(btn => btn.addEventListener('click', () => {
-        currentPortfolioCategory = btn.dataset.category || 'ALL';
-        renderPortal();
-      }));
-
-      if (skillFilterTabs) {
-        skillFilterTabs.addEventListener('click', (e) => {
-          const btn = e.target.closest('.skill-sub-btn');
-          if (!btn) return;
-          currentSkillFilter = btn.dataset.skill || 'ALL';
-          renderPortal();
-        });
-      }
-
-      const hudSkillGridEl = document.getElementById('hudSkillGrid');
-      if (hudSkillGridEl) {
-        hudSkillGridEl.addEventListener('click', (e) => {
-          const tile = e.target.closest('.hud-skill-tile');
-          if (!tile) return;
-          const chosen = tile.dataset.hudSkill;
-          currentSkillFilter = currentSkillFilter === chosen ? 'ALL' : chosen;
-          const portalDetails = document.getElementById('athlete-portal');
-          if (portalDetails) portalDetails.open = true;
-          renderPortal();
-          showToast(currentSkillFilter === 'ALL' ? 'Showing all 8 skills' : `Filtered checklist: ${currentSkillFilter}`);
-        });
-      }
-
-      if (drillSearchInput) {
-        drillSearchInput.addEventListener('input', (e) => { searchQuery = (e.target.value || '').trim(); renderPortal(); });
-      }
-
-      const ATHLETE_ACCESS_GATES = {};
-      Object.entries(groupRosters).forEach(([groupKey, roster]) => {
-        roster.forEach(ath => {
-          const gateObj = { scope: 'ATHLETE', athleteId: ath.id, defaultGroup: groupKey, label: `${ath.name} • Individual Access` };
-          const normId = ath.id.toLowerCase().replace(/[^a-z0-9]/g, '');
-          const normName = ath.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-          ATHLETE_ACCESS_GATES[normId] = gateObj;
-          ATHLETE_ACCESS_GATES[normName] = gateObj;
-        });
-      });
-      const ATHLETE_ALIASES = {
-        'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
-        'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany',
-        'elim': 'eli', 'august5': 'august'
-      };
-      Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
-        let foundGroup = 'D1';
-        for (const [gk, roster] of Object.entries(groupRosters)) {
-          if (roster.some(a => a.id === targetId)) { foundGroup = gk; break; }
-        }
-        ATHLETE_ACCESS_GATES[alias] = { scope: 'ATHLETE', athleteId: targetId, defaultGroup: foundGroup, label: `Direct Athlete Access (${targetId})` };
-      });
-      window.initPortalFullUnlock = function(gate) {
-        if (gate.scope === 'ATHLETE') {
-          currentAthleteLockId = gate.athleteId;
-          currentAthleteId = gate.athleteId;
-          currentGroup = gate.defaultGroup || 'D1';
-        } else if (gate.scope === 'ALL') {
-          currentAthleteLockId = null;
-          currentGroup = gate.defaultGroup || 'D1';
-        } else {
-          currentAthleteLockId = null;
-          currentGroup = gate.scope;
-        }
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      };
-      populateAthleteDropdown(currentGroup);
-      renderPortal();
-    }
-    try {
-      initPortalApp();
-    } catch (err) {
-      console.error('3DEV Init Error:', err);
-    }
-  </script>
-</body>
-</html>
-        'elio': 'eli_o', 'jameso': 'james_o_meara', 'gabrielc': 'gabriel_coll',
-'gaby': 'gabby', 'isaac': 'issac', 'devany': 'devany', 'dev2': 'devany', 'elim': 'eli', 'august5': 'august'
-      };
-      Object.entries(ATHLETE_ALIASES).forEach(([alias, targetId]) => {
-        const normTarget = targetId.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (ATHLETE_ACCESS_GATES[normTarget]) ATHLETE_ACCESS_GATES[alias] = ATHLETE_ACCESS_GATES[normTarget];
-      });
-      function unlockPortal(gate) {
-        lockError.classList.add('hidden');
-        lockScreen.style.display = 'none'; lockScreen.classList.add('hidden');
-        portalAppContent.classList.remove('hidden'); portalAppContent.style.display = 'block';
-        if (firstScreenVideo) firstScreenVideo.src = 'about:blank';
-        currentAthleteLockId = gate.scope === 'ATHLETE' ? gate.athleteId : null;
-        activeRoleBadge.textContent = `★ ${gate.label}`;
-        if (currentAthleteLockId) currentAthleteId = currentAthleteLockId;
-        currentGroup = gate.defaultGroup;
-        if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
-        applyGroupBackground(currentGroup);
-        document.querySelectorAll('.portal-group-btn').forEach(btn => {
-          btn.style.display = (gate.scope === 'ALL' || (gate.scope === 'ATHLETE' && btn.dataset.group === gate.defaultGroup) || btn.dataset.group === gate.scope) ? '' : 'none';
-          btn.className = btn.dataset.group === currentGroup ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer' : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
-        });
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      }
-      window.handle3DevUnlockAttempt = function(code) {
-        const gate = ACCESS_GATES[code] || ATHLETE_ACCESS_GATES[code];
-        if (gate) { unlockPortal(gate); return true; }
-        lockError.classList.remove('hidden');
-        return false;
-      };
-      if (lockForm) {
-        lockForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const code = (passInput.value || '').trim().toLowerCase();
-          window.handle3DevUnlockAttempt(code);
-        });
-      }
-      const lockPortalBtn = document.getElementById('lockPortalBtn');
-      if (lockPortalBtn) {
-        lockPortalBtn.addEventListener('click', () => {
-          portalAppContent.classList.add('hidden');
-          portalAppContent.style.display = 'none';
-          lockScreen.style.display = 'flex';
-          lockScreen.classList.remove('hidden');
-          if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
-          if (reportCardModal) reportCardModal.classList.add('hidden');
-          passInput.value = '';
-          passInput.type = 'password';
-          if (togglePasscodeBtn) togglePasscodeBtn.textContent = 'Show';
-          lockError.classList.add('hidden');
-          currentAthleteLockId = null;
-          if (athleteDropdown) athleteDropdown.disabled = false;
-          if (hudAthleteDropdown) hudAthleteDropdown.disabled = false;
-          document.querySelectorAll('.portal-group-btn').forEach(btn => { btn.style.display = ''; });
-        });
-      }
-      document.querySelectorAll('.portal-group-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentGroup = btn.dataset.group;
-          currentSkillFilter = 'ALL';
-          if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
-          document.querySelectorAll('.portal-group-btn').forEach(b => {
-            b.className = b.dataset.group === currentGroup
-              ? 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer'
-              : 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
-          });
-          populateAthleteDropdown(currentGroup);
-          renderPortal();
-        });
-      });
-      [athleteDropdown, hudAthleteDropdown].forEach(sel => {
-        if (!sel) return;
-        sel.addEventListener('change', (e) => {
-          currentAthleteId = e.target.value;
-          renderPortal();
-        });
-      });
-      document.querySelectorAll('.source-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSource = btn.dataset.source;
-          currentSkillFilter = 'ALL';
-          populateAthleteDropdown(currentGroup);
-          renderPortal();
-        });
-      });
-      document.querySelectorAll('.status-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentStatus = btn.dataset.status;
-          renderPortal();
-        });
-      });
-      if (passInput && lockError) {
-        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
-      }
-      const lockQrEl = document.getElementById('lockQrcode');
-      if (lockQrEl && window.QRCode) {
-        try {
-          new QRCode(lockQrEl, { text: window.location.href, width: 110, height: 110, colorDark: '#06070A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
-        } catch (e) {}
-      }
-      populateAthleteDropdown(currentGroup);
-      renderPortal();
-    }
-    document.addEventListener('DOMContentLoaded', initPortalApp);
-  </script>
-</body>
-</html>
-        reportCardModal.classList.add('hidden');
-        portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none';
-        if (openCalBtn) openCalBtn.classList.add('hidden');
-        if (firstScreenVideo) firstScreenVideo.src = LOCK_VIDEO_EMBED_URL;
-        if (lockError) lockError.classList.add('hidden');
-        passInput.value = ''; passInput.type = 'password';
-        if (togglePasscodeBtn) togglePasscodeBtn.textContent = 'Show';
-        lockScreen.style.display = 'flex'; lockScreen.classList.remove('hidden');
-      });
-
-      document.querySelectorAll('.portal-group-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.portal-group-btn').forEach(b => b.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer');
-        btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
-        currentGroup = btn.dataset.group;
-        currentSkillFilter = 'ALL';
-        if (currentGroup !== 'D3V' && currentSource === 'NBA') currentSource = 'Daily';
-        applyGroupBackground(currentGroup);
-        syncSourceTabStyles();
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      }));
-
-      document.querySelectorAll('.source-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        if (btn.dataset.source === 'NBA' && currentGroup !== 'D3V') return;
-        currentSource = btn.dataset.source;
-        currentSkillFilter = 'ALL';
-        syncSourceTabStyles();
-        populateAthleteDropdown(currentGroup);
-        renderPortal();
-      }));
-
-      document.querySelectorAll('.status-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        currentStatus = btn.dataset.status;
-        renderPortal();
-      }));
-
-      const onAthleteChange = (e) => { currentAthleteId = e.target.value; renderPortal(); };
-      if (athleteDropdown) athleteDropdown.addEventListener('change', onAthleteChange);
-      if (hudAthleteDropdown) hudAthleteDropdown.addEventListener('change', onAthleteChange);
-
-      const lockQrEl = document.getElementById('lockQrcode');
-      if (lockQrEl && window.QRCode) new QRCode(lockQrEl, { text: 'https://devinmrbizthompson-creator.github.io/3Dev/', width: 120, height: 120 });
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initPortalApp);
-    } else {
-      initPortalApp();
-    }
-  </script>
-</body>
-</html>
-
-
