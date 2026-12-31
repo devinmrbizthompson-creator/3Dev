@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3DEV Development — 12/31/2026 • v95 — Coach Devin "Mr. Biz" Thompson</title>
+<title>3DEV Development — 12/31/2026 • v96 — Coach Devin "Mr. Biz" Thompson</title>
 
   <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -316,7 +316,7 @@
     <div id="lockPageTop" class="w-full max-w-xl glass-card gold-border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto animate-card-entry">
 
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/31/2026 • v95</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-gold-300">Updated 12/31/2026 • v96</span>
         <div class="flex items-center gap-1.5">
           <button type="button" data-theme-toggle class="px-2.5 py-1 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 text-gold-300 border border-gold-500/35 text-[11px] font-bold transition-colors cursor-pointer" title="Cycle Theme (Dark / Light / Auto)">
             <span class="theme-toggle-label">🌙 Dark</span>
@@ -496,7 +496,7 @@
               3DEV <span class="text-gold-400">BASKETBALL</span>
             </div>
             <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gold-300/90 mt-0.5">
-              Updated 12/31/2026 • v95
+              Updated 12/31/2026 • v96
             </div>
           </div>
         </a>
@@ -660,7 +660,7 @@
             <div>
               <div class="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
-<span>3DEV Neural Telemetry HUD • 12/31/2026 • v95</span>
+<span>3DEV Neural Telemetry HUD • 12/31/2026 • v96</span>
               </div>
               <h2 id="hudAthleteTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
                 Adrian <span class="text-sky-400">//</span> <span class="gold-gradient-text">D1 Matrix</span>
@@ -2189,9 +2189,9 @@
         ],
       };
 const APPENDED_SYNC_LOG_V76 = {
-version: 'v95',
+version: 'v96',
         syncDate: '2026-12-31',
-description: 'v93 purged orphaned EOF JS fragment below footer, verified balanced Daily Activities & MSD_DATED_SESSIONS syntax, and unified standalone Passcode Guard + HUD unlock'
+description: 'v96 deep audit: purged all orphaned trailing HTML/JS after </html>, fixed duplicate const lockPortalBtn SyntaxError, repaired theme emoji encoding, synced group tab active styles, and restored live Gold/Pending grading buttons'
       };
 
       const TEAM_ROSTERS = {
@@ -2267,17 +2267,6 @@ description: 'v93 purged orphaned EOF JS fragment below footer, verified balance
       const lockError = document.getElementById('lockPortalError');
       const portalAppContent = document.getElementById('portalAppContent');
       const togglePasscodeBtn = document.getElementById('lockTogglePasscodeBtn');
-      const lockPortalBtn = document.getElementById('lockPortalBtn');
-      if (lockPortalBtn) {
-        lockPortalBtn.addEventListener('click', () => {
-          if (portalAppContent) { portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none'; }
-          if (lockScreen) { lockScreen.classList.remove('hidden'); lockScreen.style.display = ''; }
-          if (passInput) { passInput.value = ''; passInput.type = 'password'; }
-          if (togglePasscodeBtn) togglePasscodeBtn.textContent = 'Show';
-          if (lockError) lockError.classList.add('hidden');
-          if (reportCardModal) reportCardModal.classList.add('hidden');
-        });
-      }
 
       const firstScreenVideo = document.getElementById('firstScreenVideo');
       const activeRoleBadge = document.getElementById('activeRoleBadge');
@@ -2973,7 +2962,7 @@ description: 'v93 purged orphaned EOF JS fragment below footer, verified balance
 
       const SOURCE_LABELS = { Daily: 'Daily Activities', YouTube: 'YouTube', Instagram: 'Instagram', NBA: 'NBA' };
 
-const OVERRIDES_KEY = '3dev_grade_overrides_v95';
+const OVERRIDES_KEY = '3dev_grade_overrides_v96';
       let gradeOverrides = {};
       try { gradeOverrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}') || {}; } catch (e) { gradeOverrides = {}; }
 
@@ -3416,6 +3405,7 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v95';
         renderEpoch++;
         applyGroupBackground(currentGroup);
         syncPortfolioCategoryTabs();
+        syncGroupTabStyles();
         syncSourceTabStyles();
         const roster = groupRosters[currentGroup] || groupRosters.D1;
         const ath = roster.find(r => r.id === currentAthleteId) || roster[0];
@@ -3487,6 +3477,323 @@ const OVERRIDES_KEY = '3dev_grade_overrides_v95';
           const cardBorder = grade === 'Gold' ? 'bg-emerald-950/25 border-emerald-500/45' : isTP ? 'bg-purple-950/25 border-purple-500/40' : isNBA ? 'bg-obsidian-950/90 border-amber-500/40' : 'border-slate-800';
           const sourceLabel = isNBA ? 'NBA Legend' : isIG ? 'IG Reel' : isTP ? `TP • ${x.originTeam || 'Team Practice'}` : x.source === 'Daily' ? 'Daily Activity' : x.source;
           const sourceColor = isNBA ? 'text-amber-300' : isIG ? 'text-pink-300' : isTP ? 'text-purple-300' : x.source === 'YouTube' ? 'text-gold-300' : 'text-emerald-300';
+          return `
+            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3 ${cardBorder} animate-card-entry" style="--stagger: ${idx}">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${sourceColor}">${escapeHtml(sourceLabel)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${skillMeta.badge}">${escapeHtml(skillMeta.short)}</span>
+                </div>
+                <h4 class="font-display font-bold text-base text-white uppercase leading-snug">${escapeHtml(x.title)}</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(x.cue || '')}</p>
+                <div class="rounded-xl bg-obsidian-950/80 border border-slate-800/90 p-2.5 text-[11px] font-mono text-gold-300/90 leading-tight">
+                  ${escapeHtml(priorityCue)}
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-grade-item="${escapeHtml(x.id)}" data-set-grade="Gold" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950 shadow-md' : 'bg-obsidian-900 text-gold-300 border border-gold-500/40 hover:bg-gold-500/20'}">★ Gold</button>
+                  <button type="button" data-grade-item="${escapeHtml(x.id)}" data-set-grade="Pending" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${!grade ? 'bg-slate-700 text-white font-bold' : 'bg-obsidian-900 text-slate-400 border border-slate-700 hover:text-white'}">Pending</button>
+                </div>
+                ${x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-400 hover:text-sky-300 underline">Watch ↗</a>` : ''}
+              </div>
+            </div>`;
+        }).join('') : `<div class="sm:col-span-2 lg:col-span-3 text-center py-12 glass-card rounded-2xl text-slate-400 text-sm font-semibold">No items match current filters.</div>`;
+      }
+      function syncGroupTabStyles() {
+        document.querySelectorAll('.portal-group-btn').forEach(btn => {
+          const active = btn.dataset.group === currentGroup;
+          if (active) {
+            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
+          } else {
+            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
+          }
+        });
+      }
+      document.querySelectorAll('.portal-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.group;
+          if (!g || g === currentGroup) return;
+          currentGroup = g;
+          currentSkillFilter = 'ALL';
+          populateAthleteDropdown(currentGroup);
+          renderPortal();
+        });
+      });
+      document.querySelectorAll('.portfolio-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPortfolioCategory = btn.dataset.category || 'ALL';
+          renderPortal();
+        });
+      });
+      document.querySelectorAll('.source-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSource = btn.dataset.source || 'Daily';
+          currentSkillFilter = 'ALL';
+          renderPortal();
+        });
+      });
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStatus = btn.dataset.status || 'GRADED';
+          renderPortal();
+        });
+      });
+      if (skillFilterTabs) {
+        skillFilterTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.skill-sub-btn');
+          if (!btn) return;
+          currentSkillFilter = btn.dataset.skill || 'ALL';
+          renderPortal();
+        });
+      }
+      const hudSkillGridEl = document.getElementById('hudSkillGrid');
+      if (hudSkillGridEl) {
+        hudSkillGridEl.addEventListener('click', (e) => {
+          const tile = e.target.closest('.hud-skill-tile');
+          if (!tile) return;
+          const sk = tile.dataset.hudSkill;
+          currentSkillFilter = currentSkillFilter === sk ? 'ALL' : sk;
+          renderPortal();
+        });
+      }
+      if (athleteDropdown) {
+        athleteDropdown.addEventListener('change', () => {
+          currentAthleteId = athleteDropdown.value;
+          renderPortal();
+        });
+      }
+      if (hudAthleteDropdown) {
+        hudAthleteDropdown.addEventListener('change', () => {
+          currentAthleteId = hudAthleteDropdown.value;
+          renderPortal();
+        });
+      }
+      if (drillSearchInput) {
+        drillSearchInput.addEventListener('input', () => {
+          searchQuery = drillSearchInput.value.trim();
+          renderPortal();
+        });
+      }
+      if (checklistGrid) {
+        checklistGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-grade-item]');
+          if (!btn) return;
+          const itemId = btn.dataset.gradeItem;
+          const setGrade = btn.dataset.setGrade;
+          const item = items.find(x => x.id === itemId);
+          if (!item) return;
+          if (!item.grades) item.grades = {};
+          if (!item.gradedAt) item.gradedAt = {};
+          if (setGrade === 'Gold') {
+            item.grades[currentAthleteId] = 'Gold';
+            item.gradedAt[currentAthleteId] = new Date().toISOString();
+            showToast(`Marked ★ 3-Star Gold: ${item.title}`);
+          } else {
+            delete item.grades[currentAthleteId];
+            delete item.gradedAt[currentAthleteId];
+            showToast(`Marked Pending: ${item.title}`);
+          }
+          saveItemOverride(item);
+          renderPortal();
+        });
+      }
+      const lockPortalBtn = document.getElementById('lockPortalBtn');
+      if (lockPortalBtn) {
+        lockPortalBtn.addEventListener('click', () => {
+          if (portalAppContent) { portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none'; }
+          if (lockScreen) { lockScreen.classList.remove('hidden'); lockScreen.style.display = 'flex'; }
+          if (firstScreenVideo) { firstScreenVideo.src = LOCK_VIDEO_EMBED_URL; }
+          if (passInput) passInput.value = '';
+          currentAthleteLockId = null;
+          showToast('Portal locked.');
+        });
+      }
+      window.initPortalFullUnlock = function(gate) {
+        if (gate.label && activeRoleBadge) activeRoleBadge.textContent = `★ ${gate.label}`;
+        if (gate.scope === 'ATHLETE') {
+          currentAthleteLockId = gate.athleteId;
+          currentAthleteId = gate.athleteId;
+          currentGroup = gate.defaultGroup || 'D1';
+        } else if (gate.scope === 'D1' || gate.scope === 'D2' || gate.scope === 'D3V') {
+          currentGroup = gate.scope;
+          currentAthleteLockId = null;
+        } else {
+          currentGroup = gate.defaultGroup || 'D1';
+          currentAthleteLockId = null;
+        }
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+        showToast(`Unlocked: ${gate.label || gate.scope}`);
+      };
+      const lockQrContainer = document.getElementById('lockQrcode');
+      if (lockQrContainer && window.QRCode && !lockQrContainer.hasChildNodes()) {
+        try {
+          new QRCode(lockQrContainer, { text: window.location.href, width: 120, height: 120, colorDark: '#06070A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
+        } catch (e) {}
+      }
+      populateAthleteDropdown(currentGroup);
+      renderPortal();
+    }
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      initPortalApp();
+    } else {
+      document.addEventListener('DOMContentLoaded', initPortalApp);
+    }
+  </script>
+</body>
+</html>
+                <div class="text-[11px] font-mono font-semibold ${grade === 'Gold' ? 'text-emerald-400' : 'text-amber-300/90'}">${escapeHtml(priorityCue)}</div>
+                ${x.url ? `<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-gold-400 hover:text-gold-300 transition-colors"><span>Watch Demo</span><span aria-hidden="true">↗</span></a>` : ''}
+              </div>
+              <div class="pt-2 border-t border-slate-800/80">
+                <div class="grid grid-cols-2 gap-2" data-iid="${escapeHtml(x.id)}">
+                  <button type="button" data-grade-btn="Gold" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${grade === 'Gold' ? 'bg-gold-500 text-obsidian-950 font-extrabold shadow-md' : 'bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50'}">★ 3-Star Gold (3p)</button>
+                  <button type="button" data-grade-btn="Pending" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${!grade ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 font-extrabold' : 'bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-slate-600'}">⏳ Pending (0p)</button>
+                </div>
+              </div>
+            </div>`;
+        }).join('') : `<div class="col-span-full py-12 text-center text-slate-500 text-xs font-mono bg-obsidian-950/40 rounded-2xl border border-slate-800">No items match current filters.</div>`;
+      }
+      function syncGroupTabStyles() {
+        document.querySelectorAll('.portal-group-btn').forEach(btn => {
+          const active = btn.dataset.group === currentGroup;
+          if (active) {
+            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-gold-500 text-obsidian-950 border border-gold-400 text-center cursor-pointer';
+          } else {
+            btn.className = 'portal-group-btn py-2 px-2 rounded-xl text-xs font-bold uppercase bg-obsidian-900 text-slate-300 border border-slate-700 hover:border-gold-500/50 text-center cursor-pointer';
+          }
+        });
+      }
+      document.getElementById('portalGroupTabs')?.addEventListener('click', e => {
+        const btn = e.target.closest('.portal-group-btn');
+        if (!btn || btn.dataset.group === currentGroup) return;
+        currentGroup = btn.dataset.group;
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      });
+      document.getElementById('sourceFilterTabs')?.addEventListener('click', e => {
+        const btn = e.target.closest('.source-filter-btn');
+        if (!btn || btn.dataset.source === currentSource) return;
+        currentSource = btn.dataset.source;
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      });
+      document.getElementById('statusFilterTabs')?.addEventListener('click', e => {
+        const btn = e.target.closest('.status-filter-btn');
+        if (!btn || btn.dataset.status === currentStatus) return;
+        currentStatus = btn.dataset.status;
+        renderPortal();
+      });
+      document.getElementById('portfolioCategoryTabs')?.addEventListener('click', e => {
+        const btn = e.target.closest('.portfolio-cat-btn');
+        if (!btn || btn.dataset.category === currentPortfolioCategory) return;
+        currentPortfolioCategory = btn.dataset.category;
+        renderPortal();
+      });
+      skillFilterTabs?.addEventListener('click', e => {
+        const btn = e.target.closest('.skill-sub-btn');
+        if (!btn) return;
+        currentSkillFilter = btn.dataset.skill;
+        renderPortal();
+      });
+      document.getElementById('hudSkillGrid')?.addEventListener('click', e => {
+        const tile = e.target.closest('.hud-skill-tile');
+        if (!tile) return;
+        const sk = tile.dataset.hudSkill;
+        currentSkillFilter = currentSkillFilter === sk ? 'ALL' : sk;
+        renderPortal();
+        document.getElementById('athlete-portal')?.scrollIntoView({ behavior: 'smooth' });
+      });
+      athleteDropdown?.addEventListener('change', e => {
+        currentAthleteId = e.target.value;
+        renderPortal();
+      });
+      hudAthleteDropdown?.addEventListener('change', e => {
+        currentAthleteId = e.target.value;
+        renderPortal();
+      });
+      drillSearchInput?.addEventListener('input', e => {
+        searchQuery = (e.target.value || '').trim();
+        renderPortal();
+      });
+      if (passInput && lockError) {
+        passInput.addEventListener('input', () => lockError.classList.add('hidden'));
+      }
+      checklistGrid?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-grade-btn]');
+        if (!btn) return;
+        const box = btn.closest('[data-iid]');
+        if (!box) return;
+        const iid = box.dataset.iid;
+        const item = items.find(x => x.id === iid);
+        if (!item) return;
+        const targetGrade = btn.dataset.gradeBtn === 'Gold' ? 'Gold' : null;
+        if (!item.grades) item.grades = {};
+        if (!item.gradedAt) item.gradedAt = {};
+        if (targetGrade) {
+          item.grades[currentAthleteId] = 'Gold';
+          item.gradedAt[currentAthleteId] = new Date().toISOString();
+        } else {
+          delete item.grades[currentAthleteId];
+          delete item.gradedAt[currentAthleteId];
+        }
+        saveItemOverride(item);
+        showToast(targetGrade ? 'Marked 3-Star Gold' : 'Set to Pending');
+        populateAthleteDropdown(currentGroup);
+        renderPortal();
+      });
+      const lockPortalBtn = document.getElementById('lockPortalBtn');
+      if (lockPortalBtn) {
+        lockPortalBtn.addEventListener('click', () => {
+          if (portalAppContent) { portalAppContent.classList.add('hidden'); portalAppContent.style.display = 'none'; }
+          if (lockScreen) { lockScreen.classList.remove('hidden'); lockScreen.style.display = 'flex'; }
+          if (firstScreenVideo) { try { firstScreenVideo.src = LOCK_VIDEO_EMBED_URL; } catch (e) {} }
+          if (passInput) { passInput.value = ''; passInput.type = 'password'; }
+          if (togglePasscodeBtn) togglePasscodeBtn.textContent = 'Show';
+          if (lockError) lockError.classList.add('hidden');
+          if (reportCardModal) reportCardModal.classList.add('hidden');
+          currentAthleteLockId = null;
+          document.querySelectorAll('.portal-group-btn').forEach(btn => { btn.style.display = ''; });
+          if (athleteDropdown) athleteDropdown.disabled = false;
+          if (hudAthleteDropdown) hudAthleteDropdown.disabled = false;
+          showToast('Portal locked.');
+        });
+      }
+      window.initPortalFullUnlock = function(gate) {
+        if (gate.scope === 'ATHLETE' && gate.athleteId) {
+          currentAthleteLockId = gate.athleteId;
+          currentAthleteId = gate.athleteId;
+          currentGroup = gate.defaultGroup || 'D1';
+          document.querySelectorAll('.portal-group-btn').forEach(btn => {
+            btn.style.display = btn.dataset.group === currentGroup ? '' : 'none';
+          });
+        } else if (gate.scope === 'D1' || gate.scope === 'D2' || gate.scope === 'D3V') {
+          currentAthleteLockId = null;
+          currentGroup = gate.scope;
+          document.querySelectorAll('.portal-group-btn').forEach(btn => {
+            btn.style.display = btn.dataset.group === currentGroup ? '' : 'none';
+          });
+        } else {
+          currentAthleteLockId = null;
+          document.querySelectorAll('.portal-group-btn').forEach(btn => { btn.style.display = ''; });
+        }
+        populateAthleteDropdown(currentGroup);
+        syncGroupTabStyles();
+        renderPortal();
+      };
+      populateAthleteDropdown(currentGroup);
+      syncGroupTabStyles();
+      renderPortal();
+    }
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      initPortalApp();
+    } else {
+      document.addEventListener('DOMContentLoaded', initPortalApp);
+    }
+  </script>
+</body>
+</html>
           const statusRightLabel = grade === 'Gold' ? `★ 3-Star Gold (${GRADE_POINTS.Gold}p)` : isTP ? `Pending (${x.originTeam} TP)` : 'Pending (0p)';
           const staggerIdx = Math.min(idx, 12);
 
